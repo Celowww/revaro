@@ -4066,6 +4066,356 @@ input[type="range"]::-webkit-slider-thumb {
   }
 }
 
+/* ==========================================================================
+   REVARO v7 · Porsche/Polestar Editorial Car Cards & Mobile Header Fix
+   ========================================================================== */
+
+/* Фикс мобильной шапки (iPhone 375–430px): чистый воздух, 0 наездов */
+@media (max-width: 600px) {
+  .topbar-inner {
+    height: 60px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-name {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+  .brand-pill {
+    display: none !important;
+  }
+  .topbar-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .btn-cmdk-trigger,
+  .btn-sfx-toggle {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .btn-tg-header {
+    padding: 4px 10px 4px 4px;
+    gap: 6px;
+  }
+  .btn-tg-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .btn-tg-text strong {
+    font-size: 11.5px;
+    line-height: 1.1;
+  }
+  .btn-tg-text small {
+    font-size: 9.5px;
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 430px) {
+  .stat-bento {
+    padding: 12px 10px;
+  }
+  .stat-value {
+    font-size: 13.5px !important;
+  }
+  .stat-label {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .btn-tg-text small {
+    display: none;
+  }
+}
+
+/* Премиальные карточки каталога (без «коробочек в коробочках») */
+.car-card {
+  background: linear-gradient(180deg, rgba(17, 21, 31, 0.88), rgba(11, 14, 21, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.car-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.6);
+}
+
+.car-card .car-body {
+  padding: 14px 18px 18px;
+  gap: 0;
+}
+
+.car-card .card-config {
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+/* Editorial Underline-селектор поколений (Porsche / Apple / Linear) */
+.car-card .gen-tabs-wrap {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.car-card .gen-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 2px;
+  padding: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+}
+
+.car-card .gen-tab {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 12px 9px 4px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: var(--text-dim);
+  transition: color 0.2s var(--ease);
+}
+
+.car-card .gen-tab:hover {
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.car-card .gen-tab.active {
+  background: transparent;
+  box-shadow: none;
+  color: #FFFFFF;
+}
+
+.car-card .gen-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--amber-bright), var(--amber));
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+}
+
+.gen-tab-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gen-tab-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gen-tab-yr {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding-left: 12px;
+}
+
+.car-card .gen-tab.active .gen-tab-yr {
+  color: rgba(251, 191, 36, 0.82);
+}
+
+/* Для дебютных моделей с 1 поколением — чистая editorial-строка вместо заглушки */
+.car-card .gen-single-bar {
+  min-height: 39px;
+  padding: 4px 2px 9px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.085);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.car-card .gen-single-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--amber-bright);
+  letter-spacing: 0.04em;
+}
+
+/* Тактильный ряд версий / кузовов (Polestar high-contrast active pill) */
+.car-card .variant-pills {
+  gap: 6px;
+  min-height: 30px;
+  padding: 1px 0;
+}
+
+.car-card .variant-pill {
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: all 0.18s var(--ease);
+}
+
+.car-card .variant-pill:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.car-card .variant-pill.active {
+  background: #F8FAFC;
+  border-color: #F8FAFC;
+  color: #090B10;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.16);
+}
+
+.car-card .variant-single-pill {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #CBD5E1;
+  font-size: 11.5px;
+}
+
+/* Цена без лишней коробки вокруг — дышащая, крупная, журнальная */
+.car-card .car-prices {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 2px 0 12px !important;
+  margin-bottom: 0 !important;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.car-card .car-price-main {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--amber-bright);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.car-card .car-price-rrc {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+/* Единая журнальная полоса ТТХ с тонкими разделителями вместо 3 отдельных коробок */
+.car-card .car-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 !important;
+  padding: 11px 0 !important;
+  margin-bottom: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.car-card .spec-pill {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 8px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.car-card .spec-pill:first-child {
+  padding-left: 0 !important;
+}
+
+.car-card .spec-pill:last-child {
+  padding-right: 0 !important;
+}
+
+.car-card .spec-pill + .spec-pill {
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.car-card .spec-pill span {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.car-card .spec-pill strong {
+  font-size: 12px;
+  font-weight: 700;
+  color: #F1F5F9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.car-card .car-note {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 37px;
+}
+
+.car-card .car-actions {
+  margin-top: auto;
+  gap: 8px;
+}
+
+.car-card .btn-card-open {
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #F8FAFC;
+  font-weight: 600;
+}
+
+.car-card .btn-card-open:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.car-card .btn-compare-toggle {
+  border-radius: 11px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

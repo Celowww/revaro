@@ -618,24 +618,32 @@
         <div class="gen-single-bar">
           <span class="gen-single-bar-left">
             <span class="status-dot status-dot-${g0.marketStatus}"></span>
-            <span>${escapeHtml(g0.genLabel)} · ${escapeHtml(g0.years)}</span>
+            <span>${escapeHtml(g0.genLabel)}</span>
           </span>
-          <span class="gen-single-tag">Дебют</span>
+          <span class="gen-single-tag">${escapeHtml(g0.years)}</span>
         </div>`;
     }
     return `
-      <div class="gen-tabs" role="tablist" aria-label="Поколения ${escapeHtml(fg.name)}">
-        ${gens
-          .map(
-            (gen) => `
-            <button type="button" class="gen-tab ${gen.genId === activeGen.genId ? "active" : ""}"
-              role="tab" aria-selected="${gen.genId === activeGen.genId}"
-              data-card-gen="${gen.genId}" data-group-id="${fg.groupId}" title="${escapeHtml(gen.genLabel)} (${escapeHtml(gen.years)})">
-              <span class="status-dot status-dot-${gen.marketStatus}"></span>
-              <span>${escapeHtml(gen.genShort)}</span>
-            </button>`
-          )
-          .join("")}
+      <div class="gen-tabs-wrap">
+        <div class="gen-tabs" role="tablist" aria-label="Поколения ${escapeHtml(fg.name)}">
+          ${gens
+            .map((gen) => {
+              const parts = String(gen.genShort || "").split("·").map((s) => s.trim());
+              const mainName = parts[0] || gen.genShort;
+              const yrText = parts[1] || gen.years;
+              return `
+              <button type="button" class="gen-tab ${gen.genId === activeGen.genId ? "active" : ""}"
+                role="tab" aria-selected="${gen.genId === activeGen.genId}"
+                data-card-gen="${gen.genId}" data-group-id="${fg.groupId}" title="${escapeHtml(gen.genLabel)} (${escapeHtml(gen.years)})">
+                <span class="gen-tab-top">
+                  <span class="status-dot status-dot-${gen.marketStatus}"></span>
+                  <span class="gen-tab-name">${escapeHtml(mainName)}</span>
+                </span>
+                <span class="gen-tab-yr">${escapeHtml(yrText)}</span>
+              </button>`;
+            })
+            .join("")}
+        </div>
       </div>`;
   }
 
@@ -715,9 +723,9 @@
     // 5. Обновляем цену/ТТХ/нюанс (с плавным одометром цены!)
     const dyn = cardEl.querySelector(".car-dynamic");
     if (dyn) {
-      const prevPriceVal = dyn.querySelector(".car-price")?.dataset.odoVal;
+      const prevPriceVal = dyn.querySelector(".car-price-main")?.dataset.odoVal;
       dyn.innerHTML = buildCardDynamicHtml(car);
-      const nextPriceEl = dyn.querySelector(".car-price");
+      const nextPriceEl = dyn.querySelector(".car-price-main");
       if (nextPriceEl) {
         if (prevPriceVal) nextPriceEl.dataset.odoVal = prevPriceVal;
         animatePriceLabel(nextPriceEl, car);

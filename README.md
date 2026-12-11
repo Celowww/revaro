@@ -33,11 +33,20 @@
 - `app.js` — логика каталога, кастомных выпадающих списков, баттла, калькулятора и интерактивного фона
 - `build_site.py` — генератор `data/cars.js` и оптимизация медиа из `REVARO-Прайсы-РФ.csv`
 
+## Боевой сайт и деплой (GitHub Pages · 0 ₽)
+- **Живой HTTPS-сайт:** https://celowww.github.io/revaro/
+- **Репозиторий:** https://github.com/Celowww/revaro (ветка `main`, корень `/`, `.nojekyll`)
+- **Обновление сайта в 1 команду после правок:**
+```bash
+cd Сайт/База-REVARO && git add -A && git commit -m "Update REVARO site" && git push
+```
+
 ## Локальный запуск
 ```bash
-python3 -m http.server 8769 --directory Сайт/База-REVARO
+python3 -m http.server 8770 --directory Сайт/База-REVARO
 ```
 
 ## Следующий этап
-1. Финальные правки по желанию Никиты (если найдутся).
-2. Бесплатная публикация (GitHub Pages / Cloudflare Pages) и привязка как Telegram Mini App к боту + кнопка в закрепе `@revarocars`.
+1. Подключение https://celowww.github.io/revaro/ как **Telegram Mini App** к боту + кнопка в закрепе `@revarocars`.
+2. Доделать 6 идеальных CGI-пар в тёмном гараже для вкладки **«Эволюция»** (после сброса квоты генератора картинок; первые 2 кадра уже готовы в `assets/sources/evo_studio_renders/`).
+3. Продумать более аккуратный контрол переключения поколений/рестайлингов на карточках каталога.
