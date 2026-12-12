@@ -2161,56 +2161,24 @@
   }
 
   // =========================================================================
-  // 7. Пункт 1: Шторка «Эволюция кузова» (единый тёмный студийный гараж REVARO)
+  // 7. Пункт 1: Шторка «Эволюция кузова» (студийный CGI Pixel-Lock гараж REVARO)
   // =========================================================================
   const EVOLUTION_PAIRS = [
     {
-      slug: "vesta-sport",
-      label: "LADA Vesta Sport",
-      beforeId: "lada-vesta-dorest-sport",
-      afterId: "lada-vesta-ng-sportline",
-      summary:
-        "Узкая LED-оптика вместо классических галогеновых фар, свежий X-face бампер, вертикальный мультимедиа-планшет и красные акценты Sportline.",
-    },
-    {
       slug: "bmw-m5",
-      label: "BMW M5",
+      label: "BMW M5 · F90 ↔ G90",
       beforeId: "bmw-m5-f90-lci-comp",
       afterId: "bmw-m5-g90-sedan",
       summary:
         "Переход с чистого битурбо V8 (625 л.с.) на гибрид 727 л.с., светящаяся решётка Iconic Glow, расширенные арки и полностью новый салон.",
     },
     {
-      slug: "porsche-911",
-      label: "Porsche 911",
-      beforeId: "porsche-911-991-2-carrera-s",
-      afterId: "porsche-911-992-2-carrera",
+      slug: "vesta-sport",
+      label: "LADA Vesta Sport · Дорест ↔ NG",
+      beforeId: "lada-vesta-dorest-sport",
+      afterId: "lada-vesta-ng-sportline",
       summary:
-        "Расширенная передняя колея, матричная оптика с четырьмя ДХО, новый активный бампер, полностью цифровая приборка и кнопка запуска.",
-    },
-    {
-      slug: "changan-cs75",
-      label: "Changan CS75 Plus",
-      beforeId: "changan-cs75-i-dorest",
-      afterId: "changan-cs75-plus-new-lyuks-tehno",
-      summary:
-        "Смена поколений: безрамочная параметрическая решётка, выдвижные ручки, классический 8-АКПП Aisin и тройной экран во всю панель.",
-    },
-    {
-      slug: "skoda-karoq",
-      label: "Skoda Karoq",
-      beforeId: "skoda-karoq-dorest-14-4wd",
-      afterId: "skoda-karoq-eu-15tsi",
-      summary:
-        "Зауженная матричная оптика с двойными ресничками, шестиугольная решётка, новый аэродинамичный бампер и двухспицевый руль.",
-    },
-    {
-      slug: "niva-bronto",
-      label: "LADA Niva Bronto",
-      beforeId: "lada-niva-bronto-dorest",
-      afterId: "lada-niva-bronto-prestige",
-      summary:
-        "Новый пластиковый обвес Bronto Prestige с противотуманками вместо классического металлического бампера, фирменная решётка, расширители арок и обновлённый салон.",
+        "Узкая LED-оптика вместо классических галогеновых фар, свежий X-face бампер, чёрная крыша, вертикальный планшет и акценты Sportline.",
     },
   ];
 
@@ -2252,8 +2220,8 @@
         )
         .join("");
 
-      const beforeSrc = `assets/cars/evo-${pair.slug}-before.jpg`;
-      const afterSrc = `assets/cars/evo-${pair.slug}-after.jpg`;
+      const beforeSrc = `assets/cars/evo-cgi-${pair.slug}-before.jpg`;
+      const afterSrc = `assets/cars/evo-cgi-${pair.slug}-after.jpg`;
 
       if (withEffects) {
         imgBefore.style.opacity = "0.25";
