@@ -13,19 +13,20 @@ function jobs(){
   }
   const who=choose('Исполнитель',agents);
   const kind=choose('Тип задания',kinds);
-  kind.value='brief';
-  const pack=choose('Видеоматериалы',{phone:'Загрузить с телефона',roads:'С Mac · дорога, трасса, рассвет',service:'С Mac · двигатель и замена масла'});
+  kind.value='board';
+  const pack=choose('Видеоматериалы',{auto:'Автоподбор · достаточно темы',phone:'Загрузить с телефона',roads:'С Mac · дорога, трасса, рассвет',service:'С Mac · двигатель и замена масла'});
   const hint=el(form,'p');
   const report=choose('Проверка',Object.fromEntries(data.reports.map(r=>[r.id,r.title])));
   kind.onchange=()=>{
     report.parentElement.hidden=kind.value!=='review';
     const video=kind.value==='board';
     pack.parentElement.hidden=!video;
-    hint.textContent=video?'План → согласование → черновик → правки → финал. 3–24 плана, до 36 секунд. Для озвучки попроси Algenib. С телефона можно загрузить 1–4 клипа MP4 или MOV от 1080p, по 1,6–180 секунд до 45 МБ. Кнопка выбора появится в истории после ответа Mac. Клипы проверяет Gemini.':'Результат — текст. Чтобы получить MP4, выбери «Сделать ролик».';
+    hint.textContent=video&&pack.value==='auto'?'Напиши тему. После согласования плана Mac найдёт клипы от 1080p и соберёт черновик. Для недостающих сцен появятся промпты Google Flow. Генерацию запускаешь ты. До 24 планов, до 36 секунд. Для голоса попроси Algenib.':video?'План → согласование → черновик → правки → финал. 3–24 плана, до 36 секунд. Для озвучки попроси Algenib. С телефона можно загрузить 1–4 клипа MP4 или MOV от 1080p, по 1,6–180 секунд до 45 МБ. Кнопка выбора появится в истории после ответа Mac. Клипы проверяет Gemini.':'Результат — текст. Чтобы получить MP4, выбери «Сделать ролик».';
   };
+  pack.onchange=kind.onchange;
   kind.onchange();
   const field=el(el(form,'label','Что сделать?'),'textarea');
-  field.placeholder='Например, придумай три начала ролика про Tundra';
+  field.placeholder='Например, почему нельзя переливать масло в двигатель?';
   field.maxLength=700;
   const send=button(form,'Отправить на Mac',submit);
   send.className='primary';
@@ -54,6 +55,7 @@ function jobs(){
     }catch{notice.textContent='Отправка не подтверждена. Проверь историю и повтори.'}
     finally{send.disabled=false}
   }
+  const stageName=s=>/^source-\d+$/.test(s)?'Подбор и проверка · сцена '+s.slice(7):stages[s]||videoStages[s];
   async function poll(){
     if(!history.isConnected||!token||loading||document.hidden)return;
     loading=true;
@@ -90,9 +92,9 @@ function jobs(){
         el(card,'h3',job.text);
         const position=rows.slice(rows.indexOf(row)).filter(r=>!results[r.item]).length;
         if(state==='queued')el(card,'p','Ожидает Mac. Проверка очереди примерно каждые 30 секунд. Если Mac спит или занят, придётся подождать.');
-        el(card,'b',state==='queued'?'В очереди · № '+position:(stages[state]||videoStages[state]),state==='done'?'up':state==='error'?'down':'');
+        el(card,'b',state==='queued'?'В очереди · № '+position:(result?.cut?.step==='missing'?'Ждём клипы':stageName(state)),state==='done'?'up':state==='error'?'down':'');
         const events=[{at:row.updated,state:'queued'},...(result?.events||[])];
-        for(const e of events)el(card,'p',clockTime(e.at)+' · '+(stages[e.state]||videoStages[e.state]),'event');
+        for(const e of events)el(card,'p',clockTime(e.at)+' · '+stageName(e.state),'event');
         if(result?.answer){
           el(card,'p',result.answer,'note answer');
           if(result.cut&&state==='done'){

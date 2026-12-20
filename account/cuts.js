@@ -1,29 +1,73 @@
 'use strict';
-const videoActions={slots:'Загрузка клипов',revise:'Правки',draft:'Черновик',finish:'Финал',accept:'Решение по проверке',renew:'Обновление доступа'};
+const videoActions={supply:'Клипы для плана',reslot:'Обновление загрузки',search:'Повторный поиск',slots:'Загрузка клипов',revise:'Правки',draft:'Черновик',finish:'Финал',accept:'Решение по проверке',renew:'Обновление доступа'};
 const videoStages={files:'Изучаем клипы',planning:'Агент и Режиссёр готовят план',checking:'Режиссёр проверяет исходники',rendering:'Mac собирает видео',inspection:'Режиссёр смотрит монтаж',sending:'Загружаем MP4'};
 const clockTime=t=>new Date(t).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'medium'});
 const blobs=new Set();
 function clearVideos(){
+
   for(const url of blobs)URL.revokeObjectURL(url);
   blobs.clear();
 }
+let usageTimer;
+function remaining(ms){
+  if(ms<=0)return 'Ждём новый замер';
+  const m=Math.ceil(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
+  return 'Через '+[d&&d+' д',h&&h+' ч',!d&&m%60&&m%60+' мин'].filter(Boolean).join(' ');
+}
 function usage(){
   const box=details('Лимиты и работа Mac');
-  el(box,'p','Запуск каждые 30 секунд, по одному заданию. До 30 запусков в час. Mac должен быть в сети и не спать. Длинные проверки могут занять несколько минут.');
-  el(box,'p','Codex и Antigravity запускаются через командную строку. История этих заданий находится здесь. Gemini работает через API.');
-  if(data.usage){
-    el(box,'small','Осталось · '+date(data.usage.at));
-    for(const [name,mins,left,reset] of data.usage.rows){
-      const row=el(box,'div',null,'quota');
-      el(row,'b',name+' · '+(mins===10080?'неделя':mins===300?'5 часов':mins+' мин'));
-      el(row,'strong',left+'%',left<=15?'down':'up');
-      const meter=el(row,'progress');meter.max=100;meter.value=left;
-      el(row,'p','Обновление лимита · '+date(reset));
+  const panel=el(box,'div');
+  const draw=()=>{
+    panel.replaceChildren();
+    const u=data.usage;
+    el(panel,'p',u?'Остаток на '+clockTime(u.at)+' · опрос Mac каждые 5 минут':'Нет замера с Mac');
+    if(u&&Date.now()-u.at>600000)el(panel,'p','Данные устарели. Mac может спать или выполнять задание.','down');
+    const cards=el(panel,'div',null,'quota-grid');
+    for(const [name,title,service,theme] of [
+      ['Codex','Codex','OpenAI','mint'],
+      ['Antigravity · Claude / GPT','Claude / GPT','Antigravity','amber'],
+      ['Antigravity · Gemini','Gemini','Antigravity','blue']
+    ]){
+      const card=el(cards,'section',null,'quota-card '+theme);
+      el(card,'small',service);
+      el(card,'h3',title);
+      for(const win of [300,10080]){
+        const row=el(card,'div',null,'quota');
+        el(row,'b',win===300?'5 часов':'Неделя');
+        const record=u?.rows.find(r=>r[0]===name&&r[1]===win);
+        if(!record){el(row,'span','Нет данных');continue}
+        const [,,left,reset]=record;
+        if(reset>Date.now()){
+          el(row,'strong',format(left)+'%',left<=15?'down':'');
+          const meter=el(row,'progress');meter.max=100;meter.value=left;
+        }else el(row,'span','—');
+        el(row,'p',remaining(reset-Date.now()),'countdown');
+        el(row,'p',date(reset));
+      }
     }
-  }
-  el(box,'p','Квота Gemini API учитывается отдельно. Открой проект ключа в Google AI Studio.');
-  const link=el(box,'a','Посмотреть лимиты Gemini API ↗');
+  };
+  draw();
+  const api=el(box,'div',null,'quota-card api');
+  el(api,'small','Google AI Studio');
+  el(api,'h3','Gemini API');
+  el(api,'p','Отдельная квота для агента Gemini и Режиссёра. Остаток доступен в проекте Google.');
+  const link=el(api,'a','Открыть лимиты ↗');
   link.href='https://aistudio.google.com/usage?tab=rate-limit';link.target='_blank';link.rel='noreferrer';
+  el(box,'p','Задания выполняются по одному, до 30 запусков в час. Проверка очереди каждые 30 секунд. Mac должен быть в сети и не спать.');
+  el(box,'p','Codex и Antigravity запускаются через командную строку. История заданий остаётся здесь.');
+  let fetched=Date.now();
+  const tick=async()=>{
+    if(!box.open||!box.isConnected||document.hidden)return;
+    draw();
+    if(Date.now()-fetched<60000)return;
+    fetched=Date.now();
+    try{
+      const latest=await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+fetched);
+      if(box.isConnected&&data){data.usage=latest.usage;draw()}
+    }catch{}
+  };
+  box.ontoggle=tick;
+  usageTimer=setInterval(tick,15000);
 }
 function mediaURL(path){
   if(!/^\/object\/(upload\/)?sign\/revaro-cuts\/[a-f0-9-]{36}\/\d+\.mp4\?token=[A-Za-z0-9_.-]+$/.test(path))throw Error();
@@ -46,6 +90,49 @@ function cutCard(card,job,id,result,poll,advanced){
     }catch{message.textContent='Не удалось подтвердить отправку. Проверь историю.';busy=false}
   }
   const valid=media?.until*1000>Date.now();
+  if(cut.step==='missing'&&!advanced){
+    const link=el(card,'a','Открыть Google Flow ↗','flow-link');
+    link.href='https://flow.google.com/';link.target='_blank';link.rel='noreferrer';
+    el(card,'p','Можно создать первый кадр в Nano Banana и оживить его в Veo или сразу использовать видеопромпт. Скачай MP4 в 1080p. Для каждой сцены нужен один клип до 45 МБ.');
+    const fields=[];
+    for(const scene of cut.missing){
+      const section=el(card,'section',null,'scene-supply');
+      el(section,'small','Сцена '+(scene.index+1));
+      el(section,'h3',scene.action);
+      for(const [name,value] of [['Nano Banana',scene.image],['Veo',scene.video]]){
+        const prompt=el(section,'details');el(prompt,'summary',name);
+        const text=el(prompt,'p',value);
+        const copy=button(prompt,'Скопировать',async()=>{
+          try{await navigator.clipboard.writeText(text.textContent);copy.textContent='Скопировано'}
+          catch{copy.textContent='Выдели текст вручную'}
+        });
+      }
+      if(valid){
+        const field=el(el(section,'label','Клип для сцены '+(scene.index+1)),'input');
+        field.type='file';field.accept='video/mp4,video/quicktime';
+        fields.push(field);
+      }
+    }
+    const again=button(card,'Обновить ссылки для загрузки',()=>enqueue('reslot','Обновить загрузку клипов'));
+    button(card,'Повторить поиск',()=>enqueue('search','Повторить поиск недостающих кадров'));
+    if(valid){
+      const send=button(card,'Загрузить и продолжить монтаж',async()=>{
+        const files=fields.map(f=>f.files[0]);
+        if(files.some(f=>!f||f.size>45000000)){message.textContent='Выбери файл до 45 МБ для каждой сцены.';return}
+        send.disabled=true;
+        try{
+          for(const [i,file] of files.entries()){
+            message.textContent='Загружаем '+(i+1)+' из '+files.length+'. Не закрывай страницу.';
+            const r=await fetch(mediaURL(media.paths[i]),{method:'PUT',body:file,headers:{'Content-Type':file.type||'video/mp4',apikey},credentials:'omit',redirect:'error'});
+            if(!r.ok)throw Error();
+          }
+          await enqueue('supply','Клипы загружены. Продолжить монтаж.');
+        }catch{message.textContent='Не удалось загрузить. Обнови ссылки и выбери файлы заново.';again.focus()}
+        finally{send.disabled=false}
+      });
+      send.className='primary';
+    }else el(card,'p','Срок загрузки истёк. Обнови ссылки, чтобы выбрать клипы.');
+  }
   if(cut.step==='slots'){
     if(advanced)return;
     if(!valid){button(card,'Запросить новую загрузку',()=>enqueue('slots',job.text));return}
@@ -91,7 +178,7 @@ function cutCard(card,job,id,result,poll,advanced){
       });
     }
   }
-  if(advanced||!['board','draft','issues'].includes(cut.step))return;
+  if(advanced||!['board','draft','issues','missing'].includes(cut.step))return;
   const box=el(card,'div',null,'decision');
   if(cut.step==='board')button(box,'Согласовать и собрать черновик',()=>enqueue('draft','Раскадровка согласована'));
   if(cut.step==='draft')button(box,'Утвердить и собрать финал',()=>enqueue('finish','Черновик утверждён'));
