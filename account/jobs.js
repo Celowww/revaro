@@ -3,6 +3,11 @@ const agents={codex:'Codex',gemini:'Gemini',antigravity:'Antigravity'};
 const kinds={board:'Сделать ролик',brief:'Текст или идея',analytics:'Разбор статистики',story:'Черновик сценария',review:'Разбор проверки Режиссёра'};
 const stages={queued:'В очереди',started:'Mac принял задание',working:'Агент готовит ответ',done:'Готово',error:'Ошибка'};
 let jobTimer;
+const effortNames={low:'Низкое',medium:'Среднее',high:'Высокое',xhigh:'Очень высокое',max:'Максимальное',ultra:'Ультра'};
+function modelName(id){
+  return id.replace(/^claude-(opus|sonnet)-5-5$/,(_,n)=>'Claude '+n[0].toUpperCase()+n.slice(1)+' 5.5')
+    .replace(/^gemini-4-/,'Gemini ').replace(/^gemini-/,'Gemini ').replace(/^gpt-/,'GPT-').replace(/-(?=[a-z])/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
+}
 function jobs(){
   usage();
   const form=el(content,'article');
@@ -12,6 +17,24 @@ function jobs(){
     return select;
   }
   const who=choose('Исполнитель',agents);
+  const model=choose('Модель',{});
+  const effort=choose('Усилие',{});
+  const summary=el(form,'p',null,'selection');
+  const explain=()=>{summary.textContent=model.value?agents[who.value]+' · '+modelName(model.value)+' · '+effortNames[effort.value]:'Нет списка моделей. Обнови кабинет.'};
+  model.onchange=()=>{
+    effort.replaceChildren();
+    for(const id of data.models?.[who.value]?.[model.value]||[])el(effort,'option',effortNames[id]+' · '+id).value=id;
+    if([...effort.options].some(o=>o.value==='medium'))effort.value='medium';
+    explain();
+  };
+  who.onchange=()=>{
+    model.replaceChildren();
+    for(const id of Object.keys(data.models?.[who.value]||{}))el(model,'option',modelName(id)).value=id;
+    model.onchange();
+  };
+  effort.onchange=explain;
+  who.onchange();
+  el(form,'p','Выбор действует для ответа, плана и правок. Проверки Режиссёра отдельно выполняют '+(data.directorModels||[]).join(' и ')+'.');
   const kind=choose('Тип задания',kinds);
   kind.value='board';
   const pack=choose('Видеоматериалы',{auto:'Автоподбор · достаточно темы',phone:'Загрузить с телефона',roads:'С Mac · дорога, трасса, рассвет',service:'С Mac · двигатель и замена масла'});
@@ -37,12 +60,13 @@ function jobs(){
   const history=el(content,'div');
   let pending,loading=false,previous='',results=data.jobs||{};
   async function submit(){
+    if(!model.value||!effort.value){notice.textContent='Выбери модель и усилие.';return}
     const text=field.value.trim();
     if(!text || (kind.value==='review'&&!report.value)){
       notice.textContent='Укажи задание и проверь выбор отчёта.';return;
     }
     const video=kind.value==='board';
-    const note=JSON.stringify({agent:who.value,kind:video&&pack.value==='phone'?'slots':kind.value,pack:video?pack.value:'',text,report:kind.value==='review'?report.value:''});
+    const note=JSON.stringify({agent:who.value,model:model.value,effort:effort.value,kind:video&&pack.value==='phone'?'slots':kind.value,pack:video?pack.value:'',text,report:kind.value==='review'?report.value:''});
     if(pending?.note!==note) pending={item:'job:'+crypto.randomUUID(),note,updated:new Date().toISOString()};
     send.disabled=true;
     try{
@@ -89,6 +113,7 @@ function jobs(){
         const state=result?.state||'queued';
         const card=el(history,'article');
         el(card,'small',agents[job.agent]+' · '+(kinds[job.kind]||videoActions[job.kind]));
+        el(card,'p',job.model?modelName(job.model)+' · '+effortNames[job.effort]+' ('+job.effort+')':'Параметры модели не записаны','selection');
         el(card,'h3',job.text);
         const position=rows.slice(rows.indexOf(row)).filter(r=>!results[r.item]).length;
         if(state==='queued')el(card,'p','Ожидает Mac. Проверка очереди примерно каждые 30 секунд. Если Mac спит или занят, придётся подождать.');
@@ -112,7 +137,11 @@ function jobs(){
             a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
           });
           button(card,'Использовать задание',()=>{
-            who.value=job.agent;kind.value=job.kind;kind.onchange();report.value=job.report||report.value;
+            who.value=job.agent;who.onchange();
+            if(data.models?.[job.agent]?.[job.model]?.includes(job.effort)){
+              model.value=job.model;model.onchange();effort.value=job.effort;explain();
+            }
+            kind.value=job.kind;kind.onchange();report.value=job.report||report.value;
             field.value=job.text;field.focus();
           });
         }

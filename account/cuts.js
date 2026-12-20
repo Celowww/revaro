@@ -25,12 +25,13 @@ function usage(){
     const cards=el(panel,'div',null,'quota-grid');
     for(const [name,title,service,theme] of [
       ['Codex','Codex','OpenAI','mint'],
-      ['Antigravity · Claude / GPT','Claude / GPT','Antigravity','amber'],
-      ['Antigravity · Gemini','Gemini','Antigravity','blue']
+      ['Antigravity · Claude / GPT','Gemini','Antigravity','blue'],
+      ['Antigravity · Gemini','Claude / GPT','Antigravity','amber']
     ]){
       const card=el(cards,'section',null,'quota-card '+theme);
       el(card,'small',service);
       el(card,'h3',title);
+      if(service==='Antigravity')el(card,'p','Группа в CLI · '+name.split(' · ')[1],'event');
       for(const win of [300,10080]){
         const row=el(card,'div',null,'quota');
         el(row,'b',win===300?'5 часов':'Неделя');
@@ -80,7 +81,7 @@ function cutCard(card,job,id,result,poll,advanced){
   async function enqueue(kind,text,extra={}){
     if(busy||!text.trim()||!token)return;
     busy=true;
-    const note=JSON.stringify({kind,text,agent:job.agent,parent:id,...extra});
+    const note=JSON.stringify({kind,text,agent:job.agent,model:job.model,effort:job.effort,parent:id,...extra});
     try{
       await request('rest/v1/revaro_feedback','POST',{item:'job:'+crypto.randomUUID(),note,updated:new Date().toISOString()});
       for(const field of card.querySelectorAll('input,textarea'))field.value='';

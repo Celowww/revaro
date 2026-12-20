@@ -90,3 +90,4 @@ video{display:block;width:min(100%,360px);max-height:68vh;border-radius:14px;bac
 .scene-supply input{font-size:13px;overflow:hidden}
 .flow-link{color:var(--accent);font-weight:700}
 article button.primary{margin:12px 0}
+.selection{color:var(--accent);font-weight:600;font-size:14px;overflow-wrap:anywhere}
