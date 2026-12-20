@@ -1,5 +1,5 @@
 'use strict';
-const agents={codex:'Codex',gemini:'Gemini',antigravity:'Antigravity'};
+const agents={codex:'Codex Main',codex_reserve:'Codex Резерв',gemini:'Gemini',antigravity:'Antigravity'};
 const kinds={board:'Сделать ролик',brief:'Текст или идея',analytics:'Разбор статистики',story:'Черновик сценария',review:'Разбор проверки Режиссёра'};
 const stages={queued:'В очереди',started:'Mac принял задание',working:'Агент готовит ответ',done:'Готово',error:'Ошибка'};
 let jobTimer;
@@ -17,6 +17,13 @@ function jobs(){
     return select;
   }
   const who=choose('Исполнитель',agents);
+  for(const opt of who.options){
+    if(opt.value.startsWith('codex')&&!Object.keys(data.models?.[opt.value]||{}).length){
+      opt.disabled=true;
+      opt.textContent+=' · нужен вход на Mac';
+    }
+  }
+  if(who.selectedOptions[0]?.disabled)who.selectedIndex=[...who.options].findIndex(o=>!o.disabled);
   const model=choose('Модель',{});
   const effort=choose('Усилие',{});
   const summary=el(form,'p',null,'selection');

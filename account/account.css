@@ -91,3 +91,13 @@ video{display:block;width:min(100%,360px);max-height:68vh;border-radius:14px;bac
 .flow-link{color:var(--accent);font-weight:700}
 article button.primary{margin:12px 0}
 .selection{color:var(--accent);font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.quota-card.violet{--tone:#b9a2ff}
+.post-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:16px}
+.post-filters label,.post-meta{display:block;color:var(--muted);font-size:13px;font-weight:500}
+.post-meta{margin-top:7px}
+.post-filters select{display:block;width:100%;margin-top:5px;color:#f6f7fa;font-size:15px}
+.plot .total,.plot button{color:var(--tone)}
+.plot button{border-color:color-mix(in srgb,var(--tone) 35%,transparent)}
+.plot button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#101217}
+.plot input{accent-color:var(--tone)}
+.plot .axis,.plot p{font-variant-numeric:tabular-nums}

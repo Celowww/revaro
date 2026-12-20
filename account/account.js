@@ -31,8 +31,8 @@ function select(items, value, change) {
   control.value = value;
   control.onchange = () => change(control.value);
 }
-function details(label) {
-  const box = el(content,'details');
+function details(label,parent=content) {
+  const box = el(parent,'details');
   el(box,'summary',label);
   return box;
 }
@@ -139,6 +139,17 @@ function note(box,item) {
   });
   field.oninput = () => { save.textContent='Сохранить'; };
 }
+let postOrder='views', postPeriod='0';
+function sortedPosts(items,now=Date.now()){
+  const time=p=>Date.parse(p.published_at);
+  const score=p=>postOrder==='new'||postOrder==='old'?time(p):p[postOrder];
+  return items.filter(p=>postPeriod==='0'||(time(p)>=now-Number(postPeriod)*86400000&&time(p)<=now))
+    .sort((a,b)=>{
+      const x=score(a),y=score(b);
+      if(!Number.isFinite(x)||!Number.isFinite(y))return Number.isFinite(y)-Number.isFinite(x);
+      return (postOrder==='old'?x-y:y-x)||(time(b)-time(a))||0;
+    });
+}
 function overview() {
   const bar = el(content,'div',null,'tools');
   for (const [id,label] of Object.entries(labels)) {
@@ -148,14 +159,34 @@ function overview() {
   trends(platform);
   if(platform.timeline.at(-1)?.views!=null) el(content,'p','Подписчики · '+format(platform.timeline.at(-1).subs));
   el(content,'p','Последний замер · '+date(platform.at));
-  for (const post of platform.items.toSorted((a,b)=>(b.views||0)-(a.views||0))) {
-    const box = details(format(post.views)+' просмотров · '+(post.title||post.id));
-    delta(box.querySelector('summary'),seriesOf(post.hist||[],'views'));
-    box.ontoggle=()=>{if(box.open&&!box.querySelector('.plot'))postChart(box,post)};
-    stats(box,{'Отметки нравится':post.likes,'Комментарии':post.comments,'Пересылки':post.shares,'Сохранения':post.saves,'Средний просмотр, с':post.avd_sec,'Просмотрено, %':post.avp_pct});
-    el(box,'p',date(post.published_at));
-    if (/^https:\/\//.test(post.url)) el(box,'a','Открыть публикацию ↗').href=post.url;
+  const heading=el(content,'h2');
+  const filters=el(content,'div',null,'post-filters');
+  function filter(title,options,value,change){
+    const select=el(el(filters,'label',title),'select');
+    for(const [id,label] of options)el(select,'option',label).value=id;
+    select.value=value;
+    select.onchange=()=>{change(select.value);drawPosts()};
   }
+  filter('Дата выхода',[['0','За всё время'],['1','За 24 часа'],['7','За 7 дней'],['30','За 30 дней'],['90','За 90 дней']],postPeriod,v=>postPeriod=v);
+  filter('Сортировка',[['new','Сначала новые'],['old','Сначала старые'],['views','Больше просмотров'],['likes','Больше лайков'],['comments','Больше комментариев']],postOrder,v=>postOrder=v);
+  const list=el(content,'div',null,'post-list');
+  function drawPosts(){
+    const posts=sortedPosts(platform.items);
+    list.replaceChildren();
+    heading.textContent='Публикации · '+posts.length;
+    if(postPeriod!=='0'&&platform.items.some(p=>!Number.isFinite(Date.parse(p.published_at))))
+      el(list,'p','Публикации без даты видны за всё время.');
+    if(!posts.length)el(list,'p','Нет публикаций за выбранный период.');
+    for (const post of posts) {
+      const box = details(format(post.views)+' просмотров · '+(post.title||post.id),list);
+      el(box.querySelector('summary'),'span',date(post.published_at)+' · Лайки '+format(post.likes)+' · Комментарии '+format(post.comments),'post-meta');
+      delta(box.querySelector('summary'),seriesOf(post.hist||[],'views'));
+      box.ontoggle=()=>{if(box.open&&!box.querySelector('.plot'))postChart(box,post)};
+      stats(box,{'Отметки нравится':post.likes,'Комментарии':post.comments,'Пересылки':post.shares,'Сохранения':post.saves,'Средний просмотр, с':post.avd_sec,'Просмотрено, %':post.avp_pct});
+      if (/^https:\/\//.test(post.url)) el(box,'a','Открыть публикацию ↗').href=post.url;
+    }
+  }
+  drawPosts();
 }
 function compare() {
   const posts = data.own.youtube.items.filter(post=>post.hist.length);

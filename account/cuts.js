@@ -24,24 +24,28 @@ function usage(){
     if(u&&Date.now()-u.at>600000)el(panel,'p','Данные устарели. Mac может спать или выполнять задание.','down');
     const cards=el(panel,'div',null,'quota-grid');
     for(const [name,title,service,theme] of [
-      ['Codex','Codex','OpenAI','mint'],
-      ['Antigravity · Claude / GPT','Gemini','Antigravity','blue'],
-      ['Antigravity · Gemini','Claude / GPT','Antigravity','amber']
+      ['Codex Main','Codex Main','OpenAI','mint'],
+      ['Codex Резерв','Codex Резерв','OpenAI','violet'],
+      ['Antigravity · Gemini','Gemini','Antigravity','blue'],
+      ['Antigravity · Claude / GPT','Claude / GPT','Antigravity','amber']
     ]){
       const card=el(cards,'section',null,'quota-card '+theme);
       el(card,'small',service);
       el(card,'h3',title);
       if(service==='Antigravity')el(card,'p','Группа в CLI · '+name.split(' · ')[1],'event');
+      const problem=u?.status?.[name]||u?.status?.[service];
+      if(problem){el(card,'p',problem,'down');continue}
       for(const win of [300,10080]){
         const row=el(card,'div',null,'quota');
         el(row,'b',win===300?'5 часов':'Неделя');
         const record=u?.rows.find(r=>r[0]===name&&r[1]===win);
         if(!record){el(row,'span','Нет данных');continue}
         const [,,left,reset]=record;
-        if(reset>Date.now()){
+        if(reset==null||reset>Date.now()){
           el(row,'strong',format(left)+'%',left<=15?'down':'');
           const meter=el(row,'progress');meter.max=100;meter.value=left;
         }else el(row,'span','—');
+        if(reset==null){el(row,'p','Время сброса не указано');continue}
         el(row,'p',remaining(reset-Date.now()),'countdown');
         el(row,'p',date(reset));
       }
@@ -56,7 +60,7 @@ function usage(){
   link.href='https://aistudio.google.com/usage?tab=rate-limit';link.target='_blank';link.rel='noreferrer';
   el(box,'p','Задания выполняются по одному, до 30 запусков в час. Проверка очереди каждые 30 секунд. Mac должен быть в сети и не спать.');
   el(box,'p','Codex и Antigravity запускаются через командную строку. История заданий остаётся здесь.');
-  let fetched=Date.now();
+  let fetched=0;
   const tick=async()=>{
     if(!box.open||!box.isConnected||document.hidden)return;
     draw();
@@ -65,7 +69,7 @@ function usage(){
     try{
       const latest=await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+fetched);
       if(box.isConnected&&data){data.usage=latest.usage;draw()}
-    }catch{}
+    }catch{if(box.isConnected)el(panel,'p','Ошибка обновления. Повтор через минуту.','down')}
   };
   box.ontoggle=tick;
   usageTimer=setInterval(tick,15000);

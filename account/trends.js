@@ -1,5 +1,6 @@
 'use strict';
-let days=7;
+let days=7, plotId=0;
+const tones={views:'#82b3ff',plays:'#52d9c2',subs:'#b9a2ff',likes:'#ff93b2',comments:'#ffc170',shares:'#59d5f7'};
 function seriesOf(rows,key) {
   const valid=rows.filter(p=>Number.isFinite(p[key])&&Number.isFinite(Date.parse(p.t)))
     .map(p=>({x:Date.parse(p.t),y:p[key]})).sort((a,b)=>a.x-b.x);
@@ -19,8 +20,10 @@ function plot(parent,rows,keys) {
   const root=el(parent,'div',null,'plot');
   function draw(key) {
     root.replaceChildren();
+    const color=tones[key]||'#82b3ff';
+    root.style.setProperty('--tone',color);
     const tools=el(root,'div',null,'tools');
-    for(const k of available) button(tools,keys[k],()=>draw(k),k===key);
+    for(const k of available) button(tools,keys[k],()=>draw(k),k===key).style.setProperty('--tone',tones[k]||'#82b3ff');
     const pts=seriesOf(rows,key), first=pts[0],last=pts.at(-1);
     el(root,'strong',format(last.y),'total');
     delta(root,pts);
@@ -38,23 +41,29 @@ function plot(parent,rows,keys) {
     svg.setAttribute('aria-label',keys[key]+' от '+format(first.y)+' до '+format(last.y));
     svg.setAttribute('role','img');
     root.append(svg);
-    const color=last.y===first.y?'#ffb937':last.y>first.y?'#53e1ac':'#ff817e';
+    const id='fill-'+ ++plotId;
+    const gradient=shape('linearGradient',{id,x1:'0%',x2:'0%',y1:'0%',y2:'100%'});
+    for(const [offset,opacity] of [[0,.32],[1,.015]])
+      gradient.append(shape('stop',{offset,'stop-color':color,'stop-opacity':opacity}));
     const x=p=>6+(width-12)*(p.x-first.x)/(last.x-first.x||1);
     const y=p=>high===low?72:120-98*(p.y-low)/(high-low);
     for(const line of [22,71,120]) shape('path',{d:'M0 '+line+' H'+width,stroke:'#383c45','stroke-dasharray':'4 4'});
     const line=pts.map(p=>x(p)+','+y(p)).join(' ');
-    shape('polygon',{points:'6,138 '+line+' '+x(last)+',138',fill:color,opacity:.09});
+    shape('polygon',{points:'6,138 '+line+' '+x(last)+',138',fill:'url(#'+id+')'});
     shape('polyline',{points:line,fill:'none',stroke:color,'stroke-width':2.6,'stroke-linejoin':'round'});
+    const guide=shape('line',{y1:10,y2:138,stroke:color,opacity:.45,'stroke-dasharray':'3 4'});
     const marker=shape('circle',{r:5,fill:color,stroke:'#101215','stroke-width':2});
     const stamp=el(root,'div',null,'axis');
     el(stamp,'span',date(first.x));el(stamp,'span',date(last.x));
     const info=el(root,'p');
     function point(i){
       const p=pts[i];
+      guide.setAttribute('x1',x(p));guide.setAttribute('x2',x(p));
+      slider.value=i;
       marker.setAttribute('cx',x(p));marker.setAttribute('cy',y(p));
       info.textContent=date(p.x)+'  ·  '+format(p.y)+'  ·  '+(i+1)+' из '+pts.length;
     }
-    point(pts.length-1);
+
     svg.onpointermove=svg.onpointerdown=e=>{
       const r=svg.getBoundingClientRect(),at=(e.clientX-r.left)*width/r.width;
       point(pts.reduce((a,p,i)=>Math.abs(x(p)-at)<Math.abs(x(pts[a])-at)?i:a,0));
@@ -62,6 +71,7 @@ function plot(parent,rows,keys) {
     const slider=el(root,'input');
     slider.type='range';slider.min=0;slider.max=pts.length-1;slider.value=slider.max;
     slider.setAttribute('aria-label','Выбрать замер');
+    point(pts.length-1);
     slider.oninput=()=>point(Number(slider.value));
   }
   draw(available[0]);
@@ -92,7 +102,6 @@ function trends(platform) {
   plot(panel,[...platform.timeline,...sums.values()],{views:'Просмотры канала',plays:'Просмотры постов',subs:'Подписчики',likes:'Лайки',comments:'Комментарии'});
   if(posts.length)el(panel,'p','Для показателей постов сравниваются одни и те же публикации ('+posts.length+').');
   el(panel,'p','Изменение между первым и последним замерами за выбранный период. Проведи по графику, чтобы увидеть значения.');
-  el(content,'h2','Публикации · '+format(platform.posts));
 }
 function postChart(box,post){
   plot(box,post.hist||[],{views:'Просмотры',likes:'Лайки',comments:'Комментарии',shares:'Пересылки',avp_pct:'Просмотрено, %'});
