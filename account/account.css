@@ -101,3 +101,6 @@ article button.primary{margin:12px 0}
 .plot button[aria-pressed=true]{background:var(--tone);border-color:var(--tone);color:#101217}
 .plot input{accent-color:var(--tone)}
 .plot .axis,.plot p{font-variant-numeric:tabular-nums}
+
+.quota-card.work{--tone:#62dbea}
+@media(min-width:950px){.quota-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.quota-grid .quota-card{grid-column:span 2}.quota-grid .quota-card:nth-child(-n+2){grid-column:span 3}}

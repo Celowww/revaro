@@ -26,22 +26,33 @@ function usage(){
     for(const [title,service,theme] of [
       ['Codex Main','OpenAI','mint'],
       ['Codex Резерв','OpenAI','violet'],
+      ['Gemini · Работа','Gemini для Mac','work'],
       ['Gemini','Antigravity','blue'],
       ['Claude / GPT','Antigravity','amber']
     ]){
       const name=service==='Antigravity'?'Antigravity · '+title:title;
       const card=el(cards,'section',null,'quota-card '+theme);
-      el(card,'small',service);
+      el(card,'small',service==='Antigravity'?'Antigravity · Резерв':service);
       el(card,'h3',title);
       const problem=u?.status?.[name]||u?.status?.[service];
-      if(problem){el(card,'p',problem,'down');continue}
+      if(problem){
+        el(card,'p',problem,'down');
+        const prev=theme==='work'&&u.previousWork;
+        if(prev&&Date.now()-prev.at<86400000){
+          el(card,'p','Последний замер · '+date(prev.at));
+          el(card,'p','5 часов · '+format(prev.values[300])+'%');
+          el(card,'p','Неделя · '+format(prev.values[10080])+'%');
+          el(card,'p','Сейчас данные не обновляются.');
+        }
+        continue;
+      }
       for(const win of [300,10080]){
         const row=el(card,'div',null,'quota');
         el(row,'b',win===300?'5 часов':'Неделя');
         const record=u?.rows.find(r=>r[0]===name&&r[1]===win);
         if(!record){el(row,'span','Нет данных');continue}
         const [,,raw,reset]=record;
-        const left=service==='Antigravity'?Math.round(raw):raw;
+        const left=service==='OpenAI'?raw:Math.round(raw);
         if(reset==null||reset>Date.now()){
           el(row,'strong',format(left)+'%',left<=15?'down':'');
           const meter=el(row,'progress');meter.max=100;meter.value=left;
