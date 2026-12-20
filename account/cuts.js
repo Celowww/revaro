@@ -23,16 +23,16 @@ function usage(){
     el(panel,'p',u?'Остаток на '+clockTime(u.at)+' · опрос Mac каждые 5 минут':'Нет замера с Mac');
     if(u&&Date.now()-u.at>600000)el(panel,'p','Данные устарели. Mac может спать или выполнять задание.','down');
     const cards=el(panel,'div',null,'quota-grid');
+    // Owner's app shows the opposite quota groups from agy usage. Keep each reset with its bucket.
     for(const [name,title,service,theme] of [
       ['Codex Main','Codex Main','OpenAI','mint'],
       ['Codex Резерв','Codex Резерв','OpenAI','violet'],
-      ['Antigravity · Gemini','Gemini','Antigravity','blue'],
-      ['Antigravity · Claude / GPT','Claude / GPT','Antigravity','amber']
+      ['Antigravity · Claude / GPT','Gemini','Antigravity','blue'],
+      ['Antigravity · Gemini','Claude / GPT','Antigravity','amber']
     ]){
       const card=el(cards,'section',null,'quota-card '+theme);
       el(card,'small',service);
       el(card,'h3',title);
-      if(service==='Antigravity')el(card,'p','Группа в CLI · '+name.split(' · ')[1],'event');
       const problem=u?.status?.[name]||u?.status?.[service];
       if(problem){el(card,'p',problem,'down');continue}
       for(const win of [300,10080]){
