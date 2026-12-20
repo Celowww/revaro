@@ -1,0 +1,22 @@
+Unmodified Ogg Opus recordings from Wikimedia Commons. Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+f90.ogg — mjrk.39
+https://commons.wikimedia.org/wiki/File%3ABMW_M5_F90_-_engine_and_exhaust_sound_%28YouTube_GMtRzIc0tP4%29.opus
+991.ogg — ThePetrolHeart
+https://commons.wikimedia.org/wiki/File%3APorsche_991_-_engine_and_exhaust_sound_%28YouTube_dIqHpt2gySA%29.opus
+992.ogg — Mr.Alexandre
+https://commons.wikimedia.org/wiki/File%3APorsche_992_-_engine_and_exhaust_sound_%28YouTube_PqvY5ONBjxw%29.opus
+
+motor-samples.js contains clips derived from the above three CC BY 3.0 recordings with the same keys. REVARO edits — mono 24 kHz, trimming, level normalization, looping and crossfades. The simulator mixes the clips with procedural engine sounds and varies their speed. Ferrari profiles use procedural synthesis only.
+
+Motor Lab v2 uses takes-*.js instead of the legacy simulator. Trimmed, peak normalized, mono 24 kHz with fades. F90 pedal only: project m5_revs_4k_audio.mp3 (Akrapovic), separate rights, not CC BY. Remaining takes from corresponding Commons files above and below (CC BY 3.0).
+458.ogg — FiExhaust
+https://commons.wikimedia.org/wiki/File%3AFerrari_458_Italia_with_Fi_Exhaust_-_engine_and_exhaust_sound_%28YouTube_bGvBhSWv1dw%29.opus
+812.ogg — Hungarian Supercar Spotters
+https://commons.wikimedia.org/wiki/File%3AFerrari_812_Superfast_-_engine_and_exhaust_sound_%28YouTube_UbQ5e4z5WXc%29.opus
+Motor Lab v3: bands-*.js derived from the same masters as takes-*.js, using short crossfaded samples, normalization, dynamic rate and filtering.
+Motor Lab v4 uses the same v3 sources with additional trimmed attack, sustain and release excerpts, crossfades and dynamic playback.
+
+Motor Lab v5 performance-*.js — trimmed, mono 24 kHz, level matched and crossfaded.
+991 and 458: CC BY 3.0 originals credited above. 812 release includes the credited Commons recording.
+Other cuts use local project audio (not covered by the Commons licenses): M5 m5_revs_4k_audio + m5_exhaust_4k_audio, GT3 RS project raw_sound_1, 812_novitec_4k60. Confirm permissions before public distribution.

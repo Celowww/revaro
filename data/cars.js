@@ -1,24 +1,23 @@
-// Автогенерация из data/catalog_extended.json + REVARO-Прайсы-РФ.csv
 window.REVARO_DATA = {
-  "updated": "08.12.2026",
-  "count": 59,
-  "modelCount": 9,
-  "generationCount": 23,
+  "updated": "15.12.2026",
+  "count": 76,
+  "modelCount": 23,
+  "generationCount": 38,
   "marketDefaults": {
     "cbrKeyRate": 14,
     "avgCreditRate": 20,
     "fuelPrices": {
-      "АИ-92": 70.83,
-      "АИ-95": 77.12,
-      "АИ-100": 92.5
+      "АИ-92": 71.62,
+      "АИ-95": 77.86,
+      "АИ-100": 104.7
     },
-    "sourceNote": "Ставка ЦБ РФ 14%, средняя ПСК автокредита ~20%, топливо Росстат (АИ-92 70.83 ₽, АИ-95 77.12 ₽, АИ-100 92.50 ₽), налог Москва 2026"
+    "sourceNote": "Россия, 07.12.2026. Для АИ-100 взята средняя цена бензина АИ-98 и выше. Ставка кредита задаётся пользователем."
   },
-  "pdfUrl": "assets/REVARO-Прайсы-и-Комплектации-РФ.pdf",
-  "tablePreview": "assets/table-preview.jpg",
+  "pdfUrl": "assets/REVARO-dec-13.pdf",
+  "tablePreview": "assets/dec-preview.jpg",
   "socials": {
     "telegram": "https://t.me/revarocars",
-    "youtube": "https://www.youtube.com/@revarocars",
+    "youtube": "https://www.youtube.com/@revarocars/shorts",
     "instagram": "https://www.instagram.com/revaro.cars/",
     "tiktok": "https://www.tiktok.com/@revaro.cars",
     "threads": "https://www.threads.com/@revaro.cars"
@@ -40,31 +39,31 @@ window.REVARO_DATA = {
       "index": 1,
       "model": "LADA Vesta",
       "fullTitle": "LADA Vesta · NG · 23–26 · Седан",
-      "trim": "Седан (госпрограмма)",
+      "trim": "Седан 1.6 CVT",
       "tabLabel": "Седан",
-      "engine": "1.6 / 1.8 (106–122 л.с.)",
+      "engine": "1.6 (106 л.с.)",
       "hp": 106,
-      "kpp": "5МКП / CVT",
+      "kpp": "CVT",
       "drive": "Передний",
-      "priceText": "от 1 246 400 ₽ (госскидка 20%)",
-      "altPriceLabel": "Без скидок",
-      "altPriceText": "от 1 558 000 ₽",
-      "priceNum": 1246400,
-      "basePriceNum": 1558000,
-      "discount": 311600,
-      "notes": "Возобновлённая госскидка с 1 декабря (врачи/учителя/СВО); выгода до 311 тыс. ₽; LED-фары в базе",
-      "date": "08.12.2026",
+      "priceText": "от 1 631 000 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
+      "priceNum": 1631000,
+      "basePriceNum": 1631000,
+      "discount": 0,
+      "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе.",
+      "date": "13.12.2026",
       "tier": "under-2",
       "tags": [
         "gov",
         "new"
       ],
-      "badge": "Госскидка 20–25%",
-      "badgeType": "gov",
+      "badge": "Новая · РФ",
+      "badgeType": "new",
       "images": [
         "assets/cars/p5-lada-vesta-ng-sedan-1.jpg"
       ],
-      "cover": "assets/cars/p5-lada-vesta-ng-sedan-1.jpg",
+      "cover": "assets/studio/card/vesta.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 7.6,
@@ -73,9 +72,23 @@ window.REVARO_DATA = {
         "osago": 8800,
         "kaskoPct": 3.9,
         "serviceYear": 22000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3286
-      }
+      },
+      "retina": "assets/studio/hd/vesta.webp",
+      "source": "https://www.avtogermes.ru/sale/lada/vesta/",
+      "sourceLabel": "АвтоГЕРМЕС · без акций",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-ng-sw",
@@ -93,31 +106,31 @@ window.REVARO_DATA = {
       "index": 2,
       "model": "LADA Vesta",
       "fullTitle": "LADA Vesta · NG · 23–26 · SW",
-      "trim": "SW Универсал NG",
+      "trim": "SW 1.6 МКП",
       "tabLabel": "SW",
-      "engine": "1.6 / 1.8 (106–122 л.с.)",
+      "engine": "1.6 (106 л.с.)",
       "hp": 106,
-      "kpp": "5МКП / CVT",
+      "kpp": "5МКП",
       "drive": "Передний",
-      "priceText": "от 1 345 000 ₽ (госскидка)",
-      "altPriceLabel": "Без скидок",
-      "altPriceText": "от 1 578 000 ₽",
-      "priceNum": 1345000,
-      "basePriceNum": 1578000,
-      "discount": 233000,
-      "notes": "Семейный универсал с багажником 480 л (до 825 л), органайзером в подполье и госскидкой 20%",
-      "date": "08.12.2026",
+      "priceText": "от 1 815 000 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
+      "priceNum": 1815000,
+      "basePriceNum": 1815000,
+      "discount": 0,
+      "notes": "Цена за универсал с механикой до скидок.",
+      "date": "13.12.2026",
       "tier": "under-2",
       "tags": [
         "gov",
         "new"
       ],
-      "badge": "Госскидка 20–25%",
-      "badgeType": "gov",
+      "badge": "Новая · РФ",
+      "badgeType": "new",
       "images": [
-        "assets/cars/p5-lada-vesta-ng-sw-1.jpg"
+        "assets/original/lada-vesta-ng-sw-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-ng-sw-1.jpg",
+      "cover": "assets/studio/card/sw.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 7.8,
@@ -126,9 +139,23 @@ window.REVARO_DATA = {
         "osago": 8800,
         "kaskoPct": 3.9,
         "serviceYear": 22000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3286
-      }
+      },
+      "retina": "assets/studio/hd/sw.webp",
+      "source": "https://www.avtogermes.ru/sale/lada/vesta_uni/",
+      "sourceLabel": "АвтоГЕРМЕС · без акций",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-ng-cross",
@@ -146,42 +173,55 @@ window.REVARO_DATA = {
       "index": 3,
       "model": "LADA Vesta",
       "fullTitle": "LADA Vesta · NG · 23–26 · Cross",
-      "trim": "Cross Седан NG",
+      "trim": "Cross Практик ʼ25",
       "tabLabel": "Cross",
       "engine": "1.6 / 1.8 (106–122 л.с.)",
       "hp": 122,
       "kpp": "5МКП / CVT",
       "drive": "Передний",
-      "priceText": "от 1 370 000 ₽ (госскидка)",
-      "altPriceLabel": "Без скидок",
-      "altPriceText": "от 1 712 000 ₽",
-      "priceNum": 1370000,
-      "basePriceNum": 1712000,
-      "discount": 342000,
-      "notes": "Клиренс 203 мм, защитный пластиковый обвес, 17\" диски и усиленная подвеска для плохих дорог",
-      "date": "08.12.2026",
+      "priceText": "от 1 792 000 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
+      "priceNum": 1792000,
+      "basePriceNum": 1792000,
+      "discount": 0,
+      "notes": "Рекомендованная цена седана Cross в исполнении «Практик ʼ25» без учёта акций.",
+      "date": "13.12.2026",
       "tier": "under-2",
       "tags": [
-        "gov",
         "new"
       ],
-      "badge": "Госскидка 20–25%",
-      "badgeType": "gov",
+      "badge": "Новая · РФ",
+      "badgeType": "new",
       "images": [
-        "assets/cars/p5-lada-vesta-ng-cross-1.jpg"
+        "assets/original/lada-vesta-ng-cross-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-ng-cross-1.jpg",
+      "cover": "assets/studio/card/cross.webp",
       "ownership": {
         "fuelType": "АИ-92",
-        "consumption": 8.0,
+        "consumption": 8,
         "taxHp": 122,
         "luxury": false,
         "osago": 9100,
         "kaskoPct": 3.9,
         "serviceYear": 23000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3782
-      }
+      },
+      "retina": "assets/studio/hd/cross.webp",
+      "source": "https://www.moneytimes.ru/news/lada-prices-december-2026-analysis/153130/",
+      "sourceLabel": "MoneyTimes · РРЦ",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-ng-sw-cross",
@@ -199,31 +239,30 @@ window.REVARO_DATA = {
       "index": 4,
       "model": "LADA Vesta",
       "fullTitle": "LADA Vesta · NG · 23–26 · SW Cross",
-      "trim": "SW Cross NG",
+      "trim": "SW Cross Практик ʼ25",
       "tabLabel": "SW Cross",
       "engine": "1.6 / 1.8 (106–122 л.с.)",
       "hp": 122,
       "kpp": "5МКП / CVT",
       "drive": "Передний",
-      "priceText": "от 1 442 000 ₽ (госскидка)",
-      "altPriceLabel": "Без скидок",
-      "altPriceText": "от 1 802 000 ₽",
-      "priceNum": 1442000,
-      "basePriceNum": 1802000,
-      "discount": 360000,
-      "notes": "Самый популярный вседорожный универсал: клиренс 203 мм, обвес, 17\" колёса; топ Techno > 2 млн ₽",
-      "date": "08.12.2026",
+      "priceText": "от 1 912 000 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
+      "priceNum": 1912000,
+      "basePriceNum": 1912000,
+      "discount": 0,
+      "notes": "Рекомендованная цена универсала SW Cross в исполнении «Практик ʼ25» без учёта акций.",
+      "date": "13.12.2026",
       "tier": "under-2",
       "tags": [
-        "gov",
         "new"
       ],
-      "badge": "Госскидка 20–25%",
-      "badgeType": "gov",
+      "badge": "Новая · РФ",
+      "badgeType": "new",
       "images": [
-        "assets/cars/p5-lada-vesta-ng-sw-cross-1.jpg"
+        "assets/original/lada-vesta-ng-sw-cross-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-ng-sw-cross-1.jpg",
+      "cover": "assets/studio/card/sw-cross.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.1,
@@ -232,9 +271,23 @@ window.REVARO_DATA = {
         "osago": 9100,
         "kaskoPct": 3.9,
         "serviceYear": 23000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3782
-      }
+      },
+      "retina": "assets/studio/hd/sw-cross.webp",
+      "source": "https://www.moneytimes.ru/news/lada-prices-december-2026-analysis/153130/",
+      "sourceLabel": "MoneyTimes · РРЦ",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-ng-sportline",
@@ -248,12 +301,12 @@ window.REVARO_DATA = {
       "yearTokens": "2023 2024 2025 2026",
       "marketStatus": "new",
       "marketLabel": "Новая · РФ",
-      "bodyType": "Седан / Универсал",
+      "bodyType": "Седан",
       "index": 5,
       "model": "LADA Vesta",
       "fullTitle": "LADA Vesta · NG · 23–26 · Sportline",
-      "trim": "Sportline NG (Седан / SW)",
-      "tabLabel": "Sportline",
+      "trim": "Sportline · седан 1.6 МКП",
+      "tabLabel": "Sportline 118",
       "engine": "1.6 форс. (118 л.с.)",
       "hp": 118,
       "kpp": "5МКП",
@@ -273,9 +326,9 @@ window.REVARO_DATA = {
       "badge": "Официально в РФ",
       "badgeType": "default",
       "images": [
-        "assets/cars/p5-lada-vesta-ng-sportline-1.jpg"
+        "assets/original/lada-vesta-ng-sportline-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-ng-sportline-1.jpg",
+      "cover": "assets/studio/card/sportline.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 8.2,
@@ -284,9 +337,21 @@ window.REVARO_DATA = {
         "osago": 9400,
         "kaskoPct": 4.1,
         "serviceYear": 26000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 3658
-      }
+      },
+      "retina": "assets/studio/hd/sportline.webp",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-ng-sport",
@@ -300,34 +365,36 @@ window.REVARO_DATA = {
       "yearTokens": "2026",
       "marketStatus": "new",
       "marketLabel": "Новая · РФ",
-      "bodyType": "Седан / Универсал",
+      "bodyType": "Седан",
       "index": 6,
       "model": "LADA Vesta",
       "fullTitle": "LADA Vesta · NG · 23–26 · Sport NG",
-      "trim": "Sport NG (2026)",
-      "tabLabel": "Sport NG",
+      "trim": "Sport · седан 1.8 МКП",
+      "tabLabel": "Sport 147",
       "engine": "1.8 EVO форс. (147 л.с.)",
       "hp": 147,
       "kpp": "6МКП",
       "drive": "Передний",
-      "priceText": "2 500 000 – 2 700 000 ₽",
+      "priceText": "от 2 352 000 ₽",
       "altPriceLabel": "",
       "altPriceText": "",
-      "priceNum": 2600000,
-      "basePriceNum": 2600000,
+      "priceNum": 2352000,
+      "basePriceNum": 2352000,
       "discount": 0,
-      "notes": "Флагман LADA Sport 2026: >200 оригинальных деталей, 147 л.с., 6-ступенчатая механика, трек-шасси",
-      "date": "08.12.2026",
+      "notes": "Седан с мотором 1,8 л и шестиступенчатой механикой. На фото дилера видны чёрные колёса, узкая красная вставка в бампере и спойлер на крышке багажника.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
         "new"
       ],
-      "badge": "Официально в РФ",
-      "badgeType": "default",
+      "badge": "Новая · РФ",
+      "badgeType": "new",
       "images": [
-        "assets/cars/p5-lada-vesta-ng-sport-1.jpg"
+        "assets/night/vesta-sport-dealer.png",
+        "assets/night/vesta-sport-interior.png",
+        "assets/night/vesta-sport-press.jpg"
       ],
-      "cover": "assets/cars/p5-lada-vesta-ng-sport-1.jpg",
+      "cover": "assets/studio/card/vesta-sport-ng.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 8.6,
@@ -336,9 +403,23 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 4.2,
         "serviceYear": 28000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 5145
-      }
+      },
+      "retina": "assets/studio/hd/vesta-sport-ng.webp",
+      "source": "https://www.avtogermes.ru/sale/lada/vesta_sport/",
+      "sourceLabel": "АвтоГЕРМЕС · без акций",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-dorest-sedan",
@@ -379,7 +460,7 @@ window.REVARO_DATA = {
       "images": [
         "assets/cars/p5-lada-vesta-dorest-sedan-1.jpg"
       ],
-      "cover": "assets/cars/p5-lada-vesta-dorest-sedan-1.jpg",
+      "cover": "assets/studio/card/old-vesta.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 7.6,
@@ -388,9 +469,21 @@ window.REVARO_DATA = {
         "osago": 8500,
         "kaskoPct": 4.2,
         "serviceYear": 24000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3286
-      }
+      },
+      "retina": "assets/studio/hd/old-vesta.webp",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-dorest-sw",
@@ -429,9 +522,9 @@ window.REVARO_DATA = {
       "badge": "С пробегом · 2017–2022",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-lada-vesta-dorest-sw-1.jpg"
+        "assets/original/lada-vesta-dorest-sw-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-dorest-sw-1.jpg",
+      "cover": "assets/studio/card/old-sw.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 7.8,
@@ -440,9 +533,21 @@ window.REVARO_DATA = {
         "osago": 8500,
         "kaskoPct": 4.2,
         "serviceYear": 24000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3286
-      }
+      },
+      "retina": "assets/studio/hd/old-sw.webp",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-dorest-cross",
@@ -481,20 +586,32 @@ window.REVARO_DATA = {
       "badge": "С пробегом · 2018–2022",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-lada-vesta-dorest-cross-1.jpg"
+        "assets/original/lada-vesta-dorest-cross-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-dorest-cross-1.jpg",
+      "cover": "assets/studio/card/old-cross.webp",
       "ownership": {
         "fuelType": "АИ-92",
-        "consumption": 8.0,
+        "consumption": 8,
         "taxHp": 122,
         "luxury": false,
         "osago": 8800,
         "kaskoPct": 4.2,
         "serviceYear": 25000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3782
-      }
+      },
+      "retina": "assets/studio/hd/old-cross.webp",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-dorest-sw-cross",
@@ -533,9 +650,9 @@ window.REVARO_DATA = {
       "badge": "С пробегом · 2018–2022",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-lada-vesta-dorest-sw-cross-1.jpg"
+        "assets/original/lada-vesta-dorest-sw-cross-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-dorest-sw-cross-1.jpg",
+      "cover": "assets/studio/card/old-sw-cross.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.2,
@@ -544,9 +661,21 @@ window.REVARO_DATA = {
         "osago": 8900,
         "kaskoPct": 4.2,
         "serviceYear": 25000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3782
-      }
+      },
+      "retina": "assets/studio/hd/old-sw-cross.webp",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-vesta-dorest-sport",
@@ -585,9 +714,9 @@ window.REVARO_DATA = {
       "badge": "С пробегом · 2019–2022",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-lada-vesta-dorest-sport-1.jpg"
+        "assets/original/lada-vesta-dorest-sport-1.webp"
       ],
-      "cover": "assets/cars/p5-lada-vesta-dorest-sport-1.jpg",
+      "cover": "assets/studio/card/evo-cgi-vesta-sport-before.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 8.8,
@@ -596,9 +725,21 @@ window.REVARO_DATA = {
         "osago": 9600,
         "kaskoPct": 4.5,
         "serviceYear": 30000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 5075
-      }
+      },
+      "retina": "assets/studio/hd/evo-cgi-vesta-sport-before.webp",
+      "guide": [
+        {
+          "model": "LADA Vesta",
+          "version": "Седан / SW (госпрограмма)",
+          "price": "от 1 246 400 ₽ (госскидка 20%)",
+          "rrc": "от 1 631 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "bmw-m5-g90-sedan",
@@ -622,41 +763,58 @@ window.REVARO_DATA = {
       "hp": 727,
       "kpp": "8-АКПП M Steptronic",
       "drive": "Полный M xDrive",
-      "priceText": "от 15 900 000 ₽ (заказ)",
-      "altPriceLabel": "В наличии",
-      "altPriceText": "20 900 000 – 22 150 000 ₽",
-      "priceNum": 15900000,
-      "basePriceNum": 20900000,
-      "discount": 5000000,
-      "notes": "3.5 с до 100 км/ч; вес 2 435 кг; до 69 км на электротяге; утильсбор зависит от партии и страны ввоза",
-      "date": "08.12.2026",
+      "priceText": "19 990 000 – 21 900 000 ₽",
+      "altPriceLabel": "Без скидок",
+      "altPriceText": "",
+      "priceNum": 19990000,
+      "basePriceNum": 19990000,
+      "discount": 0,
+      "notes": "Предложения новых седанов в Москве. Цены под индивидуальный заказ могут отличаться.",
+      "date": "13.12.2026",
       "tier": "sport",
       "tags": [
-        "akpp",
-        "awd",
         "parallel",
         "new",
-        "sport"
+        "sport",
+        "awd",
+        "akpp"
       ],
       "badge": "Спорткар · Импорт",
       "badgeType": "sport",
       "images": [
-        "assets/cars/p5-bmw-m5-g90-1.jpg",
-        "assets/cars/p5-bmw-m5-g90-2.jpg",
-        "assets/cars/p5-bmw-m5-g90-3.jpg"
+        "assets/original/bmw-m5-g90-1.webp",
+        "assets/original/bmw-m5-g90-2.webp",
+        "assets/original/bmw-m5-g90-3.webp",
+        "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
+        "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
+        "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
       ],
-      "cover": "assets/cars/p5-bmw-m5-g90-1.jpg",
+      "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 11.8,
         "taxHp": 727,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.5,
         "serviceYear": 220000,
-        "fuelPrice": 92.5,
-        "taxYear": 327150
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 109050
+      },
+      "retina": "assets/studio/hd/evo-cgi-bmw-m5-after.webp",
+      "source": "https://auto.ru/moskva/cars/new/group/bmw/m5/23989035-23989087/",
+      "sourceLabel": "Авто.ру · Москва",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "bmw-m5-g99-touring",
@@ -685,35 +843,47 @@ window.REVARO_DATA = {
       "altPriceText": "21 500 000 – 24 500 000 ₽",
       "priceNum": 18500000,
       "basePriceNum": 21500000,
-      "discount": 3000000,
+      "discount": 0,
       "notes": "3.6 с до 100; культовый «сарай» с багажником 500–1630 л; реже седана и стабильно на 1.5–2.5 млн дороже",
       "date": "08.12.2026",
       "tier": "sport",
       "tags": [
-        "akpp",
-        "awd",
         "parallel",
         "new",
-        "sport"
+        "sport",
+        "awd",
+        "akpp"
       ],
       "badge": "Спорткар · Импорт",
       "badgeType": "sport",
       "images": [
-        "assets/cars/p5-bmw-m5-g99-1.jpg",
-        "assets/cars/p5-bmw-m5-g99-2.jpg"
+        "assets/original/bmw-m5-g99-1.webp",
+        "assets/original/bmw-m5-g99-2.webp"
       ],
-      "cover": "assets/cars/p5-bmw-m5-g99-1.jpg",
+      "cover": "assets/studio/card/g99.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 12.2,
         "taxHp": 727,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.5,
         "serviceYear": 230000,
-        "fuelPrice": 92.5,
-        "taxYear": 327150
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 109050
+      },
+      "retina": "assets/studio/hd/g99.webp",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "bmw-m5-f90-lci-comp",
@@ -747,28 +917,40 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "sport",
       "tags": [
-        "akpp",
-        "awd",
         "used",
-        "sport"
+        "sport",
+        "awd",
+        "akpp"
       ],
       "badge": "С пробегом · 2020–2023",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-bmw-m5-f90-lci-comp-1.jpg"
+        "assets/original/bmw-m5-f90-lci-comp-1.webp"
       ],
-      "cover": "assets/cars/p5-bmw-m5-f90-lci-comp-1.jpg",
+      "cover": "assets/studio/card/evo-cgi-bmw-m5-before.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.5,
         "taxHp": 625,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.8,
         "serviceYear": 250000,
-        "fuelPrice": 92.5,
-        "taxYear": 281250
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 93750
+      },
+      "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "bmw-m5-f90-lci-cs",
@@ -802,28 +984,40 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "sport",
       "tags": [
-        "akpp",
-        "awd",
         "used",
-        "sport"
+        "sport",
+        "awd",
+        "akpp"
       ],
       "badge": "С пробегом · 2021–2022",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-bmw-m5-f90-lci-cs-1.jpg"
+        "assets/original/bmw-m5-f90-lci-cs-1.webp"
       ],
-      "cover": "assets/cars/p5-bmw-m5-f90-lci-cs-1.jpg",
+      "cover": "assets/studio/card/evo-cgi-bmw-m5-before.webp",
       "ownership": {
         "fuelType": "АИ-100",
-        "consumption": 15.0,
+        "consumption": 15,
         "taxHp": 635,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.5,
         "serviceYear": 290000,
-        "fuelPrice": 92.5,
-        "taxYear": 285750
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 95250
+      },
+      "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "bmw-m5-f90-pre-base",
@@ -857,16 +1051,16 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "4-10",
       "tags": [
-        "akpp",
+        "used",
         "awd",
-        "used"
+        "akpp"
       ],
       "badge": "С пробегом · 2017–2020",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-bmw-m5-f90-pre-1.jpg"
+        "assets/original/bmw-m5-f90-pre-1.webp"
       ],
-      "cover": "assets/cars/p5-bmw-m5-f90-pre-1.jpg",
+      "cover": "assets/studio/card/f90.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.2,
@@ -875,9 +1069,21 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 4.2,
         "serviceYear": 260000,
-        "fuelPrice": 92.5,
+        "fuelPrice": 104.7,
         "taxYear": 90000
-      }
+      },
+      "retina": "assets/studio/hd/f90.webp",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "bmw-m5-f90-pre-comp",
@@ -911,16 +1117,16 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "4-10",
       "tags": [
-        "akpp",
+        "used",
         "awd",
-        "used"
+        "akpp"
       ],
       "badge": "С пробегом · 2018–2020",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-bmw-m5-f90-pre-comp-1.jpg"
+        "assets/original/bmw-m5-f90-pre-comp-1.webp"
       ],
-      "cover": "assets/cars/p5-bmw-m5-f90-pre-comp-1.jpg",
+      "cover": "assets/studio/card/f90.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.5,
@@ -929,9 +1135,21 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 4.1,
         "serviceYear": 270000,
-        "fuelPrice": 92.5,
+        "fuelPrice": 104.7,
         "taxYear": 93750
-      }
+      },
+      "retina": "assets/studio/hd/f90.webp",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "bmw-m5-f10-pre",
@@ -972,7 +1190,7 @@ window.REVARO_DATA = {
       "images": [
         "assets/cars/p5-bmw-m5-f10-pre-1.jpg"
       ],
-      "cover": "assets/cars/p5-bmw-m5-f10-pre-1.jpg",
+      "cover": "assets/studio/card/f10.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 15.2,
@@ -981,9 +1199,21 @@ window.REVARO_DATA = {
         "osago": 16500,
         "kaskoPct": 4.8,
         "serviceYear": 320000,
-        "fuelPrice": 92.5,
+        "fuelPrice": 104.7,
         "taxYear": 84000
-      }
+      },
+      "retina": "assets/studio/hd/f10.webp",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "bmw-m5-f10-lci",
@@ -1022,20 +1252,32 @@ window.REVARO_DATA = {
       "badge": "С пробегом · 2013–2016",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-bmw-m5-f10-lci-1.jpg"
+        "assets/original/bmw-m5-f10-lci-1.webp"
       ],
-      "cover": "assets/cars/p5-bmw-m5-f10-lci-1.jpg",
+      "cover": "assets/studio/card/f10.webp",
       "ownership": {
         "fuelType": "АИ-100",
-        "consumption": 15.0,
+        "consumption": 15,
         "taxHp": 575,
         "luxury": false,
         "osago": 16500,
         "kaskoPct": 4.6,
         "serviceYear": 300000,
-        "fuelPrice": 92.5,
+        "fuelPrice": 104.7,
         "taxYear": 86250
-      }
+      },
+      "retina": "assets/studio/hd/f10.webp",
+      "guide": [
+        {
+          "model": "BMW M5 (F90 / G90)",
+          "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+          "price": "F90: 10,0–14,5 млн ₽",
+          "rrc": "G90: 19,99–21,90 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-992-2-carrera",
@@ -1059,14 +1301,14 @@ window.REVARO_DATA = {
       "hp": 394,
       "kpp": "8-PDK",
       "drive": "Задний",
-      "priceText": "от 21 000 000 ₽ (заказ)",
-      "altPriceLabel": "В наличии",
-      "altPriceText": "24 000 000 – 26 000 000 ₽",
-      "priceNum": 21000000,
-      "basePriceNum": 24500000,
-      "discount": 3500000,
-      "notes": "3.9 с до 100 (со Sport Chrono); турбины от прошлой GTS, новая матричная оптика HD-Matrix",
-      "date": "08.12.2026",
+      "priceText": "от 20 790 000 ₽",
+      "altPriceLabel": "Без скидок",
+      "altPriceText": "",
+      "priceNum": 20790000,
+      "basePriceNum": 20790000,
+      "discount": 0,
+      "notes": "Цена из объявления о новой Carrera 394 л.с. Уточни доступность конкретного автомобиля.",
+      "date": "13.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -1076,20 +1318,34 @@ window.REVARO_DATA = {
       "badge": "Спорткар · Импорт",
       "badgeType": "sport",
       "images": [
-        "assets/cars/p5-porsche-911-992-2-carrera-1.jpg"
+        "assets/original/porsche-911-992-2-carrera-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-2-carrera-1.jpg",
+      "cover": "assets/studio/card/studio-porsche-911-after.webp",
       "ownership": {
         "fuelType": "АИ-100",
-        "consumption": 12.0,
+        "consumption": 12,
         "taxHp": 394,
-        "luxury": true,
+        "luxury": false,
         "osago": 17500,
         "kaskoPct": 3.2,
         "serviceYear": 260000,
-        "fuelPrice": 92.5,
-        "taxYear": 177300
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 59100
+      },
+      "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+      "source": "https://auto.ru/cars/porsche/911/new/drive-rear_wheel/",
+      "sourceLabel": "Авто.ру · объявление",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-992-2-gts",
@@ -1118,32 +1374,45 @@ window.REVARO_DATA = {
       "altPriceText": "29 000 000 – 32 000 000 ₽",
       "priceNum": 26000000,
       "basePriceNum": 30000000,
-      "discount": 4000000,
+      "discount": 0,
       "notes": "3.0 с до 100; первый гибридный 911 с электротурбиной без турбоямы и подруливающей задней осью в базе",
       "date": "08.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
         "new",
-        "sport"
+        "sport",
+        "awd"
       ],
       "badge": "Спорткар · Импорт",
       "badgeType": "sport",
       "images": [
-        "assets/cars/p5-porsche-911-992-2-gts-1.jpg"
+        "assets/original/porsche-911-992-2-gts-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-2-gts-1.jpg",
+      "cover": "assets/studio/card/studio-porsche-911-after.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 12.6,
         "taxHp": 541,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 290000,
-        "fuelPrice": 92.5,
-        "taxYear": 243450
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 81150
+      },
+      "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-992-2-gt3",
@@ -1172,7 +1441,7 @@ window.REVARO_DATA = {
       "altPriceText": "36 000 000 – 40 000 000 ₽",
       "priceNum": 32000000,
       "basePriceNum": 37000000,
-      "discount": 5000000,
+      "discount": 0,
       "notes": "3.4 с до 100; укороченная на 8% главная пара, опциональный пакет Weissach даже для обычного GT3",
       "date": "08.12.2026",
       "tier": "sport",
@@ -1184,20 +1453,32 @@ window.REVARO_DATA = {
       "badge": "Спорткар · Импорт",
       "badgeType": "sport",
       "images": [
-        "assets/cars/p5-porsche-911-992-2-gt3-1.jpg"
+        "assets/original/porsche-911-992-2-gt3-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-2-gt3-1.jpg",
+      "cover": "assets/studio/card/gt3.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.8,
         "taxHp": 510,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 340000,
-        "fuelPrice": 92.5,
-        "taxYear": 229500
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 76500
+      },
+      "retina": "assets/studio/hd/gt3.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-992-2-turbo-s",
@@ -1226,33 +1507,45 @@ window.REVARO_DATA = {
       "altPriceText": "42 000 000 – 46 500 000 ₽",
       "priceNum": 37000000,
       "basePriceNum": 43000000,
-      "discount": 6000000,
+      "discount": 0,
       "notes": "2.5 с до 100; самый быстрый дорожный 911 в истории — двойной электронаддув и динамика гиперкара круглый год",
       "date": "08.12.2026",
       "tier": "sport",
       "tags": [
-        "awd",
         "parallel",
         "new",
-        "sport"
+        "sport",
+        "awd"
       ],
       "badge": "Спорткар · Импорт",
       "badgeType": "sport",
       "images": [
-        "assets/cars/p5-porsche-911-992-2-turbo-s-1.jpg"
+        "assets/original/porsche-911-992-2-turbo-s-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-2-turbo-s-1.jpg",
+      "cover": "assets/studio/card/turbo.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.2,
         "taxHp": 711,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 350000,
-        "fuelPrice": 92.5,
-        "taxYear": 319950
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 106650
+      },
+      "retina": "assets/studio/hd/turbo.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-gt3-rs-992-kupe-parallelnyy-import",
@@ -1281,7 +1574,7 @@ window.REVARO_DATA = {
       "altPriceText": "42 000 000 – 50 000 000 ₽",
       "priceNum": 39900000,
       "basePriceNum": 42000000,
-      "discount": 2100000,
+      "discount": 0,
       "notes": "3.2 с до 100; прижим 860 кг + DRS; Нюрбургринг 6:49.3; версии с пакетом Weissach до 60 млн ₽",
       "date": "08.12.2026",
       "tier": "sport",
@@ -1293,22 +1586,34 @@ window.REVARO_DATA = {
       "badge": "Спорткар · Импорт",
       "badgeType": "sport",
       "images": [
-        "assets/cars/p5-porsche-911-gt3-rs-1.jpg",
-        "assets/cars/p5-porsche-911-gt3-rs-2.jpg",
-        "assets/cars/p5-porsche-911-gt3-rs-3.jpg"
+        "assets/original/porsche-911-gt3-rs-1.webp",
+        "assets/original/porsche-911-gt3-rs-2.webp",
+        "assets/original/porsche-911-gt3-rs-3.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-gt3-rs-1.jpg",
+      "cover": "assets/studio/card/rs.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 15.5,
         "taxHp": 525,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 360000,
-        "fuelPrice": 92.5,
-        "taxYear": 236250
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 78750
+      },
+      "retina": "assets/studio/hd/rs.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-992-1-carrera",
@@ -1343,25 +1648,38 @@ window.REVARO_DATA = {
       "tier": "sport",
       "tags": [
         "used",
-        "sport"
+        "sport",
+        "awd"
       ],
       "badge": "С пробегом · 2019–2024",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-porsche-911-992-1-carrera-1.jpg"
+        "assets/original/porsche-911-992-1-carrera-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-1-carrera-1.jpg",
+      "cover": "assets/studio/card/studio-porsche-911-after.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 12.2,
         "taxHp": 450,
-        "luxury": true,
+        "luxury": false,
         "osago": 17500,
         "kaskoPct": 3.4,
         "serviceYear": 260000,
-        "fuelPrice": 92.5,
-        "taxYear": 202500
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 67500
+      },
+      "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-992-1-turbo-s",
@@ -1395,27 +1713,39 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "sport",
       "tags": [
-        "awd",
         "used",
-        "sport"
+        "sport",
+        "awd"
       ],
       "badge": "С пробегом · 2020–2024",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-porsche-911-992-1-turbo-s-1.jpg"
+        "assets/original/porsche-911-992-1-turbo-s-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-1-turbo-s-1.jpg",
+      "cover": "assets/studio/card/turbo.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.5,
         "taxHp": 650,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.3,
         "serviceYear": 310000,
-        "fuelPrice": 92.5,
-        "taxYear": 292500
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 97500
+      },
+      "retina": "assets/studio/hd/turbo.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-992-1-gt3",
@@ -1455,20 +1785,32 @@ window.REVARO_DATA = {
       "badge": "С пробегом · 2021–2024",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-porsche-911-992-1-gt3-1.jpg"
+        "assets/original/porsche-911-992-1-gt3-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-1-gt3-1.jpg",
+      "cover": "assets/studio/card/gt3.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.8,
         "taxHp": 510,
-        "luxury": true,
+        "luxury": false,
         "osago": 18000,
         "kaskoPct": 3.3,
         "serviceYear": 340000,
-        "fuelPrice": 92.5,
-        "taxYear": 229500
-      }
+        "fuelPrice": 104.7,
+        "taxYear": 76500
+      },
+      "retina": "assets/studio/hd/gt3.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-991-2-carrera-s",
@@ -1502,14 +1844,15 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "4-10",
       "tags": [
-        "used"
+        "used",
+        "awd"
       ],
       "badge": "С пробегом · 2016–2019",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-porsche-911-991-2-carrera-s-1.jpg"
+        "assets/original/porsche-911-991-2-carrera-s-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-991-2-carrera-s-1.jpg",
+      "cover": "assets/studio/card/studio-porsche-911-before.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 11.8,
@@ -1518,9 +1861,21 @@ window.REVARO_DATA = {
         "osago": 17000,
         "kaskoPct": 3.8,
         "serviceYear": 250000,
-        "fuelPrice": 92.5,
+        "fuelPrice": 104.7,
         "taxYear": 63000
-      }
+      },
+      "retina": "assets/studio/hd/studio-porsche-911-before.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-991-2-turbo-s",
@@ -1554,27 +1909,39 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "sport",
       "tags": [
-        "awd",
         "used",
-        "sport"
+        "sport",
+        "awd"
       ],
       "badge": "С пробегом · 2016–2019",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-porsche-911-991-2-turbo-s-1.jpg"
+        "assets/original/porsche-911-991-2-turbo-s-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-991-2-turbo-s-1.jpg",
+      "cover": "assets/studio/card/turbo.webp",
       "ownership": {
         "fuelType": "АИ-100",
-        "consumption": 14.0,
+        "consumption": 14,
         "taxHp": 580,
         "luxury": false,
         "osago": 17500,
         "kaskoPct": 3.6,
         "serviceYear": 290000,
-        "fuelPrice": 92.5,
+        "fuelPrice": 104.7,
         "taxYear": 87000
-      }
+      },
+      "retina": "assets/studio/hd/turbo.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "porsche-911-991-2-gt3",
@@ -1614,9 +1981,9 @@ window.REVARO_DATA = {
       "badge": "С пробегом · 2017–2019",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-porsche-911-991-2-gt3-1.jpg"
+        "assets/original/porsche-911-991-2-gt3-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-991-2-gt3-1.jpg",
+      "cover": "assets/studio/card/gt3.webp",
       "ownership": {
         "fuelType": "АИ-100",
         "consumption": 14.5,
@@ -1625,9 +1992,21 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 3.5,
         "serviceYear": 320000,
-        "fuelPrice": 92.5,
+        "fuelPrice": 104.7,
         "taxYear": 75000
-      }
+      },
+      "retina": "assets/studio/hd/gt3.webp",
+      "guide": [
+        {
+          "model": "Porsche 911 (991.2 / 992)",
+          "version": "Carrera · Turbo S · GT3 RS",
+          "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+          "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест · Разбор"
+        }
+      ],
+      "videoTag": "Манифест"
     },
     {
       "id": "changan-cs75-plus-new-lyuks-tehno",
@@ -1652,25 +2031,25 @@ window.REVARO_DATA = {
       "kpp": "8-АКПП Aisin",
       "drive": "Передний / 4WD",
       "priceText": "от 3 799 900 ₽",
-      "altPriceLabel": "Без скидок",
+      "altPriceLabel": "Без скидки",
       "altPriceText": "4 099 900 – 4 249 900 ₽",
       "priceNum": 3799900,
       "basePriceNum": 4099900,
       "discount": 300000,
-      "notes": "Обновлённое IV поколение на классическом 8-АКПП Aisin; официальная гарантия, скидки за трейд-ин/кредит",
-      "date": "08.12.2026",
+      "notes": "Новое поколение IV на 8-АКПП Aisin и впервые с полным приводом 4WD; спеццены по трейд-ин и кредиту",
+      "date": "15.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
+        "new",
         "awd",
-        "new"
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
-        "assets/cars/p5-changan-cs75-new-1.jpg"
+        "assets/original/changan-cs75-new-1.webp"
       ],
-      "cover": "assets/cars/p5-changan-cs75-new-1.jpg",
+      "cover": "assets/studio/card/studio-changan-cs75-after.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 9.8,
@@ -1679,9 +2058,31 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 44000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 17625
-      }
+      },
+      "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
+      "source": "https://changanauto.ru/model/cs75plus-gen4",
+      "sourceLabel": "Changan · спеццена",
+      "guide": [
+        {
+          "model": "Changan CS75 Plus",
+          "version": "III · 1.5T / 2.0T",
+          "price": "от 2 840 000 ₽",
+          "rrc": "от 3 525 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель · EP01"
+        },
+        {
+          "model": "Changan CS75 Plus New",
+          "version": "IV · Люкс / Техно",
+          "price": "от 3 799 900 ₽",
+          "rrc": "4 099 900 – 4 249 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "EP01"
     },
     {
       "id": "changan-cs75-iv-import",
@@ -1710,21 +2111,21 @@ window.REVARO_DATA = {
       "altPriceText": "без дилерской гарантии",
       "priceNum": 3250000,
       "basePriceNum": 3500000,
-      "discount": 250000,
+      "discount": 0,
       "notes": "Привоз из Китая на 500–700 тыс. дешевле дилерского 2.0T, но без официальной гарантии и нужна русификация",
       "date": "08.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
         "parallel",
-        "new"
+        "new",
+        "akpp"
       ],
       "badge": "Параллельный импорт",
       "badgeType": "parallel",
       "images": [
         "assets/cars/p5-changan-cs75-iv-import-1.jpg"
       ],
-      "cover": "assets/cars/p5-changan-cs75-iv-import-1.jpg",
+      "cover": "assets/studio/card/studio-changan-cs75-after.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.4,
@@ -1733,9 +2134,29 @@ window.REVARO_DATA = {
         "osago": 11800,
         "kaskoPct": 3.8,
         "serviceYear": 40000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 9600
-      }
+      },
+      "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
+      "guide": [
+        {
+          "model": "Changan CS75 Plus",
+          "version": "III · 1.5T / 2.0T",
+          "price": "от 2 840 000 ₽",
+          "rrc": "от 3 525 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель · EP01"
+        },
+        {
+          "model": "Changan CS75 Plus New",
+          "version": "IV · Люкс / Техно",
+          "price": "от 3 799 900 ₽",
+          "rrc": "4 099 900 – 4 249 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "EP01"
     },
     {
       "id": "changan-cs75-plus-predyduschaya-lineyka",
@@ -1761,23 +2182,23 @@ window.REVARO_DATA = {
       "drive": "Передний",
       "priceText": "от 2 840 000 ₽",
       "altPriceLabel": "Без скидок",
-      "altPriceText": "от 3 525 900 ₽",
+      "altPriceText": "3 525 900 ₽",
       "priceNum": 2840000,
       "basePriceNum": 3525900,
       "discount": 685900,
-      "notes": "Самый доступный классический 8-АКПП Aisin у официального дилера; на вторичке 2023–24 от 2.0 млн ₽",
-      "date": "08.12.2026",
+      "notes": "Цена с максимальной выгодой на прежнюю серию. Уточни год выпуска и условия у дилера.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
-        "new"
+        "new",
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
-        "assets/cars/p5-changan-cs75-iii-1.jpg"
+        "assets/original/changan-cs75-iii-1.webp"
       ],
-      "cover": "assets/cars/p5-changan-cs75-iii-1.jpg",
+      "cover": "assets/studio/card/cs75.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.6,
@@ -1786,9 +2207,31 @@ window.REVARO_DATA = {
         "osago": 11500,
         "kaskoPct": 3.6,
         "serviceYear": 38000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 8900
-      }
+      },
+      "retina": "assets/studio/hd/cs75.webp",
+      "source": "https://changanauto.ru/model/cs75plus-new",
+      "sourceLabel": "Changan · спеццена",
+      "guide": [
+        {
+          "model": "Changan CS75 Plus",
+          "version": "III · 1.5T / 2.0T",
+          "price": "от 2 840 000 ₽",
+          "rrc": "от 3 525 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель · EP01"
+        },
+        {
+          "model": "Changan CS75 Plus New",
+          "version": "IV · Люкс / Техно",
+          "price": "от 3 799 900 ₽",
+          "rrc": "4 099 900 – 4 249 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "EP01"
     },
     {
       "id": "changan-cs75-iii-20t",
@@ -1817,20 +2260,20 @@ window.REVARO_DATA = {
       "altPriceText": "от 3 699 900 ₽",
       "priceNum": 2700000,
       "basePriceNum": 3699900,
-      "discount": 999900,
+      "discount": 0,
       "notes": "Отличная динамика 2.0T + надёжный Aisin, но только передний привод; на вторичке живые от 2.2 млн ₽",
       "date": "08.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
-        "new"
+        "new",
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
         "assets/cars/p5-changan-cs75-iii-20t-1.jpg"
       ],
-      "cover": "assets/cars/p5-changan-cs75-iii-20t-1.jpg",
+      "cover": "assets/studio/card/cs75.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 9.6,
@@ -1839,9 +2282,29 @@ window.REVARO_DATA = {
         "osago": 12400,
         "kaskoPct": 3.6,
         "serviceYear": 42000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 16950
-      }
+      },
+      "retina": "assets/studio/hd/cs75.webp",
+      "guide": [
+        {
+          "model": "Changan CS75 Plus",
+          "version": "III · 1.5T / 2.0T",
+          "price": "от 2 840 000 ₽",
+          "rrc": "от 3 525 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель · EP01"
+        },
+        {
+          "model": "Changan CS75 Plus New",
+          "version": "IV · Люкс / Техно",
+          "price": "от 3 799 900 ₽",
+          "rrc": "4 099 900 – 4 249 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "EP01"
     },
     {
       "id": "changan-cs75-i-dorest",
@@ -1875,26 +2338,46 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "under-2",
       "tags": [
-        "akpp",
-        "used"
+        "used",
+        "akpp"
       ],
       "badge": "С пробегом · 2019–2022",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-changan-cs75-i-dorest-1.jpg"
+        "assets/original/changan-cs75-i-dorest-1.webp"
       ],
-      "cover": "assets/cars/p5-changan-cs75-i-dorest-1.jpg",
+      "cover": "assets/studio/card/studio-changan-cs75-before.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.9,
         "taxHp": 167,
         "luxury": false,
         "osago": 11200,
-        "kaskoPct": 4.0,
+        "kaskoPct": 4,
         "serviceYear": 38000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 8350
-      }
+      },
+      "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
+      "guide": [
+        {
+          "model": "Changan CS75 Plus",
+          "version": "III · 1.5T / 2.0T",
+          "price": "от 2 840 000 ₽",
+          "rrc": "от 3 525 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель · EP01"
+        },
+        {
+          "model": "Changan CS75 Plus New",
+          "version": "IV · Люкс / Техно",
+          "price": "от 3 799 900 ₽",
+          "rrc": "4 099 900 – 4 249 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "EP01"
     },
     {
       "id": "changan-cs75-ii-fl",
@@ -1928,15 +2411,15 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
-        "used"
+        "used",
+        "akpp"
       ],
       "badge": "С пробегом · 2022–2024",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-changan-cs75-ii-fl-1.jpg"
+        "assets/original/changan-cs75-ii-fl-1.webp"
       ],
-      "cover": "assets/cars/p5-changan-cs75-ii-fl-1.jpg",
+      "cover": "assets/studio/card/studio-changan-cs75-before.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.6,
@@ -1945,9 +2428,29 @@ window.REVARO_DATA = {
         "osago": 11500,
         "kaskoPct": 3.8,
         "serviceYear": 38000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 8900
-      }
+      },
+      "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
+      "guide": [
+        {
+          "model": "Changan CS75 Plus",
+          "version": "III · 1.5T / 2.0T",
+          "price": "от 2 840 000 ₽",
+          "rrc": "от 3 525 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель · EP01"
+        },
+        {
+          "model": "Changan CS75 Plus New",
+          "version": "IV · Люкс / Техно",
+          "price": "от 3 799 900 ₽",
+          "rrc": "4 099 900 – 4 249 900 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "EP01"
     },
     {
       "id": "jetour-t2-prestizh-plyus",
@@ -1972,27 +2475,27 @@ window.REVARO_DATA = {
       "kpp": "8-АКПП",
       "drive": "Полный XWD",
       "priceText": "от 3 999 000 ₽",
-      "altPriceLabel": "Без скидок",
+      "altPriceLabel": "Без скидки",
       "altPriceText": "4 449 000 ₽",
       "priceNum": 3999000,
       "basePriceNum": 4449000,
       "discount": 450000,
-      "notes": "На 200 тыс. дешевле топа; клиренс 220 мм, 8-АКПП и запаска, но без панорамы, вентиляции и аудио Sony",
-      "date": "08.12.2026",
+      "notes": "Классический автомат, клиренс 220 мм и BorgWarner XWD; на 200 тыс. дешевле топа (без панорамы и Sony)",
+      "date": "15.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
+        "new",
         "awd",
-        "new"
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
-        "assets/cars/p5-jetour-t2-1.jpg",
-        "assets/cars/p5-jetour-t2-2.jpg",
-        "assets/cars/p5-jetour-t2-3.jpg"
+        "assets/original/jetour-t2-1.webp",
+        "assets/original/jetour-t2-2.webp",
+        "assets/original/jetour-t2-3.webp"
       ],
-      "cover": "assets/cars/p5-jetour-t2-1.jpg",
+      "cover": "assets/studio/card/jetour.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 10.8,
@@ -2001,9 +2504,23 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 48000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 18375
-      }
+      },
+      "retina": "assets/studio/hd/jetour.webp",
+      "source": "https://jetour-ru.com/news/jetour-predstavlyaet-bolee-dostupnuyu-versiyu-krossovera-t2-s-avtomaticheskoj-transmissiej",
+      "sourceLabel": "Jetour · спеццена",
+      "guide": [
+        {
+          "model": "Jetour T2",
+          "version": "Престиж Плюс (8-АКПП)",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 449 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор · Баттл"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "jetour-t2-premium",
@@ -2027,27 +2544,27 @@ window.REVARO_DATA = {
       "hp": 245,
       "kpp": "8-АКПП",
       "drive": "Полный XWD",
-      "priceText": "от 4 199 000 ₽",
+      "priceText": "от 4 409 000 ₽",
       "altPriceLabel": "Без скидок",
       "altPriceText": "4 649 000 ₽",
-      "priceNum": 4199000,
+      "priceNum": 4409000,
       "basePriceNum": 4649000,
-      "discount": 450000,
-      "notes": "Максимальная версия РФ: панорама, массаж и оттоманка, вентиляция сидений, аудио Sony и 8-АКПП",
-      "date": "08.12.2026",
+      "discount": 240000,
+      "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
+        "new",
         "awd",
-        "new"
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
         "assets/cars/p5-jetour-t2-premium-1.jpg",
-        "assets/cars/p5-jetour-t2-premium-2.jpg"
+        "assets/original/jetour-t2-premium-2.webp"
       ],
-      "cover": "assets/cars/p5-jetour-t2-premium-1.jpg",
+      "cover": "assets/studio/card/jetour.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 10.8,
@@ -2056,9 +2573,23 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 48000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 18375
-      }
+      },
+      "retina": "assets/studio/hd/jetour.webp",
+      "source": "https://jetour-ru.com/media-link/t2-pricelist",
+      "sourceLabel": "Jetour · трейд-ин",
+      "guide": [
+        {
+          "model": "Jetour T2",
+          "version": "Престиж Плюс (8-АКПП)",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 449 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор · Баттл"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "jetour-t2-lux",
@@ -2082,25 +2613,25 @@ window.REVARO_DATA = {
       "hp": 245,
       "kpp": "7-DCT (робот)",
       "drive": "Полный XWD",
-      "priceText": "от 3 650 000 ₽",
+      "priceText": "от 4 079 000 ₽",
       "altPriceLabel": "Без скидок",
       "altPriceText": "4 159 000 ₽",
-      "priceNum": 3650000,
+      "priceNum": 4079000,
       "basePriceNum": 4159000,
-      "discount": 509000,
-      "notes": "Базовая версия РФ: экран 15.6\", зимний пакет, 19\" диски; на двери багажника пластиковый бокс; б/у от 3.1 млн",
-      "date": "08.12.2026",
+      "discount": 80000,
+      "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "awd",
-        "new"
+        "new",
+        "awd"
       ],
       "badge": "Официально в РФ",
       "badgeType": "default",
       "images": [
-        "assets/cars/p5-jetour-t2-lux-1.jpg"
+        "assets/original/jetour-t2-lux-1.webp"
       ],
-      "cover": "assets/cars/p5-jetour-t2-lux-1.jpg",
+      "cover": "assets/studio/card/jetour.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 10.4,
@@ -2109,9 +2640,23 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 46000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 18375
-      }
+      },
+      "retina": "assets/studio/hd/jetour.webp",
+      "source": "https://jetour-ru.com/media-link/t2-pricelist",
+      "sourceLabel": "Jetour · трейд-ин",
+      "guide": [
+        {
+          "model": "Jetour T2",
+          "version": "Престиж Плюс (8-АКПП)",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 449 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор · Баттл"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "jetour-t2-prestige",
@@ -2135,26 +2680,25 @@ window.REVARO_DATA = {
       "hp": 245,
       "kpp": "7-DCT (робот)",
       "drive": "Полный XWD",
-      "priceText": "от 3 890 000 ₽",
+      "priceText": "от 4 289 000 ₽",
       "altPriceLabel": "Без скидок",
       "altPriceText": "4 449 000 ₽",
-      "priceNum": 3890000,
+      "priceNum": 4289000,
       "basePriceNum": 4449000,
-      "discount": 559000,
-      "notes": "Полный пакет ассистентов ADAS и панорама, но на 7-DCT — сегодня логичнее доплатить 100 тыс. за 8-АКПП",
-      "date": "08.12.2026",
+      "discount": 160000,
+      "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
-        "awd",
-        "new"
+        "new",
+        "awd"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
-        "assets/cars/p5-jetour-t2-prestige-1.jpg"
+        "assets/original/jetour-t2-prestige-1.webp"
       ],
-      "cover": "assets/cars/p5-jetour-t2-prestige-1.jpg",
+      "cover": "assets/studio/card/jetour.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 10.4,
@@ -2163,9 +2707,23 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 46000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 18375
-      }
+      },
+      "retina": "assets/studio/hd/jetour.webp",
+      "source": "https://jetour-ru.com/media-link/t2-pricelist",
+      "sourceLabel": "Jetour · трейд-ин",
+      "guide": [
+        {
+          "model": "Jetour T2",
+          "version": "Престиж Плюс (8-АКПП)",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 449 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор · Баттл"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "jetour-shanhai-t2-2wd",
@@ -2205,9 +2763,9 @@ window.REVARO_DATA = {
       "badge": "Параллельный импорт",
       "badgeType": "parallel",
       "images": [
-        "assets/cars/p5-jetour-shanhai-t2-1.jpg"
+        "assets/original/jetour-shanhai-t2-1.webp"
       ],
-      "cover": "assets/cars/p5-jetour-shanhai-t2-1.jpg",
+      "cover": "assets/studio/card/shanhai.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 6.4,
@@ -2216,9 +2774,21 @@ window.REVARO_DATA = {
         "osago": 13500,
         "kaskoPct": 3.9,
         "serviceYear": 52000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 16500
-      }
+      },
+      "retina": "assets/studio/hd/shanhai.webp",
+      "guide": [
+        {
+          "model": "Jetour T2",
+          "version": "Престиж Плюс (8-АКПП)",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 449 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор · Баттл"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "jetour-shanhai-t2-4wd",
@@ -2247,21 +2817,21 @@ window.REVARO_DATA = {
       "altPriceText": "батарея 43.2 кВт·ч",
       "priceNum": 5250000,
       "basePriceNum": 5500000,
-      "discount": 250000,
+      "discount": 0,
       "notes": "Топовый гибридный внедорожник с электроприводом задней оси, 650 Н·м и танковым разворотом; без гарантии РФ",
       "date": "08.12.2026",
       "tier": "4-10",
       "tags": [
-        "awd",
         "parallel",
-        "new"
+        "new",
+        "awd"
       ],
       "badge": "Параллельный импорт",
       "badgeType": "parallel",
       "images": [
-        "assets/cars/p5-jetour-shanhai-t2-4wd-1.jpg"
+        "assets/original/jetour-shanhai-t2-4wd-1.webp"
       ],
-      "cover": "assets/cars/p5-jetour-shanhai-t2-4wd-1.jpg",
+      "cover": "assets/studio/card/shanhai.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 6.8,
@@ -2270,9 +2840,21 @@ window.REVARO_DATA = {
         "osago": 14000,
         "kaskoPct": 3.9,
         "serviceYear": 55000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 18675
-      }
+      },
+      "retina": "assets/studio/hd/shanhai.webp",
+      "guide": [
+        {
+          "model": "Jetour T2",
+          "version": "Престиж Плюс (8-АКПП)",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 449 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор · Баттл"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "volga-k50-komfort",
@@ -2281,7 +2863,7 @@ window.REVARO_DATA = {
       "genId": "gen1-2026",
       "genLabel": "I поколение · Дебют 2026",
       "genShort": "I пок. · 2026",
-      "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+      "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
       "years": "2026",
       "yearTokens": "2026",
       "marketStatus": "new",
@@ -2292,8 +2874,8 @@ window.REVARO_DATA = {
       "fullTitle": "Volga K50 · I пок. · 2026 · Комфорт",
       "trim": "Комфорт",
       "tabLabel": "Комфорт",
-      "engine": "2.0T (200 л.с.)",
-      "hp": 200,
+      "engine": "2.0T (238 л.с.)",
+      "hp": 238,
       "kpp": "8-АКПП",
       "drive": "Полный в базе",
       "priceText": "от 3 999 000 ₽",
@@ -2302,33 +2884,47 @@ window.REVARO_DATA = {
       "priceNum": 3999000,
       "basePriceNum": 4349000,
       "discount": 350000,
-      "notes": "Панорама, 3-зонный климат, полный зимний пакет, сборка Н. Новгород; оптимальный налог до 200 л.с.",
-      "date": "08.12.2026",
+      "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
+        "new",
         "awd",
-        "new"
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
         "assets/cars/p5-volga-k50-1.jpg",
-        "assets/cars/p5-volga-k50-2.jpg",
-        "assets/cars/p5-volga-k50-3.jpg"
+        "assets/original/volga-k50-2.webp",
+        "assets/original/volga-k50-3.webp"
       ],
-      "cover": "assets/cars/p5-volga-k50-1.jpg",
+      "cover": "assets/studio/card/k50.webp",
       "ownership": {
         "fuelType": "АИ-95",
-        "consumption": 10.2,
-        "taxHp": 200,
+        "consumption": 10.5,
+        "taxHp": 238,
         "luxury": false,
-        "osago": 12500,
+        "osago": 12800,
         "kaskoPct": 3.6,
-        "serviceYear": 45000,
-        "fuelPrice": 77.12,
-        "taxYear": 10000
-      }
+        "serviceYear": 47000,
+        "fuelPrice": 77.86,
+        "taxYear": 17850
+      },
+      "retina": "assets/studio/hd/k50.webp",
+      "source": "https://volga.auto/media-link/pricelist-k50",
+      "sourceLabel": "VOLGA · спеццена",
+      "guide": [
+        {
+          "model": "Volga K50",
+          "version": "Комфорт / Премиум / Эксклюзив",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 349 000 – 4 869 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "volga-k50-premium",
@@ -2337,7 +2933,7 @@ window.REVARO_DATA = {
       "genId": "gen1-2026",
       "genLabel": "I поколение · Дебют 2026",
       "genShort": "I пок. · 2026",
-      "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+      "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
       "years": "2026",
       "yearTokens": "2026",
       "marketStatus": "new",
@@ -2358,22 +2954,22 @@ window.REVARO_DATA = {
       "priceNum": 4299000,
       "basePriceNum": 4649000,
       "discount": 350000,
-      "notes": "20\" диски, вентиляция сидений, расширенный пакет ADAS и память настроек; мотор 238 л.с.",
-      "date": "08.12.2026",
+      "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
+        "new",
         "awd",
-        "new"
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
         "assets/cars/p5-volga-k50-1.jpg",
-        "assets/cars/p5-volga-k50-2.jpg",
-        "assets/cars/p5-volga-k50-3.jpg"
+        "assets/original/volga-k50-2.webp",
+        "assets/original/volga-k50-3.webp"
       ],
-      "cover": "assets/cars/p5-volga-k50-1.jpg",
+      "cover": "assets/studio/card/k50.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 10.5,
@@ -2382,9 +2978,23 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 47000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 17850
-      }
+      },
+      "retina": "assets/studio/hd/k50.webp",
+      "source": "https://volga.auto/media-link/pricelist-k50",
+      "sourceLabel": "VOLGA · спеццена",
+      "guide": [
+        {
+          "model": "Volga K50",
+          "version": "Комфорт / Премиум / Эксклюзив",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 349 000 – 4 869 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "volga-k50-exclusive",
@@ -2393,7 +3003,7 @@ window.REVARO_DATA = {
       "genId": "gen1-2026",
       "genLabel": "I поколение · Дебют 2026",
       "genShort": "I пок. · 2026",
-      "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+      "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
       "years": "2026",
       "yearTokens": "2026",
       "marketStatus": "new",
@@ -2408,28 +3018,28 @@ window.REVARO_DATA = {
       "hp": 238,
       "kpp": "8-АКПП",
       "drive": "Полный в базе",
-      "priceText": "от 4 599 000 ₽",
+      "priceText": "от 4 449 000 ₽",
       "altPriceLabel": "Без скидок",
       "altPriceText": "4 799 000 ₽",
-      "priceNum": 4599000,
+      "priceNum": 4449000,
       "basePriceNum": 4799000,
-      "discount": 200000,
-      "notes": "Флагман: проекция HUD, двойные акустические стёкла, аудиосистема на 16 динамиков и замшевая отделка",
-      "date": "08.12.2026",
+      "discount": 350000,
+      "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "akpp",
+        "new",
         "awd",
-        "new"
+        "akpp"
       ],
       "badge": "Классический автомат",
       "badgeType": "akpp",
       "images": [
         "assets/cars/p5-volga-k50-1.jpg",
-        "assets/cars/p5-volga-k50-2.jpg",
-        "assets/cars/p5-volga-k50-3.jpg"
+        "assets/original/volga-k50-2.webp",
+        "assets/original/volga-k50-3.webp"
       ],
-      "cover": "assets/cars/p5-volga-k50-1.jpg",
+      "cover": "assets/studio/card/k50.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 10.5,
@@ -2437,10 +3047,24 @@ window.REVARO_DATA = {
         "luxury": false,
         "osago": 12800,
         "kaskoPct": 3.6,
-        "serviceYear": 48000,
-        "fuelPrice": 77.12,
+        "serviceYear": 47000,
+        "fuelPrice": 77.86,
         "taxYear": 17850
-      }
+      },
+      "retina": "assets/studio/hd/k50.webp",
+      "source": "https://volga.auto/media-link/pricelist-k50",
+      "sourceLabel": "VOLGA · спеццена",
+      "guide": [
+        {
+          "model": "Volga K50",
+          "version": "Комфорт / Премиум / Эксклюзив",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 349 000 – 4 869 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-azimut-drayv-1-6-1-8",
@@ -2465,26 +3089,25 @@ window.REVARO_DATA = {
       "kpp": "6МКП",
       "drive": "Передний",
       "priceText": "1 899 000 ₽",
-      "altPriceLabel": "С госскидкой 20%",
-      "altPriceText": "от 1 519 200 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
       "priceNum": 1899000,
       "basePriceNum": 1899000,
       "discount": 0,
-      "notes": "Попадает под госскидку до 20–25% (до 2 млн ₽); клиренс 210 мм, LED-оптика, мультимедиа",
-      "date": "08.12.2026",
+      "notes": "клиренс 210 мм, LED-оптика, мультимедиа",
+      "date": "13.12.2026",
       "tier": "under-2",
       "tags": [
-        "gov",
         "new"
       ],
-      "badge": "Госскидка 20–25%",
+      "badge": "Новая · РФ",
       "badgeType": "gov",
       "images": [
-        "assets/cars/p5-lada-azimut-1.jpg",
-        "assets/cars/p5-lada-azimut-2.jpg",
-        "assets/cars/p5-lada-azimut-3.jpg"
+        "assets/original/lada-azimut-1.webp",
+        "assets/original/lada-azimut-2.webp",
+        "assets/original/lada-azimut-3.webp"
       ],
-      "cover": "assets/cars/p5-lada-azimut-1.jpg",
+      "cover": "assets/studio/card/azimut.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.2,
@@ -2493,9 +3116,31 @@ window.REVARO_DATA = {
         "osago": 9500,
         "kaskoPct": 3.8,
         "serviceYear": 26000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3720
-      }
+      },
+      "retina": "assets/studio/hd/azimut.webp",
+      "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+      "sourceLabel": "АвтоГЕРМЕС · без акций",
+      "guide": [
+        {
+          "model": "LADA Azimut",
+          "version": "Драйв 1.6 / 1.8",
+          "price": "1 899 000 – 1 989 000 ₽",
+          "rrc": "1 899 000 – 1 989 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        },
+        {
+          "model": "LADA Azimut",
+          "version": "Техно / Статус",
+          "price": "2 149 000 – 2 439 000 ₽",
+          "rrc": "2 149 000 – 2 439 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-azimut-drive-18",
@@ -2520,26 +3165,25 @@ window.REVARO_DATA = {
       "kpp": "CVT",
       "drive": "Передний",
       "priceText": "1 989 000 ₽",
-      "altPriceLabel": "С госскидкой 20%",
-      "altPriceText": "от 1 591 200 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
       "priceNum": 1989000,
       "basePriceNum": 1989000,
       "discount": 0,
-      "notes": "Укладывается в потолок 2 млн ₽ для госпрограммы — самый выгодный способ взять Azimut на двух педалях",
-      "date": "08.12.2026",
+      "notes": "Мотор 1,8 л в паре с вариатором. Стоимость указана без скидок дилера.",
+      "date": "13.12.2026",
       "tier": "under-2",
       "tags": [
-        "new",
-        "gov"
+        "new"
       ],
-      "badge": "Госскидка 20–25%",
+      "badge": "Новая · РФ",
       "badgeType": "gov",
       "images": [
-        "assets/cars/p5-lada-azimut-1.jpg",
-        "assets/cars/p5-lada-azimut-2.jpg",
-        "assets/cars/p5-lada-azimut-3.jpg"
+        "assets/original/lada-azimut-1.webp",
+        "assets/original/lada-azimut-2.webp",
+        "assets/original/lada-azimut-3.webp"
       ],
-      "cover": "assets/cars/p5-lada-azimut-1.jpg",
+      "cover": "assets/studio/card/azimut.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.5,
@@ -2548,9 +3192,31 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 3.8,
         "serviceYear": 27000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 4620
-      }
+      },
+      "retina": "assets/studio/hd/azimut.webp",
+      "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+      "sourceLabel": "АвтоГЕРМЕС · без акций",
+      "guide": [
+        {
+          "model": "LADA Azimut",
+          "version": "Драйв 1.6 / 1.8",
+          "price": "1 899 000 – 1 989 000 ₽",
+          "rrc": "1 899 000 – 1 989 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        },
+        {
+          "model": "LADA Azimut",
+          "version": "Техно / Статус",
+          "price": "2 149 000 – 2 439 000 ₽",
+          "rrc": "2 149 000 – 2 439 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-azimut-tehno-status",
@@ -2574,27 +3240,26 @@ window.REVARO_DATA = {
       "hp": 132,
       "kpp": "6МКП / CVT",
       "drive": "Передний",
-      "priceText": "2 149 000 – 2 249 000 ₽",
+      "priceText": "2 149 000 – 2 299 000 ₽",
       "altPriceLabel": "",
       "altPriceText": "",
       "priceNum": 2149000,
       "basePriceNum": 2149000,
       "discount": 0,
       "notes": "6 подушек, 2-зонный климат, полный зимний пакет, цифровая приборка и камеры кругового обзора",
-      "date": "08.12.2026",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "awd",
         "new"
       ],
-      "badge": "Официально в РФ",
+      "badge": "Новая · РФ",
       "badgeType": "default",
       "images": [
-        "assets/cars/p5-lada-azimut-1.jpg",
-        "assets/cars/p5-lada-azimut-2.jpg",
-        "assets/cars/p5-lada-azimut-3.jpg"
+        "assets/original/lada-azimut-1.webp",
+        "assets/original/lada-azimut-2.webp",
+        "assets/original/lada-azimut-3.webp"
       ],
-      "cover": "assets/cars/p5-lada-azimut-1.jpg",
+      "cover": "assets/studio/card/azimut.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.5,
@@ -2603,9 +3268,31 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 3.8,
         "serviceYear": 27000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 4620
-      }
+      },
+      "retina": "assets/studio/hd/azimut.webp",
+      "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+      "sourceLabel": "АвтоГЕРМЕС · без акций",
+      "guide": [
+        {
+          "model": "LADA Azimut",
+          "version": "Драйв 1.6 / 1.8",
+          "price": "1 899 000 – 1 989 000 ₽",
+          "rrc": "1 899 000 – 1 989 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        },
+        {
+          "model": "LADA Azimut",
+          "version": "Техно / Статус",
+          "price": "2 149 000 – 2 439 000 ₽",
+          "rrc": "2 149 000 – 2 439 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-azimut-status",
@@ -2635,21 +3322,20 @@ window.REVARO_DATA = {
       "priceNum": 2439000,
       "basePriceNum": 2439000,
       "discount": 0,
-      "notes": "Топовое оснащение (панорама, электропривод багажника, ассистенты), но уже без госскидки и в цене б/у Karoq",
-      "date": "08.12.2026",
+      "notes": "Панорамная крыша, электропривод двери багажника и ассистенты водителя. Цена без скидок.",
+      "date": "13.12.2026",
       "tier": "2-4",
       "tags": [
-        "gov",
         "new"
       ],
-      "badge": "Госскидка 20–25%",
+      "badge": "Новая · РФ",
       "badgeType": "gov",
       "images": [
-        "assets/cars/p5-lada-azimut-1.jpg",
-        "assets/cars/p5-lada-azimut-2.jpg",
-        "assets/cars/p5-lada-azimut-3.jpg"
+        "assets/original/lada-azimut-1.webp",
+        "assets/original/lada-azimut-2.webp",
+        "assets/original/lada-azimut-3.webp"
       ],
-      "cover": "assets/cars/p5-lada-azimut-1.jpg",
+      "cover": "assets/studio/card/azimut.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 8.6,
@@ -2658,9 +3344,31 @@ window.REVARO_DATA = {
         "osago": 10000,
         "kaskoPct": 3.8,
         "serviceYear": 28000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 4620
-      }
+      },
+      "retina": "assets/studio/hd/azimut.webp",
+      "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+      "sourceLabel": "АвтоГЕРМЕС · без акций",
+      "guide": [
+        {
+          "model": "LADA Azimut",
+          "version": "Драйв 1.6 / 1.8",
+          "price": "1 899 000 – 1 989 000 ₽",
+          "rrc": "1 899 000 – 1 989 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        },
+        {
+          "model": "LADA Azimut",
+          "version": "Техно / Статус",
+          "price": "2 149 000 – 2 439 000 ₽",
+          "rrc": "2 149 000 – 2 439 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "skoda-karoq-kitay-parallelnyy-import",
@@ -2686,12 +3394,12 @@ window.REVARO_DATA = {
       "drive": "Передний",
       "priceText": "2 350 000 – 2 600 000 ₽ (заказ)",
       "altPriceLabel": "В наличии",
-      "altPriceText": "2 900 000 – 3 300 000 ₽",
+      "altPriceText": "2 900 000 – 3 300 000 ₽ (в наличии)",
       "priceNum": 2350000,
       "basePriceNum": 2900000,
       "discount": 550000,
-      "notes": "Удлинённая база 2688 мм, панорама, цифровая приборка; нет заводской гарантии РФ и нужна русификация",
-      "date": "08.12.2026",
+      "notes": "Удлинённая база 2 688 мм (SAIC-VW); привычный VAG, но нет заводской гарантии РФ и нужна русификация",
+      "date": "15.12.2026",
       "tier": "2-4",
       "tags": [
         "parallel",
@@ -2701,20 +3409,34 @@ window.REVARO_DATA = {
       "badgeType": "parallel",
       "images": [
         "assets/cars/p5-skoda-karoq-china-1.jpg",
-        "assets/cars/p5-skoda-karoq-china-2.jpg"
+        "assets/original/skoda-karoq-china-2.webp"
       ],
-      "cover": "assets/cars/p5-skoda-karoq-china-1.jpg",
+      "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 7.4,
         "taxHp": 150,
         "luxury": false,
         "osago": 11200,
-        "kaskoPct": 4.0,
+        "kaskoPct": 4,
         "serviceYear": 46000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 5250
-      }
+      },
+      "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
+      "guide": [
+        {
+          "model": "Skoda Karoq (Китай)",
+          "version": "1.4 TSI LWB · Импорт",
+          "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+          "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+          "date": "15.12.2026",
+          "tag": "Разбор · Карусель"
+        }
+      ],
+      "videoTag": "Разбор",
+      "source": "",
+      "sourceLabel": "REVARO"
     },
     {
       "id": "skoda-karoq-eu-15tsi",
@@ -2754,21 +3476,33 @@ window.REVARO_DATA = {
       "badge": "Параллельный импорт",
       "badgeType": "parallel",
       "images": [
-        "assets/cars/p5-skoda-karoq-eu-rest-1.jpg",
+        "assets/original/skoda-karoq-eu-rest-1.webp",
         "assets/cars/p5-skoda-karoq-eu-rest-2.jpg"
       ],
-      "cover": "assets/cars/p5-skoda-karoq-eu-rest-1.jpg",
+      "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 7.1,
         "taxHp": 150,
         "luxury": false,
         "osago": 11200,
-        "kaskoPct": 4.0,
+        "kaskoPct": 4,
         "serviceYear": 48000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 5250
-      }
+      },
+      "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
+      "guide": [
+        {
+          "model": "Skoda Karoq (Китай)",
+          "version": "1.4 TSI LWB · Импорт",
+          "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+          "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+          "date": "15.12.2026",
+          "tag": "Разбор · Карусель"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "skoda-karoq-eu-sportline",
@@ -2802,17 +3536,17 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "2-4",
       "tags": [
-        "awd",
         "parallel",
-        "new"
+        "new",
+        "awd"
       ],
       "badge": "Параллельный импорт",
       "badgeType": "parallel",
       "images": [
-        "assets/cars/p5-skoda-karoq-eu-sportline-1.jpg",
-        "assets/cars/p5-skoda-karoq-eu-sportline-2.jpg"
+        "assets/original/skoda-karoq-eu-sportline-1.webp",
+        "assets/original/skoda-karoq-eu-sportline-2.webp"
       ],
-      "cover": "assets/cars/p5-skoda-karoq-eu-sportline-1.jpg",
+      "cover": "assets/studio/card/karoq.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 8.4,
@@ -2821,9 +3555,21 @@ window.REVARO_DATA = {
         "osago": 12200,
         "kaskoPct": 4.1,
         "serviceYear": 54000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 9500
-      }
+      },
+      "retina": "assets/studio/hd/karoq.webp",
+      "guide": [
+        {
+          "model": "Skoda Karoq (Китай)",
+          "version": "1.4 TSI LWB · Импорт",
+          "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+          "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+          "date": "15.12.2026",
+          "tag": "Разбор · Карусель"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "skoda-karoq-dorest-16mpi",
@@ -2857,16 +3603,16 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "under-2",
       "tags": [
-        "akpp",
-        "used"
+        "used",
+        "akpp"
       ],
       "badge": "С пробегом · 2019–2021",
       "badgeType": "used",
       "images": [
         "assets/cars/p5-skoda-karoq-dorest-16mpi-1.jpg",
-        "assets/cars/p5-skoda-karoq-dorest-16mpi-2.jpg"
+        "assets/original/skoda-karoq-dorest-16mpi-2.webp"
       ],
-      "cover": "assets/cars/p5-skoda-karoq-dorest-16mpi-1.jpg",
+      "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 7.8,
@@ -2875,9 +3621,21 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 4.2,
         "serviceYear": 34000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 3410
-      }
+      },
+      "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+      "guide": [
+        {
+          "model": "Skoda Karoq (Китай)",
+          "version": "1.4 TSI LWB · Импорт",
+          "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+          "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+          "date": "15.12.2026",
+          "tag": "Разбор · Карусель"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "skoda-karoq-dorest-14-2wd",
@@ -2911,16 +3669,16 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "under-2",
       "tags": [
-        "akpp",
-        "used"
+        "used",
+        "akpp"
       ],
       "badge": "С пробегом · 2019–2021",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-skoda-karoq-dorest-1.jpg",
-        "assets/cars/p5-skoda-karoq-dorest-2.jpg"
+        "assets/original/skoda-karoq-dorest-1.webp",
+        "assets/original/skoda-karoq-dorest-2.webp"
       ],
-      "cover": "assets/cars/p5-skoda-karoq-dorest-1.jpg",
+      "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
       "ownership": {
         "fuelType": "АИ-95",
         "consumption": 7.5,
@@ -2929,9 +3687,21 @@ window.REVARO_DATA = {
         "osago": 11000,
         "kaskoPct": 4.1,
         "serviceYear": 40000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 5250
-      }
+      },
+      "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+      "guide": [
+        {
+          "model": "Skoda Karoq (Китай)",
+          "version": "1.4 TSI LWB · Импорт",
+          "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+          "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+          "date": "15.12.2026",
+          "tag": "Разбор · Карусель"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "skoda-karoq-dorest-14-4wd",
@@ -2965,27 +3735,39 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "2-4",
       "tags": [
-        "awd",
-        "used"
+        "used",
+        "awd"
       ],
       "badge": "С пробегом · 2019–2021",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-skoda-karoq-dorest-4x4-1.jpg",
-        "assets/cars/p5-skoda-karoq-dorest-4x4-2.jpg"
+        "assets/original/skoda-karoq-dorest-4x4-1.webp",
+        "assets/original/skoda-karoq-dorest-4x4-2.webp"
       ],
-      "cover": "assets/cars/p5-skoda-karoq-dorest-4x4-1.jpg",
+      "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
       "ownership": {
         "fuelType": "АИ-95",
-        "consumption": 8.0,
+        "consumption": 8,
         "taxHp": 150,
         "luxury": false,
         "osago": 11200,
         "kaskoPct": 4.1,
         "serviceYear": 44000,
-        "fuelPrice": 77.12,
+        "fuelPrice": 77.86,
         "taxYear": 5250
-      }
+      },
+      "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+      "guide": [
+        {
+          "model": "Skoda Karoq (Китай)",
+          "version": "1.4 TSI LWB · Импорт",
+          "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+          "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+          "date": "15.12.2026",
+          "tag": "Разбор · Карусель"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-niva-bronto-tehno-1-8-2026",
@@ -3009,27 +3791,27 @@ window.REVARO_DATA = {
       "hp": 90,
       "kpp": "5МКП",
       "drive": "Полный 4×4",
-      "priceText": "1 752 000 ₽",
+      "priceText": "от 1 752 000 ₽",
       "altPriceLabel": "",
       "altPriceText": "",
       "priceNum": 1752000,
       "basePriceNum": 1752000,
       "discount": 0,
-      "notes": "Новый тяговитый 1.8 (90 л.с.); клиренс 240–255 мм; 2 винтовых самоблока, ABS и подушка водителя",
-      "date": "08.12.2026",
+      "notes": "Новый мотор 1.8 (90 л.с.); клиренс 255 мм; самоблоки; оцинкованные панели и подушка водителя",
+      "date": "15.12.2026",
       "tier": "under-2",
       "tags": [
-        "awd",
-        "new"
+        "new",
+        "awd"
       ],
       "badge": "Официально в РФ",
       "badgeType": "default",
       "images": [
-        "assets/cars/p5-lada-niva-bronto-1.jpg",
+        "assets/original/lada-niva-bronto-1.webp",
         "assets/cars/p5-lada-niva-bronto-2.jpg",
-        "assets/cars/p5-lada-niva-bronto-3.jpg"
+        "assets/original/lada-niva-bronto-3.webp"
       ],
-      "cover": "assets/cars/p5-lada-niva-bronto-1.jpg",
+      "cover": "assets/studio/card/studio-niva-bronto-after.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 11.2,
@@ -3038,9 +3820,23 @@ window.REVARO_DATA = {
         "osago": 8200,
         "kaskoPct": 3.8,
         "serviceYear": 24000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 1260
-      }
+      },
+      "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
+      "source": "https://auto.ru/cars/vaz/niva_legend-bronto/2026-year/all/do-1800000/",
+      "sourceLabel": "Авто.ру · объявления",
+      "guide": [
+        {
+          "model": "LADA Niva Bronto",
+          "version": "Техно 1.8 (2026)",
+          "price": "от 1 752 000 ₽",
+          "rrc": "1 752 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-niva-bronto-luxe",
@@ -3074,15 +3870,15 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "under-2",
       "tags": [
-        "awd",
-        "used"
+        "used",
+        "awd"
       ],
       "badge": "С пробегом · 2021–2025",
       "badgeType": "used",
       "images": [
         "assets/cars/p5-lada-niva-bronto-luxe-1.jpg"
       ],
-      "cover": "assets/cars/p5-lada-niva-bronto-luxe-1.jpg",
+      "cover": "assets/studio/card/studio-niva-bronto-before.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 11.8,
@@ -3091,9 +3887,21 @@ window.REVARO_DATA = {
         "osago": 8000,
         "kaskoPct": 3.9,
         "serviceYear": 23000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 1162
-      }
+      },
+      "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
+      "guide": [
+        {
+          "model": "LADA Niva Bronto",
+          "version": "Техно 1.8 (2026)",
+          "price": "от 1 752 000 ₽",
+          "rrc": "1 752 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-niva-bronto-prestige",
@@ -3127,15 +3935,15 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "under-2",
       "tags": [
-        "awd",
-        "used"
+        "used",
+        "awd"
       ],
       "badge": "С пробегом · 2021–2025",
       "badgeType": "used",
       "images": [
         "assets/cars/p5-lada-niva-bronto-prestige-1.jpg"
       ],
-      "cover": "assets/cars/p5-lada-niva-bronto-prestige-1.jpg",
+      "cover": "assets/studio/card/studio-niva-bronto-after.webp",
       "ownership": {
         "fuelType": "АИ-92",
         "consumption": 11.8,
@@ -3144,9 +3952,21 @@ window.REVARO_DATA = {
         "osago": 8000,
         "kaskoPct": 3.9,
         "serviceYear": 24000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 1162
-      }
+      },
+      "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
+      "guide": [
+        {
+          "model": "LADA Niva Bronto",
+          "version": "Техно 1.8 (2026)",
+          "price": "от 1 752 000 ₽",
+          "rrc": "1 752 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
     },
     {
       "id": "lada-niva-bronto-dorest",
@@ -3180,27 +4000,1197 @@ window.REVARO_DATA = {
       "date": "08.12.2026",
       "tier": "under-2",
       "tags": [
-        "awd",
-        "used"
+        "used",
+        "awd"
       ],
       "badge": "С пробегом · 2017–2020",
       "badgeType": "used",
       "images": [
-        "assets/cars/p5-lada-niva-bronto-old-1.jpg",
-        "assets/cars/p5-lada-niva-bronto-old-2.jpg"
+        "assets/original/lada-niva-bronto-old-1.webp",
+        "assets/original/lada-niva-bronto-old-2.webp"
       ],
-      "cover": "assets/cars/p5-lada-niva-bronto-old-1.jpg",
+      "cover": "assets/studio/card/studio-niva-bronto-before.webp",
       "ownership": {
         "fuelType": "АИ-92",
-        "consumption": 12.0,
+        "consumption": 12,
         "taxHp": 83,
         "luxury": false,
         "osago": 7900,
         "kaskoPct": 4.2,
         "serviceYear": 26000,
-        "fuelPrice": 70.83,
+        "fuelPrice": 71.62,
         "taxYear": 1162
-      }
+      },
+      "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
+      "guide": [
+        {
+          "model": "LADA Niva Bronto",
+          "version": "Техно 1.8 (2026)",
+          "price": "от 1 752 000 ₽",
+          "rrc": "1 752 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "volga-k50-new-komfort",
+      "groupId": "volga-k50",
+      "groupName": "Volga K50",
+      "genId": "new-k50",
+      "genLabel": "Обновлённый K50",
+      "genShort": "Обновление · 2026",
+      "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Кроссовер",
+      "index": 60,
+      "model": "Volga K50",
+      "fullTitle": "VOLGA K50 · Обновление · Комфорт",
+      "trim": "Комфорт",
+      "tabLabel": "Комфорт",
+      "engine": "2.0T (200 л.с.)",
+      "hp": 200,
+      "kpp": "8-АКПП",
+      "drive": "Полный в базе",
+      "priceText": "от 4 169 000 ₽",
+      "altPriceLabel": "Без скидок",
+      "altPriceText": "4 419 000 ₽",
+      "priceNum": 4169000,
+      "basePriceNum": 4419000,
+      "discount": 250000,
+      "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+      "date": "13.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new",
+        "awd",
+        "akpp"
+      ],
+      "badge": "Классический автомат",
+      "badgeType": "akpp",
+      "images": [
+        "assets/cars/p5-volga-k50-1.jpg",
+        "assets/original/volga-k50-2.webp",
+        "assets/original/volga-k50-3.webp"
+      ],
+      "cover": "assets/studio/card/k50.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "consumption": 10.2,
+        "taxHp": 200,
+        "luxury": false,
+        "osago": 12500,
+        "kaskoPct": 3.6,
+        "serviceYear": 45000,
+        "fuelPrice": 77.86,
+        "taxYear": 10000
+      },
+      "retina": "assets/studio/hd/k50.webp",
+      "source": "https://volga.auto/media-link/pricelist-new-k50",
+      "sourceLabel": "VOLGA · трейд-ин",
+      "guide": [
+        {
+          "model": "Volga K50",
+          "version": "Комфорт / Премиум / Эксклюзив",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 349 000 – 4 869 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "volga-k50-new-premium",
+      "groupId": "volga-k50",
+      "groupName": "Volga K50",
+      "genId": "new-k50",
+      "genLabel": "Обновлённый K50",
+      "genShort": "Обновление · 2026",
+      "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Кроссовер",
+      "index": 61,
+      "model": "Volga K50",
+      "fullTitle": "VOLGA K50 · Обновление · Премиум",
+      "trim": "Премиум",
+      "tabLabel": "Премиум",
+      "engine": "2.0T (200 л.с.)",
+      "hp": 200,
+      "kpp": "8-АКПП",
+      "drive": "Полный в базе",
+      "priceText": "от 4 469 000 ₽",
+      "altPriceLabel": "Без скидок",
+      "altPriceText": "4 719 000 ₽",
+      "priceNum": 4469000,
+      "basePriceNum": 4719000,
+      "discount": 250000,
+      "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+      "date": "13.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new",
+        "awd",
+        "akpp"
+      ],
+      "badge": "Классический автомат",
+      "badgeType": "akpp",
+      "images": [
+        "assets/cars/p5-volga-k50-1.jpg",
+        "assets/original/volga-k50-2.webp",
+        "assets/original/volga-k50-3.webp"
+      ],
+      "cover": "assets/studio/card/k50.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "consumption": 10.5,
+        "taxHp": 238,
+        "luxury": false,
+        "osago": 12800,
+        "kaskoPct": 3.6,
+        "serviceYear": 47000,
+        "fuelPrice": 77.86,
+        "taxYear": 17850
+      },
+      "retina": "assets/studio/hd/k50.webp",
+      "source": "https://volga.auto/media-link/pricelist-new-k50",
+      "sourceLabel": "VOLGA · трейд-ин",
+      "guide": [
+        {
+          "model": "Volga K50",
+          "version": "Комфорт / Премиум / Эксклюзив",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 349 000 – 4 869 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "volga-k50-new-exclusive",
+      "groupId": "volga-k50",
+      "groupName": "Volga K50",
+      "genId": "new-k50",
+      "genLabel": "Обновлённый K50",
+      "genShort": "Обновление · 2026",
+      "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Кроссовер",
+      "index": 62,
+      "model": "Volga K50",
+      "fullTitle": "VOLGA K50 · Обновление · Эксклюзив",
+      "trim": "Эксклюзив",
+      "tabLabel": "Эксклюзив",
+      "engine": "2.0T (200 л.с.)",
+      "hp": 200,
+      "kpp": "8-АКПП",
+      "drive": "Полный в базе",
+      "priceText": "от 4 619 000 ₽",
+      "altPriceLabel": "Без скидок",
+      "altPriceText": "4 869 000 ₽",
+      "priceNum": 4619000,
+      "basePriceNum": 4869000,
+      "discount": 250000,
+      "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+      "date": "13.12.2026",
+      "tier": "4-10",
+      "tags": [
+        "new",
+        "awd",
+        "akpp"
+      ],
+      "badge": "Классический автомат",
+      "badgeType": "akpp",
+      "images": [
+        "assets/cars/p5-volga-k50-1.jpg",
+        "assets/original/volga-k50-2.webp",
+        "assets/original/volga-k50-3.webp"
+      ],
+      "cover": "assets/studio/card/k50.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "consumption": 10.5,
+        "taxHp": 238,
+        "luxury": false,
+        "osago": 12800,
+        "kaskoPct": 3.6,
+        "serviceYear": 47000,
+        "fuelPrice": 77.86,
+        "taxYear": 17850
+      },
+      "retina": "assets/studio/hd/k50.webp",
+      "source": "https://volga.auto/media-link/pricelist-new-k50",
+      "sourceLabel": "VOLGA · трейд-ин",
+      "guide": [
+        {
+          "model": "Volga K50",
+          "version": "Комфорт / Премиум / Эксклюзив",
+          "price": "от 3 999 000 ₽",
+          "rrc": "4 349 000 – 4 869 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "li-l6-ultra",
+      "groupId": "li-l6",
+      "groupName": "Li Auto L6",
+      "model": "Li Auto L6",
+      "genId": "li-2026",
+      "genShort": "L6 · 2026",
+      "genLabel": "L6 2026 года",
+      "genNote": "Батарея 51 кВт·ч даёт до 245 км на электротяге по циклу WLTC. Суммарный запас хода до 1 040 км.",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Предзаказ · РФ",
+      "bodyType": "Кроссовер",
+      "index": 63,
+      "fullTitle": "Li Auto L6 · 2026 · Ultra",
+      "trim": "Ultra",
+      "tabLabel": "Ultra",
+      "engine": "1.5T EREV (409 л.с.)",
+      "hp": 409,
+      "kpp": "Редуктор",
+      "drive": "Полный AWD",
+      "tier": "4-10",
+      "tags": [
+        "new",
+        "awd"
+      ],
+      "badge": "Предзаказ",
+      "badgeType": "new",
+      "images": [
+        "assets/original/li-01.webp",
+        "assets/original/li-02.webp",
+        "assets/original/li-03.webp"
+      ],
+      "ownership": {
+        "fuelType": "АИ-95",
+        "fuelPrice": 77.86,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0,
+        "unavailable": true
+      },
+      "date": "15.12.2026",
+      "source": "https://liautoofficial.ru/about/brand/news/v-rossii-otkryt-priem-predzakazov-na-novyi-li-l6/",
+      "sourceLabel": "Li Auto · трейд-ин",
+      "priceNum": 7990000,
+      "basePriceNum": 8290000,
+      "priceText": "от 7 990 000 ₽ (трейд-ин)",
+      "altPriceText": "8 290 000 ₽",
+      "altPriceLabel": "Без скидки",
+      "discount": 300000,
+      "notes": "5.4 с до 100; батарея 51 кВт·ч (до 245 км EV / 1 040 км суммарно); официальная гарантия РФ и Яндекс",
+      "cover": "assets/studio/card/li.webp",
+      "retina": "assets/studio/hd/li.webp",
+      "guide": [
+        {
+          "model": "Li Auto L6",
+          "version": "Ultra (официально РФ)",
+          "price": "от 7 990 000 ₽ (трейд-ин)",
+          "rrc": "8 290 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "haval-jolion",
+      "groupId": "haval-jolion",
+      "groupName": "Haval Jolion",
+      "model": "Haval Jolion",
+      "index": 64,
+      "genId": "haval-jolion-edition",
+      "genLabel": "Jolion",
+      "genShort": "Jolion",
+      "genNote": "Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Кроссовер",
+      "fullTitle": "Haval Jolion · Новый автомобиль · 2026",
+      "trim": "Новый автомобиль",
+      "tabLabel": "Новый автомобиль",
+      "engine": "1.5T (143–150 л.с.)",
+      "hp": null,
+      "kpp": "6МКП / 7-DCT",
+      "drive": "Передний / 4WD",
+      "priceText": "2 050 000 – 2 550 000 ₽",
+      "priceNum": 2050000,
+      "basePriceNum": 2050000,
+      "discount": 0,
+      "altPriceText": "от 1 850 000 ₽",
+      "altPriceLabel": "По акции",
+      "notes": "Ориентир REVARO на 15.12.2026. Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
+      "date": "15.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new"
+      ],
+      "badge": "Новая · РФ",
+      "badgeType": "new",
+      "images": [
+        "assets/studio/real/haval-jolion-0.webp",
+        "assets/studio/real/haval-jolion-1.webp",
+        "assets/studio/real/haval-jolion-2.webp"
+      ],
+      "cover": "assets/studio/card/haval-jolion.webp",
+      "retina": "assets/studio/hd/haval-jolion.webp",
+      "source": "https://haval.ru/models/haval-jolion/",
+      "sourceLabel": "Haval · модель",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Haval Jolion",
+          "version": "2026 (новый) / 3-летка 2023",
+          "price": "от 1 850 000 ₽",
+          "rrc": "2 050 000 – 2 550 000 ₽",
+          "date": "15.12.2026",
+          "tag": "EP01 · Топ-3"
+        }
+      ],
+      "videoTag": "EP01"
+    },
+    {
+      "id": "haval-dargo-2026",
+      "groupId": "haval-dargo-2026",
+      "groupName": "Haval Dargo",
+      "model": "Haval Dargo",
+      "index": 65,
+      "genId": "haval-dargo-2026-edition",
+      "genLabel": "Dargo",
+      "genShort": "Dargo",
+      "genNote": "В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Кроссовер",
+      "fullTitle": "Haval Dargo · Оптимум / Элит 4WD · 2026",
+      "trim": "Оптимум / Элит 4WD",
+      "tabLabel": "Оптимум / Элит 4WD",
+      "engine": "2.0T (200 л.с.)",
+      "hp": 200,
+      "kpp": "7-DCT",
+      "drive": "Полный 4WD",
+      "priceText": "3 490 000 – 3 890 000 ₽",
+      "priceNum": 3490000,
+      "basePriceNum": 3490000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
+      "date": "15.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new",
+        "awd"
+      ],
+      "badge": "Новая · РФ",
+      "badgeType": "new",
+      "images": [
+        "assets/studio/real/haval-dargo-2026-0.webp",
+        "assets/studio/real/haval-dargo-2026-1.webp",
+        "assets/studio/real/haval-dargo-2026-2.webp",
+        "assets/studio/real/haval-dargo-2026-3.webp"
+      ],
+      "cover": "assets/studio/card/haval-dargo-2026.webp",
+      "retina": "assets/studio/hd/haval-dargo-2026.webp",
+      "source": "https://haval.ru/models/haval-dargo/",
+      "sourceLabel": "Haval · модель",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Haval Dargo 2026",
+          "version": "Оптимум / Элит 4WD",
+          "price": "от 3 490 000 ₽",
+          "rrc": "3 490 000 – 3 890 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель"
+        }
+      ],
+      "videoTag": "Карусель"
+    },
+    {
+      "id": "geely-monjaro",
+      "groupId": "geely-monjaro",
+      "groupName": "Geely Monjaro",
+      "model": "Geely Monjaro",
+      "index": 66,
+      "genId": "geely-monjaro-edition",
+      "genLabel": "Monjaro",
+      "genShort": "Monjaro",
+      "genNote": "Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Кроссовер",
+      "fullTitle": "Geely Monjaro · Новый автомобиль · 2026",
+      "trim": "Новый автомобиль",
+      "tabLabel": "Новый автомобиль",
+      "engine": "2.0T (238 л.с., Volvo)",
+      "hp": 238,
+      "kpp": "8-АКПП Aisin",
+      "drive": "Полный AWD",
+      "priceText": "4 100 000 – 5 050 000 ₽",
+      "priceNum": 4100000,
+      "basePriceNum": 4100000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
+      "date": "15.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new",
+        "awd",
+        "akpp"
+      ],
+      "badge": "Новая · РФ",
+      "badgeType": "new",
+      "images": [
+        "assets/studio/real/geely-monjaro-0.webp",
+        "assets/studio/real/geely-monjaro-1.webp",
+        "assets/studio/real/geely-monjaro-2.webp",
+        "assets/studio/real/geely-monjaro-3.webp",
+        "assets/studio/real/geely-monjaro-4.webp"
+      ],
+      "cover": "assets/studio/card/geely-monjaro.webp",
+      "retina": "assets/studio/hd/geely-monjaro.webp",
+      "source": "https://www.geely-motors.com/model/monjaro/",
+      "sourceLabel": "Geely · модель",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Geely Monjaro",
+          "version": "2026 (новый) / 3-летка 2023",
+          "price": "4 100 000 – 5 050 000 ₽",
+          "rrc": "3-летка: 2,80–3,30 млн ₽",
+          "date": "15.12.2026",
+          "tag": "EP01 · Топ-2"
+        }
+      ],
+      "videoTag": "EP01"
+    },
+    {
+      "id": "geely-preface",
+      "groupId": "geely-preface",
+      "groupName": "Geely Preface",
+      "model": "Geely Preface",
+      "index": 67,
+      "genId": "geely-preface-edition",
+      "genLabel": "Preface",
+      "genShort": "Preface",
+      "genNote": "Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Седан",
+      "fullTitle": "Geely Preface · Luxury / Flagship · 2026",
+      "trim": "Luxury / Flagship",
+      "tabLabel": "Luxury / Flagship",
+      "engine": "2.0T (200 л.с.)",
+      "hp": 200,
+      "kpp": "7-DCT",
+      "drive": "Передний",
+      "priceText": "3 330 000 – 3 430 000 ₽",
+      "priceNum": 3330000,
+      "basePriceNum": 3330000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
+      "date": "15.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new"
+      ],
+      "badge": "Новая · РФ",
+      "badgeType": "new",
+      "images": [
+        "assets/studio/real/geely-preface-0.webp",
+        "assets/studio/real/geely-preface-1.webp"
+      ],
+      "cover": "assets/studio/card/geely-preface.webp",
+      "retina": "assets/studio/hd/geely-preface.webp",
+      "source": "https://www.geely-motors.com/model/geely-preface/",
+      "sourceLabel": "Geely · модель",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Geely Preface",
+          "version": "Luxury / Flagship",
+          "price": "3 330 000 – 3 430 000 ₽",
+          "rrc": "3 330 000 – 3 430 000 ₽",
+          "date": "15.12.2026",
+          "tag": "Карусель"
+        }
+      ],
+      "videoTag": "Карусель"
+    },
+    {
+      "id": "tank-300",
+      "groupId": "tank-300",
+      "groupName": "Tank 300",
+      "model": "Tank 300",
+      "index": 68,
+      "genId": "tank-300-edition",
+      "genLabel": "300",
+      "genShort": "300",
+      "genNote": "Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Внедорожник",
+      "fullTitle": "Tank 300 · Новый автомобиль · 2026",
+      "trim": "Новый автомобиль",
+      "tabLabel": "Новый автомобиль",
+      "engine": "2.0T (220 л.с.)",
+      "hp": 220,
+      "kpp": "8-АКПП Aisin",
+      "drive": "Рама · Полный 4WD",
+      "priceText": "4 100 000 – 5 250 000 ₽",
+      "priceNum": 4100000,
+      "basePriceNum": 4100000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
+      "date": "15.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new",
+        "awd",
+        "akpp"
+      ],
+      "badge": "Новая · РФ",
+      "badgeType": "new",
+      "images": [
+        "assets/studio/real/tank-300-0.webp"
+      ],
+      "cover": "assets/studio/card/tank-300.webp",
+      "retina": "assets/studio/hd/tank-300.webp",
+      "source": "https://tank.ru/models/tank-300/trims-versions/",
+      "sourceLabel": "Tank · модель",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Tank 300",
+          "version": "2026 (новый) / 3-летка 2023",
+          "price": "4 100 000 – 5 250 000 ₽",
+          "rrc": "3-летка: 2,60–3,25 млн ₽",
+          "date": "15.12.2026",
+          "tag": "EP01 · Топ-1"
+        }
+      ],
+      "videoTag": "EP01"
+    },
+    {
+      "id": "bmw-3-g20",
+      "groupId": "bmw-3-g20",
+      "groupName": "BMW 3 Series",
+      "model": "BMW 3 Series",
+      "index": 69,
+      "genId": "bmw-3-g20-edition",
+      "genLabel": "G20",
+      "genShort": "G20",
+      "genNote": "Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
+      "years": "2020–2021",
+      "yearTokens": "2020 2021",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом",
+      "bodyType": "Седан",
+      "fullTitle": "BMW 3 Series · 320i / 320d · б/у 2020–2021 · 2020–2021",
+      "trim": "320i / 320d · б/у 2020–2021",
+      "tabLabel": "320i / 320d · б/у 2020–2021",
+      "engine": "2.0T (184–190 л.с.)",
+      "hp": null,
+      "kpp": "8-АКПП ZF",
+      "drive": "Задний / xDrive",
+      "priceText": "3 000 000 – 3 500 000 ₽",
+      "priceNum": 3000000,
+      "basePriceNum": 3000000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
+      "date": "15.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "used",
+        "akpp"
+      ],
+      "badge": "С пробегом",
+      "badgeType": "used",
+      "images": [
+        "assets/studio/real/bmw-3-g20-0.webp"
+      ],
+      "cover": "assets/studio/card/bmw-3-g20.webp",
+      "retina": "assets/studio/hd/bmw-3-g20.webp",
+      "source": "https://auto.ru/cars/bmw/3er/used/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "BMW 3 Series (G20)",
+          "version": "320i / 320d · б/у 2020–2021",
+          "price": "3 000 000 – 3 500 000 ₽",
+          "rrc": "Вторичка РФ (70–120 тыс. км)",
+          "date": "15.12.2026",
+          "tag": "Карусель"
+        }
+      ],
+      "videoTag": "Карусель"
+    },
+    {
+      "id": "amg-c63",
+      "groupId": "amg-c63",
+      "groupName": "Mercedes-AMG C 63 S",
+      "model": "Mercedes-AMG C 63 S",
+      "index": 70,
+      "genId": "amg-c63-edition",
+      "genLabel": "205",
+      "genShort": "205",
+      "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+      "years": "2018–2022",
+      "yearTokens": "2018 2022",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом",
+      "bodyType": "Купе",
+      "fullTitle": "Mercedes-AMG C 63 S · 205 · 2018–2022",
+      "trim": "205",
+      "tabLabel": "205",
+      "engine": "4.0 V8 (510 л.с.)",
+      "hp": 510,
+      "kpp": "7/9-АКПП MCT",
+      "drive": "Задний",
+      "priceText": "C / E · 6,5 – 12,5 млн ₽",
+      "priceNum": 6500000,
+      "basePriceNum": 6500000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+      "date": "15.12.2026",
+      "tier": "4-10",
+      "tags": [
+        "used",
+        "akpp"
+      ],
+      "badge": "С пробегом",
+      "badgeType": "used",
+      "images": [
+        "assets/studio/real/amg-c63-0.webp"
+      ],
+      "cover": "assets/studio/card/amg-c63.webp",
+      "retina": "assets/studio/hd/amg-c63.webp",
+      "source": "https://auto.ru/cars/mercedes/c_klasse_amg/all/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Mercedes-AMG C 63 S / E 63 S",
+          "version": "W205 / W213 · V8 Biturbo (б/у РФ)",
+          "price": "6 500 000 – 12 500 000 ₽",
+          "rrc": "Вторичка РФ (живые 2018–2022)",
+          "date": "15.12.2026",
+          "tag": "Манифест AMG"
+        }
+      ],
+      "videoTag": "Манифест"
+    },
+    {
+      "id": "amg-e63",
+      "groupId": "amg-e63",
+      "groupName": "Mercedes-AMG E 63 S",
+      "model": "Mercedes-AMG E 63 S",
+      "index": 71,
+      "genId": "amg-e63-edition",
+      "genLabel": "W213",
+      "genShort": "W213",
+      "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+      "years": "2018–2022",
+      "yearTokens": "2018 2022",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом",
+      "bodyType": "Седан",
+      "fullTitle": "Mercedes-AMG E 63 S · W213 · 2018–2022",
+      "trim": "W213",
+      "tabLabel": "W213",
+      "engine": "4.0 V8 (612 л.с.)",
+      "hp": 612,
+      "kpp": "7/9-АКПП MCT",
+      "drive": "4MATIC+",
+      "priceText": "C / E · 6,5 – 12,5 млн ₽",
+      "priceNum": 6500000,
+      "basePriceNum": 6500000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+      "date": "15.12.2026",
+      "tier": "4-10",
+      "tags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "badge": "С пробегом",
+      "badgeType": "used",
+      "images": [
+        "assets/studio/real/amg-e63-0.webp"
+      ],
+      "cover": "assets/studio/card/amg-e63.webp",
+      "retina": "assets/studio/hd/amg-e63.webp",
+      "source": "https://auto.ru/cars/mercedes/e_klasse_amg/all/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Mercedes-AMG C 63 S / E 63 S",
+          "version": "W205 / W213 · V8 Biturbo (б/у РФ)",
+          "price": "6 500 000 – 12 500 000 ₽",
+          "rrc": "Вторичка РФ (живые 2018–2022)",
+          "date": "15.12.2026",
+          "tag": "Манифест AMG"
+        }
+      ],
+      "videoTag": "Манифест"
+    },
+    {
+      "id": "audi-rs4",
+      "groupId": "audi-rs4",
+      "groupName": "Audi RS 4",
+      "model": "Audi RS 4",
+      "index": 72,
+      "genId": "audi-rs4-edition",
+      "genLabel": "B9",
+      "genShort": "B9",
+      "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+      "years": "Б/у",
+      "yearTokens": "Б/у",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом",
+      "bodyType": "Универсал",
+      "fullTitle": "Audi RS 4 · B9 · Б/у",
+      "trim": "B9",
+      "tabLabel": "B9",
+      "engine": "2.9 V6 (450 л.с.)",
+      "hp": 450,
+      "kpp": "8-АКПП Tiptronic",
+      "drive": "Полный Quattro",
+      "priceText": "от 7,5 млн ₽",
+      "priceNum": 7500000,
+      "basePriceNum": 7500000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+      "date": "15.12.2026",
+      "tier": "4-10",
+      "tags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "badge": "С пробегом",
+      "badgeType": "used",
+      "images": [
+        "assets/studio/real/audi-rs4-0.webp"
+      ],
+      "cover": "assets/studio/card/audi-rs4.webp",
+      "retina": "assets/studio/hd/audi-rs4.webp",
+      "source": "https://auto.ru/cars/audi/rs4/all/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Audi RS 4 / RS 6 / RS 7",
+          "version": "B9 / C8 · Quattro (РФ и импорт)",
+          "price": "7 500 000 – 19 500 000 ₽",
+          "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+          "date": "15.12.2026",
+          "tag": "Манифест Audi RS"
+        }
+      ],
+      "videoTag": "Манифест"
+    },
+    {
+      "id": "audi-rs6",
+      "groupId": "audi-rs6",
+      "groupName": "Audi RS 6",
+      "model": "Audi RS 6",
+      "index": 73,
+      "genId": "audi-rs6-edition",
+      "genLabel": "C8",
+      "genShort": "C8",
+      "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+      "years": "Б/у",
+      "yearTokens": "Б/у",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом",
+      "bodyType": "Универсал",
+      "fullTitle": "Audi RS 6 · C8 · Б/у",
+      "trim": "C8",
+      "tabLabel": "C8",
+      "engine": "4.0 V8 (600–630 л.с.)",
+      "hp": null,
+      "kpp": "8-АКПП Tiptronic",
+      "drive": "Полный Quattro",
+      "priceText": "от 12,5 млн ₽",
+      "priceNum": 12500000,
+      "basePriceNum": 12500000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+      "date": "15.12.2026",
+      "tier": "sport",
+      "tags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "badge": "С пробегом",
+      "badgeType": "used",
+      "images": [
+        "assets/studio/real/audi-rs6-0.webp"
+      ],
+      "cover": "assets/studio/card/audi-rs6.webp",
+      "retina": "assets/studio/hd/audi-rs6.webp",
+      "source": "https://auto.ru/cars/audi/rs6/all/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Audi RS 4 / RS 6 / RS 7",
+          "version": "B9 / C8 · Quattro (РФ и импорт)",
+          "price": "7 500 000 – 19 500 000 ₽",
+          "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+          "date": "15.12.2026",
+          "tag": "Манифест Audi RS"
+        }
+      ],
+      "videoTag": "Манифест"
+    },
+    {
+      "id": "audi-rs7",
+      "groupId": "audi-rs7",
+      "groupName": "Audi RS 7",
+      "model": "Audi RS 7",
+      "index": 74,
+      "genId": "audi-rs7-edition",
+      "genLabel": "C8",
+      "genShort": "C8",
+      "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+      "years": "Б/у",
+      "yearTokens": "Б/у",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом",
+      "bodyType": "Лифтбек",
+      "fullTitle": "Audi RS 7 · C8 · Б/у",
+      "trim": "C8",
+      "tabLabel": "C8",
+      "engine": "4.0 V8 (600–630 л.с.)",
+      "hp": null,
+      "kpp": "8-АКПП Tiptronic",
+      "drive": "Полный Quattro",
+      "priceText": "от 12,5 млн ₽",
+      "priceNum": 12500000,
+      "basePriceNum": 12500000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+      "date": "15.12.2026",
+      "tier": "sport",
+      "tags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "badge": "С пробегом",
+      "badgeType": "used",
+      "images": [
+        "assets/studio/real/audi-rs7-0.webp"
+      ],
+      "cover": "assets/studio/card/audi-rs7.webp",
+      "retina": "assets/studio/hd/audi-rs7.webp",
+      "source": "https://auto.ru/cars/audi/rs7/all/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Audi RS 4 / RS 6 / RS 7",
+          "version": "B9 / C8 · Quattro (РФ и импорт)",
+          "price": "7 500 000 – 19 500 000 ₽",
+          "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+          "date": "15.12.2026",
+          "tag": "Манифест Audi RS"
+        }
+      ],
+      "videoTag": "Манифест"
+    },
+    {
+      "id": "ferrari-458",
+      "groupId": "ferrari-458",
+      "groupName": "Ferrari 458",
+      "model": "Ferrari 458",
+      "index": 75,
+      "genId": "ferrari-458-edition",
+      "genLabel": "Italia",
+      "genShort": "Italia",
+      "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+      "years": "Импорт",
+      "yearTokens": "Импорт",
+      "marketStatus": "import",
+      "marketLabel": "Импорт",
+      "bodyType": "Купе",
+      "fullTitle": "Ferrari 458 · Italia · Импорт",
+      "trim": "Italia",
+      "tabLabel": "Italia",
+      "engine": "4.5 V8 (570 л.с.)",
+      "hp": 570,
+      "kpp": "7-DCT F1",
+      "drive": "Задний",
+      "priceText": "от 24 млн ₽",
+      "priceNum": 24000000,
+      "basePriceNum": 24000000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+      "date": "15.12.2026",
+      "tier": "sport",
+      "tags": [
+        "parallel"
+      ],
+      "badge": "Импорт",
+      "badgeType": "import",
+      "images": [],
+      "cover": "assets/studio/card/ferrari-458.webp",
+      "retina": "assets/studio/hd/ferrari-458.webp",
+      "source": "https://auto.ru/cars/ferrari/458_italia/all/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Ferrari 458 / 812 Superfast",
+          "version": "Атмо V8 / V12 (импорт РФ)",
+          "price": "458: от 24 млн · 812: от 38 млн ₽",
+          "rrc": "Коллекционный импорт до 52 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест Ferrari"
+        }
+      ],
+      "videoTag": "Манифест"
+    },
+    {
+      "id": "ferrari-812",
+      "groupId": "ferrari-812",
+      "groupName": "Ferrari 812 Superfast",
+      "model": "Ferrari 812 Superfast",
+      "index": 76,
+      "genId": "ferrari-812-edition",
+      "genLabel": "Superfast",
+      "genShort": "Superfast",
+      "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+      "years": "Импорт",
+      "yearTokens": "Импорт",
+      "marketStatus": "import",
+      "marketLabel": "Импорт",
+      "bodyType": "Купе",
+      "fullTitle": "Ferrari 812 Superfast · Superfast · Импорт",
+      "trim": "Superfast",
+      "tabLabel": "Superfast",
+      "engine": "6.5 V12 (800 л.с.)",
+      "hp": 800,
+      "kpp": "7-DCT F1",
+      "drive": "Задний",
+      "priceText": "от 38 млн ₽",
+      "priceNum": 38000000,
+      "basePriceNum": 38000000,
+      "discount": 0,
+      "altPriceText": "",
+      "altPriceLabel": "",
+      "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+      "date": "15.12.2026",
+      "tier": "sport",
+      "tags": [
+        "parallel"
+      ],
+      "badge": "Импорт",
+      "badgeType": "import",
+      "images": [],
+      "cover": "assets/studio/card/ferrari-812.webp",
+      "retina": "assets/studio/hd/ferrari-812.webp",
+      "source": "https://auto.ru/cars/ferrari/812_superfast/all/",
+      "sourceLabel": "Авто.ру · объявления",
+      "ownership": {
+        "unavailable": true,
+        "consumption": 0,
+        "taxHp": null,
+        "taxYear": null,
+        "fuelType": "—",
+        "fuelPrice": 0,
+        "osago": 0,
+        "serviceYear": 0,
+        "kaskoPct": 0
+      },
+      "guide": [
+        {
+          "model": "Ferrari 458 / 812 Superfast",
+          "version": "Атмо V8 / V12 (импорт РФ)",
+          "price": "458: от 24 млн · 812: от 38 млн ₽",
+          "rrc": "Коллекционный импорт до 52 млн ₽",
+          "date": "15.12.2026",
+          "tag": "Манифест Ferrari"
+        }
+      ],
+      "videoTag": "Манифест"
     }
   ],
   "groups": [
@@ -3210,7 +5200,7 @@ window.REVARO_DATA = {
       "images": [
         "assets/cars/p5-lada-vesta-ng-sedan-1.jpg"
       ],
-      "cover": "assets/cars/p5-lada-vesta-ng-sedan-1.jpg",
+      "cover": "assets/studio/card/vesta.webp",
       "generations": [
         {
           "genId": "ng-2023-2026",
@@ -3220,7 +5210,7 @@ window.REVARO_DATA = {
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
           "genNote": "LED-оптика, обновлённый салон с вертикальным экраном, новые моторы 1.6/1.8 и вариатор",
-          "cover": "assets/cars/p5-lada-vesta-ng-sedan-1.jpg",
+          "cover": "assets/studio/card/vesta.webp",
           "variants": [
             {
               "id": "lada-vesta-ng-sedan",
@@ -3238,31 +5228,31 @@ window.REVARO_DATA = {
               "index": 1,
               "model": "LADA Vesta",
               "fullTitle": "LADA Vesta · NG · 23–26 · Седан",
-              "trim": "Седан (госпрограмма)",
+              "trim": "Седан 1.6 CVT",
               "tabLabel": "Седан",
-              "engine": "1.6 / 1.8 (106–122 л.с.)",
+              "engine": "1.6 (106 л.с.)",
               "hp": 106,
-              "kpp": "5МКП / CVT",
+              "kpp": "CVT",
               "drive": "Передний",
-              "priceText": "от 1 246 400 ₽ (госскидка 20%)",
-              "altPriceLabel": "Без скидок",
-              "altPriceText": "от 1 558 000 ₽",
-              "priceNum": 1246400,
-              "basePriceNum": 1558000,
-              "discount": 311600,
-              "notes": "Возобновлённая госскидка с 1 декабря (врачи/учителя/СВО); выгода до 311 тыс. ₽; LED-фары в базе",
-              "date": "08.12.2026",
+              "priceText": "от 1 631 000 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
+              "priceNum": 1631000,
+              "basePriceNum": 1631000,
+              "discount": 0,
+              "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе.",
+              "date": "13.12.2026",
               "tier": "under-2",
               "tags": [
                 "gov",
                 "new"
               ],
-              "badge": "Госскидка 20–25%",
-              "badgeType": "gov",
+              "badge": "Новая · РФ",
+              "badgeType": "new",
               "images": [
                 "assets/cars/p5-lada-vesta-ng-sedan-1.jpg"
               ],
-              "cover": "assets/cars/p5-lada-vesta-ng-sedan-1.jpg",
+              "cover": "assets/studio/card/vesta.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 7.6,
@@ -3271,9 +5261,23 @@ window.REVARO_DATA = {
                 "osago": 8800,
                 "kaskoPct": 3.9,
                 "serviceYear": 22000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3286
-              }
+              },
+              "retina": "assets/studio/hd/vesta.webp",
+              "source": "https://www.avtogermes.ru/sale/lada/vesta/",
+              "sourceLabel": "АвтоГЕРМЕС · без акций",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-ng-sw",
@@ -3291,31 +5295,31 @@ window.REVARO_DATA = {
               "index": 2,
               "model": "LADA Vesta",
               "fullTitle": "LADA Vesta · NG · 23–26 · SW",
-              "trim": "SW Универсал NG",
+              "trim": "SW 1.6 МКП",
               "tabLabel": "SW",
-              "engine": "1.6 / 1.8 (106–122 л.с.)",
+              "engine": "1.6 (106 л.с.)",
               "hp": 106,
-              "kpp": "5МКП / CVT",
+              "kpp": "5МКП",
               "drive": "Передний",
-              "priceText": "от 1 345 000 ₽ (госскидка)",
-              "altPriceLabel": "Без скидок",
-              "altPriceText": "от 1 578 000 ₽",
-              "priceNum": 1345000,
-              "basePriceNum": 1578000,
-              "discount": 233000,
-              "notes": "Семейный универсал с багажником 480 л (до 825 л), органайзером в подполье и госскидкой 20%",
-              "date": "08.12.2026",
+              "priceText": "от 1 815 000 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
+              "priceNum": 1815000,
+              "basePriceNum": 1815000,
+              "discount": 0,
+              "notes": "Цена за универсал с механикой до скидок.",
+              "date": "13.12.2026",
               "tier": "under-2",
               "tags": [
                 "gov",
                 "new"
               ],
-              "badge": "Госскидка 20–25%",
-              "badgeType": "gov",
+              "badge": "Новая · РФ",
+              "badgeType": "new",
               "images": [
-                "assets/cars/p5-lada-vesta-ng-sw-1.jpg"
+                "assets/original/lada-vesta-ng-sw-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-ng-sw-1.jpg",
+              "cover": "assets/studio/card/sw.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 7.8,
@@ -3324,9 +5328,23 @@ window.REVARO_DATA = {
                 "osago": 8800,
                 "kaskoPct": 3.9,
                 "serviceYear": 22000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3286
-              }
+              },
+              "retina": "assets/studio/hd/sw.webp",
+              "source": "https://www.avtogermes.ru/sale/lada/vesta_uni/",
+              "sourceLabel": "АвтоГЕРМЕС · без акций",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-ng-cross",
@@ -3344,42 +5362,55 @@ window.REVARO_DATA = {
               "index": 3,
               "model": "LADA Vesta",
               "fullTitle": "LADA Vesta · NG · 23–26 · Cross",
-              "trim": "Cross Седан NG",
+              "trim": "Cross Практик ʼ25",
               "tabLabel": "Cross",
               "engine": "1.6 / 1.8 (106–122 л.с.)",
               "hp": 122,
               "kpp": "5МКП / CVT",
               "drive": "Передний",
-              "priceText": "от 1 370 000 ₽ (госскидка)",
-              "altPriceLabel": "Без скидок",
-              "altPriceText": "от 1 712 000 ₽",
-              "priceNum": 1370000,
-              "basePriceNum": 1712000,
-              "discount": 342000,
-              "notes": "Клиренс 203 мм, защитный пластиковый обвес, 17\" диски и усиленная подвеска для плохих дорог",
-              "date": "08.12.2026",
+              "priceText": "от 1 792 000 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
+              "priceNum": 1792000,
+              "basePriceNum": 1792000,
+              "discount": 0,
+              "notes": "Рекомендованная цена седана Cross в исполнении «Практик ʼ25» без учёта акций.",
+              "date": "13.12.2026",
               "tier": "under-2",
               "tags": [
-                "gov",
                 "new"
               ],
-              "badge": "Госскидка 20–25%",
-              "badgeType": "gov",
+              "badge": "Новая · РФ",
+              "badgeType": "new",
               "images": [
-                "assets/cars/p5-lada-vesta-ng-cross-1.jpg"
+                "assets/original/lada-vesta-ng-cross-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-ng-cross-1.jpg",
+              "cover": "assets/studio/card/cross.webp",
               "ownership": {
                 "fuelType": "АИ-92",
-                "consumption": 8.0,
+                "consumption": 8,
                 "taxHp": 122,
                 "luxury": false,
                 "osago": 9100,
                 "kaskoPct": 3.9,
                 "serviceYear": 23000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3782
-              }
+              },
+              "retina": "assets/studio/hd/cross.webp",
+              "source": "https://www.moneytimes.ru/news/lada-prices-december-2026-analysis/153130/",
+              "sourceLabel": "MoneyTimes · РРЦ",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-ng-sw-cross",
@@ -3397,31 +5428,30 @@ window.REVARO_DATA = {
               "index": 4,
               "model": "LADA Vesta",
               "fullTitle": "LADA Vesta · NG · 23–26 · SW Cross",
-              "trim": "SW Cross NG",
+              "trim": "SW Cross Практик ʼ25",
               "tabLabel": "SW Cross",
               "engine": "1.6 / 1.8 (106–122 л.с.)",
               "hp": 122,
               "kpp": "5МКП / CVT",
               "drive": "Передний",
-              "priceText": "от 1 442 000 ₽ (госскидка)",
-              "altPriceLabel": "Без скидок",
-              "altPriceText": "от 1 802 000 ₽",
-              "priceNum": 1442000,
-              "basePriceNum": 1802000,
-              "discount": 360000,
-              "notes": "Самый популярный вседорожный универсал: клиренс 203 мм, обвес, 17\" колёса; топ Techno > 2 млн ₽",
-              "date": "08.12.2026",
+              "priceText": "от 1 912 000 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
+              "priceNum": 1912000,
+              "basePriceNum": 1912000,
+              "discount": 0,
+              "notes": "Рекомендованная цена универсала SW Cross в исполнении «Практик ʼ25» без учёта акций.",
+              "date": "13.12.2026",
               "tier": "under-2",
               "tags": [
-                "gov",
                 "new"
               ],
-              "badge": "Госскидка 20–25%",
-              "badgeType": "gov",
+              "badge": "Новая · РФ",
+              "badgeType": "new",
               "images": [
-                "assets/cars/p5-lada-vesta-ng-sw-cross-1.jpg"
+                "assets/original/lada-vesta-ng-sw-cross-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-ng-sw-cross-1.jpg",
+              "cover": "assets/studio/card/sw-cross.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.1,
@@ -3430,9 +5460,23 @@ window.REVARO_DATA = {
                 "osago": 9100,
                 "kaskoPct": 3.9,
                 "serviceYear": 23000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3782
-              }
+              },
+              "retina": "assets/studio/hd/sw-cross.webp",
+              "source": "https://www.moneytimes.ru/news/lada-prices-december-2026-analysis/153130/",
+              "sourceLabel": "MoneyTimes · РРЦ",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-ng-sportline",
@@ -3446,12 +5490,12 @@ window.REVARO_DATA = {
               "yearTokens": "2023 2024 2025 2026",
               "marketStatus": "new",
               "marketLabel": "Новая · РФ",
-              "bodyType": "Седан / Универсал",
+              "bodyType": "Седан",
               "index": 5,
               "model": "LADA Vesta",
               "fullTitle": "LADA Vesta · NG · 23–26 · Sportline",
-              "trim": "Sportline NG (Седан / SW)",
-              "tabLabel": "Sportline",
+              "trim": "Sportline · седан 1.6 МКП",
+              "tabLabel": "Sportline 118",
               "engine": "1.6 форс. (118 л.с.)",
               "hp": 118,
               "kpp": "5МКП",
@@ -3471,9 +5515,9 @@ window.REVARO_DATA = {
               "badge": "Официально в РФ",
               "badgeType": "default",
               "images": [
-                "assets/cars/p5-lada-vesta-ng-sportline-1.jpg"
+                "assets/original/lada-vesta-ng-sportline-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-ng-sportline-1.jpg",
+              "cover": "assets/studio/card/sportline.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 8.2,
@@ -3482,9 +5526,21 @@ window.REVARO_DATA = {
                 "osago": 9400,
                 "kaskoPct": 4.1,
                 "serviceYear": 26000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 3658
-              }
+              },
+              "retina": "assets/studio/hd/sportline.webp",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-ng-sport",
@@ -3498,34 +5554,36 @@ window.REVARO_DATA = {
               "yearTokens": "2026",
               "marketStatus": "new",
               "marketLabel": "Новая · РФ",
-              "bodyType": "Седан / Универсал",
+              "bodyType": "Седан",
               "index": 6,
               "model": "LADA Vesta",
               "fullTitle": "LADA Vesta · NG · 23–26 · Sport NG",
-              "trim": "Sport NG (2026)",
-              "tabLabel": "Sport NG",
+              "trim": "Sport · седан 1.8 МКП",
+              "tabLabel": "Sport 147",
               "engine": "1.8 EVO форс. (147 л.с.)",
               "hp": 147,
               "kpp": "6МКП",
               "drive": "Передний",
-              "priceText": "2 500 000 – 2 700 000 ₽",
+              "priceText": "от 2 352 000 ₽",
               "altPriceLabel": "",
               "altPriceText": "",
-              "priceNum": 2600000,
-              "basePriceNum": 2600000,
+              "priceNum": 2352000,
+              "basePriceNum": 2352000,
               "discount": 0,
-              "notes": "Флагман LADA Sport 2026: >200 оригинальных деталей, 147 л.с., 6-ступенчатая механика, трек-шасси",
-              "date": "08.12.2026",
+              "notes": "Седан с мотором 1,8 л и шестиступенчатой механикой. На фото дилера видны чёрные колёса, узкая красная вставка в бампере и спойлер на крышке багажника.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
                 "new"
               ],
-              "badge": "Официально в РФ",
-              "badgeType": "default",
+              "badge": "Новая · РФ",
+              "badgeType": "new",
               "images": [
-                "assets/cars/p5-lada-vesta-ng-sport-1.jpg"
+                "assets/night/vesta-sport-dealer.png",
+                "assets/night/vesta-sport-interior.png",
+                "assets/night/vesta-sport-press.jpg"
               ],
-              "cover": "assets/cars/p5-lada-vesta-ng-sport-1.jpg",
+              "cover": "assets/studio/card/vesta-sport-ng.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 8.6,
@@ -3534,9 +5592,23 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 4.2,
                 "serviceYear": 28000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 5145
-              }
+              },
+              "retina": "assets/studio/hd/vesta-sport-ng.webp",
+              "source": "https://www.avtogermes.ru/sale/lada/vesta_sport/",
+              "sourceLabel": "АвтоГЕРМЕС · без акций",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         },
@@ -3548,7 +5620,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Классическая оптика и аналоговые приборы, проверенные моторы ВАЗ/Nissan H4M и японский вариатор Jatco",
-          "cover": "assets/cars/p5-lada-vesta-dorest-sedan-1.jpg",
+          "cover": "assets/studio/card/old-vesta.webp",
           "variants": [
             {
               "id": "lada-vesta-dorest-sedan",
@@ -3589,7 +5661,7 @@ window.REVARO_DATA = {
               "images": [
                 "assets/cars/p5-lada-vesta-dorest-sedan-1.jpg"
               ],
-              "cover": "assets/cars/p5-lada-vesta-dorest-sedan-1.jpg",
+              "cover": "assets/studio/card/old-vesta.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 7.6,
@@ -3598,9 +5670,21 @@ window.REVARO_DATA = {
                 "osago": 8500,
                 "kaskoPct": 4.2,
                 "serviceYear": 24000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3286
-              }
+              },
+              "retina": "assets/studio/hd/old-vesta.webp",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-dorest-sw",
@@ -3639,9 +5723,9 @@ window.REVARO_DATA = {
               "badge": "С пробегом · 2017–2022",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-lada-vesta-dorest-sw-1.jpg"
+                "assets/original/lada-vesta-dorest-sw-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-dorest-sw-1.jpg",
+              "cover": "assets/studio/card/old-sw.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 7.8,
@@ -3650,9 +5734,21 @@ window.REVARO_DATA = {
                 "osago": 8500,
                 "kaskoPct": 4.2,
                 "serviceYear": 24000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3286
-              }
+              },
+              "retina": "assets/studio/hd/old-sw.webp",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-dorest-cross",
@@ -3691,20 +5787,32 @@ window.REVARO_DATA = {
               "badge": "С пробегом · 2018–2022",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-lada-vesta-dorest-cross-1.jpg"
+                "assets/original/lada-vesta-dorest-cross-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-dorest-cross-1.jpg",
+              "cover": "assets/studio/card/old-cross.webp",
               "ownership": {
                 "fuelType": "АИ-92",
-                "consumption": 8.0,
+                "consumption": 8,
                 "taxHp": 122,
                 "luxury": false,
                 "osago": 8800,
                 "kaskoPct": 4.2,
                 "serviceYear": 25000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3782
-              }
+              },
+              "retina": "assets/studio/hd/old-cross.webp",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-dorest-sw-cross",
@@ -3743,9 +5851,9 @@ window.REVARO_DATA = {
               "badge": "С пробегом · 2018–2022",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-lada-vesta-dorest-sw-cross-1.jpg"
+                "assets/original/lada-vesta-dorest-sw-cross-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-dorest-sw-cross-1.jpg",
+              "cover": "assets/studio/card/old-sw-cross.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.2,
@@ -3754,9 +5862,21 @@ window.REVARO_DATA = {
                 "osago": 8900,
                 "kaskoPct": 4.2,
                 "serviceYear": 25000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3782
-              }
+              },
+              "retina": "assets/studio/hd/old-sw-cross.webp",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-vesta-dorest-sport",
@@ -3795,9 +5915,9 @@ window.REVARO_DATA = {
               "badge": "С пробегом · 2019–2022",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-lada-vesta-dorest-sport-1.jpg"
+                "assets/original/lada-vesta-dorest-sport-1.webp"
               ],
-              "cover": "assets/cars/p5-lada-vesta-dorest-sport-1.jpg",
+              "cover": "assets/studio/card/evo-cgi-vesta-sport-before.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 8.8,
@@ -3806,9 +5926,21 @@ window.REVARO_DATA = {
                 "osago": 9600,
                 "kaskoPct": 4.5,
                 "serviceYear": 30000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 5075
-              }
+              },
+              "retina": "assets/studio/hd/evo-cgi-vesta-sport-before.webp",
+              "guide": [
+                {
+                  "model": "LADA Vesta",
+                  "version": "Седан / SW (госпрограмма)",
+                  "price": "от 1 246 400 ₽ (госскидка 20%)",
+                  "rrc": "от 1 631 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         }
@@ -3830,31 +5962,31 @@ window.REVARO_DATA = {
           "index": 1,
           "model": "LADA Vesta",
           "fullTitle": "LADA Vesta · NG · 23–26 · Седан",
-          "trim": "Седан (госпрограмма)",
+          "trim": "Седан 1.6 CVT",
           "tabLabel": "Седан",
-          "engine": "1.6 / 1.8 (106–122 л.с.)",
+          "engine": "1.6 (106 л.с.)",
           "hp": 106,
-          "kpp": "5МКП / CVT",
+          "kpp": "CVT",
           "drive": "Передний",
-          "priceText": "от 1 246 400 ₽ (госскидка 20%)",
-          "altPriceLabel": "Без скидок",
-          "altPriceText": "от 1 558 000 ₽",
-          "priceNum": 1246400,
-          "basePriceNum": 1558000,
-          "discount": 311600,
-          "notes": "Возобновлённая госскидка с 1 декабря (врачи/учителя/СВО); выгода до 311 тыс. ₽; LED-фары в базе",
-          "date": "08.12.2026",
+          "priceText": "от 1 631 000 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
+          "priceNum": 1631000,
+          "basePriceNum": 1631000,
+          "discount": 0,
+          "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе.",
+          "date": "13.12.2026",
           "tier": "under-2",
           "tags": [
             "gov",
             "new"
           ],
-          "badge": "Госскидка 20–25%",
-          "badgeType": "gov",
+          "badge": "Новая · РФ",
+          "badgeType": "new",
           "images": [
             "assets/cars/p5-lada-vesta-ng-sedan-1.jpg"
           ],
-          "cover": "assets/cars/p5-lada-vesta-ng-sedan-1.jpg",
+          "cover": "assets/studio/card/vesta.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 7.6,
@@ -3863,9 +5995,23 @@ window.REVARO_DATA = {
             "osago": 8800,
             "kaskoPct": 3.9,
             "serviceYear": 22000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3286
-          }
+          },
+          "retina": "assets/studio/hd/vesta.webp",
+          "source": "https://www.avtogermes.ru/sale/lada/vesta/",
+          "sourceLabel": "АвтоГЕРМЕС · без акций",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-ng-sw",
@@ -3883,31 +6029,31 @@ window.REVARO_DATA = {
           "index": 2,
           "model": "LADA Vesta",
           "fullTitle": "LADA Vesta · NG · 23–26 · SW",
-          "trim": "SW Универсал NG",
+          "trim": "SW 1.6 МКП",
           "tabLabel": "SW",
-          "engine": "1.6 / 1.8 (106–122 л.с.)",
+          "engine": "1.6 (106 л.с.)",
           "hp": 106,
-          "kpp": "5МКП / CVT",
+          "kpp": "5МКП",
           "drive": "Передний",
-          "priceText": "от 1 345 000 ₽ (госскидка)",
-          "altPriceLabel": "Без скидок",
-          "altPriceText": "от 1 578 000 ₽",
-          "priceNum": 1345000,
-          "basePriceNum": 1578000,
-          "discount": 233000,
-          "notes": "Семейный универсал с багажником 480 л (до 825 л), органайзером в подполье и госскидкой 20%",
-          "date": "08.12.2026",
+          "priceText": "от 1 815 000 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
+          "priceNum": 1815000,
+          "basePriceNum": 1815000,
+          "discount": 0,
+          "notes": "Цена за универсал с механикой до скидок.",
+          "date": "13.12.2026",
           "tier": "under-2",
           "tags": [
             "gov",
             "new"
           ],
-          "badge": "Госскидка 20–25%",
-          "badgeType": "gov",
+          "badge": "Новая · РФ",
+          "badgeType": "new",
           "images": [
-            "assets/cars/p5-lada-vesta-ng-sw-1.jpg"
+            "assets/original/lada-vesta-ng-sw-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-ng-sw-1.jpg",
+          "cover": "assets/studio/card/sw.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 7.8,
@@ -3916,9 +6062,23 @@ window.REVARO_DATA = {
             "osago": 8800,
             "kaskoPct": 3.9,
             "serviceYear": 22000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3286
-          }
+          },
+          "retina": "assets/studio/hd/sw.webp",
+          "source": "https://www.avtogermes.ru/sale/lada/vesta_uni/",
+          "sourceLabel": "АвтоГЕРМЕС · без акций",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-ng-cross",
@@ -3936,42 +6096,55 @@ window.REVARO_DATA = {
           "index": 3,
           "model": "LADA Vesta",
           "fullTitle": "LADA Vesta · NG · 23–26 · Cross",
-          "trim": "Cross Седан NG",
+          "trim": "Cross Практик ʼ25",
           "tabLabel": "Cross",
           "engine": "1.6 / 1.8 (106–122 л.с.)",
           "hp": 122,
           "kpp": "5МКП / CVT",
           "drive": "Передний",
-          "priceText": "от 1 370 000 ₽ (госскидка)",
-          "altPriceLabel": "Без скидок",
-          "altPriceText": "от 1 712 000 ₽",
-          "priceNum": 1370000,
-          "basePriceNum": 1712000,
-          "discount": 342000,
-          "notes": "Клиренс 203 мм, защитный пластиковый обвес, 17\" диски и усиленная подвеска для плохих дорог",
-          "date": "08.12.2026",
+          "priceText": "от 1 792 000 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
+          "priceNum": 1792000,
+          "basePriceNum": 1792000,
+          "discount": 0,
+          "notes": "Рекомендованная цена седана Cross в исполнении «Практик ʼ25» без учёта акций.",
+          "date": "13.12.2026",
           "tier": "under-2",
           "tags": [
-            "gov",
             "new"
           ],
-          "badge": "Госскидка 20–25%",
-          "badgeType": "gov",
+          "badge": "Новая · РФ",
+          "badgeType": "new",
           "images": [
-            "assets/cars/p5-lada-vesta-ng-cross-1.jpg"
+            "assets/original/lada-vesta-ng-cross-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-ng-cross-1.jpg",
+          "cover": "assets/studio/card/cross.webp",
           "ownership": {
             "fuelType": "АИ-92",
-            "consumption": 8.0,
+            "consumption": 8,
             "taxHp": 122,
             "luxury": false,
             "osago": 9100,
             "kaskoPct": 3.9,
             "serviceYear": 23000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3782
-          }
+          },
+          "retina": "assets/studio/hd/cross.webp",
+          "source": "https://www.moneytimes.ru/news/lada-prices-december-2026-analysis/153130/",
+          "sourceLabel": "MoneyTimes · РРЦ",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-ng-sw-cross",
@@ -3989,31 +6162,30 @@ window.REVARO_DATA = {
           "index": 4,
           "model": "LADA Vesta",
           "fullTitle": "LADA Vesta · NG · 23–26 · SW Cross",
-          "trim": "SW Cross NG",
+          "trim": "SW Cross Практик ʼ25",
           "tabLabel": "SW Cross",
           "engine": "1.6 / 1.8 (106–122 л.с.)",
           "hp": 122,
           "kpp": "5МКП / CVT",
           "drive": "Передний",
-          "priceText": "от 1 442 000 ₽ (госскидка)",
-          "altPriceLabel": "Без скидок",
-          "altPriceText": "от 1 802 000 ₽",
-          "priceNum": 1442000,
-          "basePriceNum": 1802000,
-          "discount": 360000,
-          "notes": "Самый популярный вседорожный универсал: клиренс 203 мм, обвес, 17\" колёса; топ Techno > 2 млн ₽",
-          "date": "08.12.2026",
+          "priceText": "от 1 912 000 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
+          "priceNum": 1912000,
+          "basePriceNum": 1912000,
+          "discount": 0,
+          "notes": "Рекомендованная цена универсала SW Cross в исполнении «Практик ʼ25» без учёта акций.",
+          "date": "13.12.2026",
           "tier": "under-2",
           "tags": [
-            "gov",
             "new"
           ],
-          "badge": "Госскидка 20–25%",
-          "badgeType": "gov",
+          "badge": "Новая · РФ",
+          "badgeType": "new",
           "images": [
-            "assets/cars/p5-lada-vesta-ng-sw-cross-1.jpg"
+            "assets/original/lada-vesta-ng-sw-cross-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-ng-sw-cross-1.jpg",
+          "cover": "assets/studio/card/sw-cross.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.1,
@@ -4022,9 +6194,23 @@ window.REVARO_DATA = {
             "osago": 9100,
             "kaskoPct": 3.9,
             "serviceYear": 23000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3782
-          }
+          },
+          "retina": "assets/studio/hd/sw-cross.webp",
+          "source": "https://www.moneytimes.ru/news/lada-prices-december-2026-analysis/153130/",
+          "sourceLabel": "MoneyTimes · РРЦ",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-ng-sportline",
@@ -4038,12 +6224,12 @@ window.REVARO_DATA = {
           "yearTokens": "2023 2024 2025 2026",
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
-          "bodyType": "Седан / Универсал",
+          "bodyType": "Седан",
           "index": 5,
           "model": "LADA Vesta",
           "fullTitle": "LADA Vesta · NG · 23–26 · Sportline",
-          "trim": "Sportline NG (Седан / SW)",
-          "tabLabel": "Sportline",
+          "trim": "Sportline · седан 1.6 МКП",
+          "tabLabel": "Sportline 118",
           "engine": "1.6 форс. (118 л.с.)",
           "hp": 118,
           "kpp": "5МКП",
@@ -4063,9 +6249,9 @@ window.REVARO_DATA = {
           "badge": "Официально в РФ",
           "badgeType": "default",
           "images": [
-            "assets/cars/p5-lada-vesta-ng-sportline-1.jpg"
+            "assets/original/lada-vesta-ng-sportline-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-ng-sportline-1.jpg",
+          "cover": "assets/studio/card/sportline.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 8.2,
@@ -4074,9 +6260,21 @@ window.REVARO_DATA = {
             "osago": 9400,
             "kaskoPct": 4.1,
             "serviceYear": 26000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 3658
-          }
+          },
+          "retina": "assets/studio/hd/sportline.webp",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-ng-sport",
@@ -4090,34 +6288,36 @@ window.REVARO_DATA = {
           "yearTokens": "2026",
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
-          "bodyType": "Седан / Универсал",
+          "bodyType": "Седан",
           "index": 6,
           "model": "LADA Vesta",
           "fullTitle": "LADA Vesta · NG · 23–26 · Sport NG",
-          "trim": "Sport NG (2026)",
-          "tabLabel": "Sport NG",
+          "trim": "Sport · седан 1.8 МКП",
+          "tabLabel": "Sport 147",
           "engine": "1.8 EVO форс. (147 л.с.)",
           "hp": 147,
           "kpp": "6МКП",
           "drive": "Передний",
-          "priceText": "2 500 000 – 2 700 000 ₽",
+          "priceText": "от 2 352 000 ₽",
           "altPriceLabel": "",
           "altPriceText": "",
-          "priceNum": 2600000,
-          "basePriceNum": 2600000,
+          "priceNum": 2352000,
+          "basePriceNum": 2352000,
           "discount": 0,
-          "notes": "Флагман LADA Sport 2026: >200 оригинальных деталей, 147 л.с., 6-ступенчатая механика, трек-шасси",
-          "date": "08.12.2026",
+          "notes": "Седан с мотором 1,8 л и шестиступенчатой механикой. На фото дилера видны чёрные колёса, узкая красная вставка в бампере и спойлер на крышке багажника.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
             "new"
           ],
-          "badge": "Официально в РФ",
-          "badgeType": "default",
+          "badge": "Новая · РФ",
+          "badgeType": "new",
           "images": [
-            "assets/cars/p5-lada-vesta-ng-sport-1.jpg"
+            "assets/night/vesta-sport-dealer.png",
+            "assets/night/vesta-sport-interior.png",
+            "assets/night/vesta-sport-press.jpg"
           ],
-          "cover": "assets/cars/p5-lada-vesta-ng-sport-1.jpg",
+          "cover": "assets/studio/card/vesta-sport-ng.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 8.6,
@@ -4126,9 +6326,23 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 4.2,
             "serviceYear": 28000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 5145
-          }
+          },
+          "retina": "assets/studio/hd/vesta-sport-ng.webp",
+          "source": "https://www.avtogermes.ru/sale/lada/vesta_sport/",
+          "sourceLabel": "АвтоГЕРМЕС · без акций",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-dorest-sedan",
@@ -4169,7 +6383,7 @@ window.REVARO_DATA = {
           "images": [
             "assets/cars/p5-lada-vesta-dorest-sedan-1.jpg"
           ],
-          "cover": "assets/cars/p5-lada-vesta-dorest-sedan-1.jpg",
+          "cover": "assets/studio/card/old-vesta.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 7.6,
@@ -4178,9 +6392,21 @@ window.REVARO_DATA = {
             "osago": 8500,
             "kaskoPct": 4.2,
             "serviceYear": 24000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3286
-          }
+          },
+          "retina": "assets/studio/hd/old-vesta.webp",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-dorest-sw",
@@ -4219,9 +6445,9 @@ window.REVARO_DATA = {
           "badge": "С пробегом · 2017–2022",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-lada-vesta-dorest-sw-1.jpg"
+            "assets/original/lada-vesta-dorest-sw-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-dorest-sw-1.jpg",
+          "cover": "assets/studio/card/old-sw.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 7.8,
@@ -4230,9 +6456,21 @@ window.REVARO_DATA = {
             "osago": 8500,
             "kaskoPct": 4.2,
             "serviceYear": 24000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3286
-          }
+          },
+          "retina": "assets/studio/hd/old-sw.webp",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-dorest-cross",
@@ -4271,20 +6509,32 @@ window.REVARO_DATA = {
           "badge": "С пробегом · 2018–2022",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-lada-vesta-dorest-cross-1.jpg"
+            "assets/original/lada-vesta-dorest-cross-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-dorest-cross-1.jpg",
+          "cover": "assets/studio/card/old-cross.webp",
           "ownership": {
             "fuelType": "АИ-92",
-            "consumption": 8.0,
+            "consumption": 8,
             "taxHp": 122,
             "luxury": false,
             "osago": 8800,
             "kaskoPct": 4.2,
             "serviceYear": 25000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3782
-          }
+          },
+          "retina": "assets/studio/hd/old-cross.webp",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-dorest-sw-cross",
@@ -4323,9 +6573,9 @@ window.REVARO_DATA = {
           "badge": "С пробегом · 2018–2022",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-lada-vesta-dorest-sw-cross-1.jpg"
+            "assets/original/lada-vesta-dorest-sw-cross-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-dorest-sw-cross-1.jpg",
+          "cover": "assets/studio/card/old-sw-cross.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.2,
@@ -4334,9 +6584,21 @@ window.REVARO_DATA = {
             "osago": 8900,
             "kaskoPct": 4.2,
             "serviceYear": 25000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3782
-          }
+          },
+          "retina": "assets/studio/hd/old-sw-cross.webp",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-vesta-dorest-sport",
@@ -4375,9 +6637,9 @@ window.REVARO_DATA = {
           "badge": "С пробегом · 2019–2022",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-lada-vesta-dorest-sport-1.jpg"
+            "assets/original/lada-vesta-dorest-sport-1.webp"
           ],
-          "cover": "assets/cars/p5-lada-vesta-dorest-sport-1.jpg",
+          "cover": "assets/studio/card/evo-cgi-vesta-sport-before.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 8.8,
@@ -4386,9 +6648,21 @@ window.REVARO_DATA = {
             "osago": 9600,
             "kaskoPct": 4.5,
             "serviceYear": 30000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 5075
-          }
+          },
+          "retina": "assets/studio/hd/evo-cgi-vesta-sport-before.webp",
+          "guide": [
+            {
+              "model": "LADA Vesta",
+              "version": "Седан / SW (госпрограмма)",
+              "price": "от 1 246 400 ₽ (госскидка 20%)",
+              "rrc": "от 1 631 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         }
       ],
       "allTags": [
@@ -4401,19 +6675,22 @@ window.REVARO_DATA = {
         "2-4"
       ],
       "minPrice": 950000,
-      "maxPrice": 2600000,
-      "maxDiscount": 360000,
-      "latestDate": "08.12.2026"
+      "maxPrice": 2352000,
+      "maxDiscount": 0,
+      "latestDate": "13.12.2026"
     },
     {
       "groupId": "bmw-m5",
       "name": "BMW M5",
       "images": [
-        "assets/cars/p5-bmw-m5-g90-1.jpg",
-        "assets/cars/p5-bmw-m5-g90-2.jpg",
-        "assets/cars/p5-bmw-m5-g90-3.jpg"
+        "assets/original/bmw-m5-g90-1.webp",
+        "assets/original/bmw-m5-g90-2.webp",
+        "assets/original/bmw-m5-g90-3.webp",
+        "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
+        "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
+        "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
       ],
-      "cover": "assets/cars/p5-bmw-m5-g90-1.jpg",
+      "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
       "generations": [
         {
           "genId": "g90-2024-2026",
@@ -4423,7 +6700,7 @@ window.REVARO_DATA = {
           "marketStatus": "import",
           "marketLabel": "Импорт",
           "genNote": "Гибридный V8 PHEV 727 л.с. и 1000 Н·м; впервые с 2010 года вернулся универсал M5 Touring (G99)",
-          "cover": "assets/cars/p5-bmw-m5-g90-1.jpg",
+          "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
           "variants": [
             {
               "id": "bmw-m5-g90-sedan",
@@ -4447,41 +6724,58 @@ window.REVARO_DATA = {
               "hp": 727,
               "kpp": "8-АКПП M Steptronic",
               "drive": "Полный M xDrive",
-              "priceText": "от 15 900 000 ₽ (заказ)",
-              "altPriceLabel": "В наличии",
-              "altPriceText": "20 900 000 – 22 150 000 ₽",
-              "priceNum": 15900000,
-              "basePriceNum": 20900000,
-              "discount": 5000000,
-              "notes": "3.5 с до 100 км/ч; вес 2 435 кг; до 69 км на электротяге; утильсбор зависит от партии и страны ввоза",
-              "date": "08.12.2026",
+              "priceText": "19 990 000 – 21 900 000 ₽",
+              "altPriceLabel": "Без скидок",
+              "altPriceText": "",
+              "priceNum": 19990000,
+              "basePriceNum": 19990000,
+              "discount": 0,
+              "notes": "Предложения новых седанов в Москве. Цены под индивидуальный заказ могут отличаться.",
+              "date": "13.12.2026",
               "tier": "sport",
               "tags": [
-                "akpp",
-                "awd",
                 "parallel",
                 "new",
-                "sport"
+                "sport",
+                "awd",
+                "akpp"
               ],
               "badge": "Спорткар · Импорт",
               "badgeType": "sport",
               "images": [
-                "assets/cars/p5-bmw-m5-g90-1.jpg",
-                "assets/cars/p5-bmw-m5-g90-2.jpg",
-                "assets/cars/p5-bmw-m5-g90-3.jpg"
+                "assets/original/bmw-m5-g90-1.webp",
+                "assets/original/bmw-m5-g90-2.webp",
+                "assets/original/bmw-m5-g90-3.webp",
+                "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
+                "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
+                "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
               ],
-              "cover": "assets/cars/p5-bmw-m5-g90-1.jpg",
+              "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 11.8,
                 "taxHp": 727,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.5,
                 "serviceYear": 220000,
-                "fuelPrice": 92.5,
-                "taxYear": 327150
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 109050
+              },
+              "retina": "assets/studio/hd/evo-cgi-bmw-m5-after.webp",
+              "source": "https://auto.ru/moskva/cars/new/group/bmw/m5/23989035-23989087/",
+              "sourceLabel": "Авто.ру · Москва",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "bmw-m5-g99-touring",
@@ -4510,35 +6804,47 @@ window.REVARO_DATA = {
               "altPriceText": "21 500 000 – 24 500 000 ₽",
               "priceNum": 18500000,
               "basePriceNum": 21500000,
-              "discount": 3000000,
+              "discount": 0,
               "notes": "3.6 с до 100; культовый «сарай» с багажником 500–1630 л; реже седана и стабильно на 1.5–2.5 млн дороже",
               "date": "08.12.2026",
               "tier": "sport",
               "tags": [
-                "akpp",
-                "awd",
                 "parallel",
                 "new",
-                "sport"
+                "sport",
+                "awd",
+                "akpp"
               ],
               "badge": "Спорткар · Импорт",
               "badgeType": "sport",
               "images": [
-                "assets/cars/p5-bmw-m5-g99-1.jpg",
-                "assets/cars/p5-bmw-m5-g99-2.jpg"
+                "assets/original/bmw-m5-g99-1.webp",
+                "assets/original/bmw-m5-g99-2.webp"
               ],
-              "cover": "assets/cars/p5-bmw-m5-g99-1.jpg",
+              "cover": "assets/studio/card/g99.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 12.2,
                 "taxHp": 727,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.5,
                 "serviceYear": 230000,
-                "fuelPrice": 92.5,
-                "taxYear": 327150
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 109050
+              },
+              "retina": "assets/studio/hd/g99.webp",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             }
           ]
         },
@@ -4550,7 +6856,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Чистый V8 без гибрида (на 500 кг легче G90!), L-образная лазерная оптика и лимитированная M5 CS",
-          "cover": "assets/cars/p5-bmw-m5-f90-lci-comp-1.jpg",
+          "cover": "assets/studio/card/evo-cgi-bmw-m5-before.webp",
           "variants": [
             {
               "id": "bmw-m5-f90-lci-comp",
@@ -4584,28 +6890,40 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "sport",
               "tags": [
-                "akpp",
-                "awd",
                 "used",
-                "sport"
+                "sport",
+                "awd",
+                "akpp"
               ],
               "badge": "С пробегом · 2020–2023",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-bmw-m5-f90-lci-comp-1.jpg"
+                "assets/original/bmw-m5-f90-lci-comp-1.webp"
               ],
-              "cover": "assets/cars/p5-bmw-m5-f90-lci-comp-1.jpg",
+              "cover": "assets/studio/card/evo-cgi-bmw-m5-before.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.5,
                 "taxHp": 625,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.8,
                 "serviceYear": 250000,
-                "fuelPrice": 92.5,
-                "taxYear": 281250
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 93750
+              },
+              "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "bmw-m5-f90-lci-cs",
@@ -4639,28 +6957,40 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "sport",
               "tags": [
-                "akpp",
-                "awd",
                 "used",
-                "sport"
+                "sport",
+                "awd",
+                "akpp"
               ],
               "badge": "С пробегом · 2021–2022",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-bmw-m5-f90-lci-cs-1.jpg"
+                "assets/original/bmw-m5-f90-lci-cs-1.webp"
               ],
-              "cover": "assets/cars/p5-bmw-m5-f90-lci-cs-1.jpg",
+              "cover": "assets/studio/card/evo-cgi-bmw-m5-before.webp",
               "ownership": {
                 "fuelType": "АИ-100",
-                "consumption": 15.0,
+                "consumption": 15,
                 "taxHp": 635,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.5,
                 "serviceYear": 290000,
-                "fuelPrice": 92.5,
-                "taxYear": 285750
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 95250
+              },
+              "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             }
           ]
         },
@@ -4672,7 +7002,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Первая полноприводная M5 (M xDrive + дрифт-режим 2WD) с классической оптикой и жёсткой харизмой",
-          "cover": "assets/cars/p5-bmw-m5-f90-pre-1.jpg",
+          "cover": "assets/studio/card/f90.webp",
           "variants": [
             {
               "id": "bmw-m5-f90-pre-base",
@@ -4706,16 +7036,16 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "4-10",
               "tags": [
-                "akpp",
+                "used",
                 "awd",
-                "used"
+                "akpp"
               ],
               "badge": "С пробегом · 2017–2020",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-bmw-m5-f90-pre-1.jpg"
+                "assets/original/bmw-m5-f90-pre-1.webp"
               ],
-              "cover": "assets/cars/p5-bmw-m5-f90-pre-1.jpg",
+              "cover": "assets/studio/card/f90.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.2,
@@ -4724,9 +7054,21 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 4.2,
                 "serviceYear": 260000,
-                "fuelPrice": 92.5,
+                "fuelPrice": 104.7,
                 "taxYear": 90000
-              }
+              },
+              "retina": "assets/studio/hd/f90.webp",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "bmw-m5-f90-pre-comp",
@@ -4760,16 +7102,16 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "4-10",
               "tags": [
-                "akpp",
+                "used",
                 "awd",
-                "used"
+                "akpp"
               ],
               "badge": "С пробегом · 2018–2020",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-bmw-m5-f90-pre-comp-1.jpg"
+                "assets/original/bmw-m5-f90-pre-comp-1.webp"
               ],
-              "cover": "assets/cars/p5-bmw-m5-f90-pre-comp-1.jpg",
+              "cover": "assets/studio/card/f90.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.5,
@@ -4778,9 +7120,21 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 4.1,
                 "serviceYear": 270000,
-                "fuelPrice": 92.5,
+                "fuelPrice": 104.7,
                 "taxYear": 93750
-              }
+              },
+              "retina": "assets/studio/hd/f90.webp",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             }
           ]
         },
@@ -4792,7 +7146,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Последняя чисто заднеприводная M5 с роботом M-DCT — доступная по цене входа, но требовательная к сервису",
-          "cover": "assets/cars/p5-bmw-m5-f10-pre-1.jpg",
+          "cover": "assets/studio/card/f10.webp",
           "variants": [
             {
               "id": "bmw-m5-f10-pre",
@@ -4833,7 +7187,7 @@ window.REVARO_DATA = {
               "images": [
                 "assets/cars/p5-bmw-m5-f10-pre-1.jpg"
               ],
-              "cover": "assets/cars/p5-bmw-m5-f10-pre-1.jpg",
+              "cover": "assets/studio/card/f10.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 15.2,
@@ -4842,9 +7196,21 @@ window.REVARO_DATA = {
                 "osago": 16500,
                 "kaskoPct": 4.8,
                 "serviceYear": 320000,
-                "fuelPrice": 92.5,
+                "fuelPrice": 104.7,
                 "taxYear": 84000
-              }
+              },
+              "retina": "assets/studio/hd/f10.webp",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "bmw-m5-f10-lci",
@@ -4883,20 +7249,32 @@ window.REVARO_DATA = {
               "badge": "С пробегом · 2013–2016",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-bmw-m5-f10-lci-1.jpg"
+                "assets/original/bmw-m5-f10-lci-1.webp"
               ],
-              "cover": "assets/cars/p5-bmw-m5-f10-lci-1.jpg",
+              "cover": "assets/studio/card/f10.webp",
               "ownership": {
                 "fuelType": "АИ-100",
-                "consumption": 15.0,
+                "consumption": 15,
                 "taxHp": 575,
                 "luxury": false,
                 "osago": 16500,
                 "kaskoPct": 4.6,
                 "serviceYear": 300000,
-                "fuelPrice": 92.5,
+                "fuelPrice": 104.7,
                 "taxYear": 86250
-              }
+              },
+              "retina": "assets/studio/hd/f10.webp",
+              "guide": [
+                {
+                  "model": "BMW M5 (F90 / G90)",
+                  "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+                  "price": "F90: 10,0–14,5 млн ₽",
+                  "rrc": "G90: 19,99–21,90 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             }
           ]
         }
@@ -4924,41 +7302,58 @@ window.REVARO_DATA = {
           "hp": 727,
           "kpp": "8-АКПП M Steptronic",
           "drive": "Полный M xDrive",
-          "priceText": "от 15 900 000 ₽ (заказ)",
-          "altPriceLabel": "В наличии",
-          "altPriceText": "20 900 000 – 22 150 000 ₽",
-          "priceNum": 15900000,
-          "basePriceNum": 20900000,
-          "discount": 5000000,
-          "notes": "3.5 с до 100 км/ч; вес 2 435 кг; до 69 км на электротяге; утильсбор зависит от партии и страны ввоза",
-          "date": "08.12.2026",
+          "priceText": "19 990 000 – 21 900 000 ₽",
+          "altPriceLabel": "Без скидок",
+          "altPriceText": "",
+          "priceNum": 19990000,
+          "basePriceNum": 19990000,
+          "discount": 0,
+          "notes": "Предложения новых седанов в Москве. Цены под индивидуальный заказ могут отличаться.",
+          "date": "13.12.2026",
           "tier": "sport",
           "tags": [
-            "akpp",
-            "awd",
             "parallel",
             "new",
-            "sport"
+            "sport",
+            "awd",
+            "akpp"
           ],
           "badge": "Спорткар · Импорт",
           "badgeType": "sport",
           "images": [
-            "assets/cars/p5-bmw-m5-g90-1.jpg",
-            "assets/cars/p5-bmw-m5-g90-2.jpg",
-            "assets/cars/p5-bmw-m5-g90-3.jpg"
+            "assets/original/bmw-m5-g90-1.webp",
+            "assets/original/bmw-m5-g90-2.webp",
+            "assets/original/bmw-m5-g90-3.webp",
+            "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
+            "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
+            "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
           ],
-          "cover": "assets/cars/p5-bmw-m5-g90-1.jpg",
+          "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 11.8,
             "taxHp": 727,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.5,
             "serviceYear": 220000,
-            "fuelPrice": 92.5,
-            "taxYear": 327150
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 109050
+          },
+          "retina": "assets/studio/hd/evo-cgi-bmw-m5-after.webp",
+          "source": "https://auto.ru/moskva/cars/new/group/bmw/m5/23989035-23989087/",
+          "sourceLabel": "Авто.ру · Москва",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "bmw-m5-g99-touring",
@@ -4987,35 +7382,47 @@ window.REVARO_DATA = {
           "altPriceText": "21 500 000 – 24 500 000 ₽",
           "priceNum": 18500000,
           "basePriceNum": 21500000,
-          "discount": 3000000,
+          "discount": 0,
           "notes": "3.6 с до 100; культовый «сарай» с багажником 500–1630 л; реже седана и стабильно на 1.5–2.5 млн дороже",
           "date": "08.12.2026",
           "tier": "sport",
           "tags": [
-            "akpp",
-            "awd",
             "parallel",
             "new",
-            "sport"
+            "sport",
+            "awd",
+            "akpp"
           ],
           "badge": "Спорткар · Импорт",
           "badgeType": "sport",
           "images": [
-            "assets/cars/p5-bmw-m5-g99-1.jpg",
-            "assets/cars/p5-bmw-m5-g99-2.jpg"
+            "assets/original/bmw-m5-g99-1.webp",
+            "assets/original/bmw-m5-g99-2.webp"
           ],
-          "cover": "assets/cars/p5-bmw-m5-g99-1.jpg",
+          "cover": "assets/studio/card/g99.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 12.2,
             "taxHp": 727,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.5,
             "serviceYear": 230000,
-            "fuelPrice": 92.5,
-            "taxYear": 327150
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 109050
+          },
+          "retina": "assets/studio/hd/g99.webp",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "bmw-m5-f90-lci-comp",
@@ -5049,28 +7456,40 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "sport",
           "tags": [
-            "akpp",
-            "awd",
             "used",
-            "sport"
+            "sport",
+            "awd",
+            "akpp"
           ],
           "badge": "С пробегом · 2020–2023",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-bmw-m5-f90-lci-comp-1.jpg"
+            "assets/original/bmw-m5-f90-lci-comp-1.webp"
           ],
-          "cover": "assets/cars/p5-bmw-m5-f90-lci-comp-1.jpg",
+          "cover": "assets/studio/card/evo-cgi-bmw-m5-before.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.5,
             "taxHp": 625,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.8,
             "serviceYear": 250000,
-            "fuelPrice": 92.5,
-            "taxYear": 281250
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 93750
+          },
+          "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "bmw-m5-f90-lci-cs",
@@ -5104,28 +7523,40 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "sport",
           "tags": [
-            "akpp",
-            "awd",
             "used",
-            "sport"
+            "sport",
+            "awd",
+            "akpp"
           ],
           "badge": "С пробегом · 2021–2022",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-bmw-m5-f90-lci-cs-1.jpg"
+            "assets/original/bmw-m5-f90-lci-cs-1.webp"
           ],
-          "cover": "assets/cars/p5-bmw-m5-f90-lci-cs-1.jpg",
+          "cover": "assets/studio/card/evo-cgi-bmw-m5-before.webp",
           "ownership": {
             "fuelType": "АИ-100",
-            "consumption": 15.0,
+            "consumption": 15,
             "taxHp": 635,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.5,
             "serviceYear": 290000,
-            "fuelPrice": 92.5,
-            "taxYear": 285750
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 95250
+          },
+          "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "bmw-m5-f90-pre-base",
@@ -5159,16 +7590,16 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "4-10",
           "tags": [
-            "akpp",
+            "used",
             "awd",
-            "used"
+            "akpp"
           ],
           "badge": "С пробегом · 2017–2020",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-bmw-m5-f90-pre-1.jpg"
+            "assets/original/bmw-m5-f90-pre-1.webp"
           ],
-          "cover": "assets/cars/p5-bmw-m5-f90-pre-1.jpg",
+          "cover": "assets/studio/card/f90.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.2,
@@ -5177,9 +7608,21 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 4.2,
             "serviceYear": 260000,
-            "fuelPrice": 92.5,
+            "fuelPrice": 104.7,
             "taxYear": 90000
-          }
+          },
+          "retina": "assets/studio/hd/f90.webp",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "bmw-m5-f90-pre-comp",
@@ -5213,16 +7656,16 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "4-10",
           "tags": [
-            "akpp",
+            "used",
             "awd",
-            "used"
+            "akpp"
           ],
           "badge": "С пробегом · 2018–2020",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-bmw-m5-f90-pre-comp-1.jpg"
+            "assets/original/bmw-m5-f90-pre-comp-1.webp"
           ],
-          "cover": "assets/cars/p5-bmw-m5-f90-pre-comp-1.jpg",
+          "cover": "assets/studio/card/f90.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.5,
@@ -5231,9 +7674,21 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 4.1,
             "serviceYear": 270000,
-            "fuelPrice": 92.5,
+            "fuelPrice": 104.7,
             "taxYear": 93750
-          }
+          },
+          "retina": "assets/studio/hd/f90.webp",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "bmw-m5-f10-pre",
@@ -5274,7 +7729,7 @@ window.REVARO_DATA = {
           "images": [
             "assets/cars/p5-bmw-m5-f10-pre-1.jpg"
           ],
-          "cover": "assets/cars/p5-bmw-m5-f10-pre-1.jpg",
+          "cover": "assets/studio/card/f10.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 15.2,
@@ -5283,9 +7738,21 @@ window.REVARO_DATA = {
             "osago": 16500,
             "kaskoPct": 4.8,
             "serviceYear": 320000,
-            "fuelPrice": 92.5,
+            "fuelPrice": 104.7,
             "taxYear": 84000
-          }
+          },
+          "retina": "assets/studio/hd/f10.webp",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "bmw-m5-f10-lci",
@@ -5324,28 +7791,40 @@ window.REVARO_DATA = {
           "badge": "С пробегом · 2013–2016",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-bmw-m5-f10-lci-1.jpg"
+            "assets/original/bmw-m5-f10-lci-1.webp"
           ],
-          "cover": "assets/cars/p5-bmw-m5-f10-lci-1.jpg",
+          "cover": "assets/studio/card/f10.webp",
           "ownership": {
             "fuelType": "АИ-100",
-            "consumption": 15.0,
+            "consumption": 15,
             "taxHp": 575,
             "luxury": false,
             "osago": 16500,
             "kaskoPct": 4.6,
             "serviceYear": 300000,
-            "fuelPrice": 92.5,
+            "fuelPrice": 104.7,
             "taxYear": 86250
-          }
+          },
+          "retina": "assets/studio/hd/f10.webp",
+          "guide": [
+            {
+              "model": "BMW M5 (F90 / G90)",
+              "version": "F90 LCI (б/у) · G90 PHEV (новая)",
+              "price": "F90: 10,0–14,5 млн ₽",
+              "rrc": "G90: 19,99–21,90 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         }
       ],
       "allTags": [
-        "akpp",
-        "awd",
         "parallel",
         "new",
         "sport",
+        "awd",
+        "akpp",
         "used"
       ],
       "allTiers": [
@@ -5355,16 +7834,16 @@ window.REVARO_DATA = {
       ],
       "minPrice": 3150000,
       "maxPrice": 21000000,
-      "maxDiscount": 5000000,
-      "latestDate": "08.12.2026"
+      "maxDiscount": 0,
+      "latestDate": "13.12.2026"
     },
     {
       "groupId": "porsche-911",
       "name": "Porsche 911",
       "images": [
-        "assets/cars/p5-porsche-911-992-2-carrera-1.jpg"
+        "assets/original/porsche-911-992-2-carrera-1.webp"
       ],
-      "cover": "assets/cars/p5-porsche-911-992-2-carrera-1.jpg",
+      "cover": "assets/studio/card/studio-porsche-911-after.webp",
       "generations": [
         {
           "genId": "992-2-2024-2026",
@@ -5374,7 +7853,7 @@ window.REVARO_DATA = {
           "marketStatus": "import",
           "marketLabel": "Импорт",
           "genNote": "Новейший рестайлинг: цифровая приборка, кнопка запуска и революционный T-Hybrid на GTS и Turbo S",
-          "cover": "assets/cars/p5-porsche-911-992-2-carrera-1.jpg",
+          "cover": "assets/studio/card/studio-porsche-911-after.webp",
           "variants": [
             {
               "id": "porsche-911-992-2-carrera",
@@ -5398,14 +7877,14 @@ window.REVARO_DATA = {
               "hp": 394,
               "kpp": "8-PDK",
               "drive": "Задний",
-              "priceText": "от 21 000 000 ₽ (заказ)",
-              "altPriceLabel": "В наличии",
-              "altPriceText": "24 000 000 – 26 000 000 ₽",
-              "priceNum": 21000000,
-              "basePriceNum": 24500000,
-              "discount": 3500000,
-              "notes": "3.9 с до 100 (со Sport Chrono); турбины от прошлой GTS, новая матричная оптика HD-Matrix",
-              "date": "08.12.2026",
+              "priceText": "от 20 790 000 ₽",
+              "altPriceLabel": "Без скидок",
+              "altPriceText": "",
+              "priceNum": 20790000,
+              "basePriceNum": 20790000,
+              "discount": 0,
+              "notes": "Цена из объявления о новой Carrera 394 л.с. Уточни доступность конкретного автомобиля.",
+              "date": "13.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -5415,20 +7894,34 @@ window.REVARO_DATA = {
               "badge": "Спорткар · Импорт",
               "badgeType": "sport",
               "images": [
-                "assets/cars/p5-porsche-911-992-2-carrera-1.jpg"
+                "assets/original/porsche-911-992-2-carrera-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-992-2-carrera-1.jpg",
+              "cover": "assets/studio/card/studio-porsche-911-after.webp",
               "ownership": {
                 "fuelType": "АИ-100",
-                "consumption": 12.0,
+                "consumption": 12,
                 "taxHp": 394,
-                "luxury": true,
+                "luxury": false,
                 "osago": 17500,
                 "kaskoPct": 3.2,
                 "serviceYear": 260000,
-                "fuelPrice": 92.5,
-                "taxYear": 177300
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 59100
+              },
+              "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+              "source": "https://auto.ru/cars/porsche/911/new/drive-rear_wheel/",
+              "sourceLabel": "Авто.ру · объявление",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-992-2-gts",
@@ -5457,32 +7950,45 @@ window.REVARO_DATA = {
               "altPriceText": "29 000 000 – 32 000 000 ₽",
               "priceNum": 26000000,
               "basePriceNum": 30000000,
-              "discount": 4000000,
+              "discount": 0,
               "notes": "3.0 с до 100; первый гибридный 911 с электротурбиной без турбоямы и подруливающей задней осью в базе",
               "date": "08.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
                 "new",
-                "sport"
+                "sport",
+                "awd"
               ],
               "badge": "Спорткар · Импорт",
               "badgeType": "sport",
               "images": [
-                "assets/cars/p5-porsche-911-992-2-gts-1.jpg"
+                "assets/original/porsche-911-992-2-gts-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-992-2-gts-1.jpg",
+              "cover": "assets/studio/card/studio-porsche-911-after.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 12.6,
                 "taxHp": 541,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 290000,
-                "fuelPrice": 92.5,
-                "taxYear": 243450
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 81150
+              },
+              "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-992-2-gt3",
@@ -5511,7 +8017,7 @@ window.REVARO_DATA = {
               "altPriceText": "36 000 000 – 40 000 000 ₽",
               "priceNum": 32000000,
               "basePriceNum": 37000000,
-              "discount": 5000000,
+              "discount": 0,
               "notes": "3.4 с до 100; укороченная на 8% главная пара, опциональный пакет Weissach даже для обычного GT3",
               "date": "08.12.2026",
               "tier": "sport",
@@ -5523,20 +8029,32 @@ window.REVARO_DATA = {
               "badge": "Спорткар · Импорт",
               "badgeType": "sport",
               "images": [
-                "assets/cars/p5-porsche-911-992-2-gt3-1.jpg"
+                "assets/original/porsche-911-992-2-gt3-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-992-2-gt3-1.jpg",
+              "cover": "assets/studio/card/gt3.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.8,
                 "taxHp": 510,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 340000,
-                "fuelPrice": 92.5,
-                "taxYear": 229500
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 76500
+              },
+              "retina": "assets/studio/hd/gt3.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-992-2-turbo-s",
@@ -5565,33 +8083,45 @@ window.REVARO_DATA = {
               "altPriceText": "42 000 000 – 46 500 000 ₽",
               "priceNum": 37000000,
               "basePriceNum": 43000000,
-              "discount": 6000000,
+              "discount": 0,
               "notes": "2.5 с до 100; самый быстрый дорожный 911 в истории — двойной электронаддув и динамика гиперкара круглый год",
               "date": "08.12.2026",
               "tier": "sport",
               "tags": [
-                "awd",
                 "parallel",
                 "new",
-                "sport"
+                "sport",
+                "awd"
               ],
               "badge": "Спорткар · Импорт",
               "badgeType": "sport",
               "images": [
-                "assets/cars/p5-porsche-911-992-2-turbo-s-1.jpg"
+                "assets/original/porsche-911-992-2-turbo-s-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-992-2-turbo-s-1.jpg",
+              "cover": "assets/studio/card/turbo.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.2,
                 "taxHp": 711,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 350000,
-                "fuelPrice": 92.5,
-                "taxYear": 319950
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 106650
+              },
+              "retina": "assets/studio/hd/turbo.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             }
           ]
         },
@@ -5603,7 +8133,7 @@ window.REVARO_DATA = {
           "marketStatus": "import",
           "marketLabel": "Импорт",
           "genNote": "Широкий кузов, аналоговый тахометр по центру и легендарный трековый король GT3 RS с DRS",
-          "cover": "assets/cars/p5-porsche-911-gt3-rs-1.jpg",
+          "cover": "assets/studio/card/rs.webp",
           "variants": [
             {
               "id": "porsche-911-gt3-rs-992-kupe-parallelnyy-import",
@@ -5632,7 +8162,7 @@ window.REVARO_DATA = {
               "altPriceText": "42 000 000 – 50 000 000 ₽",
               "priceNum": 39900000,
               "basePriceNum": 42000000,
-              "discount": 2100000,
+              "discount": 0,
               "notes": "3.2 с до 100; прижим 860 кг + DRS; Нюрбургринг 6:49.3; версии с пакетом Weissach до 60 млн ₽",
               "date": "08.12.2026",
               "tier": "sport",
@@ -5644,22 +8174,34 @@ window.REVARO_DATA = {
               "badge": "Спорткар · Импорт",
               "badgeType": "sport",
               "images": [
-                "assets/cars/p5-porsche-911-gt3-rs-1.jpg",
-                "assets/cars/p5-porsche-911-gt3-rs-2.jpg",
-                "assets/cars/p5-porsche-911-gt3-rs-3.jpg"
+                "assets/original/porsche-911-gt3-rs-1.webp",
+                "assets/original/porsche-911-gt3-rs-2.webp",
+                "assets/original/porsche-911-gt3-rs-3.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-gt3-rs-1.jpg",
+              "cover": "assets/studio/card/rs.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 15.5,
                 "taxHp": 525,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 360000,
-                "fuelPrice": 92.5,
-                "taxYear": 236250
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 78750
+              },
+              "retina": "assets/studio/hd/rs.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-992-1-carrera",
@@ -5694,25 +8236,38 @@ window.REVARO_DATA = {
               "tier": "sport",
               "tags": [
                 "used",
-                "sport"
+                "sport",
+                "awd"
               ],
               "badge": "С пробегом · 2019–2024",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-porsche-911-992-1-carrera-1.jpg"
+                "assets/original/porsche-911-992-1-carrera-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-992-1-carrera-1.jpg",
+              "cover": "assets/studio/card/studio-porsche-911-after.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 12.2,
                 "taxHp": 450,
-                "luxury": true,
+                "luxury": false,
                 "osago": 17500,
                 "kaskoPct": 3.4,
                 "serviceYear": 260000,
-                "fuelPrice": 92.5,
-                "taxYear": 202500
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 67500
+              },
+              "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-992-1-turbo-s",
@@ -5746,27 +8301,39 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "sport",
               "tags": [
-                "awd",
                 "used",
-                "sport"
+                "sport",
+                "awd"
               ],
               "badge": "С пробегом · 2020–2024",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-porsche-911-992-1-turbo-s-1.jpg"
+                "assets/original/porsche-911-992-1-turbo-s-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-992-1-turbo-s-1.jpg",
+              "cover": "assets/studio/card/turbo.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.5,
                 "taxHp": 650,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.3,
                 "serviceYear": 310000,
-                "fuelPrice": 92.5,
-                "taxYear": 292500
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 97500
+              },
+              "retina": "assets/studio/hd/turbo.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-992-1-gt3",
@@ -5806,20 +8373,32 @@ window.REVARO_DATA = {
               "badge": "С пробегом · 2021–2024",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-porsche-911-992-1-gt3-1.jpg"
+                "assets/original/porsche-911-992-1-gt3-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-992-1-gt3-1.jpg",
+              "cover": "assets/studio/card/gt3.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.8,
                 "taxHp": 510,
-                "luxury": true,
+                "luxury": false,
                 "osago": 18000,
                 "kaskoPct": 3.3,
                 "serviceYear": 340000,
-                "fuelPrice": 92.5,
-                "taxYear": 229500
-              }
+                "fuelPrice": 104.7,
+                "taxYear": 76500
+              },
+              "retina": "assets/studio/hd/gt3.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             }
           ]
         },
@@ -5831,7 +8410,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Более компактный и лёгкий кузов, переход Carrera на 3.0 битурбо и честный «ламповый» салон",
-          "cover": "assets/cars/p5-porsche-911-991-2-carrera-s-1.jpg",
+          "cover": "assets/studio/card/studio-porsche-911-before.webp",
           "variants": [
             {
               "id": "porsche-911-991-2-carrera-s",
@@ -5865,14 +8444,15 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "4-10",
               "tags": [
-                "used"
+                "used",
+                "awd"
               ],
               "badge": "С пробегом · 2016–2019",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-porsche-911-991-2-carrera-s-1.jpg"
+                "assets/original/porsche-911-991-2-carrera-s-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-991-2-carrera-s-1.jpg",
+              "cover": "assets/studio/card/studio-porsche-911-before.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 11.8,
@@ -5881,9 +8461,21 @@ window.REVARO_DATA = {
                 "osago": 17000,
                 "kaskoPct": 3.8,
                 "serviceYear": 250000,
-                "fuelPrice": 92.5,
+                "fuelPrice": 104.7,
                 "taxYear": 63000
-              }
+              },
+              "retina": "assets/studio/hd/studio-porsche-911-before.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-991-2-turbo-s",
@@ -5917,27 +8509,39 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "sport",
               "tags": [
-                "awd",
                 "used",
-                "sport"
+                "sport",
+                "awd"
               ],
               "badge": "С пробегом · 2016–2019",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-porsche-911-991-2-turbo-s-1.jpg"
+                "assets/original/porsche-911-991-2-turbo-s-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-991-2-turbo-s-1.jpg",
+              "cover": "assets/studio/card/turbo.webp",
               "ownership": {
                 "fuelType": "АИ-100",
-                "consumption": 14.0,
+                "consumption": 14,
                 "taxHp": 580,
                 "luxury": false,
                 "osago": 17500,
                 "kaskoPct": 3.6,
                 "serviceYear": 290000,
-                "fuelPrice": 92.5,
+                "fuelPrice": 104.7,
                 "taxYear": 87000
-              }
+              },
+              "retina": "assets/studio/hd/turbo.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             },
             {
               "id": "porsche-911-991-2-gt3",
@@ -5977,9 +8581,9 @@ window.REVARO_DATA = {
               "badge": "С пробегом · 2017–2019",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-porsche-911-991-2-gt3-1.jpg"
+                "assets/original/porsche-911-991-2-gt3-1.webp"
               ],
-              "cover": "assets/cars/p5-porsche-911-991-2-gt3-1.jpg",
+              "cover": "assets/studio/card/gt3.webp",
               "ownership": {
                 "fuelType": "АИ-100",
                 "consumption": 14.5,
@@ -5988,9 +8592,21 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 3.5,
                 "serviceYear": 320000,
-                "fuelPrice": 92.5,
+                "fuelPrice": 104.7,
                 "taxYear": 75000
-              }
+              },
+              "retina": "assets/studio/hd/gt3.webp",
+              "guide": [
+                {
+                  "model": "Porsche 911 (991.2 / 992)",
+                  "version": "Carrera · Turbo S · GT3 RS",
+                  "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+                  "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест · Разбор"
+                }
+              ],
+              "videoTag": "Манифест"
             }
           ]
         }
@@ -6018,14 +8634,14 @@ window.REVARO_DATA = {
           "hp": 394,
           "kpp": "8-PDK",
           "drive": "Задний",
-          "priceText": "от 21 000 000 ₽ (заказ)",
-          "altPriceLabel": "В наличии",
-          "altPriceText": "24 000 000 – 26 000 000 ₽",
-          "priceNum": 21000000,
-          "basePriceNum": 24500000,
-          "discount": 3500000,
-          "notes": "3.9 с до 100 (со Sport Chrono); турбины от прошлой GTS, новая матричная оптика HD-Matrix",
-          "date": "08.12.2026",
+          "priceText": "от 20 790 000 ₽",
+          "altPriceLabel": "Без скидок",
+          "altPriceText": "",
+          "priceNum": 20790000,
+          "basePriceNum": 20790000,
+          "discount": 0,
+          "notes": "Цена из объявления о новой Carrera 394 л.с. Уточни доступность конкретного автомобиля.",
+          "date": "13.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -6035,20 +8651,34 @@ window.REVARO_DATA = {
           "badge": "Спорткар · Импорт",
           "badgeType": "sport",
           "images": [
-            "assets/cars/p5-porsche-911-992-2-carrera-1.jpg"
+            "assets/original/porsche-911-992-2-carrera-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-992-2-carrera-1.jpg",
+          "cover": "assets/studio/card/studio-porsche-911-after.webp",
           "ownership": {
             "fuelType": "АИ-100",
-            "consumption": 12.0,
+            "consumption": 12,
             "taxHp": 394,
-            "luxury": true,
+            "luxury": false,
             "osago": 17500,
             "kaskoPct": 3.2,
             "serviceYear": 260000,
-            "fuelPrice": 92.5,
-            "taxYear": 177300
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 59100
+          },
+          "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+          "source": "https://auto.ru/cars/porsche/911/new/drive-rear_wheel/",
+          "sourceLabel": "Авто.ру · объявление",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-992-2-gts",
@@ -6077,32 +8707,45 @@ window.REVARO_DATA = {
           "altPriceText": "29 000 000 – 32 000 000 ₽",
           "priceNum": 26000000,
           "basePriceNum": 30000000,
-          "discount": 4000000,
+          "discount": 0,
           "notes": "3.0 с до 100; первый гибридный 911 с электротурбиной без турбоямы и подруливающей задней осью в базе",
           "date": "08.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
             "new",
-            "sport"
+            "sport",
+            "awd"
           ],
           "badge": "Спорткар · Импорт",
           "badgeType": "sport",
           "images": [
-            "assets/cars/p5-porsche-911-992-2-gts-1.jpg"
+            "assets/original/porsche-911-992-2-gts-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-992-2-gts-1.jpg",
+          "cover": "assets/studio/card/studio-porsche-911-after.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 12.6,
             "taxHp": 541,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 290000,
-            "fuelPrice": 92.5,
-            "taxYear": 243450
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 81150
+          },
+          "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-992-2-gt3",
@@ -6131,7 +8774,7 @@ window.REVARO_DATA = {
           "altPriceText": "36 000 000 – 40 000 000 ₽",
           "priceNum": 32000000,
           "basePriceNum": 37000000,
-          "discount": 5000000,
+          "discount": 0,
           "notes": "3.4 с до 100; укороченная на 8% главная пара, опциональный пакет Weissach даже для обычного GT3",
           "date": "08.12.2026",
           "tier": "sport",
@@ -6143,20 +8786,32 @@ window.REVARO_DATA = {
           "badge": "Спорткар · Импорт",
           "badgeType": "sport",
           "images": [
-            "assets/cars/p5-porsche-911-992-2-gt3-1.jpg"
+            "assets/original/porsche-911-992-2-gt3-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-992-2-gt3-1.jpg",
+          "cover": "assets/studio/card/gt3.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.8,
             "taxHp": 510,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 340000,
-            "fuelPrice": 92.5,
-            "taxYear": 229500
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 76500
+          },
+          "retina": "assets/studio/hd/gt3.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-992-2-turbo-s",
@@ -6185,33 +8840,45 @@ window.REVARO_DATA = {
           "altPriceText": "42 000 000 – 46 500 000 ₽",
           "priceNum": 37000000,
           "basePriceNum": 43000000,
-          "discount": 6000000,
+          "discount": 0,
           "notes": "2.5 с до 100; самый быстрый дорожный 911 в истории — двойной электронаддув и динамика гиперкара круглый год",
           "date": "08.12.2026",
           "tier": "sport",
           "tags": [
-            "awd",
             "parallel",
             "new",
-            "sport"
+            "sport",
+            "awd"
           ],
           "badge": "Спорткар · Импорт",
           "badgeType": "sport",
           "images": [
-            "assets/cars/p5-porsche-911-992-2-turbo-s-1.jpg"
+            "assets/original/porsche-911-992-2-turbo-s-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-992-2-turbo-s-1.jpg",
+          "cover": "assets/studio/card/turbo.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.2,
             "taxHp": 711,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 350000,
-            "fuelPrice": 92.5,
-            "taxYear": 319950
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 106650
+          },
+          "retina": "assets/studio/hd/turbo.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-gt3-rs-992-kupe-parallelnyy-import",
@@ -6240,7 +8907,7 @@ window.REVARO_DATA = {
           "altPriceText": "42 000 000 – 50 000 000 ₽",
           "priceNum": 39900000,
           "basePriceNum": 42000000,
-          "discount": 2100000,
+          "discount": 0,
           "notes": "3.2 с до 100; прижим 860 кг + DRS; Нюрбургринг 6:49.3; версии с пакетом Weissach до 60 млн ₽",
           "date": "08.12.2026",
           "tier": "sport",
@@ -6252,22 +8919,34 @@ window.REVARO_DATA = {
           "badge": "Спорткар · Импорт",
           "badgeType": "sport",
           "images": [
-            "assets/cars/p5-porsche-911-gt3-rs-1.jpg",
-            "assets/cars/p5-porsche-911-gt3-rs-2.jpg",
-            "assets/cars/p5-porsche-911-gt3-rs-3.jpg"
+            "assets/original/porsche-911-gt3-rs-1.webp",
+            "assets/original/porsche-911-gt3-rs-2.webp",
+            "assets/original/porsche-911-gt3-rs-3.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-gt3-rs-1.jpg",
+          "cover": "assets/studio/card/rs.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 15.5,
             "taxHp": 525,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 360000,
-            "fuelPrice": 92.5,
-            "taxYear": 236250
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 78750
+          },
+          "retina": "assets/studio/hd/rs.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-992-1-carrera",
@@ -6302,25 +8981,38 @@ window.REVARO_DATA = {
           "tier": "sport",
           "tags": [
             "used",
-            "sport"
+            "sport",
+            "awd"
           ],
           "badge": "С пробегом · 2019–2024",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-porsche-911-992-1-carrera-1.jpg"
+            "assets/original/porsche-911-992-1-carrera-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-992-1-carrera-1.jpg",
+          "cover": "assets/studio/card/studio-porsche-911-after.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 12.2,
             "taxHp": 450,
-            "luxury": true,
+            "luxury": false,
             "osago": 17500,
             "kaskoPct": 3.4,
             "serviceYear": 260000,
-            "fuelPrice": 92.5,
-            "taxYear": 202500
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 67500
+          },
+          "retina": "assets/studio/hd/studio-porsche-911-after.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-992-1-turbo-s",
@@ -6354,27 +9046,39 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "sport",
           "tags": [
-            "awd",
             "used",
-            "sport"
+            "sport",
+            "awd"
           ],
           "badge": "С пробегом · 2020–2024",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-porsche-911-992-1-turbo-s-1.jpg"
+            "assets/original/porsche-911-992-1-turbo-s-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-992-1-turbo-s-1.jpg",
+          "cover": "assets/studio/card/turbo.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.5,
             "taxHp": 650,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.3,
             "serviceYear": 310000,
-            "fuelPrice": 92.5,
-            "taxYear": 292500
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 97500
+          },
+          "retina": "assets/studio/hd/turbo.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-992-1-gt3",
@@ -6414,20 +9118,32 @@ window.REVARO_DATA = {
           "badge": "С пробегом · 2021–2024",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-porsche-911-992-1-gt3-1.jpg"
+            "assets/original/porsche-911-992-1-gt3-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-992-1-gt3-1.jpg",
+          "cover": "assets/studio/card/gt3.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.8,
             "taxHp": 510,
-            "luxury": true,
+            "luxury": false,
             "osago": 18000,
             "kaskoPct": 3.3,
             "serviceYear": 340000,
-            "fuelPrice": 92.5,
-            "taxYear": 229500
-          }
+            "fuelPrice": 104.7,
+            "taxYear": 76500
+          },
+          "retina": "assets/studio/hd/gt3.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-991-2-carrera-s",
@@ -6461,14 +9177,15 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "4-10",
           "tags": [
-            "used"
+            "used",
+            "awd"
           ],
           "badge": "С пробегом · 2016–2019",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-porsche-911-991-2-carrera-s-1.jpg"
+            "assets/original/porsche-911-991-2-carrera-s-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-991-2-carrera-s-1.jpg",
+          "cover": "assets/studio/card/studio-porsche-911-before.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 11.8,
@@ -6477,9 +9194,21 @@ window.REVARO_DATA = {
             "osago": 17000,
             "kaskoPct": 3.8,
             "serviceYear": 250000,
-            "fuelPrice": 92.5,
+            "fuelPrice": 104.7,
             "taxYear": 63000
-          }
+          },
+          "retina": "assets/studio/hd/studio-porsche-911-before.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-991-2-turbo-s",
@@ -6513,27 +9242,39 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "sport",
           "tags": [
-            "awd",
             "used",
-            "sport"
+            "sport",
+            "awd"
           ],
           "badge": "С пробегом · 2016–2019",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-porsche-911-991-2-turbo-s-1.jpg"
+            "assets/original/porsche-911-991-2-turbo-s-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-991-2-turbo-s-1.jpg",
+          "cover": "assets/studio/card/turbo.webp",
           "ownership": {
             "fuelType": "АИ-100",
-            "consumption": 14.0,
+            "consumption": 14,
             "taxHp": 580,
             "luxury": false,
             "osago": 17500,
             "kaskoPct": 3.6,
             "serviceYear": 290000,
-            "fuelPrice": 92.5,
+            "fuelPrice": 104.7,
             "taxYear": 87000
-          }
+          },
+          "retina": "assets/studio/hd/turbo.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         },
         {
           "id": "porsche-911-991-2-gt3",
@@ -6573,9 +9314,9 @@ window.REVARO_DATA = {
           "badge": "С пробегом · 2017–2019",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-porsche-911-991-2-gt3-1.jpg"
+            "assets/original/porsche-911-991-2-gt3-1.webp"
           ],
-          "cover": "assets/cars/p5-porsche-911-991-2-gt3-1.jpg",
+          "cover": "assets/studio/card/gt3.webp",
           "ownership": {
             "fuelType": "АИ-100",
             "consumption": 14.5,
@@ -6584,9 +9325,21 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 3.5,
             "serviceYear": 320000,
-            "fuelPrice": 92.5,
+            "fuelPrice": 104.7,
             "taxYear": 75000
-          }
+          },
+          "retina": "assets/studio/hd/gt3.webp",
+          "guide": [
+            {
+              "model": "Porsche 911 (991.2 / 992)",
+              "version": "Carrera · Turbo S · GT3 RS",
+              "price": "991.2: от 7,2 млн · 992: от 20,79 млн",
+              "rrc": "GT3 RS: 39,9–50,0 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест · Разбор"
+            }
+          ],
+          "videoTag": "Манифест"
         }
       ],
       "allTags": [
@@ -6602,16 +9355,16 @@ window.REVARO_DATA = {
       ],
       "minPrice": 9200000,
       "maxPrice": 39900000,
-      "maxDiscount": 6000000,
-      "latestDate": "08.12.2026"
+      "maxDiscount": 0,
+      "latestDate": "13.12.2026"
     },
     {
       "groupId": "changan-cs75-plus",
       "name": "Changan CS75 Plus",
       "images": [
-        "assets/cars/p5-changan-cs75-new-1.jpg"
+        "assets/original/changan-cs75-new-1.webp"
       ],
-      "cover": "assets/cars/p5-changan-cs75-new-1.jpg",
+      "cover": "assets/studio/card/studio-changan-cs75-after.webp",
       "generations": [
         {
           "genId": "iv-new-2025-2026",
@@ -6621,7 +9374,7 @@ window.REVARO_DATA = {
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
           "genNote": "Новый футуристичный кузов, выдвижные ручки, три экрана в салоне и впервые полный привод 4WD",
-          "cover": "assets/cars/p5-changan-cs75-new-1.jpg",
+          "cover": "assets/studio/card/studio-changan-cs75-after.webp",
           "variants": [
             {
               "id": "changan-cs75-plus-new-lyuks-tehno",
@@ -6646,25 +9399,25 @@ window.REVARO_DATA = {
               "kpp": "8-АКПП Aisin",
               "drive": "Передний / 4WD",
               "priceText": "от 3 799 900 ₽",
-              "altPriceLabel": "Без скидок",
+              "altPriceLabel": "Без скидки",
               "altPriceText": "4 099 900 – 4 249 900 ₽",
               "priceNum": 3799900,
               "basePriceNum": 4099900,
               "discount": 300000,
-              "notes": "Обновлённое IV поколение на классическом 8-АКПП Aisin; официальная гарантия, скидки за трейд-ин/кредит",
-              "date": "08.12.2026",
+              "notes": "Новое поколение IV на 8-АКПП Aisin и впервые с полным приводом 4WD; спеццены по трейд-ин и кредиту",
+              "date": "15.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
+                "new",
                 "awd",
-                "new"
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
-                "assets/cars/p5-changan-cs75-new-1.jpg"
+                "assets/original/changan-cs75-new-1.webp"
               ],
-              "cover": "assets/cars/p5-changan-cs75-new-1.jpg",
+              "cover": "assets/studio/card/studio-changan-cs75-after.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 9.8,
@@ -6673,9 +9426,31 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 44000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 17625
-              }
+              },
+              "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
+              "source": "https://changanauto.ru/model/cs75plus-gen4",
+              "sourceLabel": "Changan · спеццена",
+              "guide": [
+                {
+                  "model": "Changan CS75 Plus",
+                  "version": "III · 1.5T / 2.0T",
+                  "price": "от 2 840 000 ₽",
+                  "rrc": "от 3 525 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель · EP01"
+                },
+                {
+                  "model": "Changan CS75 Plus New",
+                  "version": "IV · Люкс / Техно",
+                  "price": "от 3 799 900 ₽",
+                  "rrc": "4 099 900 – 4 249 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "EP01"
             },
             {
               "id": "changan-cs75-iv-import",
@@ -6704,21 +9479,21 @@ window.REVARO_DATA = {
               "altPriceText": "без дилерской гарантии",
               "priceNum": 3250000,
               "basePriceNum": 3500000,
-              "discount": 250000,
+              "discount": 0,
               "notes": "Привоз из Китая на 500–700 тыс. дешевле дилерского 2.0T, но без официальной гарантии и нужна русификация",
               "date": "08.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
                 "parallel",
-                "new"
+                "new",
+                "akpp"
               ],
               "badge": "Параллельный импорт",
               "badgeType": "parallel",
               "images": [
                 "assets/cars/p5-changan-cs75-iv-import-1.jpg"
               ],
-              "cover": "assets/cars/p5-changan-cs75-iv-import-1.jpg",
+              "cover": "assets/studio/card/studio-changan-cs75-after.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.4,
@@ -6727,9 +9502,29 @@ window.REVARO_DATA = {
                 "osago": 11800,
                 "kaskoPct": 3.8,
                 "serviceYear": 40000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 9600
-              }
+              },
+              "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
+              "guide": [
+                {
+                  "model": "Changan CS75 Plus",
+                  "version": "III · 1.5T / 2.0T",
+                  "price": "от 2 840 000 ₽",
+                  "rrc": "от 3 525 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель · EP01"
+                },
+                {
+                  "model": "Changan CS75 Plus New",
+                  "version": "IV · Люкс / Техно",
+                  "price": "от 3 799 900 ₽",
+                  "rrc": "4 099 900 – 4 249 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "EP01"
             }
           ]
         },
@@ -6741,7 +9536,7 @@ window.REVARO_DATA = {
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
           "genNote": "Безрамочная V-решётка радиатора, 8-АКПП Aisin в базе — самый выгодный классический автомат у дилеров",
-          "cover": "assets/cars/p5-changan-cs75-iii-1.jpg",
+          "cover": "assets/studio/card/cs75.webp",
           "variants": [
             {
               "id": "changan-cs75-plus-predyduschaya-lineyka",
@@ -6767,23 +9562,23 @@ window.REVARO_DATA = {
               "drive": "Передний",
               "priceText": "от 2 840 000 ₽",
               "altPriceLabel": "Без скидок",
-              "altPriceText": "от 3 525 900 ₽",
+              "altPriceText": "3 525 900 ₽",
               "priceNum": 2840000,
               "basePriceNum": 3525900,
               "discount": 685900,
-              "notes": "Самый доступный классический 8-АКПП Aisin у официального дилера; на вторичке 2023–24 от 2.0 млн ₽",
-              "date": "08.12.2026",
+              "notes": "Цена с максимальной выгодой на прежнюю серию. Уточни год выпуска и условия у дилера.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
-                "new"
+                "new",
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
-                "assets/cars/p5-changan-cs75-iii-1.jpg"
+                "assets/original/changan-cs75-iii-1.webp"
               ],
-              "cover": "assets/cars/p5-changan-cs75-iii-1.jpg",
+              "cover": "assets/studio/card/cs75.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.6,
@@ -6792,9 +9587,31 @@ window.REVARO_DATA = {
                 "osago": 11500,
                 "kaskoPct": 3.6,
                 "serviceYear": 38000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 8900
-              }
+              },
+              "retina": "assets/studio/hd/cs75.webp",
+              "source": "https://changanauto.ru/model/cs75plus-new",
+              "sourceLabel": "Changan · спеццена",
+              "guide": [
+                {
+                  "model": "Changan CS75 Plus",
+                  "version": "III · 1.5T / 2.0T",
+                  "price": "от 2 840 000 ₽",
+                  "rrc": "от 3 525 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель · EP01"
+                },
+                {
+                  "model": "Changan CS75 Plus New",
+                  "version": "IV · Люкс / Техно",
+                  "price": "от 3 799 900 ₽",
+                  "rrc": "4 099 900 – 4 249 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "EP01"
             },
             {
               "id": "changan-cs75-iii-20t",
@@ -6823,20 +9640,20 @@ window.REVARO_DATA = {
               "altPriceText": "от 3 699 900 ₽",
               "priceNum": 2700000,
               "basePriceNum": 3699900,
-              "discount": 999900,
+              "discount": 0,
               "notes": "Отличная динамика 2.0T + надёжный Aisin, но только передний привод; на вторичке живые от 2.2 млн ₽",
               "date": "08.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
-                "new"
+                "new",
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
                 "assets/cars/p5-changan-cs75-iii-20t-1.jpg"
               ],
-              "cover": "assets/cars/p5-changan-cs75-iii-20t-1.jpg",
+              "cover": "assets/studio/card/cs75.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 9.6,
@@ -6845,9 +9662,29 @@ window.REVARO_DATA = {
                 "osago": 12400,
                 "kaskoPct": 3.6,
                 "serviceYear": 42000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 16950
-              }
+              },
+              "retina": "assets/studio/hd/cs75.webp",
+              "guide": [
+                {
+                  "model": "Changan CS75 Plus",
+                  "version": "III · 1.5T / 2.0T",
+                  "price": "от 2 840 000 ₽",
+                  "rrc": "от 3 525 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель · EP01"
+                },
+                {
+                  "model": "Changan CS75 Plus New",
+                  "version": "IV · Люкс / Техно",
+                  "price": "от 3 799 900 ₽",
+                  "rrc": "4 099 900 – 4 249 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "EP01"
             }
           ]
         },
@@ -6859,7 +9696,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Классическая решётка с красными акцентами (I) и чешуйчатая решётка (II FL) — проверенный автомат Aisin",
-          "cover": "assets/cars/p5-changan-cs75-i-dorest-1.jpg",
+          "cover": "assets/studio/card/studio-changan-cs75-before.webp",
           "variants": [
             {
               "id": "changan-cs75-i-dorest",
@@ -6893,26 +9730,46 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "under-2",
               "tags": [
-                "akpp",
-                "used"
+                "used",
+                "akpp"
               ],
               "badge": "С пробегом · 2019–2022",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-changan-cs75-i-dorest-1.jpg"
+                "assets/original/changan-cs75-i-dorest-1.webp"
               ],
-              "cover": "assets/cars/p5-changan-cs75-i-dorest-1.jpg",
+              "cover": "assets/studio/card/studio-changan-cs75-before.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.9,
                 "taxHp": 167,
                 "luxury": false,
                 "osago": 11200,
-                "kaskoPct": 4.0,
+                "kaskoPct": 4,
                 "serviceYear": 38000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 8350
-              }
+              },
+              "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
+              "guide": [
+                {
+                  "model": "Changan CS75 Plus",
+                  "version": "III · 1.5T / 2.0T",
+                  "price": "от 2 840 000 ₽",
+                  "rrc": "от 3 525 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель · EP01"
+                },
+                {
+                  "model": "Changan CS75 Plus New",
+                  "version": "IV · Люкс / Техно",
+                  "price": "от 3 799 900 ₽",
+                  "rrc": "4 099 900 – 4 249 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "EP01"
             },
             {
               "id": "changan-cs75-ii-fl",
@@ -6946,15 +9803,15 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
-                "used"
+                "used",
+                "akpp"
               ],
               "badge": "С пробегом · 2022–2024",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-changan-cs75-ii-fl-1.jpg"
+                "assets/original/changan-cs75-ii-fl-1.webp"
               ],
-              "cover": "assets/cars/p5-changan-cs75-ii-fl-1.jpg",
+              "cover": "assets/studio/card/studio-changan-cs75-before.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.6,
@@ -6963,9 +9820,29 @@ window.REVARO_DATA = {
                 "osago": 11500,
                 "kaskoPct": 3.8,
                 "serviceYear": 38000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 8900
-              }
+              },
+              "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
+              "guide": [
+                {
+                  "model": "Changan CS75 Plus",
+                  "version": "III · 1.5T / 2.0T",
+                  "price": "от 2 840 000 ₽",
+                  "rrc": "от 3 525 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель · EP01"
+                },
+                {
+                  "model": "Changan CS75 Plus New",
+                  "version": "IV · Люкс / Техно",
+                  "price": "от 3 799 900 ₽",
+                  "rrc": "4 099 900 – 4 249 900 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "EP01"
             }
           ]
         }
@@ -6994,25 +9871,25 @@ window.REVARO_DATA = {
           "kpp": "8-АКПП Aisin",
           "drive": "Передний / 4WD",
           "priceText": "от 3 799 900 ₽",
-          "altPriceLabel": "Без скидок",
+          "altPriceLabel": "Без скидки",
           "altPriceText": "4 099 900 – 4 249 900 ₽",
           "priceNum": 3799900,
           "basePriceNum": 4099900,
           "discount": 300000,
-          "notes": "Обновлённое IV поколение на классическом 8-АКПП Aisin; официальная гарантия, скидки за трейд-ин/кредит",
-          "date": "08.12.2026",
+          "notes": "Новое поколение IV на 8-АКПП Aisin и впервые с полным приводом 4WD; спеццены по трейд-ин и кредиту",
+          "date": "15.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
+            "new",
             "awd",
-            "new"
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
-            "assets/cars/p5-changan-cs75-new-1.jpg"
+            "assets/original/changan-cs75-new-1.webp"
           ],
-          "cover": "assets/cars/p5-changan-cs75-new-1.jpg",
+          "cover": "assets/studio/card/studio-changan-cs75-after.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 9.8,
@@ -7021,9 +9898,31 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 44000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 17625
-          }
+          },
+          "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
+          "source": "https://changanauto.ru/model/cs75plus-gen4",
+          "sourceLabel": "Changan · спеццена",
+          "guide": [
+            {
+              "model": "Changan CS75 Plus",
+              "version": "III · 1.5T / 2.0T",
+              "price": "от 2 840 000 ₽",
+              "rrc": "от 3 525 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель · EP01"
+            },
+            {
+              "model": "Changan CS75 Plus New",
+              "version": "IV · Люкс / Техно",
+              "price": "от 3 799 900 ₽",
+              "rrc": "4 099 900 – 4 249 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "EP01"
         },
         {
           "id": "changan-cs75-iv-import",
@@ -7052,21 +9951,21 @@ window.REVARO_DATA = {
           "altPriceText": "без дилерской гарантии",
           "priceNum": 3250000,
           "basePriceNum": 3500000,
-          "discount": 250000,
+          "discount": 0,
           "notes": "Привоз из Китая на 500–700 тыс. дешевле дилерского 2.0T, но без официальной гарантии и нужна русификация",
           "date": "08.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
             "parallel",
-            "new"
+            "new",
+            "akpp"
           ],
           "badge": "Параллельный импорт",
           "badgeType": "parallel",
           "images": [
             "assets/cars/p5-changan-cs75-iv-import-1.jpg"
           ],
-          "cover": "assets/cars/p5-changan-cs75-iv-import-1.jpg",
+          "cover": "assets/studio/card/studio-changan-cs75-after.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.4,
@@ -7075,9 +9974,29 @@ window.REVARO_DATA = {
             "osago": 11800,
             "kaskoPct": 3.8,
             "serviceYear": 40000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 9600
-          }
+          },
+          "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
+          "guide": [
+            {
+              "model": "Changan CS75 Plus",
+              "version": "III · 1.5T / 2.0T",
+              "price": "от 2 840 000 ₽",
+              "rrc": "от 3 525 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель · EP01"
+            },
+            {
+              "model": "Changan CS75 Plus New",
+              "version": "IV · Люкс / Техно",
+              "price": "от 3 799 900 ₽",
+              "rrc": "4 099 900 – 4 249 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "EP01"
         },
         {
           "id": "changan-cs75-plus-predyduschaya-lineyka",
@@ -7103,23 +10022,23 @@ window.REVARO_DATA = {
           "drive": "Передний",
           "priceText": "от 2 840 000 ₽",
           "altPriceLabel": "Без скидок",
-          "altPriceText": "от 3 525 900 ₽",
+          "altPriceText": "3 525 900 ₽",
           "priceNum": 2840000,
           "basePriceNum": 3525900,
           "discount": 685900,
-          "notes": "Самый доступный классический 8-АКПП Aisin у официального дилера; на вторичке 2023–24 от 2.0 млн ₽",
-          "date": "08.12.2026",
+          "notes": "Цена с максимальной выгодой на прежнюю серию. Уточни год выпуска и условия у дилера.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
-            "new"
+            "new",
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
-            "assets/cars/p5-changan-cs75-iii-1.jpg"
+            "assets/original/changan-cs75-iii-1.webp"
           ],
-          "cover": "assets/cars/p5-changan-cs75-iii-1.jpg",
+          "cover": "assets/studio/card/cs75.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.6,
@@ -7128,9 +10047,31 @@ window.REVARO_DATA = {
             "osago": 11500,
             "kaskoPct": 3.6,
             "serviceYear": 38000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 8900
-          }
+          },
+          "retina": "assets/studio/hd/cs75.webp",
+          "source": "https://changanauto.ru/model/cs75plus-new",
+          "sourceLabel": "Changan · спеццена",
+          "guide": [
+            {
+              "model": "Changan CS75 Plus",
+              "version": "III · 1.5T / 2.0T",
+              "price": "от 2 840 000 ₽",
+              "rrc": "от 3 525 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель · EP01"
+            },
+            {
+              "model": "Changan CS75 Plus New",
+              "version": "IV · Люкс / Техно",
+              "price": "от 3 799 900 ₽",
+              "rrc": "4 099 900 – 4 249 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "EP01"
         },
         {
           "id": "changan-cs75-iii-20t",
@@ -7159,20 +10100,20 @@ window.REVARO_DATA = {
           "altPriceText": "от 3 699 900 ₽",
           "priceNum": 2700000,
           "basePriceNum": 3699900,
-          "discount": 999900,
+          "discount": 0,
           "notes": "Отличная динамика 2.0T + надёжный Aisin, но только передний привод; на вторичке живые от 2.2 млн ₽",
           "date": "08.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
-            "new"
+            "new",
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
             "assets/cars/p5-changan-cs75-iii-20t-1.jpg"
           ],
-          "cover": "assets/cars/p5-changan-cs75-iii-20t-1.jpg",
+          "cover": "assets/studio/card/cs75.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 9.6,
@@ -7181,9 +10122,29 @@ window.REVARO_DATA = {
             "osago": 12400,
             "kaskoPct": 3.6,
             "serviceYear": 42000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 16950
-          }
+          },
+          "retina": "assets/studio/hd/cs75.webp",
+          "guide": [
+            {
+              "model": "Changan CS75 Plus",
+              "version": "III · 1.5T / 2.0T",
+              "price": "от 2 840 000 ₽",
+              "rrc": "от 3 525 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель · EP01"
+            },
+            {
+              "model": "Changan CS75 Plus New",
+              "version": "IV · Люкс / Техно",
+              "price": "от 3 799 900 ₽",
+              "rrc": "4 099 900 – 4 249 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "EP01"
         },
         {
           "id": "changan-cs75-i-dorest",
@@ -7217,26 +10178,46 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "under-2",
           "tags": [
-            "akpp",
-            "used"
+            "used",
+            "akpp"
           ],
           "badge": "С пробегом · 2019–2022",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-changan-cs75-i-dorest-1.jpg"
+            "assets/original/changan-cs75-i-dorest-1.webp"
           ],
-          "cover": "assets/cars/p5-changan-cs75-i-dorest-1.jpg",
+          "cover": "assets/studio/card/studio-changan-cs75-before.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.9,
             "taxHp": 167,
             "luxury": false,
             "osago": 11200,
-            "kaskoPct": 4.0,
+            "kaskoPct": 4,
             "serviceYear": 38000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 8350
-          }
+          },
+          "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
+          "guide": [
+            {
+              "model": "Changan CS75 Plus",
+              "version": "III · 1.5T / 2.0T",
+              "price": "от 2 840 000 ₽",
+              "rrc": "от 3 525 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель · EP01"
+            },
+            {
+              "model": "Changan CS75 Plus New",
+              "version": "IV · Люкс / Техно",
+              "price": "от 3 799 900 ₽",
+              "rrc": "4 099 900 – 4 249 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "EP01"
         },
         {
           "id": "changan-cs75-ii-fl",
@@ -7270,15 +10251,15 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
-            "used"
+            "used",
+            "akpp"
           ],
           "badge": "С пробегом · 2022–2024",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-changan-cs75-ii-fl-1.jpg"
+            "assets/original/changan-cs75-ii-fl-1.webp"
           ],
-          "cover": "assets/cars/p5-changan-cs75-ii-fl-1.jpg",
+          "cover": "assets/studio/card/studio-changan-cs75-before.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.6,
@@ -7287,15 +10268,35 @@ window.REVARO_DATA = {
             "osago": 11500,
             "kaskoPct": 3.8,
             "serviceYear": 38000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 8900
-          }
+          },
+          "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
+          "guide": [
+            {
+              "model": "Changan CS75 Plus",
+              "version": "III · 1.5T / 2.0T",
+              "price": "от 2 840 000 ₽",
+              "rrc": "от 3 525 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель · EP01"
+            },
+            {
+              "model": "Changan CS75 Plus New",
+              "version": "IV · Люкс / Техно",
+              "price": "от 3 799 900 ₽",
+              "rrc": "4 099 900 – 4 249 900 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "EP01"
         }
       ],
       "allTags": [
-        "akpp",
-        "awd",
         "new",
+        "awd",
+        "akpp",
         "parallel",
         "used"
       ],
@@ -7305,18 +10306,18 @@ window.REVARO_DATA = {
       ],
       "minPrice": 1700000,
       "maxPrice": 3799900,
-      "maxDiscount": 999900,
-      "latestDate": "08.12.2026"
+      "maxDiscount": 685900,
+      "latestDate": "15.12.2026"
     },
     {
       "groupId": "jetour-t2",
       "name": "Jetour T2",
       "images": [
-        "assets/cars/p5-jetour-t2-1.jpg",
-        "assets/cars/p5-jetour-t2-2.jpg",
-        "assets/cars/p5-jetour-t2-3.jpg"
+        "assets/original/jetour-t2-1.webp",
+        "assets/original/jetour-t2-2.webp",
+        "assets/original/jetour-t2-3.webp"
       ],
-      "cover": "assets/cars/p5-jetour-t2-1.jpg",
+      "cover": "assets/studio/card/jetour.webp",
       "generations": [
         {
           "genId": "8at-2025-2026",
@@ -7326,7 +10327,7 @@ window.REVARO_DATA = {
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
           "genNote": "Классический 8-ступенчатый автомат, полноразмерная запаска и полный привод BorgWarner XWD",
-          "cover": "assets/cars/p5-jetour-t2-1.jpg",
+          "cover": "assets/studio/card/jetour.webp",
           "variants": [
             {
               "id": "jetour-t2-prestizh-plyus",
@@ -7351,27 +10352,27 @@ window.REVARO_DATA = {
               "kpp": "8-АКПП",
               "drive": "Полный XWD",
               "priceText": "от 3 999 000 ₽",
-              "altPriceLabel": "Без скидок",
+              "altPriceLabel": "Без скидки",
               "altPriceText": "4 449 000 ₽",
               "priceNum": 3999000,
               "basePriceNum": 4449000,
               "discount": 450000,
-              "notes": "На 200 тыс. дешевле топа; клиренс 220 мм, 8-АКПП и запаска, но без панорамы, вентиляции и аудио Sony",
-              "date": "08.12.2026",
+              "notes": "Классический автомат, клиренс 220 мм и BorgWarner XWD; на 200 тыс. дешевле топа (без панорамы и Sony)",
+              "date": "15.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
+                "new",
                 "awd",
-                "new"
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
-                "assets/cars/p5-jetour-t2-1.jpg",
-                "assets/cars/p5-jetour-t2-2.jpg",
-                "assets/cars/p5-jetour-t2-3.jpg"
+                "assets/original/jetour-t2-1.webp",
+                "assets/original/jetour-t2-2.webp",
+                "assets/original/jetour-t2-3.webp"
               ],
-              "cover": "assets/cars/p5-jetour-t2-1.jpg",
+              "cover": "assets/studio/card/jetour.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 10.8,
@@ -7380,9 +10381,23 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 48000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 18375
-              }
+              },
+              "retina": "assets/studio/hd/jetour.webp",
+              "source": "https://jetour-ru.com/news/jetour-predstavlyaet-bolee-dostupnuyu-versiyu-krossovera-t2-s-avtomaticheskoj-transmissiej",
+              "sourceLabel": "Jetour · спеццена",
+              "guide": [
+                {
+                  "model": "Jetour T2",
+                  "version": "Престиж Плюс (8-АКПП)",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 449 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Баттл"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "jetour-t2-premium",
@@ -7406,27 +10421,27 @@ window.REVARO_DATA = {
               "hp": 245,
               "kpp": "8-АКПП",
               "drive": "Полный XWD",
-              "priceText": "от 4 199 000 ₽",
+              "priceText": "от 4 409 000 ₽",
               "altPriceLabel": "Без скидок",
               "altPriceText": "4 649 000 ₽",
-              "priceNum": 4199000,
+              "priceNum": 4409000,
               "basePriceNum": 4649000,
-              "discount": 450000,
-              "notes": "Максимальная версия РФ: панорама, массаж и оттоманка, вентиляция сидений, аудио Sony и 8-АКПП",
-              "date": "08.12.2026",
+              "discount": 240000,
+              "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
+                "new",
                 "awd",
-                "new"
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
                 "assets/cars/p5-jetour-t2-premium-1.jpg",
-                "assets/cars/p5-jetour-t2-premium-2.jpg"
+                "assets/original/jetour-t2-premium-2.webp"
               ],
-              "cover": "assets/cars/p5-jetour-t2-premium-1.jpg",
+              "cover": "assets/studio/card/jetour.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 10.8,
@@ -7435,9 +10450,23 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 48000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 18375
-              }
+              },
+              "retina": "assets/studio/hd/jetour.webp",
+              "source": "https://jetour-ru.com/media-link/t2-pricelist",
+              "sourceLabel": "Jetour · трейд-ин",
+              "guide": [
+                {
+                  "model": "Jetour T2",
+                  "version": "Престиж Плюс (8-АКПП)",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 449 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Баттл"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         },
@@ -7449,7 +10478,7 @@ window.REVARO_DATA = {
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
           "genNote": "Стартовая линейка на 7-ступенчатом мокром роботе (на вторичке уже от 3.1–3.4 млн ₽)",
-          "cover": "assets/cars/p5-jetour-t2-1.jpg",
+          "cover": "assets/studio/card/jetour.webp",
           "variants": [
             {
               "id": "jetour-t2-lux",
@@ -7473,25 +10502,25 @@ window.REVARO_DATA = {
               "hp": 245,
               "kpp": "7-DCT (робот)",
               "drive": "Полный XWD",
-              "priceText": "от 3 650 000 ₽",
+              "priceText": "от 4 079 000 ₽",
               "altPriceLabel": "Без скидок",
               "altPriceText": "4 159 000 ₽",
-              "priceNum": 3650000,
+              "priceNum": 4079000,
               "basePriceNum": 4159000,
-              "discount": 509000,
-              "notes": "Базовая версия РФ: экран 15.6\", зимний пакет, 19\" диски; на двери багажника пластиковый бокс; б/у от 3.1 млн",
-              "date": "08.12.2026",
+              "discount": 80000,
+              "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "awd",
-                "new"
+                "new",
+                "awd"
               ],
               "badge": "Официально в РФ",
               "badgeType": "default",
               "images": [
-                "assets/cars/p5-jetour-t2-lux-1.jpg"
+                "assets/original/jetour-t2-lux-1.webp"
               ],
-              "cover": "assets/cars/p5-jetour-t2-lux-1.jpg",
+              "cover": "assets/studio/card/jetour.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 10.4,
@@ -7500,9 +10529,23 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 46000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 18375
-              }
+              },
+              "retina": "assets/studio/hd/jetour.webp",
+              "source": "https://jetour-ru.com/media-link/t2-pricelist",
+              "sourceLabel": "Jetour · трейд-ин",
+              "guide": [
+                {
+                  "model": "Jetour T2",
+                  "version": "Престиж Плюс (8-АКПП)",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 449 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Баттл"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "jetour-t2-prestige",
@@ -7526,26 +10569,25 @@ window.REVARO_DATA = {
               "hp": 245,
               "kpp": "7-DCT (робот)",
               "drive": "Полный XWD",
-              "priceText": "от 3 890 000 ₽",
+              "priceText": "от 4 289 000 ₽",
               "altPriceLabel": "Без скидок",
               "altPriceText": "4 449 000 ₽",
-              "priceNum": 3890000,
+              "priceNum": 4289000,
               "basePriceNum": 4449000,
-              "discount": 559000,
-              "notes": "Полный пакет ассистентов ADAS и панорама, но на 7-DCT — сегодня логичнее доплатить 100 тыс. за 8-АКПП",
-              "date": "08.12.2026",
+              "discount": 160000,
+              "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
-                "awd",
-                "new"
+                "new",
+                "awd"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
-                "assets/cars/p5-jetour-t2-prestige-1.jpg"
+                "assets/original/jetour-t2-prestige-1.webp"
               ],
-              "cover": "assets/cars/p5-jetour-t2-prestige-1.jpg",
+              "cover": "assets/studio/card/jetour.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 10.4,
@@ -7554,9 +10596,23 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 46000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 18375
-              }
+              },
+              "retina": "assets/studio/hd/jetour.webp",
+              "source": "https://jetour-ru.com/media-link/t2-pricelist",
+              "sourceLabel": "Jetour · трейд-ин",
+              "guide": [
+                {
+                  "model": "Jetour T2",
+                  "version": "Престиж Плюс (8-АКПП)",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 449 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Баттл"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         },
@@ -7568,7 +10624,7 @@ window.REVARO_DATA = {
           "marketStatus": "import",
           "marketLabel": "Импорт",
           "genNote": "Подключаемый гибрид из Китая: до 160 км на чистом электричестве и общий запас хода >1000 км",
-          "cover": "assets/cars/p5-jetour-shanhai-t2-1.jpg",
+          "cover": "assets/studio/card/shanhai.webp",
           "variants": [
             {
               "id": "jetour-shanhai-t2-2wd",
@@ -7608,9 +10664,9 @@ window.REVARO_DATA = {
               "badge": "Параллельный импорт",
               "badgeType": "parallel",
               "images": [
-                "assets/cars/p5-jetour-shanhai-t2-1.jpg"
+                "assets/original/jetour-shanhai-t2-1.webp"
               ],
-              "cover": "assets/cars/p5-jetour-shanhai-t2-1.jpg",
+              "cover": "assets/studio/card/shanhai.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 6.4,
@@ -7619,9 +10675,21 @@ window.REVARO_DATA = {
                 "osago": 13500,
                 "kaskoPct": 3.9,
                 "serviceYear": 52000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 16500
-              }
+              },
+              "retina": "assets/studio/hd/shanhai.webp",
+              "guide": [
+                {
+                  "model": "Jetour T2",
+                  "version": "Престиж Плюс (8-АКПП)",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 449 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Баттл"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "jetour-shanhai-t2-4wd",
@@ -7650,21 +10718,21 @@ window.REVARO_DATA = {
               "altPriceText": "батарея 43.2 кВт·ч",
               "priceNum": 5250000,
               "basePriceNum": 5500000,
-              "discount": 250000,
+              "discount": 0,
               "notes": "Топовый гибридный внедорожник с электроприводом задней оси, 650 Н·м и танковым разворотом; без гарантии РФ",
               "date": "08.12.2026",
               "tier": "4-10",
               "tags": [
-                "awd",
                 "parallel",
-                "new"
+                "new",
+                "awd"
               ],
               "badge": "Параллельный импорт",
               "badgeType": "parallel",
               "images": [
-                "assets/cars/p5-jetour-shanhai-t2-4wd-1.jpg"
+                "assets/original/jetour-shanhai-t2-4wd-1.webp"
               ],
-              "cover": "assets/cars/p5-jetour-shanhai-t2-4wd-1.jpg",
+              "cover": "assets/studio/card/shanhai.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 6.8,
@@ -7673,9 +10741,21 @@ window.REVARO_DATA = {
                 "osago": 14000,
                 "kaskoPct": 3.9,
                 "serviceYear": 55000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 18675
-              }
+              },
+              "retina": "assets/studio/hd/shanhai.webp",
+              "guide": [
+                {
+                  "model": "Jetour T2",
+                  "version": "Престиж Плюс (8-АКПП)",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 449 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Баттл"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         }
@@ -7704,27 +10784,27 @@ window.REVARO_DATA = {
           "kpp": "8-АКПП",
           "drive": "Полный XWD",
           "priceText": "от 3 999 000 ₽",
-          "altPriceLabel": "Без скидок",
+          "altPriceLabel": "Без скидки",
           "altPriceText": "4 449 000 ₽",
           "priceNum": 3999000,
           "basePriceNum": 4449000,
           "discount": 450000,
-          "notes": "На 200 тыс. дешевле топа; клиренс 220 мм, 8-АКПП и запаска, но без панорамы, вентиляции и аудио Sony",
-          "date": "08.12.2026",
+          "notes": "Классический автомат, клиренс 220 мм и BorgWarner XWD; на 200 тыс. дешевле топа (без панорамы и Sony)",
+          "date": "15.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
+            "new",
             "awd",
-            "new"
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
-            "assets/cars/p5-jetour-t2-1.jpg",
-            "assets/cars/p5-jetour-t2-2.jpg",
-            "assets/cars/p5-jetour-t2-3.jpg"
+            "assets/original/jetour-t2-1.webp",
+            "assets/original/jetour-t2-2.webp",
+            "assets/original/jetour-t2-3.webp"
           ],
-          "cover": "assets/cars/p5-jetour-t2-1.jpg",
+          "cover": "assets/studio/card/jetour.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 10.8,
@@ -7733,9 +10813,23 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 48000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 18375
-          }
+          },
+          "retina": "assets/studio/hd/jetour.webp",
+          "source": "https://jetour-ru.com/news/jetour-predstavlyaet-bolee-dostupnuyu-versiyu-krossovera-t2-s-avtomaticheskoj-transmissiej",
+          "sourceLabel": "Jetour · спеццена",
+          "guide": [
+            {
+              "model": "Jetour T2",
+              "version": "Престиж Плюс (8-АКПП)",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 449 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор · Баттл"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "jetour-t2-premium",
@@ -7759,27 +10853,27 @@ window.REVARO_DATA = {
           "hp": 245,
           "kpp": "8-АКПП",
           "drive": "Полный XWD",
-          "priceText": "от 4 199 000 ₽",
+          "priceText": "от 4 409 000 ₽",
           "altPriceLabel": "Без скидок",
           "altPriceText": "4 649 000 ₽",
-          "priceNum": 4199000,
+          "priceNum": 4409000,
           "basePriceNum": 4649000,
-          "discount": 450000,
-          "notes": "Максимальная версия РФ: панорама, массаж и оттоманка, вентиляция сидений, аудио Sony и 8-АКПП",
-          "date": "08.12.2026",
+          "discount": 240000,
+          "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
+            "new",
             "awd",
-            "new"
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
             "assets/cars/p5-jetour-t2-premium-1.jpg",
-            "assets/cars/p5-jetour-t2-premium-2.jpg"
+            "assets/original/jetour-t2-premium-2.webp"
           ],
-          "cover": "assets/cars/p5-jetour-t2-premium-1.jpg",
+          "cover": "assets/studio/card/jetour.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 10.8,
@@ -7788,9 +10882,23 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 48000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 18375
-          }
+          },
+          "retina": "assets/studio/hd/jetour.webp",
+          "source": "https://jetour-ru.com/media-link/t2-pricelist",
+          "sourceLabel": "Jetour · трейд-ин",
+          "guide": [
+            {
+              "model": "Jetour T2",
+              "version": "Престиж Плюс (8-АКПП)",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 449 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор · Баттл"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "jetour-t2-lux",
@@ -7814,25 +10922,25 @@ window.REVARO_DATA = {
           "hp": 245,
           "kpp": "7-DCT (робот)",
           "drive": "Полный XWD",
-          "priceText": "от 3 650 000 ₽",
+          "priceText": "от 4 079 000 ₽",
           "altPriceLabel": "Без скидок",
           "altPriceText": "4 159 000 ₽",
-          "priceNum": 3650000,
+          "priceNum": 4079000,
           "basePriceNum": 4159000,
-          "discount": 509000,
-          "notes": "Базовая версия РФ: экран 15.6\", зимний пакет, 19\" диски; на двери багажника пластиковый бокс; б/у от 3.1 млн",
-          "date": "08.12.2026",
+          "discount": 80000,
+          "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "awd",
-            "new"
+            "new",
+            "awd"
           ],
           "badge": "Официально в РФ",
           "badgeType": "default",
           "images": [
-            "assets/cars/p5-jetour-t2-lux-1.jpg"
+            "assets/original/jetour-t2-lux-1.webp"
           ],
-          "cover": "assets/cars/p5-jetour-t2-lux-1.jpg",
+          "cover": "assets/studio/card/jetour.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 10.4,
@@ -7841,9 +10949,23 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 46000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 18375
-          }
+          },
+          "retina": "assets/studio/hd/jetour.webp",
+          "source": "https://jetour-ru.com/media-link/t2-pricelist",
+          "sourceLabel": "Jetour · трейд-ин",
+          "guide": [
+            {
+              "model": "Jetour T2",
+              "version": "Престиж Плюс (8-АКПП)",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 449 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор · Баттл"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "jetour-t2-prestige",
@@ -7867,26 +10989,25 @@ window.REVARO_DATA = {
           "hp": 245,
           "kpp": "7-DCT (робот)",
           "drive": "Полный XWD",
-          "priceText": "от 3 890 000 ₽",
+          "priceText": "от 4 289 000 ₽",
           "altPriceLabel": "Без скидок",
           "altPriceText": "4 449 000 ₽",
-          "priceNum": 3890000,
+          "priceNum": 4289000,
           "basePriceNum": 4449000,
-          "discount": 559000,
-          "notes": "Полный пакет ассистентов ADAS и панорама, но на 7-DCT — сегодня логичнее доплатить 100 тыс. за 8-АКПП",
-          "date": "08.12.2026",
+          "discount": 160000,
+          "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
-            "awd",
-            "new"
+            "new",
+            "awd"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
-            "assets/cars/p5-jetour-t2-prestige-1.jpg"
+            "assets/original/jetour-t2-prestige-1.webp"
           ],
-          "cover": "assets/cars/p5-jetour-t2-prestige-1.jpg",
+          "cover": "assets/studio/card/jetour.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 10.4,
@@ -7895,9 +11016,23 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 46000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 18375
-          }
+          },
+          "retina": "assets/studio/hd/jetour.webp",
+          "source": "https://jetour-ru.com/media-link/t2-pricelist",
+          "sourceLabel": "Jetour · трейд-ин",
+          "guide": [
+            {
+              "model": "Jetour T2",
+              "version": "Престиж Плюс (8-АКПП)",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 449 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор · Баттл"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "jetour-shanhai-t2-2wd",
@@ -7937,9 +11072,9 @@ window.REVARO_DATA = {
           "badge": "Параллельный импорт",
           "badgeType": "parallel",
           "images": [
-            "assets/cars/p5-jetour-shanhai-t2-1.jpg"
+            "assets/original/jetour-shanhai-t2-1.webp"
           ],
-          "cover": "assets/cars/p5-jetour-shanhai-t2-1.jpg",
+          "cover": "assets/studio/card/shanhai.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 6.4,
@@ -7948,9 +11083,21 @@ window.REVARO_DATA = {
             "osago": 13500,
             "kaskoPct": 3.9,
             "serviceYear": 52000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 16500
-          }
+          },
+          "retina": "assets/studio/hd/shanhai.webp",
+          "guide": [
+            {
+              "model": "Jetour T2",
+              "version": "Престиж Плюс (8-АКПП)",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 449 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор · Баттл"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "jetour-shanhai-t2-4wd",
@@ -7979,21 +11126,21 @@ window.REVARO_DATA = {
           "altPriceText": "батарея 43.2 кВт·ч",
           "priceNum": 5250000,
           "basePriceNum": 5500000,
-          "discount": 250000,
+          "discount": 0,
           "notes": "Топовый гибридный внедорожник с электроприводом задней оси, 650 Н·м и танковым разворотом; без гарантии РФ",
           "date": "08.12.2026",
           "tier": "4-10",
           "tags": [
-            "awd",
             "parallel",
-            "new"
+            "new",
+            "awd"
           ],
           "badge": "Параллельный импорт",
           "badgeType": "parallel",
           "images": [
-            "assets/cars/p5-jetour-shanhai-t2-4wd-1.jpg"
+            "assets/original/jetour-shanhai-t2-4wd-1.webp"
           ],
-          "cover": "assets/cars/p5-jetour-shanhai-t2-4wd-1.jpg",
+          "cover": "assets/studio/card/shanhai.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 6.8,
@@ -8002,36 +11149,270 @@ window.REVARO_DATA = {
             "osago": 14000,
             "kaskoPct": 3.9,
             "serviceYear": 55000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 18675
-          }
+          },
+          "retina": "assets/studio/hd/shanhai.webp",
+          "guide": [
+            {
+              "model": "Jetour T2",
+              "version": "Престиж Плюс (8-АКПП)",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 449 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор · Баттл"
+            }
+          ],
+          "videoTag": "Разбор"
         }
       ],
       "allTags": [
-        "akpp",
-        "awd",
         "new",
+        "awd",
+        "akpp",
         "parallel"
       ],
       "allTiers": [
         "2-4",
         "4-10"
       ],
-      "minPrice": 3650000,
+      "minPrice": 3999000,
       "maxPrice": 5250000,
-      "maxDiscount": 559000,
-      "latestDate": "08.12.2026"
+      "maxDiscount": 450000,
+      "latestDate": "15.12.2026"
     },
     {
       "groupId": "volga-k50",
       "name": "Volga K50",
       "images": [
         "assets/cars/p5-volga-k50-1.jpg",
-        "assets/cars/p5-volga-k50-2.jpg",
-        "assets/cars/p5-volga-k50-3.jpg"
+        "assets/original/volga-k50-2.webp",
+        "assets/original/volga-k50-3.webp"
       ],
-      "cover": "assets/cars/p5-volga-k50-1.jpg",
+      "cover": "assets/studio/card/k50.webp",
       "generations": [
+        {
+          "genId": "new-k50",
+          "genLabel": "Обновлённый K50",
+          "genShort": "Обновление · 2026",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+          "cover": "assets/studio/card/k50.webp",
+          "variants": [
+            {
+              "id": "volga-k50-new-komfort",
+              "groupId": "volga-k50",
+              "groupName": "Volga K50",
+              "genId": "new-k50",
+              "genLabel": "Обновлённый K50",
+              "genShort": "Обновление · 2026",
+              "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Кроссовер",
+              "index": 60,
+              "model": "Volga K50",
+              "fullTitle": "VOLGA K50 · Обновление · Комфорт",
+              "trim": "Комфорт",
+              "tabLabel": "Комфорт",
+              "engine": "2.0T (200 л.с.)",
+              "hp": 200,
+              "kpp": "8-АКПП",
+              "drive": "Полный в базе",
+              "priceText": "от 4 169 000 ₽",
+              "altPriceLabel": "Без скидок",
+              "altPriceText": "4 419 000 ₽",
+              "priceNum": 4169000,
+              "basePriceNum": 4419000,
+              "discount": 250000,
+              "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+              "date": "13.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new",
+                "awd",
+                "akpp"
+              ],
+              "badge": "Классический автомат",
+              "badgeType": "akpp",
+              "images": [
+                "assets/cars/p5-volga-k50-1.jpg",
+                "assets/original/volga-k50-2.webp",
+                "assets/original/volga-k50-3.webp"
+              ],
+              "cover": "assets/studio/card/k50.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "consumption": 10.2,
+                "taxHp": 200,
+                "luxury": false,
+                "osago": 12500,
+                "kaskoPct": 3.6,
+                "serviceYear": 45000,
+                "fuelPrice": 77.86,
+                "taxYear": 10000
+              },
+              "retina": "assets/studio/hd/k50.webp",
+              "source": "https://volga.auto/media-link/pricelist-new-k50",
+              "sourceLabel": "VOLGA · трейд-ин",
+              "guide": [
+                {
+                  "model": "Volga K50",
+                  "version": "Комфорт / Премиум / Эксклюзив",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 349 000 – 4 869 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            },
+            {
+              "id": "volga-k50-new-premium",
+              "groupId": "volga-k50",
+              "groupName": "Volga K50",
+              "genId": "new-k50",
+              "genLabel": "Обновлённый K50",
+              "genShort": "Обновление · 2026",
+              "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Кроссовер",
+              "index": 61,
+              "model": "Volga K50",
+              "fullTitle": "VOLGA K50 · Обновление · Премиум",
+              "trim": "Премиум",
+              "tabLabel": "Премиум",
+              "engine": "2.0T (200 л.с.)",
+              "hp": 200,
+              "kpp": "8-АКПП",
+              "drive": "Полный в базе",
+              "priceText": "от 4 469 000 ₽",
+              "altPriceLabel": "Без скидок",
+              "altPriceText": "4 719 000 ₽",
+              "priceNum": 4469000,
+              "basePriceNum": 4719000,
+              "discount": 250000,
+              "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+              "date": "13.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new",
+                "awd",
+                "akpp"
+              ],
+              "badge": "Классический автомат",
+              "badgeType": "akpp",
+              "images": [
+                "assets/cars/p5-volga-k50-1.jpg",
+                "assets/original/volga-k50-2.webp",
+                "assets/original/volga-k50-3.webp"
+              ],
+              "cover": "assets/studio/card/k50.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "consumption": 10.5,
+                "taxHp": 238,
+                "luxury": false,
+                "osago": 12800,
+                "kaskoPct": 3.6,
+                "serviceYear": 47000,
+                "fuelPrice": 77.86,
+                "taxYear": 17850
+              },
+              "retina": "assets/studio/hd/k50.webp",
+              "source": "https://volga.auto/media-link/pricelist-new-k50",
+              "sourceLabel": "VOLGA · трейд-ин",
+              "guide": [
+                {
+                  "model": "Volga K50",
+                  "version": "Комфорт / Премиум / Эксклюзив",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 349 000 – 4 869 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            },
+            {
+              "id": "volga-k50-new-exclusive",
+              "groupId": "volga-k50",
+              "groupName": "Volga K50",
+              "genId": "new-k50",
+              "genLabel": "Обновлённый K50",
+              "genShort": "Обновление · 2026",
+              "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Кроссовер",
+              "index": 62,
+              "model": "Volga K50",
+              "fullTitle": "VOLGA K50 · Обновление · Эксклюзив",
+              "trim": "Эксклюзив",
+              "tabLabel": "Эксклюзив",
+              "engine": "2.0T (200 л.с.)",
+              "hp": 200,
+              "kpp": "8-АКПП",
+              "drive": "Полный в базе",
+              "priceText": "от 4 619 000 ₽",
+              "altPriceLabel": "Без скидок",
+              "altPriceText": "4 869 000 ₽",
+              "priceNum": 4619000,
+              "basePriceNum": 4869000,
+              "discount": 250000,
+              "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+              "date": "13.12.2026",
+              "tier": "4-10",
+              "tags": [
+                "new",
+                "awd",
+                "akpp"
+              ],
+              "badge": "Классический автомат",
+              "badgeType": "akpp",
+              "images": [
+                "assets/cars/p5-volga-k50-1.jpg",
+                "assets/original/volga-k50-2.webp",
+                "assets/original/volga-k50-3.webp"
+              ],
+              "cover": "assets/studio/card/k50.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "consumption": 10.5,
+                "taxHp": 238,
+                "luxury": false,
+                "osago": 12800,
+                "kaskoPct": 3.6,
+                "serviceYear": 47000,
+                "fuelPrice": 77.86,
+                "taxYear": 17850
+              },
+              "retina": "assets/studio/hd/k50.webp",
+              "source": "https://volga.auto/media-link/pricelist-new-k50",
+              "sourceLabel": "VOLGA · трейд-ин",
+              "guide": [
+                {
+                  "model": "Volga K50",
+                  "version": "Комфорт / Премиум / Эксклюзив",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 349 000 – 4 869 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            }
+          ]
+        },
         {
           "genId": "gen1-2026",
           "genLabel": "I поколение · Дебют 2026",
@@ -8039,8 +11420,8 @@ window.REVARO_DATA = {
           "years": "2026",
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
-          "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
-          "cover": "assets/cars/p5-volga-k50-1.jpg",
+          "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
+          "cover": "assets/studio/card/k50.webp",
           "variants": [
             {
               "id": "volga-k50-komfort",
@@ -8049,7 +11430,7 @@ window.REVARO_DATA = {
               "genId": "gen1-2026",
               "genLabel": "I поколение · Дебют 2026",
               "genShort": "I пок. · 2026",
-              "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+              "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
               "years": "2026",
               "yearTokens": "2026",
               "marketStatus": "new",
@@ -8060,8 +11441,8 @@ window.REVARO_DATA = {
               "fullTitle": "Volga K50 · I пок. · 2026 · Комфорт",
               "trim": "Комфорт",
               "tabLabel": "Комфорт",
-              "engine": "2.0T (200 л.с.)",
-              "hp": 200,
+              "engine": "2.0T (238 л.с.)",
+              "hp": 238,
               "kpp": "8-АКПП",
               "drive": "Полный в базе",
               "priceText": "от 3 999 000 ₽",
@@ -8070,33 +11451,47 @@ window.REVARO_DATA = {
               "priceNum": 3999000,
               "basePriceNum": 4349000,
               "discount": 350000,
-              "notes": "Панорама, 3-зонный климат, полный зимний пакет, сборка Н. Новгород; оптимальный налог до 200 л.с.",
-              "date": "08.12.2026",
+              "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
+                "new",
                 "awd",
-                "new"
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
                 "assets/cars/p5-volga-k50-1.jpg",
-                "assets/cars/p5-volga-k50-2.jpg",
-                "assets/cars/p5-volga-k50-3.jpg"
+                "assets/original/volga-k50-2.webp",
+                "assets/original/volga-k50-3.webp"
               ],
-              "cover": "assets/cars/p5-volga-k50-1.jpg",
+              "cover": "assets/studio/card/k50.webp",
               "ownership": {
                 "fuelType": "АИ-95",
-                "consumption": 10.2,
-                "taxHp": 200,
+                "consumption": 10.5,
+                "taxHp": 238,
                 "luxury": false,
-                "osago": 12500,
+                "osago": 12800,
                 "kaskoPct": 3.6,
-                "serviceYear": 45000,
-                "fuelPrice": 77.12,
-                "taxYear": 10000
-              }
+                "serviceYear": 47000,
+                "fuelPrice": 77.86,
+                "taxYear": 17850
+              },
+              "retina": "assets/studio/hd/k50.webp",
+              "source": "https://volga.auto/media-link/pricelist-k50",
+              "sourceLabel": "VOLGA · спеццена",
+              "guide": [
+                {
+                  "model": "Volga K50",
+                  "version": "Комфорт / Премиум / Эксклюзив",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 349 000 – 4 869 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "volga-k50-premium",
@@ -8105,7 +11500,7 @@ window.REVARO_DATA = {
               "genId": "gen1-2026",
               "genLabel": "I поколение · Дебют 2026",
               "genShort": "I пок. · 2026",
-              "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+              "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
               "years": "2026",
               "yearTokens": "2026",
               "marketStatus": "new",
@@ -8126,22 +11521,22 @@ window.REVARO_DATA = {
               "priceNum": 4299000,
               "basePriceNum": 4649000,
               "discount": 350000,
-              "notes": "20\" диски, вентиляция сидений, расширенный пакет ADAS и память настроек; мотор 238 л.с.",
-              "date": "08.12.2026",
+              "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
+                "new",
                 "awd",
-                "new"
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
                 "assets/cars/p5-volga-k50-1.jpg",
-                "assets/cars/p5-volga-k50-2.jpg",
-                "assets/cars/p5-volga-k50-3.jpg"
+                "assets/original/volga-k50-2.webp",
+                "assets/original/volga-k50-3.webp"
               ],
-              "cover": "assets/cars/p5-volga-k50-1.jpg",
+              "cover": "assets/studio/card/k50.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 10.5,
@@ -8150,9 +11545,23 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 47000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 17850
-              }
+              },
+              "retina": "assets/studio/hd/k50.webp",
+              "source": "https://volga.auto/media-link/pricelist-k50",
+              "sourceLabel": "VOLGA · спеццена",
+              "guide": [
+                {
+                  "model": "Volga K50",
+                  "version": "Комфорт / Премиум / Эксклюзив",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 349 000 – 4 869 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "volga-k50-exclusive",
@@ -8161,7 +11570,7 @@ window.REVARO_DATA = {
               "genId": "gen1-2026",
               "genLabel": "I поколение · Дебют 2026",
               "genShort": "I пок. · 2026",
-              "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+              "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
               "years": "2026",
               "yearTokens": "2026",
               "marketStatus": "new",
@@ -8176,28 +11585,28 @@ window.REVARO_DATA = {
               "hp": 238,
               "kpp": "8-АКПП",
               "drive": "Полный в базе",
-              "priceText": "от 4 599 000 ₽",
+              "priceText": "от 4 449 000 ₽",
               "altPriceLabel": "Без скидок",
               "altPriceText": "4 799 000 ₽",
-              "priceNum": 4599000,
+              "priceNum": 4449000,
               "basePriceNum": 4799000,
-              "discount": 200000,
-              "notes": "Флагман: проекция HUD, двойные акустические стёкла, аудиосистема на 16 динамиков и замшевая отделка",
-              "date": "08.12.2026",
+              "discount": 350000,
+              "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "akpp",
+                "new",
                 "awd",
-                "new"
+                "akpp"
               ],
               "badge": "Классический автомат",
               "badgeType": "akpp",
               "images": [
                 "assets/cars/p5-volga-k50-1.jpg",
-                "assets/cars/p5-volga-k50-2.jpg",
-                "assets/cars/p5-volga-k50-3.jpg"
+                "assets/original/volga-k50-2.webp",
+                "assets/original/volga-k50-3.webp"
               ],
-              "cover": "assets/cars/p5-volga-k50-1.jpg",
+              "cover": "assets/studio/card/k50.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 10.5,
@@ -8205,15 +11614,239 @@ window.REVARO_DATA = {
                 "luxury": false,
                 "osago": 12800,
                 "kaskoPct": 3.6,
-                "serviceYear": 48000,
-                "fuelPrice": 77.12,
+                "serviceYear": 47000,
+                "fuelPrice": 77.86,
                 "taxYear": 17850
-              }
+              },
+              "retina": "assets/studio/hd/k50.webp",
+              "source": "https://volga.auto/media-link/pricelist-k50",
+              "sourceLabel": "VOLGA · спеццена",
+              "guide": [
+                {
+                  "model": "Volga K50",
+                  "version": "Комфорт / Премиум / Эксклюзив",
+                  "price": "от 3 999 000 ₽",
+                  "rrc": "4 349 000 – 4 869 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         }
       ],
       "trims": [
+        {
+          "id": "volga-k50-new-komfort",
+          "groupId": "volga-k50",
+          "groupName": "Volga K50",
+          "genId": "new-k50",
+          "genLabel": "Обновлённый K50",
+          "genShort": "Обновление · 2026",
+          "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Кроссовер",
+          "index": 60,
+          "model": "Volga K50",
+          "fullTitle": "VOLGA K50 · Обновление · Комфорт",
+          "trim": "Комфорт",
+          "tabLabel": "Комфорт",
+          "engine": "2.0T (200 л.с.)",
+          "hp": 200,
+          "kpp": "8-АКПП",
+          "drive": "Полный в базе",
+          "priceText": "от 4 169 000 ₽",
+          "altPriceLabel": "Без скидок",
+          "altPriceText": "4 419 000 ₽",
+          "priceNum": 4169000,
+          "basePriceNum": 4419000,
+          "discount": 250000,
+          "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+          "date": "13.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new",
+            "awd",
+            "akpp"
+          ],
+          "badge": "Классический автомат",
+          "badgeType": "akpp",
+          "images": [
+            "assets/cars/p5-volga-k50-1.jpg",
+            "assets/original/volga-k50-2.webp",
+            "assets/original/volga-k50-3.webp"
+          ],
+          "cover": "assets/studio/card/k50.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "consumption": 10.2,
+            "taxHp": 200,
+            "luxury": false,
+            "osago": 12500,
+            "kaskoPct": 3.6,
+            "serviceYear": 45000,
+            "fuelPrice": 77.86,
+            "taxYear": 10000
+          },
+          "retina": "assets/studio/hd/k50.webp",
+          "source": "https://volga.auto/media-link/pricelist-new-k50",
+          "sourceLabel": "VOLGA · трейд-ин",
+          "guide": [
+            {
+              "model": "Volga K50",
+              "version": "Комфорт / Премиум / Эксклюзив",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 349 000 – 4 869 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        },
+        {
+          "id": "volga-k50-new-premium",
+          "groupId": "volga-k50",
+          "groupName": "Volga K50",
+          "genId": "new-k50",
+          "genLabel": "Обновлённый K50",
+          "genShort": "Обновление · 2026",
+          "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Кроссовер",
+          "index": 61,
+          "model": "Volga K50",
+          "fullTitle": "VOLGA K50 · Обновление · Премиум",
+          "trim": "Премиум",
+          "tabLabel": "Премиум",
+          "engine": "2.0T (200 л.с.)",
+          "hp": 200,
+          "kpp": "8-АКПП",
+          "drive": "Полный в базе",
+          "priceText": "от 4 469 000 ₽",
+          "altPriceLabel": "Без скидок",
+          "altPriceText": "4 719 000 ₽",
+          "priceNum": 4469000,
+          "basePriceNum": 4719000,
+          "discount": 250000,
+          "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+          "date": "13.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new",
+            "awd",
+            "akpp"
+          ],
+          "badge": "Классический автомат",
+          "badgeType": "akpp",
+          "images": [
+            "assets/cars/p5-volga-k50-1.jpg",
+            "assets/original/volga-k50-2.webp",
+            "assets/original/volga-k50-3.webp"
+          ],
+          "cover": "assets/studio/card/k50.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "consumption": 10.5,
+            "taxHp": 238,
+            "luxury": false,
+            "osago": 12800,
+            "kaskoPct": 3.6,
+            "serviceYear": 47000,
+            "fuelPrice": 77.86,
+            "taxYear": 17850
+          },
+          "retina": "assets/studio/hd/k50.webp",
+          "source": "https://volga.auto/media-link/pricelist-new-k50",
+          "sourceLabel": "VOLGA · трейд-ин",
+          "guide": [
+            {
+              "model": "Volga K50",
+              "version": "Комфорт / Премиум / Эксклюзив",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 349 000 – 4 869 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        },
+        {
+          "id": "volga-k50-new-exclusive",
+          "groupId": "volga-k50",
+          "groupName": "Volga K50",
+          "genId": "new-k50",
+          "genLabel": "Обновлённый K50",
+          "genShort": "Обновление · 2026",
+          "genNote": "Три комплектации с мотором 200 л.с. Версия 245 л.с. объявлена, но в продажу пока не поступила.",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Кроссовер",
+          "index": 62,
+          "model": "Volga K50",
+          "fullTitle": "VOLGA K50 · Обновление · Эксклюзив",
+          "trim": "Эксклюзив",
+          "tabLabel": "Эксклюзив",
+          "engine": "2.0T (200 л.с.)",
+          "hp": 200,
+          "kpp": "8-АКПП",
+          "drive": "Полный в базе",
+          "priceText": "от 4 619 000 ₽",
+          "altPriceLabel": "Без скидок",
+          "altPriceText": "4 869 000 ₽",
+          "priceNum": 4619000,
+          "basePriceNum": 4869000,
+          "discount": 250000,
+          "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
+          "date": "13.12.2026",
+          "tier": "4-10",
+          "tags": [
+            "new",
+            "awd",
+            "akpp"
+          ],
+          "badge": "Классический автомат",
+          "badgeType": "akpp",
+          "images": [
+            "assets/cars/p5-volga-k50-1.jpg",
+            "assets/original/volga-k50-2.webp",
+            "assets/original/volga-k50-3.webp"
+          ],
+          "cover": "assets/studio/card/k50.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "consumption": 10.5,
+            "taxHp": 238,
+            "luxury": false,
+            "osago": 12800,
+            "kaskoPct": 3.6,
+            "serviceYear": 47000,
+            "fuelPrice": 77.86,
+            "taxYear": 17850
+          },
+          "retina": "assets/studio/hd/k50.webp",
+          "source": "https://volga.auto/media-link/pricelist-new-k50",
+          "sourceLabel": "VOLGA · трейд-ин",
+          "guide": [
+            {
+              "model": "Volga K50",
+              "version": "Комфорт / Премиум / Эксклюзив",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 349 000 – 4 869 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        },
         {
           "id": "volga-k50-komfort",
           "groupId": "volga-k50",
@@ -8221,7 +11854,7 @@ window.REVARO_DATA = {
           "genId": "gen1-2026",
           "genLabel": "I поколение · Дебют 2026",
           "genShort": "I пок. · 2026",
-          "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+          "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
           "years": "2026",
           "yearTokens": "2026",
           "marketStatus": "new",
@@ -8232,8 +11865,8 @@ window.REVARO_DATA = {
           "fullTitle": "Volga K50 · I пок. · 2026 · Комфорт",
           "trim": "Комфорт",
           "tabLabel": "Комфорт",
-          "engine": "2.0T (200 л.с.)",
-          "hp": 200,
+          "engine": "2.0T (238 л.с.)",
+          "hp": 238,
           "kpp": "8-АКПП",
           "drive": "Полный в базе",
           "priceText": "от 3 999 000 ₽",
@@ -8242,33 +11875,47 @@ window.REVARO_DATA = {
           "priceNum": 3999000,
           "basePriceNum": 4349000,
           "discount": 350000,
-          "notes": "Панорама, 3-зонный климат, полный зимний пакет, сборка Н. Новгород; оптимальный налог до 200 л.с.",
-          "date": "08.12.2026",
+          "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
+            "new",
             "awd",
-            "new"
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
             "assets/cars/p5-volga-k50-1.jpg",
-            "assets/cars/p5-volga-k50-2.jpg",
-            "assets/cars/p5-volga-k50-3.jpg"
+            "assets/original/volga-k50-2.webp",
+            "assets/original/volga-k50-3.webp"
           ],
-          "cover": "assets/cars/p5-volga-k50-1.jpg",
+          "cover": "assets/studio/card/k50.webp",
           "ownership": {
             "fuelType": "АИ-95",
-            "consumption": 10.2,
-            "taxHp": 200,
+            "consumption": 10.5,
+            "taxHp": 238,
             "luxury": false,
-            "osago": 12500,
+            "osago": 12800,
             "kaskoPct": 3.6,
-            "serviceYear": 45000,
-            "fuelPrice": 77.12,
-            "taxYear": 10000
-          }
+            "serviceYear": 47000,
+            "fuelPrice": 77.86,
+            "taxYear": 17850
+          },
+          "retina": "assets/studio/hd/k50.webp",
+          "source": "https://volga.auto/media-link/pricelist-k50",
+          "sourceLabel": "VOLGA · спеццена",
+          "guide": [
+            {
+              "model": "Volga K50",
+              "version": "Комфорт / Премиум / Эксклюзив",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 349 000 – 4 869 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "volga-k50-premium",
@@ -8277,7 +11924,7 @@ window.REVARO_DATA = {
           "genId": "gen1-2026",
           "genLabel": "I поколение · Дебют 2026",
           "genShort": "I пок. · 2026",
-          "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+          "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
           "years": "2026",
           "yearTokens": "2026",
           "marketStatus": "new",
@@ -8298,22 +11945,22 @@ window.REVARO_DATA = {
           "priceNum": 4299000,
           "basePriceNum": 4649000,
           "discount": 350000,
-          "notes": "20\" диски, вентиляция сидений, расширенный пакет ADAS и память настроек; мотор 238 л.с.",
-          "date": "08.12.2026",
+          "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
+            "new",
             "awd",
-            "new"
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
             "assets/cars/p5-volga-k50-1.jpg",
-            "assets/cars/p5-volga-k50-2.jpg",
-            "assets/cars/p5-volga-k50-3.jpg"
+            "assets/original/volga-k50-2.webp",
+            "assets/original/volga-k50-3.webp"
           ],
-          "cover": "assets/cars/p5-volga-k50-1.jpg",
+          "cover": "assets/studio/card/k50.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 10.5,
@@ -8322,9 +11969,23 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 47000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 17850
-          }
+          },
+          "retina": "assets/studio/hd/k50.webp",
+          "source": "https://volga.auto/media-link/pricelist-k50",
+          "sourceLabel": "VOLGA · спеццена",
+          "guide": [
+            {
+              "model": "Volga K50",
+              "version": "Комфорт / Премиум / Эксклюзив",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 349 000 – 4 869 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "volga-k50-exclusive",
@@ -8333,7 +11994,7 @@ window.REVARO_DATA = {
           "genId": "gen1-2026",
           "genLabel": "I поколение · Дебют 2026",
           "genShort": "I пок. · 2026",
-          "genNote": "Дебютное поколение сборки Н. Новгород (дорестайлингов не было): 2.0T, 8-АКПП и полный привод в базе",
+          "genNote": "Первая серия K50 с бензиновым двигателем 238 л.с. и полным приводом.",
           "years": "2026",
           "yearTokens": "2026",
           "marketStatus": "new",
@@ -8348,28 +12009,28 @@ window.REVARO_DATA = {
           "hp": 238,
           "kpp": "8-АКПП",
           "drive": "Полный в базе",
-          "priceText": "от 4 599 000 ₽",
+          "priceText": "от 4 449 000 ₽",
           "altPriceLabel": "Без скидок",
           "altPriceText": "4 799 000 ₽",
-          "priceNum": 4599000,
+          "priceNum": 4449000,
           "basePriceNum": 4799000,
-          "discount": 200000,
-          "notes": "Флагман: проекция HUD, двойные акустические стёкла, аудиосистема на 16 динамиков и замшевая отделка",
-          "date": "08.12.2026",
+          "discount": 350000,
+          "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "akpp",
+            "new",
             "awd",
-            "new"
+            "akpp"
           ],
           "badge": "Классический автомат",
           "badgeType": "akpp",
           "images": [
             "assets/cars/p5-volga-k50-1.jpg",
-            "assets/cars/p5-volga-k50-2.jpg",
-            "assets/cars/p5-volga-k50-3.jpg"
+            "assets/original/volga-k50-2.webp",
+            "assets/original/volga-k50-3.webp"
           ],
-          "cover": "assets/cars/p5-volga-k50-1.jpg",
+          "cover": "assets/studio/card/k50.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 10.5,
@@ -8377,34 +12038,49 @@ window.REVARO_DATA = {
             "luxury": false,
             "osago": 12800,
             "kaskoPct": 3.6,
-            "serviceYear": 48000,
-            "fuelPrice": 77.12,
+            "serviceYear": 47000,
+            "fuelPrice": 77.86,
             "taxYear": 17850
-          }
+          },
+          "retina": "assets/studio/hd/k50.webp",
+          "source": "https://volga.auto/media-link/pricelist-k50",
+          "sourceLabel": "VOLGA · спеццена",
+          "guide": [
+            {
+              "model": "Volga K50",
+              "version": "Комфорт / Премиум / Эксклюзив",
+              "price": "от 3 999 000 ₽",
+              "rrc": "4 349 000 – 4 869 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         }
       ],
       "allTags": [
-        "akpp",
+        "new",
         "awd",
-        "new"
+        "akpp"
       ],
       "allTiers": [
-        "2-4"
+        "2-4",
+        "4-10"
       ],
       "minPrice": 3999000,
-      "maxPrice": 4599000,
+      "maxPrice": 4619000,
       "maxDiscount": 350000,
-      "latestDate": "08.12.2026"
+      "latestDate": "13.12.2026"
     },
     {
       "groupId": "lada-azimut",
       "name": "LADA Azimut",
       "images": [
-        "assets/cars/p5-lada-azimut-1.jpg",
-        "assets/cars/p5-lada-azimut-2.jpg",
-        "assets/cars/p5-lada-azimut-3.jpg"
+        "assets/original/lada-azimut-1.webp",
+        "assets/original/lada-azimut-2.webp",
+        "assets/original/lada-azimut-3.webp"
       ],
-      "cover": "assets/cars/p5-lada-azimut-1.jpg",
+      "cover": "assets/studio/card/azimut.webp",
       "generations": [
         {
           "genId": "gen1-2026",
@@ -8414,7 +12090,7 @@ window.REVARO_DATA = {
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
           "genNote": "Первый собственный кроссовер АВТОВАЗа (дорестайлингов не было): клиренс 210 мм и 4 версии от Драйв до Статус",
-          "cover": "assets/cars/p5-lada-azimut-1.jpg",
+          "cover": "assets/studio/card/azimut.webp",
           "variants": [
             {
               "id": "lada-azimut-drayv-1-6-1-8",
@@ -8439,26 +12115,25 @@ window.REVARO_DATA = {
               "kpp": "6МКП",
               "drive": "Передний",
               "priceText": "1 899 000 ₽",
-              "altPriceLabel": "С госскидкой 20%",
-              "altPriceText": "от 1 519 200 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
               "priceNum": 1899000,
               "basePriceNum": 1899000,
               "discount": 0,
-              "notes": "Попадает под госскидку до 20–25% (до 2 млн ₽); клиренс 210 мм, LED-оптика, мультимедиа",
-              "date": "08.12.2026",
+              "notes": "клиренс 210 мм, LED-оптика, мультимедиа",
+              "date": "13.12.2026",
               "tier": "under-2",
               "tags": [
-                "gov",
                 "new"
               ],
-              "badge": "Госскидка 20–25%",
+              "badge": "Новая · РФ",
               "badgeType": "gov",
               "images": [
-                "assets/cars/p5-lada-azimut-1.jpg",
-                "assets/cars/p5-lada-azimut-2.jpg",
-                "assets/cars/p5-lada-azimut-3.jpg"
+                "assets/original/lada-azimut-1.webp",
+                "assets/original/lada-azimut-2.webp",
+                "assets/original/lada-azimut-3.webp"
               ],
-              "cover": "assets/cars/p5-lada-azimut-1.jpg",
+              "cover": "assets/studio/card/azimut.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.2,
@@ -8467,9 +12142,31 @@ window.REVARO_DATA = {
                 "osago": 9500,
                 "kaskoPct": 3.8,
                 "serviceYear": 26000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3720
-              }
+              },
+              "retina": "assets/studio/hd/azimut.webp",
+              "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+              "sourceLabel": "АвтоГЕРМЕС · без акций",
+              "guide": [
+                {
+                  "model": "LADA Azimut",
+                  "version": "Драйв 1.6 / 1.8",
+                  "price": "1 899 000 – 1 989 000 ₽",
+                  "rrc": "1 899 000 – 1 989 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                },
+                {
+                  "model": "LADA Azimut",
+                  "version": "Техно / Статус",
+                  "price": "2 149 000 – 2 439 000 ₽",
+                  "rrc": "2 149 000 – 2 439 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-azimut-drive-18",
@@ -8494,26 +12191,25 @@ window.REVARO_DATA = {
               "kpp": "CVT",
               "drive": "Передний",
               "priceText": "1 989 000 ₽",
-              "altPriceLabel": "С госскидкой 20%",
-              "altPriceText": "от 1 591 200 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
               "priceNum": 1989000,
               "basePriceNum": 1989000,
               "discount": 0,
-              "notes": "Укладывается в потолок 2 млн ₽ для госпрограммы — самый выгодный способ взять Azimut на двух педалях",
-              "date": "08.12.2026",
+              "notes": "Мотор 1,8 л в паре с вариатором. Стоимость указана без скидок дилера.",
+              "date": "13.12.2026",
               "tier": "under-2",
               "tags": [
-                "new",
-                "gov"
+                "new"
               ],
-              "badge": "Госскидка 20–25%",
+              "badge": "Новая · РФ",
               "badgeType": "gov",
               "images": [
-                "assets/cars/p5-lada-azimut-1.jpg",
-                "assets/cars/p5-lada-azimut-2.jpg",
-                "assets/cars/p5-lada-azimut-3.jpg"
+                "assets/original/lada-azimut-1.webp",
+                "assets/original/lada-azimut-2.webp",
+                "assets/original/lada-azimut-3.webp"
               ],
-              "cover": "assets/cars/p5-lada-azimut-1.jpg",
+              "cover": "assets/studio/card/azimut.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.5,
@@ -8522,9 +12218,31 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 3.8,
                 "serviceYear": 27000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 4620
-              }
+              },
+              "retina": "assets/studio/hd/azimut.webp",
+              "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+              "sourceLabel": "АвтоГЕРМЕС · без акций",
+              "guide": [
+                {
+                  "model": "LADA Azimut",
+                  "version": "Драйв 1.6 / 1.8",
+                  "price": "1 899 000 – 1 989 000 ₽",
+                  "rrc": "1 899 000 – 1 989 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                },
+                {
+                  "model": "LADA Azimut",
+                  "version": "Техно / Статус",
+                  "price": "2 149 000 – 2 439 000 ₽",
+                  "rrc": "2 149 000 – 2 439 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-azimut-tehno-status",
@@ -8548,27 +12266,26 @@ window.REVARO_DATA = {
               "hp": 132,
               "kpp": "6МКП / CVT",
               "drive": "Передний",
-              "priceText": "2 149 000 – 2 249 000 ₽",
+              "priceText": "2 149 000 – 2 299 000 ₽",
               "altPriceLabel": "",
               "altPriceText": "",
               "priceNum": 2149000,
               "basePriceNum": 2149000,
               "discount": 0,
               "notes": "6 подушек, 2-зонный климат, полный зимний пакет, цифровая приборка и камеры кругового обзора",
-              "date": "08.12.2026",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "awd",
                 "new"
               ],
-              "badge": "Официально в РФ",
+              "badge": "Новая · РФ",
               "badgeType": "default",
               "images": [
-                "assets/cars/p5-lada-azimut-1.jpg",
-                "assets/cars/p5-lada-azimut-2.jpg",
-                "assets/cars/p5-lada-azimut-3.jpg"
+                "assets/original/lada-azimut-1.webp",
+                "assets/original/lada-azimut-2.webp",
+                "assets/original/lada-azimut-3.webp"
               ],
-              "cover": "assets/cars/p5-lada-azimut-1.jpg",
+              "cover": "assets/studio/card/azimut.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.5,
@@ -8577,9 +12294,31 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 3.8,
                 "serviceYear": 27000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 4620
-              }
+              },
+              "retina": "assets/studio/hd/azimut.webp",
+              "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+              "sourceLabel": "АвтоГЕРМЕС · без акций",
+              "guide": [
+                {
+                  "model": "LADA Azimut",
+                  "version": "Драйв 1.6 / 1.8",
+                  "price": "1 899 000 – 1 989 000 ₽",
+                  "rrc": "1 899 000 – 1 989 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                },
+                {
+                  "model": "LADA Azimut",
+                  "version": "Техно / Статус",
+                  "price": "2 149 000 – 2 439 000 ₽",
+                  "rrc": "2 149 000 – 2 439 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-azimut-status",
@@ -8609,21 +12348,20 @@ window.REVARO_DATA = {
               "priceNum": 2439000,
               "basePriceNum": 2439000,
               "discount": 0,
-              "notes": "Топовое оснащение (панорама, электропривод багажника, ассистенты), но уже без госскидки и в цене б/у Karoq",
-              "date": "08.12.2026",
+              "notes": "Панорамная крыша, электропривод двери багажника и ассистенты водителя. Цена без скидок.",
+              "date": "13.12.2026",
               "tier": "2-4",
               "tags": [
-                "gov",
                 "new"
               ],
-              "badge": "Госскидка 20–25%",
+              "badge": "Новая · РФ",
               "badgeType": "gov",
               "images": [
-                "assets/cars/p5-lada-azimut-1.jpg",
-                "assets/cars/p5-lada-azimut-2.jpg",
-                "assets/cars/p5-lada-azimut-3.jpg"
+                "assets/original/lada-azimut-1.webp",
+                "assets/original/lada-azimut-2.webp",
+                "assets/original/lada-azimut-3.webp"
               ],
-              "cover": "assets/cars/p5-lada-azimut-1.jpg",
+              "cover": "assets/studio/card/azimut.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 8.6,
@@ -8632,9 +12370,31 @@ window.REVARO_DATA = {
                 "osago": 10000,
                 "kaskoPct": 3.8,
                 "serviceYear": 28000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 4620
-              }
+              },
+              "retina": "assets/studio/hd/azimut.webp",
+              "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+              "sourceLabel": "АвтоГЕРМЕС · без акций",
+              "guide": [
+                {
+                  "model": "LADA Azimut",
+                  "version": "Драйв 1.6 / 1.8",
+                  "price": "1 899 000 – 1 989 000 ₽",
+                  "rrc": "1 899 000 – 1 989 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                },
+                {
+                  "model": "LADA Azimut",
+                  "version": "Техно / Статус",
+                  "price": "2 149 000 – 2 439 000 ₽",
+                  "rrc": "2 149 000 – 2 439 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         }
@@ -8663,26 +12423,25 @@ window.REVARO_DATA = {
           "kpp": "6МКП",
           "drive": "Передний",
           "priceText": "1 899 000 ₽",
-          "altPriceLabel": "С госскидкой 20%",
-          "altPriceText": "от 1 519 200 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
           "priceNum": 1899000,
           "basePriceNum": 1899000,
           "discount": 0,
-          "notes": "Попадает под госскидку до 20–25% (до 2 млн ₽); клиренс 210 мм, LED-оптика, мультимедиа",
-          "date": "08.12.2026",
+          "notes": "клиренс 210 мм, LED-оптика, мультимедиа",
+          "date": "13.12.2026",
           "tier": "under-2",
           "tags": [
-            "gov",
             "new"
           ],
-          "badge": "Госскидка 20–25%",
+          "badge": "Новая · РФ",
           "badgeType": "gov",
           "images": [
-            "assets/cars/p5-lada-azimut-1.jpg",
-            "assets/cars/p5-lada-azimut-2.jpg",
-            "assets/cars/p5-lada-azimut-3.jpg"
+            "assets/original/lada-azimut-1.webp",
+            "assets/original/lada-azimut-2.webp",
+            "assets/original/lada-azimut-3.webp"
           ],
-          "cover": "assets/cars/p5-lada-azimut-1.jpg",
+          "cover": "assets/studio/card/azimut.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.2,
@@ -8691,9 +12450,31 @@ window.REVARO_DATA = {
             "osago": 9500,
             "kaskoPct": 3.8,
             "serviceYear": 26000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3720
-          }
+          },
+          "retina": "assets/studio/hd/azimut.webp",
+          "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+          "sourceLabel": "АвтоГЕРМЕС · без акций",
+          "guide": [
+            {
+              "model": "LADA Azimut",
+              "version": "Драйв 1.6 / 1.8",
+              "price": "1 899 000 – 1 989 000 ₽",
+              "rrc": "1 899 000 – 1 989 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            },
+            {
+              "model": "LADA Azimut",
+              "version": "Техно / Статус",
+              "price": "2 149 000 – 2 439 000 ₽",
+              "rrc": "2 149 000 – 2 439 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-azimut-drive-18",
@@ -8718,26 +12499,25 @@ window.REVARO_DATA = {
           "kpp": "CVT",
           "drive": "Передний",
           "priceText": "1 989 000 ₽",
-          "altPriceLabel": "С госскидкой 20%",
-          "altPriceText": "от 1 591 200 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
           "priceNum": 1989000,
           "basePriceNum": 1989000,
           "discount": 0,
-          "notes": "Укладывается в потолок 2 млн ₽ для госпрограммы — самый выгодный способ взять Azimut на двух педалях",
-          "date": "08.12.2026",
+          "notes": "Мотор 1,8 л в паре с вариатором. Стоимость указана без скидок дилера.",
+          "date": "13.12.2026",
           "tier": "under-2",
           "tags": [
-            "new",
-            "gov"
+            "new"
           ],
-          "badge": "Госскидка 20–25%",
+          "badge": "Новая · РФ",
           "badgeType": "gov",
           "images": [
-            "assets/cars/p5-lada-azimut-1.jpg",
-            "assets/cars/p5-lada-azimut-2.jpg",
-            "assets/cars/p5-lada-azimut-3.jpg"
+            "assets/original/lada-azimut-1.webp",
+            "assets/original/lada-azimut-2.webp",
+            "assets/original/lada-azimut-3.webp"
           ],
-          "cover": "assets/cars/p5-lada-azimut-1.jpg",
+          "cover": "assets/studio/card/azimut.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.5,
@@ -8746,9 +12526,31 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 3.8,
             "serviceYear": 27000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 4620
-          }
+          },
+          "retina": "assets/studio/hd/azimut.webp",
+          "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+          "sourceLabel": "АвтоГЕРМЕС · без акций",
+          "guide": [
+            {
+              "model": "LADA Azimut",
+              "version": "Драйв 1.6 / 1.8",
+              "price": "1 899 000 – 1 989 000 ₽",
+              "rrc": "1 899 000 – 1 989 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            },
+            {
+              "model": "LADA Azimut",
+              "version": "Техно / Статус",
+              "price": "2 149 000 – 2 439 000 ₽",
+              "rrc": "2 149 000 – 2 439 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-azimut-tehno-status",
@@ -8772,27 +12574,26 @@ window.REVARO_DATA = {
           "hp": 132,
           "kpp": "6МКП / CVT",
           "drive": "Передний",
-          "priceText": "2 149 000 – 2 249 000 ₽",
+          "priceText": "2 149 000 – 2 299 000 ₽",
           "altPriceLabel": "",
           "altPriceText": "",
           "priceNum": 2149000,
           "basePriceNum": 2149000,
           "discount": 0,
           "notes": "6 подушек, 2-зонный климат, полный зимний пакет, цифровая приборка и камеры кругового обзора",
-          "date": "08.12.2026",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "awd",
             "new"
           ],
-          "badge": "Официально в РФ",
+          "badge": "Новая · РФ",
           "badgeType": "default",
           "images": [
-            "assets/cars/p5-lada-azimut-1.jpg",
-            "assets/cars/p5-lada-azimut-2.jpg",
-            "assets/cars/p5-lada-azimut-3.jpg"
+            "assets/original/lada-azimut-1.webp",
+            "assets/original/lada-azimut-2.webp",
+            "assets/original/lada-azimut-3.webp"
           ],
-          "cover": "assets/cars/p5-lada-azimut-1.jpg",
+          "cover": "assets/studio/card/azimut.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.5,
@@ -8801,9 +12602,31 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 3.8,
             "serviceYear": 27000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 4620
-          }
+          },
+          "retina": "assets/studio/hd/azimut.webp",
+          "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+          "sourceLabel": "АвтоГЕРМЕС · без акций",
+          "guide": [
+            {
+              "model": "LADA Azimut",
+              "version": "Драйв 1.6 / 1.8",
+              "price": "1 899 000 – 1 989 000 ₽",
+              "rrc": "1 899 000 – 1 989 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            },
+            {
+              "model": "LADA Azimut",
+              "version": "Техно / Статус",
+              "price": "2 149 000 – 2 439 000 ₽",
+              "rrc": "2 149 000 – 2 439 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-azimut-status",
@@ -8833,21 +12656,20 @@ window.REVARO_DATA = {
           "priceNum": 2439000,
           "basePriceNum": 2439000,
           "discount": 0,
-          "notes": "Топовое оснащение (панорама, электропривод багажника, ассистенты), но уже без госскидки и в цене б/у Karoq",
-          "date": "08.12.2026",
+          "notes": "Панорамная крыша, электропривод двери багажника и ассистенты водителя. Цена без скидок.",
+          "date": "13.12.2026",
           "tier": "2-4",
           "tags": [
-            "gov",
             "new"
           ],
-          "badge": "Госскидка 20–25%",
+          "badge": "Новая · РФ",
           "badgeType": "gov",
           "images": [
-            "assets/cars/p5-lada-azimut-1.jpg",
-            "assets/cars/p5-lada-azimut-2.jpg",
-            "assets/cars/p5-lada-azimut-3.jpg"
+            "assets/original/lada-azimut-1.webp",
+            "assets/original/lada-azimut-2.webp",
+            "assets/original/lada-azimut-3.webp"
           ],
-          "cover": "assets/cars/p5-lada-azimut-1.jpg",
+          "cover": "assets/studio/card/azimut.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 8.6,
@@ -8856,15 +12678,35 @@ window.REVARO_DATA = {
             "osago": 10000,
             "kaskoPct": 3.8,
             "serviceYear": 28000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 4620
-          }
+          },
+          "retina": "assets/studio/hd/azimut.webp",
+          "source": "https://www.avtogermes.ru/sale/lada/azimut/complektacia_avto_str1/texno/",
+          "sourceLabel": "АвтоГЕРМЕС · без акций",
+          "guide": [
+            {
+              "model": "LADA Azimut",
+              "version": "Драйв 1.6 / 1.8",
+              "price": "1 899 000 – 1 989 000 ₽",
+              "rrc": "1 899 000 – 1 989 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            },
+            {
+              "model": "LADA Azimut",
+              "version": "Техно / Статус",
+              "price": "2 149 000 – 2 439 000 ₽",
+              "rrc": "2 149 000 – 2 439 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         }
       ],
       "allTags": [
-        "gov",
-        "new",
-        "awd"
+        "new"
       ],
       "allTiers": [
         "under-2",
@@ -8873,16 +12715,16 @@ window.REVARO_DATA = {
       "minPrice": 1899000,
       "maxPrice": 2439000,
       "maxDiscount": 0,
-      "latestDate": "08.12.2026"
+      "latestDate": "13.12.2026"
     },
     {
       "groupId": "skoda-karoq",
       "name": "Skoda Karoq",
       "images": [
         "assets/cars/p5-skoda-karoq-china-1.jpg",
-        "assets/cars/p5-skoda-karoq-china-2.jpg"
+        "assets/original/skoda-karoq-china-2.webp"
       ],
-      "cover": "assets/cars/p5-skoda-karoq-china-1.jpg",
+      "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
       "generations": [
         {
           "genId": "china-lwb-2022-2026",
@@ -8892,7 +12734,7 @@ window.REVARO_DATA = {
           "marketStatus": "import",
           "marketLabel": "Импорт",
           "genNote": "Удлинённая на 50 мм база (2688 мм) завода SAIC-VW: больше места сзади, 1.4 TSI + 7-DSG",
-          "cover": "assets/cars/p5-skoda-karoq-china-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
           "variants": [
             {
               "id": "skoda-karoq-kitay-parallelnyy-import",
@@ -8918,12 +12760,12 @@ window.REVARO_DATA = {
               "drive": "Передний",
               "priceText": "2 350 000 – 2 600 000 ₽ (заказ)",
               "altPriceLabel": "В наличии",
-              "altPriceText": "2 900 000 – 3 300 000 ₽",
+              "altPriceText": "2 900 000 – 3 300 000 ₽ (в наличии)",
               "priceNum": 2350000,
               "basePriceNum": 2900000,
               "discount": 550000,
-              "notes": "Удлинённая база 2688 мм, панорама, цифровая приборка; нет заводской гарантии РФ и нужна русификация",
-              "date": "08.12.2026",
+              "notes": "Удлинённая база 2 688 мм (SAIC-VW); привычный VAG, но нет заводской гарантии РФ и нужна русификация",
+              "date": "15.12.2026",
               "tier": "2-4",
               "tags": [
                 "parallel",
@@ -8933,20 +12775,34 @@ window.REVARO_DATA = {
               "badgeType": "parallel",
               "images": [
                 "assets/cars/p5-skoda-karoq-china-1.jpg",
-                "assets/cars/p5-skoda-karoq-china-2.jpg"
+                "assets/original/skoda-karoq-china-2.webp"
               ],
-              "cover": "assets/cars/p5-skoda-karoq-china-1.jpg",
+              "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 7.4,
                 "taxHp": 150,
                 "luxury": false,
                 "osago": 11200,
-                "kaskoPct": 4.0,
+                "kaskoPct": 4,
                 "serviceYear": 46000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 5250
-              }
+              },
+              "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
+              "guide": [
+                {
+                  "model": "Skoda Karoq (Китай)",
+                  "version": "1.4 TSI LWB · Импорт",
+                  "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+                  "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Карусель"
+                }
+              ],
+              "videoTag": "Разбор",
+              "source": "",
+              "sourceLabel": "REVARO"
             }
           ]
         },
@@ -8958,7 +12814,7 @@ window.REVARO_DATA = {
           "marketStatus": "import",
           "marketLabel": "Импорт",
           "genNote": "Обновлённая шестиугольная решётка, матричная оптика, моторы 1.5 TSI Evo и 2.0 TSI 4×4 Sportline",
-          "cover": "assets/cars/p5-skoda-karoq-eu-rest-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
           "variants": [
             {
               "id": "skoda-karoq-eu-15tsi",
@@ -8998,21 +12854,33 @@ window.REVARO_DATA = {
               "badge": "Параллельный импорт",
               "badgeType": "parallel",
               "images": [
-                "assets/cars/p5-skoda-karoq-eu-rest-1.jpg",
+                "assets/original/skoda-karoq-eu-rest-1.webp",
                 "assets/cars/p5-skoda-karoq-eu-rest-2.jpg"
               ],
-              "cover": "assets/cars/p5-skoda-karoq-eu-rest-1.jpg",
+              "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 7.1,
                 "taxHp": 150,
                 "luxury": false,
                 "osago": 11200,
-                "kaskoPct": 4.0,
+                "kaskoPct": 4,
                 "serviceYear": 48000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 5250
-              }
+              },
+              "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
+              "guide": [
+                {
+                  "model": "Skoda Karoq (Китай)",
+                  "version": "1.4 TSI LWB · Импорт",
+                  "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+                  "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Карусель"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "skoda-karoq-eu-sportline",
@@ -9046,17 +12914,17 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "2-4",
               "tags": [
-                "awd",
                 "parallel",
-                "new"
+                "new",
+                "awd"
               ],
               "badge": "Параллельный импорт",
               "badgeType": "parallel",
               "images": [
-                "assets/cars/p5-skoda-karoq-eu-sportline-1.jpg",
-                "assets/cars/p5-skoda-karoq-eu-sportline-2.jpg"
+                "assets/original/skoda-karoq-eu-sportline-1.webp",
+                "assets/original/skoda-karoq-eu-sportline-2.webp"
               ],
-              "cover": "assets/cars/p5-skoda-karoq-eu-sportline-1.jpg",
+              "cover": "assets/studio/card/karoq.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 8.4,
@@ -9065,9 +12933,21 @@ window.REVARO_DATA = {
                 "osago": 12200,
                 "kaskoPct": 4.1,
                 "serviceYear": 54000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 9500
-              }
+              },
+              "retina": "assets/studio/hd/karoq.webp",
+              "guide": [
+                {
+                  "model": "Skoda Karoq (Китай)",
+                  "version": "1.4 TSI LWB · Импорт",
+                  "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+                  "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Карусель"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         },
@@ -9079,7 +12959,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Официальные машины российской сборки: атмосферный 1.6 MPI и надёжный 1.4 TSI на классическом 8-АКПП Aisin",
-          "cover": "assets/cars/p5-skoda-karoq-dorest-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
           "variants": [
             {
               "id": "skoda-karoq-dorest-16mpi",
@@ -9113,16 +12993,16 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "under-2",
               "tags": [
-                "akpp",
-                "used"
+                "used",
+                "akpp"
               ],
               "badge": "С пробегом · 2019–2021",
               "badgeType": "used",
               "images": [
                 "assets/cars/p5-skoda-karoq-dorest-16mpi-1.jpg",
-                "assets/cars/p5-skoda-karoq-dorest-16mpi-2.jpg"
+                "assets/original/skoda-karoq-dorest-16mpi-2.webp"
               ],
-              "cover": "assets/cars/p5-skoda-karoq-dorest-16mpi-1.jpg",
+              "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 7.8,
@@ -9131,9 +13011,21 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 4.2,
                 "serviceYear": 34000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 3410
-              }
+              },
+              "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+              "guide": [
+                {
+                  "model": "Skoda Karoq (Китай)",
+                  "version": "1.4 TSI LWB · Импорт",
+                  "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+                  "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Карусель"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "skoda-karoq-dorest-14-2wd",
@@ -9167,16 +13059,16 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "under-2",
               "tags": [
-                "akpp",
-                "used"
+                "used",
+                "akpp"
               ],
               "badge": "С пробегом · 2019–2021",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-skoda-karoq-dorest-1.jpg",
-                "assets/cars/p5-skoda-karoq-dorest-2.jpg"
+                "assets/original/skoda-karoq-dorest-1.webp",
+                "assets/original/skoda-karoq-dorest-2.webp"
               ],
-              "cover": "assets/cars/p5-skoda-karoq-dorest-1.jpg",
+              "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
               "ownership": {
                 "fuelType": "АИ-95",
                 "consumption": 7.5,
@@ -9185,9 +13077,21 @@ window.REVARO_DATA = {
                 "osago": 11000,
                 "kaskoPct": 4.1,
                 "serviceYear": 40000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 5250
-              }
+              },
+              "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+              "guide": [
+                {
+                  "model": "Skoda Karoq (Китай)",
+                  "version": "1.4 TSI LWB · Импорт",
+                  "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+                  "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Карусель"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "skoda-karoq-dorest-14-4wd",
@@ -9221,27 +13125,39 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "2-4",
               "tags": [
-                "awd",
-                "used"
+                "used",
+                "awd"
               ],
               "badge": "С пробегом · 2019–2021",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-skoda-karoq-dorest-4x4-1.jpg",
-                "assets/cars/p5-skoda-karoq-dorest-4x4-2.jpg"
+                "assets/original/skoda-karoq-dorest-4x4-1.webp",
+                "assets/original/skoda-karoq-dorest-4x4-2.webp"
               ],
-              "cover": "assets/cars/p5-skoda-karoq-dorest-4x4-1.jpg",
+              "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
               "ownership": {
                 "fuelType": "АИ-95",
-                "consumption": 8.0,
+                "consumption": 8,
                 "taxHp": 150,
                 "luxury": false,
                 "osago": 11200,
                 "kaskoPct": 4.1,
                 "serviceYear": 44000,
-                "fuelPrice": 77.12,
+                "fuelPrice": 77.86,
                 "taxYear": 5250
-              }
+              },
+              "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+              "guide": [
+                {
+                  "model": "Skoda Karoq (Китай)",
+                  "version": "1.4 TSI LWB · Импорт",
+                  "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+                  "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+                  "date": "15.12.2026",
+                  "tag": "Разбор · Карусель"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         }
@@ -9271,12 +13187,12 @@ window.REVARO_DATA = {
           "drive": "Передний",
           "priceText": "2 350 000 – 2 600 000 ₽ (заказ)",
           "altPriceLabel": "В наличии",
-          "altPriceText": "2 900 000 – 3 300 000 ₽",
+          "altPriceText": "2 900 000 – 3 300 000 ₽ (в наличии)",
           "priceNum": 2350000,
           "basePriceNum": 2900000,
           "discount": 550000,
-          "notes": "Удлинённая база 2688 мм, панорама, цифровая приборка; нет заводской гарантии РФ и нужна русификация",
-          "date": "08.12.2026",
+          "notes": "Удлинённая база 2 688 мм (SAIC-VW); привычный VAG, но нет заводской гарантии РФ и нужна русификация",
+          "date": "15.12.2026",
           "tier": "2-4",
           "tags": [
             "parallel",
@@ -9286,20 +13202,34 @@ window.REVARO_DATA = {
           "badgeType": "parallel",
           "images": [
             "assets/cars/p5-skoda-karoq-china-1.jpg",
-            "assets/cars/p5-skoda-karoq-china-2.jpg"
+            "assets/original/skoda-karoq-china-2.webp"
           ],
-          "cover": "assets/cars/p5-skoda-karoq-china-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 7.4,
             "taxHp": 150,
             "luxury": false,
             "osago": 11200,
-            "kaskoPct": 4.0,
+            "kaskoPct": 4,
             "serviceYear": 46000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 5250
-          }
+          },
+          "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
+          "guide": [
+            {
+              "model": "Skoda Karoq (Китай)",
+              "version": "1.4 TSI LWB · Импорт",
+              "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+              "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+              "date": "15.12.2026",
+              "tag": "Разбор · Карусель"
+            }
+          ],
+          "videoTag": "Разбор",
+          "source": "",
+          "sourceLabel": "REVARO"
         },
         {
           "id": "skoda-karoq-eu-15tsi",
@@ -9339,21 +13269,33 @@ window.REVARO_DATA = {
           "badge": "Параллельный импорт",
           "badgeType": "parallel",
           "images": [
-            "assets/cars/p5-skoda-karoq-eu-rest-1.jpg",
+            "assets/original/skoda-karoq-eu-rest-1.webp",
             "assets/cars/p5-skoda-karoq-eu-rest-2.jpg"
           ],
-          "cover": "assets/cars/p5-skoda-karoq-eu-rest-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-after.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 7.1,
             "taxHp": 150,
             "luxury": false,
             "osago": 11200,
-            "kaskoPct": 4.0,
+            "kaskoPct": 4,
             "serviceYear": 48000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 5250
-          }
+          },
+          "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
+          "guide": [
+            {
+              "model": "Skoda Karoq (Китай)",
+              "version": "1.4 TSI LWB · Импорт",
+              "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+              "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+              "date": "15.12.2026",
+              "tag": "Разбор · Карусель"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "skoda-karoq-eu-sportline",
@@ -9387,17 +13329,17 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "2-4",
           "tags": [
-            "awd",
             "parallel",
-            "new"
+            "new",
+            "awd"
           ],
           "badge": "Параллельный импорт",
           "badgeType": "parallel",
           "images": [
-            "assets/cars/p5-skoda-karoq-eu-sportline-1.jpg",
-            "assets/cars/p5-skoda-karoq-eu-sportline-2.jpg"
+            "assets/original/skoda-karoq-eu-sportline-1.webp",
+            "assets/original/skoda-karoq-eu-sportline-2.webp"
           ],
-          "cover": "assets/cars/p5-skoda-karoq-eu-sportline-1.jpg",
+          "cover": "assets/studio/card/karoq.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 8.4,
@@ -9406,9 +13348,21 @@ window.REVARO_DATA = {
             "osago": 12200,
             "kaskoPct": 4.1,
             "serviceYear": 54000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 9500
-          }
+          },
+          "retina": "assets/studio/hd/karoq.webp",
+          "guide": [
+            {
+              "model": "Skoda Karoq (Китай)",
+              "version": "1.4 TSI LWB · Импорт",
+              "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+              "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+              "date": "15.12.2026",
+              "tag": "Разбор · Карусель"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "skoda-karoq-dorest-16mpi",
@@ -9442,16 +13396,16 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "under-2",
           "tags": [
-            "akpp",
-            "used"
+            "used",
+            "akpp"
           ],
           "badge": "С пробегом · 2019–2021",
           "badgeType": "used",
           "images": [
             "assets/cars/p5-skoda-karoq-dorest-16mpi-1.jpg",
-            "assets/cars/p5-skoda-karoq-dorest-16mpi-2.jpg"
+            "assets/original/skoda-karoq-dorest-16mpi-2.webp"
           ],
-          "cover": "assets/cars/p5-skoda-karoq-dorest-16mpi-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 7.8,
@@ -9460,9 +13414,21 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 4.2,
             "serviceYear": 34000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 3410
-          }
+          },
+          "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+          "guide": [
+            {
+              "model": "Skoda Karoq (Китай)",
+              "version": "1.4 TSI LWB · Импорт",
+              "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+              "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+              "date": "15.12.2026",
+              "tag": "Разбор · Карусель"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "skoda-karoq-dorest-14-2wd",
@@ -9496,16 +13462,16 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "under-2",
           "tags": [
-            "akpp",
-            "used"
+            "used",
+            "akpp"
           ],
           "badge": "С пробегом · 2019–2021",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-skoda-karoq-dorest-1.jpg",
-            "assets/cars/p5-skoda-karoq-dorest-2.jpg"
+            "assets/original/skoda-karoq-dorest-1.webp",
+            "assets/original/skoda-karoq-dorest-2.webp"
           ],
-          "cover": "assets/cars/p5-skoda-karoq-dorest-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
           "ownership": {
             "fuelType": "АИ-95",
             "consumption": 7.5,
@@ -9514,9 +13480,21 @@ window.REVARO_DATA = {
             "osago": 11000,
             "kaskoPct": 4.1,
             "serviceYear": 40000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 5250
-          }
+          },
+          "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+          "guide": [
+            {
+              "model": "Skoda Karoq (Китай)",
+              "version": "1.4 TSI LWB · Импорт",
+              "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+              "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+              "date": "15.12.2026",
+              "tag": "Разбор · Карусель"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "skoda-karoq-dorest-14-4wd",
@@ -9550,35 +13528,47 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "2-4",
           "tags": [
-            "awd",
-            "used"
+            "used",
+            "awd"
           ],
           "badge": "С пробегом · 2019–2021",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-skoda-karoq-dorest-4x4-1.jpg",
-            "assets/cars/p5-skoda-karoq-dorest-4x4-2.jpg"
+            "assets/original/skoda-karoq-dorest-4x4-1.webp",
+            "assets/original/skoda-karoq-dorest-4x4-2.webp"
           ],
-          "cover": "assets/cars/p5-skoda-karoq-dorest-4x4-1.jpg",
+          "cover": "assets/studio/card/studio-skoda-karoq-before.webp",
           "ownership": {
             "fuelType": "АИ-95",
-            "consumption": 8.0,
+            "consumption": 8,
             "taxHp": 150,
             "luxury": false,
             "osago": 11200,
             "kaskoPct": 4.1,
             "serviceYear": 44000,
-            "fuelPrice": 77.12,
+            "fuelPrice": 77.86,
             "taxYear": 5250
-          }
+          },
+          "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
+          "guide": [
+            {
+              "model": "Skoda Karoq (Китай)",
+              "version": "1.4 TSI LWB · Импорт",
+              "price": "2 350 000 – 2 600 000 ₽ (заказ)",
+              "rrc": "2 900 000 – 3 300 000 ₽ (в наличии)",
+              "date": "15.12.2026",
+              "tag": "Разбор · Карусель"
+            }
+          ],
+          "videoTag": "Разбор"
         }
       ],
       "allTags": [
         "parallel",
         "new",
         "awd",
-        "akpp",
-        "used"
+        "used",
+        "akpp"
       ],
       "allTiers": [
         "2-4",
@@ -9587,17 +13577,17 @@ window.REVARO_DATA = {
       "minPrice": 1620000,
       "maxPrice": 3200000,
       "maxDiscount": 550000,
-      "latestDate": "08.12.2026"
+      "latestDate": "15.12.2026"
     },
     {
       "groupId": "lada-niva-bronto",
       "name": "LADA Niva Bronto",
       "images": [
-        "assets/cars/p5-lada-niva-bronto-1.jpg",
+        "assets/original/lada-niva-bronto-1.webp",
         "assets/cars/p5-lada-niva-bronto-2.jpg",
-        "assets/cars/p5-lada-niva-bronto-3.jpg"
+        "assets/original/lada-niva-bronto-3.webp"
       ],
-      "cover": "assets/cars/p5-lada-niva-bronto-1.jpg",
+      "cover": "assets/studio/card/studio-niva-bronto-after.webp",
       "generations": [
         {
           "genId": "bronto-18-2026",
@@ -9607,7 +13597,7 @@ window.REVARO_DATA = {
           "marketStatus": "new",
           "marketLabel": "Новая · РФ",
           "genNote": "Новый мотор 1.8 (90 л.с., 153 Н·м), оцинкованные панели, ABS, подушка водителя и один рычаг раздатки",
-          "cover": "assets/cars/p5-lada-niva-bronto-1.jpg",
+          "cover": "assets/studio/card/studio-niva-bronto-after.webp",
           "variants": [
             {
               "id": "lada-niva-bronto-tehno-1-8-2026",
@@ -9631,27 +13621,27 @@ window.REVARO_DATA = {
               "hp": 90,
               "kpp": "5МКП",
               "drive": "Полный 4×4",
-              "priceText": "1 752 000 ₽",
+              "priceText": "от 1 752 000 ₽",
               "altPriceLabel": "",
               "altPriceText": "",
               "priceNum": 1752000,
               "basePriceNum": 1752000,
               "discount": 0,
-              "notes": "Новый тяговитый 1.8 (90 л.с.); клиренс 240–255 мм; 2 винтовых самоблока, ABS и подушка водителя",
-              "date": "08.12.2026",
+              "notes": "Новый мотор 1.8 (90 л.с.); клиренс 255 мм; самоблоки; оцинкованные панели и подушка водителя",
+              "date": "15.12.2026",
               "tier": "under-2",
               "tags": [
-                "awd",
-                "new"
+                "new",
+                "awd"
               ],
               "badge": "Официально в РФ",
               "badgeType": "default",
               "images": [
-                "assets/cars/p5-lada-niva-bronto-1.jpg",
+                "assets/original/lada-niva-bronto-1.webp",
                 "assets/cars/p5-lada-niva-bronto-2.jpg",
-                "assets/cars/p5-lada-niva-bronto-3.jpg"
+                "assets/original/lada-niva-bronto-3.webp"
               ],
-              "cover": "assets/cars/p5-lada-niva-bronto-1.jpg",
+              "cover": "assets/studio/card/studio-niva-bronto-after.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 11.2,
@@ -9660,9 +13650,23 @@ window.REVARO_DATA = {
                 "osago": 8200,
                 "kaskoPct": 3.8,
                 "serviceYear": 24000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 1260
-              }
+              },
+              "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
+              "source": "https://auto.ru/cars/vaz/niva_legend-bronto/2026-year/all/do-1800000/",
+              "sourceLabel": "Авто.ру · объявления",
+              "guide": [
+                {
+                  "model": "LADA Niva Bronto",
+                  "version": "Техно 1.8 (2026)",
+                  "price": "от 1 752 000 ₽",
+                  "rrc": "1 752 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         },
@@ -9674,7 +13678,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Обновлённый салон с шайбами климата, шумоизоляция и две версии обвеса: Luxe (металл) и Prestige (пластик)",
-          "cover": "assets/cars/p5-lada-niva-bronto-luxe-1.jpg",
+          "cover": "assets/studio/card/studio-niva-bronto-before.webp",
           "variants": [
             {
               "id": "lada-niva-bronto-luxe",
@@ -9708,15 +13712,15 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "under-2",
               "tags": [
-                "awd",
-                "used"
+                "used",
+                "awd"
               ],
               "badge": "С пробегом · 2021–2025",
               "badgeType": "used",
               "images": [
                 "assets/cars/p5-lada-niva-bronto-luxe-1.jpg"
               ],
-              "cover": "assets/cars/p5-lada-niva-bronto-luxe-1.jpg",
+              "cover": "assets/studio/card/studio-niva-bronto-before.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 11.8,
@@ -9725,9 +13729,21 @@ window.REVARO_DATA = {
                 "osago": 8000,
                 "kaskoPct": 3.9,
                 "serviceYear": 23000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 1162
-              }
+              },
+              "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
+              "guide": [
+                {
+                  "model": "LADA Niva Bronto",
+                  "version": "Техно 1.8 (2026)",
+                  "price": "от 1 752 000 ₽",
+                  "rrc": "1 752 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             },
             {
               "id": "lada-niva-bronto-prestige",
@@ -9761,15 +13777,15 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "under-2",
               "tags": [
-                "awd",
-                "used"
+                "used",
+                "awd"
               ],
               "badge": "С пробегом · 2021–2025",
               "badgeType": "used",
               "images": [
                 "assets/cars/p5-lada-niva-bronto-prestige-1.jpg"
               ],
-              "cover": "assets/cars/p5-lada-niva-bronto-prestige-1.jpg",
+              "cover": "assets/studio/card/studio-niva-bronto-after.webp",
               "ownership": {
                 "fuelType": "АИ-92",
                 "consumption": 11.8,
@@ -9778,9 +13794,21 @@ window.REVARO_DATA = {
                 "osago": 8000,
                 "kaskoPct": 3.9,
                 "serviceYear": 24000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 1162
-              }
+              },
+              "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
+              "guide": [
+                {
+                  "model": "LADA Niva Bronto",
+                  "version": "Техно 1.8 (2026)",
+                  "price": "от 1 752 000 ₽",
+                  "rrc": "1 752 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         },
@@ -9792,7 +13820,7 @@ window.REVARO_DATA = {
           "marketStatus": "used",
           "marketLabel": "С пробегом · РФ",
           "genNote": "Первая заводская серия ВИС-Авто: классическая «жигулёвская» панель, самоблоки и усиленный задний мост",
-          "cover": "assets/cars/p5-lada-niva-bronto-old-1.jpg",
+          "cover": "assets/studio/card/studio-niva-bronto-before.webp",
           "variants": [
             {
               "id": "lada-niva-bronto-dorest",
@@ -9826,27 +13854,39 @@ window.REVARO_DATA = {
               "date": "08.12.2026",
               "tier": "under-2",
               "tags": [
-                "awd",
-                "used"
+                "used",
+                "awd"
               ],
               "badge": "С пробегом · 2017–2020",
               "badgeType": "used",
               "images": [
-                "assets/cars/p5-lada-niva-bronto-old-1.jpg",
-                "assets/cars/p5-lada-niva-bronto-old-2.jpg"
+                "assets/original/lada-niva-bronto-old-1.webp",
+                "assets/original/lada-niva-bronto-old-2.webp"
               ],
-              "cover": "assets/cars/p5-lada-niva-bronto-old-1.jpg",
+              "cover": "assets/studio/card/studio-niva-bronto-before.webp",
               "ownership": {
                 "fuelType": "АИ-92",
-                "consumption": 12.0,
+                "consumption": 12,
                 "taxHp": 83,
                 "luxury": false,
                 "osago": 7900,
                 "kaskoPct": 4.2,
                 "serviceYear": 26000,
-                "fuelPrice": 70.83,
+                "fuelPrice": 71.62,
                 "taxYear": 1162
-              }
+              },
+              "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
+              "guide": [
+                {
+                  "model": "LADA Niva Bronto",
+                  "version": "Техно 1.8 (2026)",
+                  "price": "от 1 752 000 ₽",
+                  "rrc": "1 752 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
             }
           ]
         }
@@ -9874,27 +13914,27 @@ window.REVARO_DATA = {
           "hp": 90,
           "kpp": "5МКП",
           "drive": "Полный 4×4",
-          "priceText": "1 752 000 ₽",
+          "priceText": "от 1 752 000 ₽",
           "altPriceLabel": "",
           "altPriceText": "",
           "priceNum": 1752000,
           "basePriceNum": 1752000,
           "discount": 0,
-          "notes": "Новый тяговитый 1.8 (90 л.с.); клиренс 240–255 мм; 2 винтовых самоблока, ABS и подушка водителя",
-          "date": "08.12.2026",
+          "notes": "Новый мотор 1.8 (90 л.с.); клиренс 255 мм; самоблоки; оцинкованные панели и подушка водителя",
+          "date": "15.12.2026",
           "tier": "under-2",
           "tags": [
-            "awd",
-            "new"
+            "new",
+            "awd"
           ],
           "badge": "Официально в РФ",
           "badgeType": "default",
           "images": [
-            "assets/cars/p5-lada-niva-bronto-1.jpg",
+            "assets/original/lada-niva-bronto-1.webp",
             "assets/cars/p5-lada-niva-bronto-2.jpg",
-            "assets/cars/p5-lada-niva-bronto-3.jpg"
+            "assets/original/lada-niva-bronto-3.webp"
           ],
-          "cover": "assets/cars/p5-lada-niva-bronto-1.jpg",
+          "cover": "assets/studio/card/studio-niva-bronto-after.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 11.2,
@@ -9903,9 +13943,23 @@ window.REVARO_DATA = {
             "osago": 8200,
             "kaskoPct": 3.8,
             "serviceYear": 24000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 1260
-          }
+          },
+          "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
+          "source": "https://auto.ru/cars/vaz/niva_legend-bronto/2026-year/all/do-1800000/",
+          "sourceLabel": "Авто.ру · объявления",
+          "guide": [
+            {
+              "model": "LADA Niva Bronto",
+              "version": "Техно 1.8 (2026)",
+              "price": "от 1 752 000 ₽",
+              "rrc": "1 752 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-niva-bronto-luxe",
@@ -9939,15 +13993,15 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "under-2",
           "tags": [
-            "awd",
-            "used"
+            "used",
+            "awd"
           ],
           "badge": "С пробегом · 2021–2025",
           "badgeType": "used",
           "images": [
             "assets/cars/p5-lada-niva-bronto-luxe-1.jpg"
           ],
-          "cover": "assets/cars/p5-lada-niva-bronto-luxe-1.jpg",
+          "cover": "assets/studio/card/studio-niva-bronto-before.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 11.8,
@@ -9956,9 +14010,21 @@ window.REVARO_DATA = {
             "osago": 8000,
             "kaskoPct": 3.9,
             "serviceYear": 23000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 1162
-          }
+          },
+          "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
+          "guide": [
+            {
+              "model": "LADA Niva Bronto",
+              "version": "Техно 1.8 (2026)",
+              "price": "от 1 752 000 ₽",
+              "rrc": "1 752 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-niva-bronto-prestige",
@@ -9992,15 +14058,15 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "under-2",
           "tags": [
-            "awd",
-            "used"
+            "used",
+            "awd"
           ],
           "badge": "С пробегом · 2021–2025",
           "badgeType": "used",
           "images": [
             "assets/cars/p5-lada-niva-bronto-prestige-1.jpg"
           ],
-          "cover": "assets/cars/p5-lada-niva-bronto-prestige-1.jpg",
+          "cover": "assets/studio/card/studio-niva-bronto-after.webp",
           "ownership": {
             "fuelType": "АИ-92",
             "consumption": 11.8,
@@ -10009,9 +14075,21 @@ window.REVARO_DATA = {
             "osago": 8000,
             "kaskoPct": 3.9,
             "serviceYear": 24000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 1162
-          }
+          },
+          "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
+          "guide": [
+            {
+              "model": "LADA Niva Bronto",
+              "version": "Техно 1.8 (2026)",
+              "price": "от 1 752 000 ₽",
+              "rrc": "1 752 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         },
         {
           "id": "lada-niva-bronto-dorest",
@@ -10045,32 +14123,44 @@ window.REVARO_DATA = {
           "date": "08.12.2026",
           "tier": "under-2",
           "tags": [
-            "awd",
-            "used"
+            "used",
+            "awd"
           ],
           "badge": "С пробегом · 2017–2020",
           "badgeType": "used",
           "images": [
-            "assets/cars/p5-lada-niva-bronto-old-1.jpg",
-            "assets/cars/p5-lada-niva-bronto-old-2.jpg"
+            "assets/original/lada-niva-bronto-old-1.webp",
+            "assets/original/lada-niva-bronto-old-2.webp"
           ],
-          "cover": "assets/cars/p5-lada-niva-bronto-old-1.jpg",
+          "cover": "assets/studio/card/studio-niva-bronto-before.webp",
           "ownership": {
             "fuelType": "АИ-92",
-            "consumption": 12.0,
+            "consumption": 12,
             "taxHp": 83,
             "luxury": false,
             "osago": 7900,
             "kaskoPct": 4.2,
             "serviceYear": 26000,
-            "fuelPrice": 70.83,
+            "fuelPrice": 71.62,
             "taxYear": 1162
-          }
+          },
+          "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
+          "guide": [
+            {
+              "model": "LADA Niva Bronto",
+              "version": "Техно 1.8 (2026)",
+              "price": "от 1 752 000 ₽",
+              "rrc": "1 752 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
         }
       ],
       "allTags": [
-        "awd",
         "new",
+        "awd",
         "used"
       ],
       "allTiers": [
@@ -10079,7 +14169,2403 @@ window.REVARO_DATA = {
       "minPrice": 1050000,
       "maxPrice": 1752000,
       "maxDiscount": 0,
-      "latestDate": "08.12.2026"
+      "latestDate": "15.12.2026"
+    },
+    {
+      "name": "Li Auto L6",
+      "groupId": "li-l6",
+      "generations": [
+        {
+          "genId": "li-2026",
+          "genLabel": "L6 2026 года",
+          "genShort": "L6 · 2026",
+          "genNote": "Батарея 51 кВт·ч даёт до 245 км на электротяге по циклу WLTC. Суммарный запас хода до 1 040 км.",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Предзаказ · РФ",
+          "variants": [
+            {
+              "id": "li-l6-ultra",
+              "groupId": "li-l6",
+              "groupName": "Li Auto L6",
+              "model": "Li Auto L6",
+              "genId": "li-2026",
+              "genShort": "L6 · 2026",
+              "genLabel": "L6 2026 года",
+              "genNote": "Батарея 51 кВт·ч даёт до 245 км на электротяге по циклу WLTC. Суммарный запас хода до 1 040 км.",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Предзаказ · РФ",
+              "bodyType": "Кроссовер",
+              "index": 63,
+              "fullTitle": "Li Auto L6 · 2026 · Ultra",
+              "trim": "Ultra",
+              "tabLabel": "Ultra",
+              "engine": "1.5T EREV (409 л.с.)",
+              "hp": 409,
+              "kpp": "Редуктор",
+              "drive": "Полный AWD",
+              "tier": "4-10",
+              "tags": [
+                "new",
+                "awd"
+              ],
+              "badge": "Предзаказ",
+              "badgeType": "new",
+              "images": [
+                "assets/original/li-01.webp",
+                "assets/original/li-02.webp",
+                "assets/original/li-03.webp"
+              ],
+              "ownership": {
+                "fuelType": "АИ-95",
+                "fuelPrice": 77.86,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0,
+                "unavailable": true
+              },
+              "date": "15.12.2026",
+              "source": "https://liautoofficial.ru/about/brand/news/v-rossii-otkryt-priem-predzakazov-na-novyi-li-l6/",
+              "sourceLabel": "Li Auto · трейд-ин",
+              "priceNum": 7990000,
+              "basePriceNum": 8290000,
+              "priceText": "от 7 990 000 ₽ (трейд-ин)",
+              "altPriceText": "8 290 000 ₽",
+              "altPriceLabel": "Без скидки",
+              "discount": 300000,
+              "notes": "5.4 с до 100; батарея 51 кВт·ч (до 245 км EV / 1 040 км суммарно); официальная гарантия РФ и Яндекс",
+              "cover": "assets/studio/card/li.webp",
+              "retina": "assets/studio/hd/li.webp",
+              "guide": [
+                {
+                  "model": "Li Auto L6",
+                  "version": "Ultra (официально РФ)",
+                  "price": "от 7 990 000 ₽ (трейд-ин)",
+                  "rrc": "8 290 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            }
+          ],
+          "cover": "assets/studio/card/li.webp"
+        }
+      ],
+      "trims": [
+        {
+          "id": "li-l6-ultra",
+          "groupId": "li-l6",
+          "groupName": "Li Auto L6",
+          "model": "Li Auto L6",
+          "genId": "li-2026",
+          "genShort": "L6 · 2026",
+          "genLabel": "L6 2026 года",
+          "genNote": "Батарея 51 кВт·ч даёт до 245 км на электротяге по циклу WLTC. Суммарный запас хода до 1 040 км.",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Предзаказ · РФ",
+          "bodyType": "Кроссовер",
+          "index": 63,
+          "fullTitle": "Li Auto L6 · 2026 · Ultra",
+          "trim": "Ultra",
+          "tabLabel": "Ultra",
+          "engine": "1.5T EREV (409 л.с.)",
+          "hp": 409,
+          "kpp": "Редуктор",
+          "drive": "Полный AWD",
+          "tier": "4-10",
+          "tags": [
+            "new",
+            "awd"
+          ],
+          "badge": "Предзаказ",
+          "badgeType": "new",
+          "images": [
+            "assets/original/li-01.webp",
+            "assets/original/li-02.webp",
+            "assets/original/li-03.webp"
+          ],
+          "ownership": {
+            "fuelType": "АИ-95",
+            "fuelPrice": 77.86,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0,
+            "unavailable": true
+          },
+          "date": "15.12.2026",
+          "source": "https://liautoofficial.ru/about/brand/news/v-rossii-otkryt-priem-predzakazov-na-novyi-li-l6/",
+          "sourceLabel": "Li Auto · трейд-ин",
+          "priceNum": 7990000,
+          "basePriceNum": 8290000,
+          "priceText": "от 7 990 000 ₽ (трейд-ин)",
+          "altPriceText": "8 290 000 ₽",
+          "altPriceLabel": "Без скидки",
+          "discount": 300000,
+          "notes": "5.4 с до 100; батарея 51 кВт·ч (до 245 км EV / 1 040 км суммарно); официальная гарантия РФ и Яндекс",
+          "cover": "assets/studio/card/li.webp",
+          "retina": "assets/studio/hd/li.webp",
+          "guide": [
+            {
+              "model": "Li Auto L6",
+              "version": "Ultra (официально РФ)",
+              "price": "от 7 990 000 ₽ (трейд-ин)",
+              "rrc": "8 290 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        }
+      ],
+      "cover": "assets/studio/card/li.webp",
+      "images": [
+        "assets/original/li-01.webp",
+        "assets/original/li-02.webp",
+        "assets/original/li-03.webp"
+      ],
+      "allTags": [
+        "new",
+        "awd"
+      ],
+      "allTiers": [
+        "4-10"
+      ],
+      "minPrice": 7990000,
+      "maxPrice": 7990000,
+      "maxDiscount": 300000,
+      "latestDate": "15.12.2026"
+    },
+    {
+      "groupId": "haval-jolion",
+      "name": "Haval Jolion",
+      "images": [
+        "assets/studio/real/haval-jolion-0.webp",
+        "assets/studio/real/haval-jolion-1.webp",
+        "assets/studio/real/haval-jolion-2.webp"
+      ],
+      "cover": "assets/studio/card/haval-jolion.webp",
+      "generations": [
+        {
+          "genId": "haval-jolion-edition",
+          "genLabel": "Jolion",
+          "genShort": "Jolion",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
+          "cover": "assets/studio/card/haval-jolion.webp",
+          "variants": [
+            {
+              "id": "haval-jolion",
+              "groupId": "haval-jolion",
+              "groupName": "Haval Jolion",
+              "model": "Haval Jolion",
+              "index": 64,
+              "genId": "haval-jolion-edition",
+              "genLabel": "Jolion",
+              "genShort": "Jolion",
+              "genNote": "Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Кроссовер",
+              "fullTitle": "Haval Jolion · Новый автомобиль · 2026",
+              "trim": "Новый автомобиль",
+              "tabLabel": "Новый автомобиль",
+              "engine": "1.5T (143–150 л.с.)",
+              "hp": null,
+              "kpp": "6МКП / 7-DCT",
+              "drive": "Передний / 4WD",
+              "priceText": "2 050 000 – 2 550 000 ₽",
+              "priceNum": 2050000,
+              "basePriceNum": 2050000,
+              "discount": 0,
+              "altPriceText": "от 1 850 000 ₽",
+              "altPriceLabel": "По акции",
+              "notes": "Ориентир REVARO на 15.12.2026. Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
+              "date": "15.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new"
+              ],
+              "badge": "Новая · РФ",
+              "badgeType": "new",
+              "images": [
+                "assets/studio/real/haval-jolion-0.webp",
+                "assets/studio/real/haval-jolion-1.webp",
+                "assets/studio/real/haval-jolion-2.webp"
+              ],
+              "cover": "assets/studio/card/haval-jolion.webp",
+              "retina": "assets/studio/hd/haval-jolion.webp",
+              "source": "https://haval.ru/models/haval-jolion/",
+              "sourceLabel": "Haval · модель",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Haval Jolion",
+                  "version": "2026 (новый) / 3-летка 2023",
+                  "price": "от 1 850 000 ₽",
+                  "rrc": "2 050 000 – 2 550 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "EP01 · Топ-3"
+                }
+              ],
+              "videoTag": "EP01"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "haval-jolion",
+          "groupId": "haval-jolion",
+          "groupName": "Haval Jolion",
+          "model": "Haval Jolion",
+          "index": 64,
+          "genId": "haval-jolion-edition",
+          "genLabel": "Jolion",
+          "genShort": "Jolion",
+          "genNote": "Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Кроссовер",
+          "fullTitle": "Haval Jolion · Новый автомобиль · 2026",
+          "trim": "Новый автомобиль",
+          "tabLabel": "Новый автомобиль",
+          "engine": "1.5T (143–150 л.с.)",
+          "hp": null,
+          "kpp": "6МКП / 7-DCT",
+          "drive": "Передний / 4WD",
+          "priceText": "2 050 000 – 2 550 000 ₽",
+          "priceNum": 2050000,
+          "basePriceNum": 2050000,
+          "discount": 0,
+          "altPriceText": "от 1 850 000 ₽",
+          "altPriceLabel": "По акции",
+          "notes": "Ориентир REVARO на 15.12.2026. Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
+          "date": "15.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new"
+          ],
+          "badge": "Новая · РФ",
+          "badgeType": "new",
+          "images": [
+            "assets/studio/real/haval-jolion-0.webp",
+            "assets/studio/real/haval-jolion-1.webp",
+            "assets/studio/real/haval-jolion-2.webp"
+          ],
+          "cover": "assets/studio/card/haval-jolion.webp",
+          "retina": "assets/studio/hd/haval-jolion.webp",
+          "source": "https://haval.ru/models/haval-jolion/",
+          "sourceLabel": "Haval · модель",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Haval Jolion",
+              "version": "2026 (новый) / 3-летка 2023",
+              "price": "от 1 850 000 ₽",
+              "rrc": "2 050 000 – 2 550 000 ₽",
+              "date": "15.12.2026",
+              "tag": "EP01 · Топ-3"
+            }
+          ],
+          "videoTag": "EP01"
+        }
+      ],
+      "minPrice": 2050000,
+      "maxPrice": 2050000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "new"
+      ],
+      "allTiers": [
+        "2-4"
+      ]
+    },
+    {
+      "groupId": "haval-dargo-2026",
+      "name": "Haval Dargo",
+      "images": [
+        "assets/studio/real/haval-dargo-2026-0.webp",
+        "assets/studio/real/haval-dargo-2026-1.webp",
+        "assets/studio/real/haval-dargo-2026-2.webp",
+        "assets/studio/real/haval-dargo-2026-3.webp"
+      ],
+      "cover": "assets/studio/card/haval-dargo-2026.webp",
+      "generations": [
+        {
+          "genId": "haval-dargo-2026-edition",
+          "genLabel": "Dargo",
+          "genShort": "Dargo",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
+          "cover": "assets/studio/card/haval-dargo-2026.webp",
+          "variants": [
+            {
+              "id": "haval-dargo-2026",
+              "groupId": "haval-dargo-2026",
+              "groupName": "Haval Dargo",
+              "model": "Haval Dargo",
+              "index": 65,
+              "genId": "haval-dargo-2026-edition",
+              "genLabel": "Dargo",
+              "genShort": "Dargo",
+              "genNote": "В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Кроссовер",
+              "fullTitle": "Haval Dargo · Оптимум / Элит 4WD · 2026",
+              "trim": "Оптимум / Элит 4WD",
+              "tabLabel": "Оптимум / Элит 4WD",
+              "engine": "2.0T (200 л.с.)",
+              "hp": 200,
+              "kpp": "7-DCT",
+              "drive": "Полный 4WD",
+              "priceText": "3 490 000 – 3 890 000 ₽",
+              "priceNum": 3490000,
+              "basePriceNum": 3490000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
+              "date": "15.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new",
+                "awd"
+              ],
+              "badge": "Новая · РФ",
+              "badgeType": "new",
+              "images": [
+                "assets/studio/real/haval-dargo-2026-0.webp",
+                "assets/studio/real/haval-dargo-2026-1.webp",
+                "assets/studio/real/haval-dargo-2026-2.webp",
+                "assets/studio/real/haval-dargo-2026-3.webp"
+              ],
+              "cover": "assets/studio/card/haval-dargo-2026.webp",
+              "retina": "assets/studio/hd/haval-dargo-2026.webp",
+              "source": "https://haval.ru/models/haval-dargo/",
+              "sourceLabel": "Haval · модель",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Haval Dargo 2026",
+                  "version": "Оптимум / Элит 4WD",
+                  "price": "от 3 490 000 ₽",
+                  "rrc": "3 490 000 – 3 890 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель"
+                }
+              ],
+              "videoTag": "Карусель"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "haval-dargo-2026",
+          "groupId": "haval-dargo-2026",
+          "groupName": "Haval Dargo",
+          "model": "Haval Dargo",
+          "index": 65,
+          "genId": "haval-dargo-2026-edition",
+          "genLabel": "Dargo",
+          "genShort": "Dargo",
+          "genNote": "В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Кроссовер",
+          "fullTitle": "Haval Dargo · Оптимум / Элит 4WD · 2026",
+          "trim": "Оптимум / Элит 4WD",
+          "tabLabel": "Оптимум / Элит 4WD",
+          "engine": "2.0T (200 л.с.)",
+          "hp": 200,
+          "kpp": "7-DCT",
+          "drive": "Полный 4WD",
+          "priceText": "3 490 000 – 3 890 000 ₽",
+          "priceNum": 3490000,
+          "basePriceNum": 3490000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
+          "date": "15.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new",
+            "awd"
+          ],
+          "badge": "Новая · РФ",
+          "badgeType": "new",
+          "images": [
+            "assets/studio/real/haval-dargo-2026-0.webp",
+            "assets/studio/real/haval-dargo-2026-1.webp",
+            "assets/studio/real/haval-dargo-2026-2.webp",
+            "assets/studio/real/haval-dargo-2026-3.webp"
+          ],
+          "cover": "assets/studio/card/haval-dargo-2026.webp",
+          "retina": "assets/studio/hd/haval-dargo-2026.webp",
+          "source": "https://haval.ru/models/haval-dargo/",
+          "sourceLabel": "Haval · модель",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Haval Dargo 2026",
+              "version": "Оптимум / Элит 4WD",
+              "price": "от 3 490 000 ₽",
+              "rrc": "3 490 000 – 3 890 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель"
+            }
+          ],
+          "videoTag": "Карусель"
+        }
+      ],
+      "minPrice": 3490000,
+      "maxPrice": 3490000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "new",
+        "awd"
+      ],
+      "allTiers": [
+        "2-4"
+      ]
+    },
+    {
+      "groupId": "geely-monjaro",
+      "name": "Geely Monjaro",
+      "images": [
+        "assets/studio/real/geely-monjaro-0.webp",
+        "assets/studio/real/geely-monjaro-1.webp",
+        "assets/studio/real/geely-monjaro-2.webp",
+        "assets/studio/real/geely-monjaro-3.webp",
+        "assets/studio/real/geely-monjaro-4.webp"
+      ],
+      "cover": "assets/studio/card/geely-monjaro.webp",
+      "generations": [
+        {
+          "genId": "geely-monjaro-edition",
+          "genLabel": "Monjaro",
+          "genShort": "Monjaro",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
+          "cover": "assets/studio/card/geely-monjaro.webp",
+          "variants": [
+            {
+              "id": "geely-monjaro",
+              "groupId": "geely-monjaro",
+              "groupName": "Geely Monjaro",
+              "model": "Geely Monjaro",
+              "index": 66,
+              "genId": "geely-monjaro-edition",
+              "genLabel": "Monjaro",
+              "genShort": "Monjaro",
+              "genNote": "Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Кроссовер",
+              "fullTitle": "Geely Monjaro · Новый автомобиль · 2026",
+              "trim": "Новый автомобиль",
+              "tabLabel": "Новый автомобиль",
+              "engine": "2.0T (238 л.с., Volvo)",
+              "hp": 238,
+              "kpp": "8-АКПП Aisin",
+              "drive": "Полный AWD",
+              "priceText": "4 100 000 – 5 050 000 ₽",
+              "priceNum": 4100000,
+              "basePriceNum": 4100000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
+              "date": "15.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new",
+                "awd",
+                "akpp"
+              ],
+              "badge": "Новая · РФ",
+              "badgeType": "new",
+              "images": [
+                "assets/studio/real/geely-monjaro-0.webp",
+                "assets/studio/real/geely-monjaro-1.webp",
+                "assets/studio/real/geely-monjaro-2.webp",
+                "assets/studio/real/geely-monjaro-3.webp",
+                "assets/studio/real/geely-monjaro-4.webp"
+              ],
+              "cover": "assets/studio/card/geely-monjaro.webp",
+              "retina": "assets/studio/hd/geely-monjaro.webp",
+              "source": "https://www.geely-motors.com/model/monjaro/",
+              "sourceLabel": "Geely · модель",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Geely Monjaro",
+                  "version": "2026 (новый) / 3-летка 2023",
+                  "price": "4 100 000 – 5 050 000 ₽",
+                  "rrc": "3-летка: 2,80–3,30 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "EP01 · Топ-2"
+                }
+              ],
+              "videoTag": "EP01"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "geely-monjaro",
+          "groupId": "geely-monjaro",
+          "groupName": "Geely Monjaro",
+          "model": "Geely Monjaro",
+          "index": 66,
+          "genId": "geely-monjaro-edition",
+          "genLabel": "Monjaro",
+          "genShort": "Monjaro",
+          "genNote": "Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Кроссовер",
+          "fullTitle": "Geely Monjaro · Новый автомобиль · 2026",
+          "trim": "Новый автомобиль",
+          "tabLabel": "Новый автомобиль",
+          "engine": "2.0T (238 л.с., Volvo)",
+          "hp": 238,
+          "kpp": "8-АКПП Aisin",
+          "drive": "Полный AWD",
+          "priceText": "4 100 000 – 5 050 000 ₽",
+          "priceNum": 4100000,
+          "basePriceNum": 4100000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
+          "date": "15.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new",
+            "awd",
+            "akpp"
+          ],
+          "badge": "Новая · РФ",
+          "badgeType": "new",
+          "images": [
+            "assets/studio/real/geely-monjaro-0.webp",
+            "assets/studio/real/geely-monjaro-1.webp",
+            "assets/studio/real/geely-monjaro-2.webp",
+            "assets/studio/real/geely-monjaro-3.webp",
+            "assets/studio/real/geely-monjaro-4.webp"
+          ],
+          "cover": "assets/studio/card/geely-monjaro.webp",
+          "retina": "assets/studio/hd/geely-monjaro.webp",
+          "source": "https://www.geely-motors.com/model/monjaro/",
+          "sourceLabel": "Geely · модель",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Geely Monjaro",
+              "version": "2026 (новый) / 3-летка 2023",
+              "price": "4 100 000 – 5 050 000 ₽",
+              "rrc": "3-летка: 2,80–3,30 млн ₽",
+              "date": "15.12.2026",
+              "tag": "EP01 · Топ-2"
+            }
+          ],
+          "videoTag": "EP01"
+        }
+      ],
+      "minPrice": 4100000,
+      "maxPrice": 4100000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "new",
+        "awd",
+        "akpp"
+      ],
+      "allTiers": [
+        "2-4"
+      ]
+    },
+    {
+      "groupId": "geely-preface",
+      "name": "Geely Preface",
+      "images": [
+        "assets/studio/real/geely-preface-0.webp",
+        "assets/studio/real/geely-preface-1.webp"
+      ],
+      "cover": "assets/studio/card/geely-preface.webp",
+      "generations": [
+        {
+          "genId": "geely-preface-edition",
+          "genLabel": "Preface",
+          "genShort": "Preface",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
+          "cover": "assets/studio/card/geely-preface.webp",
+          "variants": [
+            {
+              "id": "geely-preface",
+              "groupId": "geely-preface",
+              "groupName": "Geely Preface",
+              "model": "Geely Preface",
+              "index": 67,
+              "genId": "geely-preface-edition",
+              "genLabel": "Preface",
+              "genShort": "Preface",
+              "genNote": "Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Седан",
+              "fullTitle": "Geely Preface · Luxury / Flagship · 2026",
+              "trim": "Luxury / Flagship",
+              "tabLabel": "Luxury / Flagship",
+              "engine": "2.0T (200 л.с.)",
+              "hp": 200,
+              "kpp": "7-DCT",
+              "drive": "Передний",
+              "priceText": "3 330 000 – 3 430 000 ₽",
+              "priceNum": 3330000,
+              "basePriceNum": 3330000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
+              "date": "15.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new"
+              ],
+              "badge": "Новая · РФ",
+              "badgeType": "new",
+              "images": [
+                "assets/studio/real/geely-preface-0.webp",
+                "assets/studio/real/geely-preface-1.webp"
+              ],
+              "cover": "assets/studio/card/geely-preface.webp",
+              "retina": "assets/studio/hd/geely-preface.webp",
+              "source": "https://www.geely-motors.com/model/geely-preface/",
+              "sourceLabel": "Geely · модель",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Geely Preface",
+                  "version": "Luxury / Flagship",
+                  "price": "3 330 000 – 3 430 000 ₽",
+                  "rrc": "3 330 000 – 3 430 000 ₽",
+                  "date": "15.12.2026",
+                  "tag": "Карусель"
+                }
+              ],
+              "videoTag": "Карусель"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "geely-preface",
+          "groupId": "geely-preface",
+          "groupName": "Geely Preface",
+          "model": "Geely Preface",
+          "index": 67,
+          "genId": "geely-preface-edition",
+          "genLabel": "Preface",
+          "genShort": "Preface",
+          "genNote": "Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Седан",
+          "fullTitle": "Geely Preface · Luxury / Flagship · 2026",
+          "trim": "Luxury / Flagship",
+          "tabLabel": "Luxury / Flagship",
+          "engine": "2.0T (200 л.с.)",
+          "hp": 200,
+          "kpp": "7-DCT",
+          "drive": "Передний",
+          "priceText": "3 330 000 – 3 430 000 ₽",
+          "priceNum": 3330000,
+          "basePriceNum": 3330000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
+          "date": "15.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new"
+          ],
+          "badge": "Новая · РФ",
+          "badgeType": "new",
+          "images": [
+            "assets/studio/real/geely-preface-0.webp",
+            "assets/studio/real/geely-preface-1.webp"
+          ],
+          "cover": "assets/studio/card/geely-preface.webp",
+          "retina": "assets/studio/hd/geely-preface.webp",
+          "source": "https://www.geely-motors.com/model/geely-preface/",
+          "sourceLabel": "Geely · модель",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Geely Preface",
+              "version": "Luxury / Flagship",
+              "price": "3 330 000 – 3 430 000 ₽",
+              "rrc": "3 330 000 – 3 430 000 ₽",
+              "date": "15.12.2026",
+              "tag": "Карусель"
+            }
+          ],
+          "videoTag": "Карусель"
+        }
+      ],
+      "minPrice": 3330000,
+      "maxPrice": 3330000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "new"
+      ],
+      "allTiers": [
+        "2-4"
+      ]
+    },
+    {
+      "groupId": "tank-300",
+      "name": "Tank 300",
+      "images": [
+        "assets/studio/real/tank-300-0.webp"
+      ],
+      "cover": "assets/studio/card/tank-300.webp",
+      "generations": [
+        {
+          "genId": "tank-300-edition",
+          "genLabel": "300",
+          "genShort": "300",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
+          "cover": "assets/studio/card/tank-300.webp",
+          "variants": [
+            {
+              "id": "tank-300",
+              "groupId": "tank-300",
+              "groupName": "Tank 300",
+              "model": "Tank 300",
+              "index": 68,
+              "genId": "tank-300-edition",
+              "genLabel": "300",
+              "genShort": "300",
+              "genNote": "Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Внедорожник",
+              "fullTitle": "Tank 300 · Новый автомобиль · 2026",
+              "trim": "Новый автомобиль",
+              "tabLabel": "Новый автомобиль",
+              "engine": "2.0T (220 л.с.)",
+              "hp": 220,
+              "kpp": "8-АКПП Aisin",
+              "drive": "Рама · Полный 4WD",
+              "priceText": "4 100 000 – 5 250 000 ₽",
+              "priceNum": 4100000,
+              "basePriceNum": 4100000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
+              "date": "15.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new",
+                "awd",
+                "akpp"
+              ],
+              "badge": "Новая · РФ",
+              "badgeType": "new",
+              "images": [
+                "assets/studio/real/tank-300-0.webp"
+              ],
+              "cover": "assets/studio/card/tank-300.webp",
+              "retina": "assets/studio/hd/tank-300.webp",
+              "source": "https://tank.ru/models/tank-300/trims-versions/",
+              "sourceLabel": "Tank · модель",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Tank 300",
+                  "version": "2026 (новый) / 3-летка 2023",
+                  "price": "4 100 000 – 5 250 000 ₽",
+                  "rrc": "3-летка: 2,60–3,25 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "EP01 · Топ-1"
+                }
+              ],
+              "videoTag": "EP01"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "tank-300",
+          "groupId": "tank-300",
+          "groupName": "Tank 300",
+          "model": "Tank 300",
+          "index": 68,
+          "genId": "tank-300-edition",
+          "genLabel": "300",
+          "genShort": "300",
+          "genNote": "Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Внедорожник",
+          "fullTitle": "Tank 300 · Новый автомобиль · 2026",
+          "trim": "Новый автомобиль",
+          "tabLabel": "Новый автомобиль",
+          "engine": "2.0T (220 л.с.)",
+          "hp": 220,
+          "kpp": "8-АКПП Aisin",
+          "drive": "Рама · Полный 4WD",
+          "priceText": "4 100 000 – 5 250 000 ₽",
+          "priceNum": 4100000,
+          "basePriceNum": 4100000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
+          "date": "15.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new",
+            "awd",
+            "akpp"
+          ],
+          "badge": "Новая · РФ",
+          "badgeType": "new",
+          "images": [
+            "assets/studio/real/tank-300-0.webp"
+          ],
+          "cover": "assets/studio/card/tank-300.webp",
+          "retina": "assets/studio/hd/tank-300.webp",
+          "source": "https://tank.ru/models/tank-300/trims-versions/",
+          "sourceLabel": "Tank · модель",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Tank 300",
+              "version": "2026 (новый) / 3-летка 2023",
+              "price": "4 100 000 – 5 250 000 ₽",
+              "rrc": "3-летка: 2,60–3,25 млн ₽",
+              "date": "15.12.2026",
+              "tag": "EP01 · Топ-1"
+            }
+          ],
+          "videoTag": "EP01"
+        }
+      ],
+      "minPrice": 4100000,
+      "maxPrice": 4100000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "new",
+        "awd",
+        "akpp"
+      ],
+      "allTiers": [
+        "2-4"
+      ]
+    },
+    {
+      "groupId": "bmw-3-g20",
+      "name": "BMW 3 Series",
+      "images": [
+        "assets/studio/real/bmw-3-g20-0.webp"
+      ],
+      "cover": "assets/studio/card/bmw-3-g20.webp",
+      "generations": [
+        {
+          "genId": "bmw-3-g20-edition",
+          "genLabel": "G20",
+          "genShort": "G20",
+          "years": "2020–2021",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "genNote": "Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
+          "cover": "assets/studio/card/bmw-3-g20.webp",
+          "variants": [
+            {
+              "id": "bmw-3-g20",
+              "groupId": "bmw-3-g20",
+              "groupName": "BMW 3 Series",
+              "model": "BMW 3 Series",
+              "index": 69,
+              "genId": "bmw-3-g20-edition",
+              "genLabel": "G20",
+              "genShort": "G20",
+              "genNote": "Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
+              "years": "2020–2021",
+              "yearTokens": "2020 2021",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом",
+              "bodyType": "Седан",
+              "fullTitle": "BMW 3 Series · 320i / 320d · б/у 2020–2021 · 2020–2021",
+              "trim": "320i / 320d · б/у 2020–2021",
+              "tabLabel": "320i / 320d · б/у 2020–2021",
+              "engine": "2.0T (184–190 л.с.)",
+              "hp": null,
+              "kpp": "8-АКПП ZF",
+              "drive": "Задний / xDrive",
+              "priceText": "3 000 000 – 3 500 000 ₽",
+              "priceNum": 3000000,
+              "basePriceNum": 3000000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
+              "date": "15.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "used",
+                "akpp"
+              ],
+              "badge": "С пробегом",
+              "badgeType": "used",
+              "images": [
+                "assets/studio/real/bmw-3-g20-0.webp"
+              ],
+              "cover": "assets/studio/card/bmw-3-g20.webp",
+              "retina": "assets/studio/hd/bmw-3-g20.webp",
+              "source": "https://auto.ru/cars/bmw/3er/used/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "BMW 3 Series (G20)",
+                  "version": "320i / 320d · б/у 2020–2021",
+                  "price": "3 000 000 – 3 500 000 ₽",
+                  "rrc": "Вторичка РФ (70–120 тыс. км)",
+                  "date": "15.12.2026",
+                  "tag": "Карусель"
+                }
+              ],
+              "videoTag": "Карусель"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "bmw-3-g20",
+          "groupId": "bmw-3-g20",
+          "groupName": "BMW 3 Series",
+          "model": "BMW 3 Series",
+          "index": 69,
+          "genId": "bmw-3-g20-edition",
+          "genLabel": "G20",
+          "genShort": "G20",
+          "genNote": "Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
+          "years": "2020–2021",
+          "yearTokens": "2020 2021",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "bodyType": "Седан",
+          "fullTitle": "BMW 3 Series · 320i / 320d · б/у 2020–2021 · 2020–2021",
+          "trim": "320i / 320d · б/у 2020–2021",
+          "tabLabel": "320i / 320d · б/у 2020–2021",
+          "engine": "2.0T (184–190 л.с.)",
+          "hp": null,
+          "kpp": "8-АКПП ZF",
+          "drive": "Задний / xDrive",
+          "priceText": "3 000 000 – 3 500 000 ₽",
+          "priceNum": 3000000,
+          "basePriceNum": 3000000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
+          "date": "15.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "used",
+            "akpp"
+          ],
+          "badge": "С пробегом",
+          "badgeType": "used",
+          "images": [
+            "assets/studio/real/bmw-3-g20-0.webp"
+          ],
+          "cover": "assets/studio/card/bmw-3-g20.webp",
+          "retina": "assets/studio/hd/bmw-3-g20.webp",
+          "source": "https://auto.ru/cars/bmw/3er/used/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "BMW 3 Series (G20)",
+              "version": "320i / 320d · б/у 2020–2021",
+              "price": "3 000 000 – 3 500 000 ₽",
+              "rrc": "Вторичка РФ (70–120 тыс. км)",
+              "date": "15.12.2026",
+              "tag": "Карусель"
+            }
+          ],
+          "videoTag": "Карусель"
+        }
+      ],
+      "minPrice": 3000000,
+      "maxPrice": 3000000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "used",
+        "akpp"
+      ],
+      "allTiers": [
+        "2-4"
+      ]
+    },
+    {
+      "groupId": "amg-c63",
+      "name": "Mercedes-AMG C 63 S",
+      "images": [
+        "assets/studio/real/amg-c63-0.webp"
+      ],
+      "cover": "assets/studio/card/amg-c63.webp",
+      "generations": [
+        {
+          "genId": "amg-c63-edition",
+          "genLabel": "205",
+          "genShort": "205",
+          "years": "2018–2022",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+          "cover": "assets/studio/card/amg-c63.webp",
+          "variants": [
+            {
+              "id": "amg-c63",
+              "groupId": "amg-c63",
+              "groupName": "Mercedes-AMG C 63 S",
+              "model": "Mercedes-AMG C 63 S",
+              "index": 70,
+              "genId": "amg-c63-edition",
+              "genLabel": "205",
+              "genShort": "205",
+              "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+              "years": "2018–2022",
+              "yearTokens": "2018 2022",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом",
+              "bodyType": "Купе",
+              "fullTitle": "Mercedes-AMG C 63 S · 205 · 2018–2022",
+              "trim": "205",
+              "tabLabel": "205",
+              "engine": "4.0 V8 (510 л.с.)",
+              "hp": 510,
+              "kpp": "7/9-АКПП MCT",
+              "drive": "Задний",
+              "priceText": "C / E · 6,5 – 12,5 млн ₽",
+              "priceNum": 6500000,
+              "basePriceNum": 6500000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+              "date": "15.12.2026",
+              "tier": "4-10",
+              "tags": [
+                "used",
+                "akpp"
+              ],
+              "badge": "С пробегом",
+              "badgeType": "used",
+              "images": [
+                "assets/studio/real/amg-c63-0.webp"
+              ],
+              "cover": "assets/studio/card/amg-c63.webp",
+              "retina": "assets/studio/hd/amg-c63.webp",
+              "source": "https://auto.ru/cars/mercedes/c_klasse_amg/all/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Mercedes-AMG C 63 S / E 63 S",
+                  "version": "W205 / W213 · V8 Biturbo (б/у РФ)",
+                  "price": "6 500 000 – 12 500 000 ₽",
+                  "rrc": "Вторичка РФ (живые 2018–2022)",
+                  "date": "15.12.2026",
+                  "tag": "Манифест AMG"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "amg-c63",
+          "groupId": "amg-c63",
+          "groupName": "Mercedes-AMG C 63 S",
+          "model": "Mercedes-AMG C 63 S",
+          "index": 70,
+          "genId": "amg-c63-edition",
+          "genLabel": "205",
+          "genShort": "205",
+          "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+          "years": "2018–2022",
+          "yearTokens": "2018 2022",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "bodyType": "Купе",
+          "fullTitle": "Mercedes-AMG C 63 S · 205 · 2018–2022",
+          "trim": "205",
+          "tabLabel": "205",
+          "engine": "4.0 V8 (510 л.с.)",
+          "hp": 510,
+          "kpp": "7/9-АКПП MCT",
+          "drive": "Задний",
+          "priceText": "C / E · 6,5 – 12,5 млн ₽",
+          "priceNum": 6500000,
+          "basePriceNum": 6500000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+          "date": "15.12.2026",
+          "tier": "4-10",
+          "tags": [
+            "used",
+            "akpp"
+          ],
+          "badge": "С пробегом",
+          "badgeType": "used",
+          "images": [
+            "assets/studio/real/amg-c63-0.webp"
+          ],
+          "cover": "assets/studio/card/amg-c63.webp",
+          "retina": "assets/studio/hd/amg-c63.webp",
+          "source": "https://auto.ru/cars/mercedes/c_klasse_amg/all/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Mercedes-AMG C 63 S / E 63 S",
+              "version": "W205 / W213 · V8 Biturbo (б/у РФ)",
+              "price": "6 500 000 – 12 500 000 ₽",
+              "rrc": "Вторичка РФ (живые 2018–2022)",
+              "date": "15.12.2026",
+              "tag": "Манифест AMG"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "minPrice": 6500000,
+      "maxPrice": 6500000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "used",
+        "akpp"
+      ],
+      "allTiers": [
+        "4-10"
+      ]
+    },
+    {
+      "groupId": "amg-e63",
+      "name": "Mercedes-AMG E 63 S",
+      "images": [
+        "assets/studio/real/amg-e63-0.webp"
+      ],
+      "cover": "assets/studio/card/amg-e63.webp",
+      "generations": [
+        {
+          "genId": "amg-e63-edition",
+          "genLabel": "W213",
+          "genShort": "W213",
+          "years": "2018–2022",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+          "cover": "assets/studio/card/amg-e63.webp",
+          "variants": [
+            {
+              "id": "amg-e63",
+              "groupId": "amg-e63",
+              "groupName": "Mercedes-AMG E 63 S",
+              "model": "Mercedes-AMG E 63 S",
+              "index": 71,
+              "genId": "amg-e63-edition",
+              "genLabel": "W213",
+              "genShort": "W213",
+              "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+              "years": "2018–2022",
+              "yearTokens": "2018 2022",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом",
+              "bodyType": "Седан",
+              "fullTitle": "Mercedes-AMG E 63 S · W213 · 2018–2022",
+              "trim": "W213",
+              "tabLabel": "W213",
+              "engine": "4.0 V8 (612 л.с.)",
+              "hp": 612,
+              "kpp": "7/9-АКПП MCT",
+              "drive": "4MATIC+",
+              "priceText": "C / E · 6,5 – 12,5 млн ₽",
+              "priceNum": 6500000,
+              "basePriceNum": 6500000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+              "date": "15.12.2026",
+              "tier": "4-10",
+              "tags": [
+                "used",
+                "awd",
+                "akpp"
+              ],
+              "badge": "С пробегом",
+              "badgeType": "used",
+              "images": [
+                "assets/studio/real/amg-e63-0.webp"
+              ],
+              "cover": "assets/studio/card/amg-e63.webp",
+              "retina": "assets/studio/hd/amg-e63.webp",
+              "source": "https://auto.ru/cars/mercedes/e_klasse_amg/all/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Mercedes-AMG C 63 S / E 63 S",
+                  "version": "W205 / W213 · V8 Biturbo (б/у РФ)",
+                  "price": "6 500 000 – 12 500 000 ₽",
+                  "rrc": "Вторичка РФ (живые 2018–2022)",
+                  "date": "15.12.2026",
+                  "tag": "Манифест AMG"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "amg-e63",
+          "groupId": "amg-e63",
+          "groupName": "Mercedes-AMG E 63 S",
+          "model": "Mercedes-AMG E 63 S",
+          "index": 71,
+          "genId": "amg-e63-edition",
+          "genLabel": "W213",
+          "genShort": "W213",
+          "genNote": "Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+          "years": "2018–2022",
+          "yearTokens": "2018 2022",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "bodyType": "Седан",
+          "fullTitle": "Mercedes-AMG E 63 S · W213 · 2018–2022",
+          "trim": "W213",
+          "tabLabel": "W213",
+          "engine": "4.0 V8 (612 л.с.)",
+          "hp": 612,
+          "kpp": "7/9-АКПП MCT",
+          "drive": "4MATIC+",
+          "priceText": "C / E · 6,5 – 12,5 млн ₽",
+          "priceNum": 6500000,
+          "basePriceNum": 6500000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
+          "date": "15.12.2026",
+          "tier": "4-10",
+          "tags": [
+            "used",
+            "awd",
+            "akpp"
+          ],
+          "badge": "С пробегом",
+          "badgeType": "used",
+          "images": [
+            "assets/studio/real/amg-e63-0.webp"
+          ],
+          "cover": "assets/studio/card/amg-e63.webp",
+          "retina": "assets/studio/hd/amg-e63.webp",
+          "source": "https://auto.ru/cars/mercedes/e_klasse_amg/all/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Mercedes-AMG C 63 S / E 63 S",
+              "version": "W205 / W213 · V8 Biturbo (б/у РФ)",
+              "price": "6 500 000 – 12 500 000 ₽",
+              "rrc": "Вторичка РФ (живые 2018–2022)",
+              "date": "15.12.2026",
+              "tag": "Манифест AMG"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "minPrice": 6500000,
+      "maxPrice": 6500000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "allTiers": [
+        "4-10"
+      ]
+    },
+    {
+      "groupId": "audi-rs4",
+      "name": "Audi RS 4",
+      "images": [
+        "assets/studio/real/audi-rs4-0.webp"
+      ],
+      "cover": "assets/studio/card/audi-rs4.webp",
+      "generations": [
+        {
+          "genId": "audi-rs4-edition",
+          "genLabel": "B9",
+          "genShort": "B9",
+          "years": "Б/у",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "cover": "assets/studio/card/audi-rs4.webp",
+          "variants": [
+            {
+              "id": "audi-rs4",
+              "groupId": "audi-rs4",
+              "groupName": "Audi RS 4",
+              "model": "Audi RS 4",
+              "index": 72,
+              "genId": "audi-rs4-edition",
+              "genLabel": "B9",
+              "genShort": "B9",
+              "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+              "years": "Б/у",
+              "yearTokens": "Б/у",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом",
+              "bodyType": "Универсал",
+              "fullTitle": "Audi RS 4 · B9 · Б/у",
+              "trim": "B9",
+              "tabLabel": "B9",
+              "engine": "2.9 V6 (450 л.с.)",
+              "hp": 450,
+              "kpp": "8-АКПП Tiptronic",
+              "drive": "Полный Quattro",
+              "priceText": "от 7,5 млн ₽",
+              "priceNum": 7500000,
+              "basePriceNum": 7500000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+              "date": "15.12.2026",
+              "tier": "4-10",
+              "tags": [
+                "used",
+                "awd",
+                "akpp"
+              ],
+              "badge": "С пробегом",
+              "badgeType": "used",
+              "images": [
+                "assets/studio/real/audi-rs4-0.webp"
+              ],
+              "cover": "assets/studio/card/audi-rs4.webp",
+              "retina": "assets/studio/hd/audi-rs4.webp",
+              "source": "https://auto.ru/cars/audi/rs4/all/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Audi RS 4 / RS 6 / RS 7",
+                  "version": "B9 / C8 · Quattro (РФ и импорт)",
+                  "price": "7 500 000 – 19 500 000 ₽",
+                  "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+                  "date": "15.12.2026",
+                  "tag": "Манифест Audi RS"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "audi-rs4",
+          "groupId": "audi-rs4",
+          "groupName": "Audi RS 4",
+          "model": "Audi RS 4",
+          "index": 72,
+          "genId": "audi-rs4-edition",
+          "genLabel": "B9",
+          "genShort": "B9",
+          "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "years": "Б/у",
+          "yearTokens": "Б/у",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "bodyType": "Универсал",
+          "fullTitle": "Audi RS 4 · B9 · Б/у",
+          "trim": "B9",
+          "tabLabel": "B9",
+          "engine": "2.9 V6 (450 л.с.)",
+          "hp": 450,
+          "kpp": "8-АКПП Tiptronic",
+          "drive": "Полный Quattro",
+          "priceText": "от 7,5 млн ₽",
+          "priceNum": 7500000,
+          "basePriceNum": 7500000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "date": "15.12.2026",
+          "tier": "4-10",
+          "tags": [
+            "used",
+            "awd",
+            "akpp"
+          ],
+          "badge": "С пробегом",
+          "badgeType": "used",
+          "images": [
+            "assets/studio/real/audi-rs4-0.webp"
+          ],
+          "cover": "assets/studio/card/audi-rs4.webp",
+          "retina": "assets/studio/hd/audi-rs4.webp",
+          "source": "https://auto.ru/cars/audi/rs4/all/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Audi RS 4 / RS 6 / RS 7",
+              "version": "B9 / C8 · Quattro (РФ и импорт)",
+              "price": "7 500 000 – 19 500 000 ₽",
+              "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+              "date": "15.12.2026",
+              "tag": "Манифест Audi RS"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "minPrice": 7500000,
+      "maxPrice": 7500000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "allTiers": [
+        "4-10"
+      ]
+    },
+    {
+      "groupId": "audi-rs6",
+      "name": "Audi RS 6",
+      "images": [
+        "assets/studio/real/audi-rs6-0.webp"
+      ],
+      "cover": "assets/studio/card/audi-rs6.webp",
+      "generations": [
+        {
+          "genId": "audi-rs6-edition",
+          "genLabel": "C8",
+          "genShort": "C8",
+          "years": "Б/у",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "cover": "assets/studio/card/audi-rs6.webp",
+          "variants": [
+            {
+              "id": "audi-rs6",
+              "groupId": "audi-rs6",
+              "groupName": "Audi RS 6",
+              "model": "Audi RS 6",
+              "index": 73,
+              "genId": "audi-rs6-edition",
+              "genLabel": "C8",
+              "genShort": "C8",
+              "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+              "years": "Б/у",
+              "yearTokens": "Б/у",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом",
+              "bodyType": "Универсал",
+              "fullTitle": "Audi RS 6 · C8 · Б/у",
+              "trim": "C8",
+              "tabLabel": "C8",
+              "engine": "4.0 V8 (600–630 л.с.)",
+              "hp": null,
+              "kpp": "8-АКПП Tiptronic",
+              "drive": "Полный Quattro",
+              "priceText": "от 12,5 млн ₽",
+              "priceNum": 12500000,
+              "basePriceNum": 12500000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+              "date": "15.12.2026",
+              "tier": "sport",
+              "tags": [
+                "used",
+                "awd",
+                "akpp"
+              ],
+              "badge": "С пробегом",
+              "badgeType": "used",
+              "images": [
+                "assets/studio/real/audi-rs6-0.webp"
+              ],
+              "cover": "assets/studio/card/audi-rs6.webp",
+              "retina": "assets/studio/hd/audi-rs6.webp",
+              "source": "https://auto.ru/cars/audi/rs6/all/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Audi RS 4 / RS 6 / RS 7",
+                  "version": "B9 / C8 · Quattro (РФ и импорт)",
+                  "price": "7 500 000 – 19 500 000 ₽",
+                  "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+                  "date": "15.12.2026",
+                  "tag": "Манифест Audi RS"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "audi-rs6",
+          "groupId": "audi-rs6",
+          "groupName": "Audi RS 6",
+          "model": "Audi RS 6",
+          "index": 73,
+          "genId": "audi-rs6-edition",
+          "genLabel": "C8",
+          "genShort": "C8",
+          "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "years": "Б/у",
+          "yearTokens": "Б/у",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "bodyType": "Универсал",
+          "fullTitle": "Audi RS 6 · C8 · Б/у",
+          "trim": "C8",
+          "tabLabel": "C8",
+          "engine": "4.0 V8 (600–630 л.с.)",
+          "hp": null,
+          "kpp": "8-АКПП Tiptronic",
+          "drive": "Полный Quattro",
+          "priceText": "от 12,5 млн ₽",
+          "priceNum": 12500000,
+          "basePriceNum": 12500000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "date": "15.12.2026",
+          "tier": "sport",
+          "tags": [
+            "used",
+            "awd",
+            "akpp"
+          ],
+          "badge": "С пробегом",
+          "badgeType": "used",
+          "images": [
+            "assets/studio/real/audi-rs6-0.webp"
+          ],
+          "cover": "assets/studio/card/audi-rs6.webp",
+          "retina": "assets/studio/hd/audi-rs6.webp",
+          "source": "https://auto.ru/cars/audi/rs6/all/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Audi RS 4 / RS 6 / RS 7",
+              "version": "B9 / C8 · Quattro (РФ и импорт)",
+              "price": "7 500 000 – 19 500 000 ₽",
+              "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+              "date": "15.12.2026",
+              "tag": "Манифест Audi RS"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "minPrice": 12500000,
+      "maxPrice": 12500000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "allTiers": [
+        "sport"
+      ]
+    },
+    {
+      "groupId": "audi-rs7",
+      "name": "Audi RS 7",
+      "images": [
+        "assets/studio/real/audi-rs7-0.webp"
+      ],
+      "cover": "assets/studio/card/audi-rs7.webp",
+      "generations": [
+        {
+          "genId": "audi-rs7-edition",
+          "genLabel": "C8",
+          "genShort": "C8",
+          "years": "Б/у",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "cover": "assets/studio/card/audi-rs7.webp",
+          "variants": [
+            {
+              "id": "audi-rs7",
+              "groupId": "audi-rs7",
+              "groupName": "Audi RS 7",
+              "model": "Audi RS 7",
+              "index": 74,
+              "genId": "audi-rs7-edition",
+              "genLabel": "C8",
+              "genShort": "C8",
+              "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+              "years": "Б/у",
+              "yearTokens": "Б/у",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом",
+              "bodyType": "Лифтбек",
+              "fullTitle": "Audi RS 7 · C8 · Б/у",
+              "trim": "C8",
+              "tabLabel": "C8",
+              "engine": "4.0 V8 (600–630 л.с.)",
+              "hp": null,
+              "kpp": "8-АКПП Tiptronic",
+              "drive": "Полный Quattro",
+              "priceText": "от 12,5 млн ₽",
+              "priceNum": 12500000,
+              "basePriceNum": 12500000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+              "date": "15.12.2026",
+              "tier": "sport",
+              "tags": [
+                "used",
+                "awd",
+                "akpp"
+              ],
+              "badge": "С пробегом",
+              "badgeType": "used",
+              "images": [
+                "assets/studio/real/audi-rs7-0.webp"
+              ],
+              "cover": "assets/studio/card/audi-rs7.webp",
+              "retina": "assets/studio/hd/audi-rs7.webp",
+              "source": "https://auto.ru/cars/audi/rs7/all/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Audi RS 4 / RS 6 / RS 7",
+                  "version": "B9 / C8 · Quattro (РФ и импорт)",
+                  "price": "7 500 000 – 19 500 000 ₽",
+                  "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+                  "date": "15.12.2026",
+                  "tag": "Манифест Audi RS"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "audi-rs7",
+          "groupId": "audi-rs7",
+          "groupName": "Audi RS 7",
+          "model": "Audi RS 7",
+          "index": 74,
+          "genId": "audi-rs7-edition",
+          "genLabel": "C8",
+          "genShort": "C8",
+          "genNote": "Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "years": "Б/у",
+          "yearTokens": "Б/у",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом",
+          "bodyType": "Лифтбек",
+          "fullTitle": "Audi RS 7 · C8 · Б/у",
+          "trim": "C8",
+          "tabLabel": "C8",
+          "engine": "4.0 V8 (600–630 л.с.)",
+          "hp": null,
+          "kpp": "8-АКПП Tiptronic",
+          "drive": "Полный Quattro",
+          "priceText": "от 12,5 млн ₽",
+          "priceNum": 12500000,
+          "basePriceNum": 12500000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
+          "date": "15.12.2026",
+          "tier": "sport",
+          "tags": [
+            "used",
+            "awd",
+            "akpp"
+          ],
+          "badge": "С пробегом",
+          "badgeType": "used",
+          "images": [
+            "assets/studio/real/audi-rs7-0.webp"
+          ],
+          "cover": "assets/studio/card/audi-rs7.webp",
+          "retina": "assets/studio/hd/audi-rs7.webp",
+          "source": "https://auto.ru/cars/audi/rs7/all/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Audi RS 4 / RS 6 / RS 7",
+              "version": "B9 / C8 · Quattro (РФ и импорт)",
+              "price": "7 500 000 – 19 500 000 ₽",
+              "rrc": "RS 4 от 7,5 млн · RS 6/7 от 12,5 млн",
+              "date": "15.12.2026",
+              "tag": "Манифест Audi RS"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "minPrice": 12500000,
+      "maxPrice": 12500000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "allTiers": [
+        "sport"
+      ]
+    },
+    {
+      "groupId": "ferrari-458",
+      "name": "Ferrari 458",
+      "images": [],
+      "cover": "assets/studio/card/ferrari-458.webp",
+      "generations": [
+        {
+          "genId": "ferrari-458-edition",
+          "genLabel": "Italia",
+          "genShort": "Italia",
+          "years": "Импорт",
+          "marketStatus": "import",
+          "marketLabel": "Импорт",
+          "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+          "cover": "assets/studio/card/ferrari-458.webp",
+          "variants": [
+            {
+              "id": "ferrari-458",
+              "groupId": "ferrari-458",
+              "groupName": "Ferrari 458",
+              "model": "Ferrari 458",
+              "index": 75,
+              "genId": "ferrari-458-edition",
+              "genLabel": "Italia",
+              "genShort": "Italia",
+              "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+              "years": "Импорт",
+              "yearTokens": "Импорт",
+              "marketStatus": "import",
+              "marketLabel": "Импорт",
+              "bodyType": "Купе",
+              "fullTitle": "Ferrari 458 · Italia · Импорт",
+              "trim": "Italia",
+              "tabLabel": "Italia",
+              "engine": "4.5 V8 (570 л.с.)",
+              "hp": 570,
+              "kpp": "7-DCT F1",
+              "drive": "Задний",
+              "priceText": "от 24 млн ₽",
+              "priceNum": 24000000,
+              "basePriceNum": 24000000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+              "date": "15.12.2026",
+              "tier": "sport",
+              "tags": [
+                "parallel"
+              ],
+              "badge": "Импорт",
+              "badgeType": "import",
+              "images": [],
+              "cover": "assets/studio/card/ferrari-458.webp",
+              "retina": "assets/studio/hd/ferrari-458.webp",
+              "source": "https://auto.ru/cars/ferrari/458_italia/all/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Ferrari 458 / 812 Superfast",
+                  "version": "Атмо V8 / V12 (импорт РФ)",
+                  "price": "458: от 24 млн · 812: от 38 млн ₽",
+                  "rrc": "Коллекционный импорт до 52 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест Ferrari"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "ferrari-458",
+          "groupId": "ferrari-458",
+          "groupName": "Ferrari 458",
+          "model": "Ferrari 458",
+          "index": 75,
+          "genId": "ferrari-458-edition",
+          "genLabel": "Italia",
+          "genShort": "Italia",
+          "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+          "years": "Импорт",
+          "yearTokens": "Импорт",
+          "marketStatus": "import",
+          "marketLabel": "Импорт",
+          "bodyType": "Купе",
+          "fullTitle": "Ferrari 458 · Italia · Импорт",
+          "trim": "Italia",
+          "tabLabel": "Italia",
+          "engine": "4.5 V8 (570 л.с.)",
+          "hp": 570,
+          "kpp": "7-DCT F1",
+          "drive": "Задний",
+          "priceText": "от 24 млн ₽",
+          "priceNum": 24000000,
+          "basePriceNum": 24000000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+          "date": "15.12.2026",
+          "tier": "sport",
+          "tags": [
+            "parallel"
+          ],
+          "badge": "Импорт",
+          "badgeType": "import",
+          "images": [],
+          "cover": "assets/studio/card/ferrari-458.webp",
+          "retina": "assets/studio/hd/ferrari-458.webp",
+          "source": "https://auto.ru/cars/ferrari/458_italia/all/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Ferrari 458 / 812 Superfast",
+              "version": "Атмо V8 / V12 (импорт РФ)",
+              "price": "458: от 24 млн · 812: от 38 млн ₽",
+              "rrc": "Коллекционный импорт до 52 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест Ferrari"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "minPrice": 24000000,
+      "maxPrice": 24000000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "parallel"
+      ],
+      "allTiers": [
+        "sport"
+      ]
+    },
+    {
+      "groupId": "ferrari-812",
+      "name": "Ferrari 812 Superfast",
+      "images": [],
+      "cover": "assets/studio/card/ferrari-812.webp",
+      "generations": [
+        {
+          "genId": "ferrari-812-edition",
+          "genLabel": "Superfast",
+          "genShort": "Superfast",
+          "years": "Импорт",
+          "marketStatus": "import",
+          "marketLabel": "Импорт",
+          "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+          "cover": "assets/studio/card/ferrari-812.webp",
+          "variants": [
+            {
+              "id": "ferrari-812",
+              "groupId": "ferrari-812",
+              "groupName": "Ferrari 812 Superfast",
+              "model": "Ferrari 812 Superfast",
+              "index": 76,
+              "genId": "ferrari-812-edition",
+              "genLabel": "Superfast",
+              "genShort": "Superfast",
+              "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+              "years": "Импорт",
+              "yearTokens": "Импорт",
+              "marketStatus": "import",
+              "marketLabel": "Импорт",
+              "bodyType": "Купе",
+              "fullTitle": "Ferrari 812 Superfast · Superfast · Импорт",
+              "trim": "Superfast",
+              "tabLabel": "Superfast",
+              "engine": "6.5 V12 (800 л.с.)",
+              "hp": 800,
+              "kpp": "7-DCT F1",
+              "drive": "Задний",
+              "priceText": "от 38 млн ₽",
+              "priceNum": 38000000,
+              "basePriceNum": 38000000,
+              "discount": 0,
+              "altPriceText": "",
+              "altPriceLabel": "",
+              "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+              "date": "15.12.2026",
+              "tier": "sport",
+              "tags": [
+                "parallel"
+              ],
+              "badge": "Импорт",
+              "badgeType": "import",
+              "images": [],
+              "cover": "assets/studio/card/ferrari-812.webp",
+              "retina": "assets/studio/hd/ferrari-812.webp",
+              "source": "https://auto.ru/cars/ferrari/812_superfast/all/",
+              "sourceLabel": "Авто.ру · объявления",
+              "ownership": {
+                "unavailable": true,
+                "consumption": 0,
+                "taxHp": null,
+                "taxYear": null,
+                "fuelType": "—",
+                "fuelPrice": 0,
+                "osago": 0,
+                "serviceYear": 0,
+                "kaskoPct": 0
+              },
+              "guide": [
+                {
+                  "model": "Ferrari 458 / 812 Superfast",
+                  "version": "Атмо V8 / V12 (импорт РФ)",
+                  "price": "458: от 24 млн · 812: от 38 млн ₽",
+                  "rrc": "Коллекционный импорт до 52 млн ₽",
+                  "date": "15.12.2026",
+                  "tag": "Манифест Ferrari"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "ferrari-812",
+          "groupId": "ferrari-812",
+          "groupName": "Ferrari 812 Superfast",
+          "model": "Ferrari 812 Superfast",
+          "index": 76,
+          "genId": "ferrari-812-edition",
+          "genLabel": "Superfast",
+          "genShort": "Superfast",
+          "genNote": "Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+          "years": "Импорт",
+          "yearTokens": "Импорт",
+          "marketStatus": "import",
+          "marketLabel": "Импорт",
+          "bodyType": "Купе",
+          "fullTitle": "Ferrari 812 Superfast · Superfast · Импорт",
+          "trim": "Superfast",
+          "tabLabel": "Superfast",
+          "engine": "6.5 V12 (800 л.с.)",
+          "hp": 800,
+          "kpp": "7-DCT F1",
+          "drive": "Задний",
+          "priceText": "от 38 млн ₽",
+          "priceNum": 38000000,
+          "basePriceNum": 38000000,
+          "discount": 0,
+          "altPriceText": "",
+          "altPriceLabel": "",
+          "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
+          "date": "15.12.2026",
+          "tier": "sport",
+          "tags": [
+            "parallel"
+          ],
+          "badge": "Импорт",
+          "badgeType": "import",
+          "images": [],
+          "cover": "assets/studio/card/ferrari-812.webp",
+          "retina": "assets/studio/hd/ferrari-812.webp",
+          "source": "https://auto.ru/cars/ferrari/812_superfast/all/",
+          "sourceLabel": "Авто.ру · объявления",
+          "ownership": {
+            "unavailable": true,
+            "consumption": 0,
+            "taxHp": null,
+            "taxYear": null,
+            "fuelType": "—",
+            "fuelPrice": 0,
+            "osago": 0,
+            "serviceYear": 0,
+            "kaskoPct": 0
+          },
+          "guide": [
+            {
+              "model": "Ferrari 458 / 812 Superfast",
+              "version": "Атмо V8 / V12 (импорт РФ)",
+              "price": "458: от 24 млн · 812: от 38 млн ₽",
+              "rrc": "Коллекционный импорт до 52 млн ₽",
+              "date": "15.12.2026",
+              "tag": "Манифест Ferrari"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "minPrice": 38000000,
+      "maxPrice": 38000000,
+      "maxDiscount": 0,
+      "latestDate": "15.12.2026",
+      "allTags": [
+        "parallel"
+      ],
+      "allTiers": [
+        "sport"
+      ]
     }
   ]
 };

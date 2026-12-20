@@ -2,27 +2,39 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' https://static.sketchfab.com https://telegram.org; frame-src https://sketchfab.com https://*.sketchfab.com https://*.telegram.org; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; worker-src 'self' blob:">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050608" />
   <title>REVARO · База цен авто РФ</title>
-  <meta name="description" content="Интерактивная база реальных цен на автомобили в РФ: поколения и дорестайл, сравнение лоб в лоб, постер Баттла и точный калькулятор владения REVARO." />
+  <meta name="description" content="Интерактивная база реальных цен на автомобили в РФ: поколения и дорестайл, сравнение лоб в лоб, постер Баттла и калькулятор владения REVARO." />
+  <meta property="og:image" content="https://celowww.github.io/revaro/assets/revaro-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BMW M5 на закате · REVARO" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="REVARO — Реальные цены и сравнение авто в РФ" />
-  <meta property="og:description" content="59 модификаций, поколения и дорестайл, баттл лоб в лоб и точный калькулятор владения РФ 2026." />
+  <meta property="og:description" content="Сравни цены, поколения и расходы на автомобиль в России. Посмотри модели из выпусков REVARO." />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=8" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=8" />
   <link rel="shortcut icon" href="assets/favicon-32.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=8" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preload" as="image" href="assets/night/pavilion.webp">
+  <link rel="stylesheet" href="styles.css?v=astra20" />
+
+  <link rel="stylesheet" href="showroom.css?v=3" />
+  <link rel="preload" as="image" href="assets/night/m5-solo.webp">
+  <link rel="stylesheet" href="night.css?v=2">
+  <link rel="stylesheet" href="motion.css?v=fast1">
+  <link rel="stylesheet" href="gold.css?v=3">
+  <link rel="stylesheet" href="drive.css?v=motor2">
+  <link rel="stylesheet" href="plus.css?v=motor2">
 </head>
 <body>
-  <!-- Интерактивный нейтральный фон: аэродинамическая матрица частиц, убегающих от мыши -->
+  <!-- Фон каталога -->
   <div class="bg-ambient" aria-hidden="true">
-    <canvas id="aeroBg" class="aero-canvas"></canvas>
+    <canvas id="facade" class="aero-canvas"></canvas>
     <div class="orb orb-amber"></div>
     <div class="orb orb-cyan"></div>
     <div class="noise-overlay"></div>
@@ -34,14 +46,14 @@
       <a href="#top" class="brand" aria-label="REVARO Главная">
         <img class="brand-logo" src="assets/revaro-brand-header.png?v=8" alt="" width="34" height="34" />
         <span class="brand-name">REVARO</span>
-        <span class="brand-pill">LIVE РФ</span>
+        <span class="brand-pill">РФ</span>
       </a>
 
       <nav class="nav-pills" aria-label="Разделы">
         <a href="#catalog" class="nav-link active" data-page-link="catalog">Каталог</a>
         <a href="#evolution" class="nav-link" data-page-link="evolution">Эволюция</a>
         <a href="#compare" class="nav-link" data-page-link="compare">Баттл <span class="nav-badge" id="navCompareBadge">2</span></a>
-        <a href="#calculator" class="nav-link" data-page-link="calculator">Калькулятор и PDF</a>
+        <a href="#calculator" class="nav-link" data-page-link="calculator">Расходы</a>
       </nav>
 
       <div class="topbar-actions">
@@ -50,12 +62,12 @@
           <span class="cmdk-label">Поиск</span>
           <kbd class="cmdk-kbd">⌘K</kbd>
         </button>
-        <button type="button" class="btn-sfx-toggle is-on" id="sfxToggleBtn" aria-pressed="true" aria-label="Тактильный звук интерфейса" title="Тактильный звук UI (SFX)">
+        <button type="button" class="btn-sfx-toggle" id="sfxToggleBtn" aria-pressed="false" aria-label="Звуки интерфейса" title="Включить звук">
           <span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="sfx-label">SFX</span>
+          <span class="sfx-label">Звук</span>
         </button>
-        <a id="topPdfBtn" href="assets/REVARO-Прайсы-и-Комплектации-РФ.pdf" download class="btn btn-ghost btn-sm top-pdf-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <a id="topPdfBtn" href="assets/REVARO-dec-13.pdf" download class="btn btn-ghost btn-sm top-pdf-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
           <span>PDF</span>
         </a>
         <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn-tg-header" aria-label="Открыть Telegram-канал REVARO">
@@ -72,73 +84,111 @@
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
 
-  <!-- Живая бегущая строка рынка -->
-  <div class="ticker-wrap" aria-label="Актуальные модели в базе">
-    <div class="ticker-track" id="tickerTrack"></div>
-  </div>
+    <div class="ticker-wrap" aria-label="Цены из каталога">
+      <button class="ticker-control" id="tickerControl" aria-label="Остановить строку цен"><span></span>Цены <i aria-hidden="true"></i></button>
+      <div class="ticker-window"><div class="ticker-track" id="tickerTrack"></div></div>
+    </div>
 
   <main id="top">
     <!-- ЭКРАН 1: ГЛАВНАЯ + КАТАЛОГ -->
     <div class="app-page is-active" data-page="catalog">
     <!-- HERO: Editorial Split + Интерактивный шоурум -->
-    <section class="hero">
+    <div id="showcase">
+    <section class="hero" data-scene="road">
+      <div class="night-view">
+
+        <div class="landscape"><div class="midnight"></div></div>
+        <div class="model-type" id="modelType" aria-hidden="true">AZIMUT</div>
+        <div class="vehicle">
+          <svg class="wheel-shadow" viewBox="0 0 1672 941" aria-hidden="true"><g id="contactPatches"></g></svg>
+          <img id="stageImg" fetchpriority="high" src="assets/night/m5-solo.webp" alt="BMW M5">
+          <svg class="optics" viewBox="0 0 1672 941" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <filter id="nightPaint" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values=".97 .005 .005 0 0   .01 .97 .01 0 0   .005 .035 1.03 0 0   0 0 0 1 0"/>
+              </filter>
+              <radialGradient id="bloom">
+                <stop stop-color="#fff"/>
+                <stop offset=".18" stop-color="#d8f6ff" stop-opacity=".87"/>
+                <stop offset=".5" stop-color="#8cdeff" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#629cfa" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="streak">
+                <stop stop-color="#fff"/>
+                <stop offset=".49" stop-color="#aeedff" stop-opacity=".53"/>
+                <stop offset="1" stop-color="#75bdff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="contact"><stop stop-color="#000"/><stop offset=".36" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+              <radialGradient id="ground">
+                <stop stop-color="#c1e3ff" stop-opacity=".42"/>
+                <stop offset="1" stop-color="#699dd9" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g id="optics"></g>
+          </svg>
+        </div>
+        <div class="lightwash"></div>
+        <button id="inspectCar" type="button" aria-label="Открыть паспорт BMW M5"></button>
+      </div>
+      <div id="hour" role="group" aria-label="Освещение площадки">
+        <button type="button" data-hour="sunset" aria-label="Закат" title="Закат" aria-pressed="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2m11.6 11.6L20 20M4 20l2.2-2.2M17.8 6.2 20 4"/></svg>
+          <span>Закат</span>
+        </button>
+        <button type="button" data-hour="night" aria-label="Ночь" title="Ночь" aria-pressed="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9.1 9.1 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></svg>
+          <span>Ночь</span>
+        </button>
+      </div>
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <div class="status-chip">
             <span class="pulse-dot"></span>
-            <span>ОБНОВЛЕНО СЕГОДНЯ · <strong id="heroUpdated">08.12.2026</strong> · ЦЕНЫ РФ</span>
+            <span>ЦЕНЫ НА <strong id="heroUpdated">15.12.2026</strong> · РФ</span>
           </div>
 
           <h1 class="hero-title">
-            <span class="text-gradient">РЕАЛЬНЫЕ</span> ЦЕНЫ<br />
-            АВТО В РОССИИ
+            Сравни авто.<br><span class="text-gradient">Выбери своё.</span>
           </h1>
-
-          <p class="hero-lead">
-            Никакого дилерского шума и фейковых прайсов. Выбирай поколение, рестайлинг или дорестайл с пробегом, переключай кузова прямо на карточке, сравнивай любые годы лоб в лоб и считай честное владение в месяц.
-          </p>
+          <p class="hero-lead">Узнай цены, посмотри, как менялись модели, и рассчитай расходы на месяц.</p>
 
           <div class="hero-cta">
             <a href="#catalog" class="btn btn-amber btn-lg btn-sheen">
-              <span>Подобрать авто</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              <span>Открыть каталог</span>
+
             </a>
-            <a id="heroPdfBtn" href="assets/REVARO-Прайсы-и-Комплектации-РФ.pdf" download class="btn btn-glass btn-lg">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span>Скачать PDF-таблицу</span>
-            </a>
+            <a href="#evolution" class="btn btn-glass btn-lg"><span class="split-symbol" aria-hidden="true"></span>Эволюция</a>
           </div>
 
+          <div class="scroll-hint" aria-hidden="true"><i></i>Листай вниз</div>
           <div class="hero-stats">
             <div class="stat-bento spotlight-card">
-              <div class="stat-value" id="statCount">9 моделей</div>
+              <div class="stat-value" id="statCount">Моделей · 23</div>
               <div class="stat-label" id="statSubCount">12 комплектаций</div>
             </div>
             <div class="stat-bento spotlight-card">
               <div class="stat-value" id="statMinPrice">от 1.25 млн ₽</div>
-              <div class="stat-label">вход в рынок</div>
+              <div class="stat-label">ориентир по базе</div>
             </div>
             <div class="stat-bento spotlight-card">
               <div class="stat-value text-emerald" id="statMaxDiscount">-5.00 млн ₽</div>
-              <div class="stat-label">разница заказ/наличие</div>
+              <div class="stat-label">с источником цены</div>
             </div>
           </div>
         </div>
 
-        <!-- Интерактивный Bento-шоурум с мягким 3D-tilt -->
-        <div class="hero-stage reveal">
-          <div class="stage-card spotlight-card tilt-card" id="stageCard">
-            <div class="stage-media" data-cursor="СМОТРЕТЬ">
-              <img id="stageImg" src="" alt="" />
-              <div class="stage-vignette"></div>
-              <div class="stage-top-hud">
-                <span class="hud-badge" id="stageBadge">Спорткар</span>
-                <span class="hud-date" id="stageDate">08.12.2026</span>
-              </div>
+        <div class="focus-info" inert>
+          <div class="focus-name">Расход по оценке REVARO</div>
+          <b class="focus-litres"></b>
+          <button type="button" class="btn btn-glass" id="focusCost">Рассчитать расходы</button>
+        </div>
+        <div class="hero-stage">
+          <div class="stage-card" id="stageCard">
+            <div class="stage-media">
               <div class="stage-bottom-hud">
                 <div>
-                  <div class="stage-trim" id="stageTrim"></div>
-                  <h2 class="stage-model" id="stageModel"></h2>
+                  <div class="stage-trim"><span id="stageBadge"></span> · <span id="stageDate"></span></div>
+                  <h2 class="stage-model" aria-live="polite" id="stageModel"></h2><span id="stageTrim" hidden></span>
                 </div>
                 <div class="stage-price-box">
                   <div class="stage-price" id="stagePrice"></div>
@@ -163,7 +213,7 @@
             </div>
 
             <div class="stage-footer">
-              <div class="stage-thumbs" id="stageThumbs" role="tablist" aria-label="Выбор модели на витрине"></div>
+              <div class="stage-thumbs" id="stageThumbs" role="group" aria-label="Выбор модели на витрине"></div>
               <button type="button" class="btn btn-amber btn-sm" id="stageOpenBtn">Паспорт авто</button>
             </div>
           </div>
@@ -171,13 +221,15 @@
       </div>
     </section>
 
+    </div>
+
     <!-- КАТАЛОГ И ЖИВАЯ ТАБЛИЦА -->
     <section class="section" id="catalog">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="section-eyebrow">ИНТЕРАКТИВНЫЙ КАТАЛОГ</div>
-            <h2 class="section-title">Найди машину под свой бюджет</h2>
+            <div class="section-eyebrow">REVARO</div>
+            <h2 class="section-title">Каталог авто</h2>
           </div>
           <div class="view-switch" role="group" aria-label="Режим отображения">
             <button type="button" class="view-btn active" data-view="cards" aria-pressed="true">
@@ -196,13 +248,17 @@
           <div class="filter-row-top">
             <div class="search-box">
               <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="search" id="searchInput" placeholder="Поиск: Vesta 2019, дорест, Sport, M5 F90, 8-АКПП, полный привод..." autocomplete="off" />
+              <input type="search" id="searchInput" aria-label="Поиск по каталогу" placeholder="Марка, модель или год" autocomplete="off" />
             </div>
 
-            <div class="sort-wrap">
+            <button type="button" id="openFilters" aria-controls="extraFilters" aria-expanded="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+              Фильтры <b hidden></b>
+            </button>
+            <button type="button" id="garageFilter" aria-pressed="false"></button><div class="sort-wrap">
               <label for="sortSelect" class="sr-only">Сортировка</label>
               <select id="sortSelect" class="select-pill">
-                <option value="default">Сначала свежие</option>
+                <option value="default">По дате проверки</option>
                 <option value="price-asc">Сначала дешевле</option>
                 <option value="price-desc">Сначала дороже</option>
                 <option value="discount-desc">Макс. выгода</option>
@@ -210,23 +266,26 @@
             </div>
           </div>
 
+          <div id="extraFilters" hidden>
           <div class="filter-row-chips">
             <div class="chip-group" id="tierChips" role="group" aria-label="Бюджет">
               <button type="button" class="chip active" data-tier="all">Все бюджеты</button>
               <button type="button" class="chip" data-tier="under-2">До 2 млн ₽</button>
-              <button type="button" class="chip" data-tier="2-4">2 – 4.6 млн ₽</button>
-              <button type="button" class="chip" data-tier="sport">Спорт 10+ млн</button>
+              <button type="button" class="chip" data-tier="2-4">2–4,6 млн ₽</button>
+              <button type="button" class="chip" data-tier="4-10">4,6–10 млн ₽</button>
+              <button type="button" class="chip" data-tier="sport">Свыше 10 млн</button>
             </div>
 
             <div class="chip-divider" aria-hidden="true"></div>
 
             <div class="chip-group" id="tagChips" role="group" aria-label="Особенности">
               <button type="button" class="chip chip-tag" data-tag="new">Новые</button>
-              <button type="button" class="chip chip-tag" data-tag="used">С пробегом (дорест)</button>
+              <button type="button" class="chip chip-tag" data-tag="used">С пробегом</button>
               <button type="button" class="chip chip-tag" data-tag="akpp">АКПП</button>
               <button type="button" class="chip chip-tag" data-tag="awd">Полный привод</button>
-              <button type="button" class="chip chip-tag" data-tag="gov">Госскидка</button>
+              <button type="button" class="chip chip-tag" data-tag="gov">Господдержка</button>
               <button type="button" class="chip chip-tag" data-tag="parallel">Импорт</button>
+              <button type="button" class="chip chip-tag" data-tag="sourced">С источником цены</button>
             </div>
           </div>
 
@@ -253,6 +312,16 @@
           </div>
         </div>
 
+        </div>
+        <div class="photo-switch">
+          <div role="group" aria-label="Сцена каталога">
+            <button type="button" data-photos="studio" aria-pressed="true">Гараж</button>
+            <button type="button" data-photos="sunset" aria-pressed="false">Закат</button>
+            <button type="button" data-photos="night" aria-pressed="false">Ночь</button>
+            <button type="button" data-photos="tunnel" aria-pressed="false">Тоннель</button>
+          </div>
+          <span id="photoCaption">ИИ-иллюстрации. Детали комплектаций могут отличаться.</span>
+        </div>
         <div class="results-meta">
           <span id="resultsCount">Показано 9 моделей</span>
           <button type="button" class="link-reset" id="resetFiltersBtn" hidden>Сбросить фильтры</button>
@@ -296,69 +365,59 @@
     <!-- ЭВОЛЮЦИЯ КУЗОВА: ИНТЕРАКТИВНАЯ ШТОРКА ДОРЕСТ ↔ РЕСТ -->
     <section class="section page-section" id="evolution">
       <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <div class="section-eyebrow">МАШИНА ВРЕМЕНИ · BEFORE / AFTER</div>
-            <h2 class="section-title">Эволюция кузова: потяни шторку</h2>
+        <div class="studio-head">
+          <div><div class="section-eyebrow">REVARO &nbsp; / &nbsp; СТУДИЯ</div>
+          <h2 class="section-title">Эволюция моделей</h2></div>
+          <div class="studio-modes" role="group" aria-label="Вид сравнения">
+            <button data-layout="split">Шторка</button><button data-layout="duo">Фото рядом</button>
           </div>
-          <div class="evo-tabs" id="evoTabs" role="tablist" aria-label="Выбор марки для сравнения поколений"></div>
         </div>
-
-        <div class="evo-shell glass-panel spotlight-card reveal" id="evoShell">
-          <div class="evo-stage" id="evoStage" tabindex="0" role="slider" aria-label="Сравнение дорестайлинга и рестайлинга" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
+        <div id="evoTabs" role="group" aria-label="Выбери модель"></div>
+        <dialog id="studioTheater"></dialog>
+        <div id="evoShell">
+          <div class="studio-screen">
+          <button id="expandStudio" type="button" aria-label="Открыть крупный план" title="Крупный план">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/><path d="M5 5l14 14m0-14L5 19"/>
+            </svg>
+          </button>
+          <div id="duo" hidden></div>
+          <div class="part-panel" id="partPanel">
+            <div id="partChoices" role="group" aria-label="Сравнить детали кузова"></div>
+          </div>
+          <div class="evo-stage" title="Перетащи разделитель или используй клавиши направления" id="evoStage" tabindex="0" role="slider" aria-label="Доля ранней версии" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
             <!-- Базовый слой: Рестайлинг / Новое поколение (справа) -->
             <img id="evoImgAfter" class="evo-img evo-img-after" src="" alt="" draggable="false" />
+            <svg class="part-layer" id="partAfter" viewBox="0 0 384 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
 
             <!-- Верхний обрезаемый слой: Дорестайлинг (слева) -->
             <div class="evo-before-layer" id="evoBeforeLayer">
               <img id="evoImgBefore" class="evo-img evo-img-before" src="" alt="" draggable="false" />
+              <svg class="part-layer" id="partBefore" viewBox="0 0 384 216" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
             </div>
 
             <div class="evo-vignette" aria-hidden="true"></div>
-
-            <!-- Верхние HUD-плашки Дорест / Рест -->
-            <div class="evo-hud-side evo-hud-left">
-              <span class="evo-hud-kicker">ДО · ДОРЕСТ</span>
-              <strong class="evo-hud-title" id="evoTitleBefore">—</strong>
-              <span class="evo-hud-price" id="evoPriceBefore">—</span>
-            </div>
-
-            <div class="evo-hud-side evo-hud-right">
-              <span class="evo-hud-kicker">ПОСЛЕ · НОВОЕ ПОКОЛЕНИЕ</span>
-              <strong class="evo-hud-title" id="evoTitleAfter">—</strong>
-              <span class="evo-hud-price" id="evoPriceAfter">—</span>
-            </div>
 
             <!-- Вертикальная шторка и стеклянная ручка -->
             <div class="evo-divider" id="evoDivider" aria-hidden="true">
               <div class="evo-line"></div>
               <div class="evo-handle">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M12 5v14M16 5v14"/></svg>
               </div>
             </div>
 
-            <div class="evo-drag-hint" id="evoDragHint" aria-hidden="true">Потяни влево или вправо</div>
+            </div>
+          <div id="partHint"></div>
+          <div id="studioTools">
+            <button data-stop="100"></button><button data-stop="50">50 / 50</button><button data-stop="0"></button>
+            <button id="sweep">▷ Показать переход</button>
           </div>
-
-          <div class="evo-meta-bar">
-            <div class="evo-summary">
-              <div class="evo-summary-kicker">ЧТО ИЗМЕНИЛОСЬ</div>
-              <p class="evo-summary-text" id="evoSummaryText">—</p>
-            </div>
-            <div class="evo-deltas">
-              <div class="evo-delta-pill">
-                <span class="evo-delta-k">Доплата за рест</span>
-                <strong class="evo-delta-v text-amber" id="evoDeltaPrice">—</strong>
-              </div>
-              <div class="evo-delta-pill">
-                <span class="evo-delta-k">Разница в мощности</span>
-                <strong class="evo-delta-v" id="evoDeltaHp">—</strong>
-              </div>
-            </div>
-            <div class="evo-actions">
-              <button type="button" class="btn btn-amber btn-sm" id="evoToBattleBtn">Открыть в Баттле →</button>
-            </div>
+          <div class="studio-note" id="studioNote"></div>
           </div>
+          <aside class="studio-info">
+            <div id="studioDetails" aria-live="polite"></div>
+            <button type="button" class="btn btn-amber" id="evoToBattleBtn">Сравнить в Баттле</button>
+          </aside>
         </div>
       </div>
     </section>
@@ -371,14 +430,14 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="section-eyebrow">БАТТЛ В ОДНОМ БЮДЖЕТЕ</div>
-            <h2 class="section-title">Сравнение двух авто лоб в лоб</h2>
+            <div class="section-eyebrow">БАТТЛ</div>
+            <h2 class="section-title">Сравнение авто</h2>
           </div>
           <div class="preset-duels" id="presetDuels">
-            <button type="button" class="chip chip-preset" data-pair="lada-vesta-dorest-sport|lada-vesta-ng-sportline">Vesta Дорест Sport vs NG Sportline</button>
-            <button type="button" class="chip chip-preset" data-pair="bmw-m5-f90-lci-comp|bmw-m5-g90-sedan">BMW M5 F90 LCI vs G90</button>
-            <button type="button" class="chip chip-preset" data-pair="volga-k50-komfort|jetour-t2-prestizh-plyus">Volga K50 vs Jetour T2</button>
-            <button type="button" class="chip chip-preset" data-pair="lada-azimut-drayv-1-6-1-8|skoda-karoq-dorest-14-2wd">Azimut vs Karoq Дорест</button>
+            <button type="button" class="chip chip-preset" data-pair="lada-vesta-ng-sportline|lada-vesta-ng-sport">Vesta Sportline / Sport</button>
+            <button type="button" class="chip chip-preset" data-pair="bmw-m5-f90-lci-comp|bmw-m5-g90-sedan">BMW M5 F90 / G90</button>
+            <button type="button" class="chip chip-preset" data-pair="volga-k50-komfort|jetour-t2-prestizh-plyus">Volga K50 / Jetour T2</button>
+            <button type="button" class="chip chip-preset" data-pair="lada-azimut-drayv-1-6-1-8|skoda-karoq-dorest-14-2wd">Azimut / Karoq</button>
           </div>
         </div>
 
@@ -408,8 +467,8 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="section-eyebrow">РЕАЛЬНАЯ МАТЕМАТИКА РФ · ДЕКАБРЬ 2026</div>
-            <h2 class="section-title">Калькулятор владения в месяц</h2>
+            <div class="section-eyebrow">REVARO &nbsp; / &nbsp; ДЕКАБРЬ 2026</div>
+            <h2 class="section-title">Расходы на автомобиль</h2>
           </div>
           <div class="calc-mode-switch" role="group" aria-label="Способ покупки">
             <button type="button" class="view-btn active" data-calc-mode="credit">В кредит</button>
@@ -429,7 +488,7 @@
                 <label for="calcPriceRange" class="calc-label">Цена покупки</label>
                 <strong class="calc-val text-amber" id="calcPriceVal">3 999 000 ₽</strong>
               </div>
-              <input type="range" id="calcPriceRange" min="500000" max="50000000" step="50000" value="3999000" />
+              <input type="range" id="calcPriceRange" min="500000" max="50000000" step="100" value="3999000" />
             </div>
 
             <div id="creditControlsWrap">
@@ -452,7 +511,7 @@
 
                 <div class="calc-field">
                   <div class="calc-label-row">
-                    <label for="calcRateRange" class="calc-label">Ставка (средняя ПСК ЦБ ~20%)</label>
+                    <label for="calcRateRange" class="calc-label">Ставка по кредиту</label>
                     <strong class="calc-val" id="calcRateVal">20%</strong>
                   </div>
                   <input type="range" id="calcRateRange" min="8" max="32" step="1" value="20" />
@@ -470,11 +529,15 @@
 
             <label class="calc-checkbox">
               <input type="checkbox" id="calcKaskoCheck" checked />
-              <span>Учитывать полис КАСКО (~3.6% от цены в год; обязательно при автокредите)</span>
+              <span>Включить оценку стоимости КАСКО</span>
             </label>
 
+            <label class="calc-checkbox">
+              <input type="checkbox" id="calcTaxFactor" />
+              <span>Применить коэффициент ×3 к налогу</span>
+            </label>
             <p class="calc-disclaimer" id="calcSourceNote">
-              Актуально на 08.12.2026: ставка ЦБ РФ 14%, средняя ПСК автокредита ~20%, топливо по данным Росстата (АИ-92 — 70.83 ₽, АИ-95 — 77.12 ₽), налог по ставкам Москвы 2026 (включая ×3 для авто от 10 млн ₽). Не является офертой.
+              <a href="https://www.cbr.ru/hd_base/KeyRate" target="_blank" rel="noopener">Ставка ЦБ</a> на 11 декабря — 14%. Введи ставку своего банка. <a href="https://auto.ru/mag/article/glavnoe-na-toplivnom-rynke-novaya-volna-ogranicheniy-na-azs-i-ocherednoe-povyshenie-cen/" target="_blank" rel="noopener">Средние цены топлива</a> на 7 декабря за литр — АИ-92 71,62 ₽, АИ-95 77,86 ₽, АИ-98 и выше 104,70 ₽. Расходы и <a href="https://www.mos.ru/upload/documents/files/6513/ZakongMoskviot09072008N33%28redot01112025%29.pdf" target="_blank" rel="noopener">налог для Москвы</a> ориентировочные. Для ×3 проверь модель и год по <a href="https://www.nalog.gov.ru/rn77/news/activities_fts/16614550/" target="_blank" rel="noopener">перечню для ФНС</a>. Для гибридов стоимость зарядки не учтена.
             </p>
           </div>
 
@@ -482,7 +545,7 @@
           <div class="calc-result glass-panel spotlight-card">
             <div class="calc-car-preview" id="calcCarPreview">
               <div class="calc-car-photo">
-                <img id="calcCarImg" src="" alt="" />
+                <img loading="lazy" id="calcCarImg" src="" alt="" />
                 <div class="calc-car-photo-grad"></div>
                 <span class="badge" id="calcCarBadge">Классический автомат</span>
               </div>
@@ -532,6 +595,7 @@
             </div>
           </div>
         </div>
+        <div class="calcLinks"><button type="button" class="btn btn-glass" id="shareCalc">Поделиться расчётом</button><a class="guideLink" href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener">Забрать PDF-гид + 12 правил без переплат в Telegram</a></div>
       </div>
     </section>
 
@@ -540,23 +604,24 @@
       <div class="container">
         <div class="pdf-bento glass-panel spotlight-card reveal">
           <div class="pdf-info">
-            <div class="section-eyebrow">КЛАССИЧЕСКИЙ ФОРМАТ В 1 КЛИК</div>
-            <h2 class="section-title">Актуальная PDF-таблица прайсов РФ</h2>
+            <div class="section-eyebrow">REVARO &nbsp; / &nbsp; ВЕРСИЙ · 76</div>
+            <h2 class="section-title">Цены и комплектации</h2>
             <p class="pdf-desc">
-              Нужно сохранить таблицу на телефон, распечатать или открыть в дилерском центре без интернета? Качай свежий PDF — он синхронизирован с базой на сайте и обновлён на сегодня.
+              Нужно сохранить таблицу на телефон, распечатать или открыть в дилерском центре без интернета? Скачай PDF с ценами и комплектациями.
             </p>
             <div class="pdf-actions">
-              <a id="sectionPdfDownload" href="assets/REVARO-Прайсы-и-Комплектации-РФ.pdf" download class="btn btn-amber btn-lg btn-sheen">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Скачать PDF (<span id="pdfDateLabel">08.12.2026</span>)</span>
+              <a id="sectionPdfDownload" href="assets/REVARO-dec-13.pdf" download class="btn btn-amber btn-lg btn-sheen">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+                <span>Скачать PDF (<span id="pdfDateLabel">15.12.2026</span>)</span>
               </a>
-              <a id="sectionPdfOpen" href="assets/REVARO-Прайсы-и-Комплектации-РФ.pdf" target="_blank" rel="noopener" class="btn btn-glass btn-lg">
+              <a id="sectionPdfOpen" href="assets/REVARO-dec-13.pdf" target="_blank" rel="noopener" class="btn btn-glass btn-lg">
                 <span>Открыть в браузере</span>
               </a>
             </div>
+            <a class="guideLink" href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener">Забрать PDF-гид + 12 правил без переплат в Telegram</a>
           </div>
           <div class="pdf-preview-box">
-            <img src="assets/table-preview.jpg" alt="Превью PDF-таблицы REVARO" loading="lazy" />
+            <img src="assets/dec-preview.jpg" alt="Превью PDF-таблицы REVARO" loading="lazy" />
           </div>
         </div>
       </div>
@@ -571,17 +636,17 @@
             <svg class="social-bg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.24a1.2 1.2 0 0 0-1.26-.18L2.6 11.42a1.15 1.15 0 0 0 .08 2.16l4.46 1.46 1.72 5.26a1.1 1.1 0 0 0 1.85.44l2.58-2.62 4.52 3.36a1.2 1.2 0 0 0 1.88-.7l2.9-15.16a1.2 1.2 0 0 0-.65-1.38ZM9.9 16.58l-.35 2.48-.98-3.04 9.54-6.98-8.2 7.54Z"/></svg>
             <div class="social-top">
               <span class="social-tag">ГЛАВНЫЙ КАНАЛ</span>
-              <span class="social-arrow">↗</span>
+
             </div>
             <h3>Telegram</h3>
             <p>База цен, разборы новинок и живые обсуждения @revarocars</p>
           </a>
 
-          <a href="https://www.youtube.com/@revarocars" target="_blank" rel="noopener" class="social-card social-yt spotlight-card">
+          <a href="https://www.youtube.com/@revarocars/shorts" target="_blank" rel="noopener" class="social-card social-yt spotlight-card">
             <svg class="social-bg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.85 12 9.6 15.6Z"/></svg>
             <div class="social-top">
               <span class="social-tag">SHORTS 60 FPS</span>
-              <span class="social-arrow">↗</span>
+
             </div>
             <h3>YouTube</h3>
             <p>Динамичные разборы авто и реальных цен @revarocars</p>
@@ -591,7 +656,7 @@
             <svg class="social-bg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16Zm0-2.16C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.63-6.78-6.98-6.98C15.67.01 15.26 0 12 0Zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84Zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4Zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44Z"/></svg>
             <div class="social-top">
               <span class="social-tag">REELS & КАРУСЕЛИ</span>
-              <span class="social-arrow">↗</span>
+
             </div>
             <h3>Instagram</h3>
             <p>Визуальные обзоры, карусели и сравнения @revaro.cars</p>
@@ -601,7 +666,7 @@
             <svg class="social-bg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V8.96a6.33 6.33 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.25a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.28 8.28 0 0 0 4.79 1.52V6.88a4.85 4.85 0 0 1-1.03-.19Z"/></svg>
             <div class="social-top">
               <span class="social-tag">КОРОТКИЕ РОЛИКИ</span>
-              <span class="social-arrow">↗</span>
+
             </div>
             <h3>TikTok</h3>
             <p>Быстрые вердикты по новинкам рынка @revaro.cars</p>
@@ -611,7 +676,7 @@
             <svg class="social-bg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.86 11.24c-.16-.08-.32-.15-.48-.22-.28-2.18-1.48-3.44-3.72-3.46h-.03c-1.35 0-2.48.57-3.17 1.6l1.48 1.02c.46-.7 1.18-.85 1.7-.85h.02c.77.01 1.34.23 1.71.66.27.31.44.74.53 1.28-.67-.11-1.4-.15-2.17-.1-2.19.13-3.6 1.4-3.51 3.17.05.9.5 1.68 1.26 2.18.65.43 1.49.64 2.36.6 1.15-.06 2.06-.5 2.69-1.3.48-.61.78-1.4.91-2.38.55.33.96.76 1.18 1.29.38.9.4 2.38-.78 3.56-1.03 1.03-2.27 1.48-4.14 1.49-2.08-.02-3.65-.68-4.68-1.98-.96-1.22-1.46-2.97-1.48-5.22.02-2.25.52-4 1.48-5.22 1.03-1.3 2.6-1.96 4.68-1.98 2.1.02 3.7.69 4.74 2 .52.64.9 1.44 1.15 2.38l1.75-.46c-.3-1.2-.8-2.23-1.5-3.09C17.28 2.9 15.22 2.02 12.64 2h-.02C10.05 2.02 8 2.91 6.53 4.74 5.24 6.35 4.58 8.54 4.55 11.24v.04c.03 2.7.69 4.89 1.98 6.5 1.47 1.83 3.52 2.72 6.09 2.74h.02c2.35-.02 4.03-.64 5.42-2.03 1.84-1.84 1.79-4.14 1.18-5.57-.43-1-1.24-1.82-2.38-2.33ZM11.74 15.25c-.97.05-1.97-.38-2.02-1.31-.04-.7.5-1.48 2.1-1.57.18-.01.36-.02.54-.02.58 0 1.12.06 1.62.17-.18 2.28-1.25 2.68-2.24 2.73Z"/></svg>
             <div class="social-top">
               <span class="social-tag">ДИСКУССИИ</span>
-              <span class="social-arrow">↗</span>
+
             </div>
             <h3>Threads</h3>
             <p>Споры о ценах и выбор авто в комментариях @revaro.cars</p>
@@ -620,6 +685,14 @@
       </div>
     </section>
   </main>
+  <dialog id="chooseCar" aria-labelledby="chooseTitle">
+    <div class="choose-top"><h2 id="chooseTitle">На главный экран</h2>
+      <button type="button" aria-label="Закрыть выбор" id="closeChooser">×</button>
+    </div>
+    <div class="choose-filters"><input id="chooseSearch" type="search" aria-label="Поиск машины или версии" placeholder="Марка, модель или версия" autocomplete="off">
+      <button id="versionsMode" type="button" aria-pressed="false">Все версии</button></div>
+    <div id="chooseList" aria-label="Автомобили"></div>
+  </dialog>
 
   <!-- Премиальный подвал с крупным брендмарком -->
   <footer class="footer">
@@ -647,9 +720,9 @@
         <div class="footer-col">
           <div class="footer-col-title">Экосистема</div>
           <a href="https://t.me/revarocars" target="_blank" rel="noopener">Telegram · @revarocars</a>
-          <a href="https://www.youtube.com/@revarocars" target="_blank" rel="noopener">YouTube Shorts · @revarocars</a>
+          <a href="https://www.youtube.com/@revarocars/shorts" target="_blank" rel="noopener">YouTube Shorts · @revarocars</a>
           <a href="https://www.instagram.com/revaro.cars/" target="_blank" rel="noopener">Instagram · @revaro.cars</a>
-          <a href="https://www.tiktok.com/@revaro.cars" target="_blank" rel="noopener">TikTok & Threads · @revaro.cars</a>
+          <a href="https://www.tiktok.com/@revaro.cars" target="_blank" rel="noopener">TikTok · @revaro.cars</a>
         </div>
       </div>
 
@@ -657,7 +730,7 @@
 
       <div class="footer-bottom">
         <div class="footer-copy">© 2026 REVARO® · Все права защищены.</div>
-        <div class="footer-legal">Обновлено <span id="footerUpdated">08.12.2026</span> · Не является публичной офертой (ст. 437 ГК РФ).</div>
+        <div class="footer-legal">Обновлено <span id="footerUpdated">15.12.2026</span> · Не является публичной офертой (ст. 437 ГК РФ).</div>
       </div>
     </div>
   </footer>
@@ -683,16 +756,16 @@
       <span>Каталог</span>
     </a>
     <a href="#evolution" class="tab-item" data-page-link="evolution">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5v14M12 5v14M16 5v14"/></svg>
       <span>Эволюция</span>
     </a>
     <a href="#compare" class="tab-item" data-page-link="compare">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-      <span>Баттл</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></svg>
+      <span>Баттл</span><b id="miniBattle" hidden></b>
     </a>
     <a href="#calculator" class="tab-item" data-page-link="calculator">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/></svg>
-      <span>Расчёт</span>
+      <span>Расходы</span>
     </a>
   </nav>
 
@@ -716,7 +789,7 @@
       </div>
       <div class="cmdk-list" id="cmdkList" role="listbox"></div>
       <div class="cmdk-footer">
-        <span><kbd>↑</kbd><kbd>↓</kbd> выбор</span>
+        <span>Клавиши направления для выбора</span>
         <span><kbd>Enter</kbd> открыть паспорт</span>
         <span><kbd>Esc</kbd> закрыть</span>
       </div>
@@ -726,7 +799,20 @@
   <!-- Уведомления-тосты -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-  <script src="data/cars.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="data/fast.js?v=a6b3ef8b4d"></script>
+  <script src="garage.js?v=studio15"></script>
+  <script src="lights.js?v=studio15"></script>
+  <script src="details.js?v=pass1"></script>
+  <script src="data/history.js?v=a6b3ef8b4d"></script>
+  <!-- 3D временно отключён
+  <script src="data/showroom.js?v=fast1"></script>
+  <script src="showroom-viewer.js?v=fast1"></script>
+  -->
+  <script src="motor.js?v=7"></script>
+  <script src="plus.js?v=motor2"></script>
+  <script src="app.js?v=astra20"></script>
+  <script src="motion.js?v=fast1"></script>
+  <script src="facade.js?v=studio15"></script>
+  <script src="entry.js" defer></script>
 </body>
 </html>

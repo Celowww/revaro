@@ -10,7 +10,15 @@
 
   const cars = data.cars;
   const groups = Array.isArray(data.groups) ? data.groups : [];
-  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  let tg=window.Telegram?.WebApp;
+  if(!tg && /tgWebApp(Data|Version|Platform)=/.test(location.hash+location.search)){
+    const sdk=document.createElement("script");
+    sdk.src="https://telegram.org/js/telegram-web-app.js";
+    sdk.onload=()=>{tg=window.Telegram?.WebApp;initTelegram()};
+    document.head.append(sdk);
+  }
+  initTelegram();
+  function initTelegram(){
 
   if (tg) {
     try {
@@ -21,6 +29,7 @@
     } catch (_) {}
   }
 
+  }
   function haptic(type = "light") {
     try {
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type);
@@ -63,6 +72,9 @@
   }
 
   const SEARCH_SYNONYMS = {
+    "ауди":"audi","феррари":"ferrari","мерседес":"mercedes","амг":"amg",
+    "хавал":"haval","хавейл":"haval","джолион":"jolion","дарго":"dargo",
+    "джили":"geely","монжаро":"monjaro","монджаро":"monjaro","префейс":"preface","танк":"tank",
     "веста": "vesta",
     "весту": "vesta",
     "весты": "vesta",
@@ -100,7 +112,7 @@
 
   function buildSearchHay(c) {
     return [
-      c.groupName,
+      c.groupName, c.groupName.replace(/\s/g,""), c.videoTag,
       c.genLabel,
       c.genShort,
       c.genNote,
@@ -150,6 +162,8 @@
     sort: "default",
     view: "cards",
     stageIdx: 0,
+    onlySaved: false,
+    photos: "studio",
     evoIdx: 0,
     activeGen: {}, // groupId -> genId
     activeVar: {}, // `${groupId}:${genId}` -> car.id
@@ -161,6 +175,47 @@
   // =========================================================================
   // 0. Тосты, Web Audio SFX, Динамическая атмосфера марки и Одометр цифр
   // =========================================================================
+  const garageKey = "revaro.garage.v1";
+  let saved = new Set();
+  try {
+    const ids = JSON.parse(localStorage.getItem(garageKey) || "[]");
+    saved = new Set(cars.filter(c => ids.includes(c.id)).map(c => c.id));
+  } catch {}
+  const bookmark = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-5-7 5z"/></svg>';
+  function saveControl(c) {
+    const stored=saved.has(c.id);
+    const label=(stored?"Убрать из избранного":"Добавить в избранное")+" · "+c.fullTitle;
+    return '<button class="save-car" data-save="'+c.id+'" title="'+escapeHtml(label)+'" aria-label="'+escapeHtml(label)+'" aria-pressed="'+stored+'">'+bookmark+'</button>';
+  }
+  function garageStatus(){
+    const btn=document.getElementById("garageFilter");
+    btn.innerHTML=bookmark+" Избранное <b>"+saved.size+"</b>";
+    btn.setAttribute("aria-pressed",state.onlySaved);
+  }
+  function sourceLine(c){
+    const info=c.source?'<a target="_blank" rel="noopener" href="'+c.source+'">'+escapeHtml(c.sourceLabel)+'</a>':'<span>Ориентир REVARO</span>';
+    return '<div class="price-origin">'+info+'<time>'+c.date+'</time></div>';
+  }
+  const scenes={studio:"Гараж",sunset:"Закат",night:"Ночь",tunnel:"Тоннель"};
+  function scenePath(src,key){
+    return key==="studio"?src:src.replace(/\.webp$/,"-"+key+".webp");
+  }
+  function photo(c){return scenePath(c.cover,state.photos)}
+  function galleryFor(car){
+    const studio=Object.keys(scenes).map(key=>{
+      const src=scenePath(car.retina,key);
+      return {src,thumb:src.replace("/hd/","/detail/"),label:scenes[key]+" · ИИ"};
+    });
+    const archive=car.images.map((src,i)=>({
+      src,thumb:"assets/studio/archive/"+src.split("/").pop()+".webp",label:"Материалы REVARO · "+(i+1)
+    }));
+    return studio.concat(archive);
+  }
+  function stepGallery(dir){
+    const list=[...document.querySelectorAll("#modalBody .modal-thumb")];
+    const current=list.findIndex(b=>b.classList.contains("active"));
+    if(current>=0)list[(current+dir+list.length)%list.length].click();
+  }
   function showToast(text) {
     const stack = document.getElementById("toastStack");
     if (!stack) return;
@@ -175,19 +230,24 @@
   }
 
   const sfx = (() => {
-    // По умолчанию SFX ВКЛЮЧЁН — выключить можно кликом по кнопке SFX в шапке
-    let enabled = true;
+    let enabled = false;
     try {
-      const saved = localStorage.getItem("revaro_sfx");
-      if (saved === "0") enabled = false;
+      enabled = localStorage.getItem("revaro_sfx") === "1";
     } catch (_) {}
-    let ctx = null;
+    let ctx = null, master = null;
 
     function getCtx() {
       if (!enabled) return null;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
-      if (!ctx) ctx = new AC();
+      if (!ctx) {
+        try {
+          ctx = new AC();
+          master=ctx.createGain();
+          master.gain.value=.78;
+          master.connect(ctx.destination);
+        } catch {ctx=null;return null;}
+      }
       if (ctx.state === "suspended") ctx.resume().catch(() => {});
       return ctx;
     }
@@ -199,21 +259,21 @@
     window.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
     window.addEventListener("keydown", unlockOnce, { once: true, passive: true });
 
-    function playTone(freqStart, freqEnd, dur, gainPeak, type = "triangle") {
+    function playTone(freqStart, freqEnd, dur, gainPeak, type = "triangle", delay=0, attack=.004) {
       const c = getCtx();
       if (!c) return;
       try {
-        const now = c.currentTime;
+        const now = c.currentTime + delay;
         const osc = c.createOscillator();
         const g = c.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freqStart, now);
         osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + dur);
         g.gain.setValueAtTime(0.0001, now);
-        g.gain.linearRampToValueAtTime(gainPeak, now + 0.004);
+        g.gain.linearRampToValueAtTime(gainPeak, now + attack);
         g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
         osc.connect(g);
-        g.connect(c.destination);
+        g.connect(master);
         osc.start(now);
         osc.stop(now + dur + 0.01);
       } catch (_) {}
@@ -231,33 +291,44 @@
           btn.classList.toggle("is-on", enabled);
           btn.setAttribute("aria-pressed", String(enabled));
         }
+        if(master) master.gain.setTargetAtTime(enabled ? .78 : 0,ctx.currentTime,.009);
+        if(btn) btn.title=enabled?"Выключить звук":"Включить звук";
         if (enabled) this.switch();
+      },
+      // Короткое реле и две гармоники при выборе машины.
+      model(pitch) {
+        playTone(680,170,.056,.038,"triangle");
+        playTone(pitch*.72,pitch,.36,.069,"sine",.025,.052);
+        playTone(pitch*1.5,pitch*2,.24,.021,"sine",.088,.045);
+        playTone(1130,410,.052,.022,"triangle",.276);
       },
       // Механический микро-клик (переключение поколений, версий, фильтров)
       tick() {
-        playTone(920, 290, 0.026, 0.042, "triangle");
+        playTone(640, 196, .044, .034, "triangle");
+        playTone(1240, 670, .016, .012, "sine");
       },
       // Двойной тактильный тумблер (Эволюция, Баттл, включение звука)
       switch() {
-        playTone(540, 240, 0.038, 0.052, "triangle");
-        setTimeout(() => playTone(880, 620, 0.032, 0.032, "sine"), 36);
+        playTone(465, 144, .076, .049, "triangle");
+        playTone(880, 390, .057, .025, "sine", .052);
       },
       // Воздушный клик открытия палитры / паспорта
       open() {
-        playTone(320, 740, 0.065, 0.04, "sine");
+        playTone(240, 294, .2, .039, "sine",0,.021);
+        playTone(440, 441, .16, .017, "sine",.054,.015);
       },
       // Приятное подтверждение (постер сохранён / ссылка скопирована)
       snap() {
         playTone(520, 780, 0.06, 0.048, "sine");
-        setTimeout(() => playTone(780, 1040, 0.085, 0.04, "sine"), 55);
+        playTone(780, 1040, .085, .027, "sine", .055);
       },
     };
   })();
 
   const BRAND_THEMES = {
     "bmw-m5": { rgb: "59, 130, 246", hex: "#60A5FA" },
-    "porsche-911": { rgb: "245, 183, 36", hex: "#FBBF24" },
-    "lada-vesta": { rgb: "245, 158, 11", hex: "#F59E0B" },
+    "porsche-911": { rgb: "245, 183, 36", hex: "#ffc396" },
+    "lada-vesta": { rgb: "255, 195, 150", hex: "#ffc396" },
     "lada-vesta-sport": { rgb: "239, 68, 68", hex: "#F87171" },
     "lada-niva-bronto": { rgb: "34, 197, 94", hex: "#4ADE80" },
     "lada-azimut": { rgb: "249, 115, 22", hex: "#FB923C" },
@@ -268,11 +339,11 @@
   };
 
   function getBrandTheme(car) {
-    if (!car) return { rgb: "245, 158, 11", hex: "#F59E0B" };
+    if (!car) return { rgb: "255, 195, 150", hex: "#ffc396" };
     if (car.groupId === "lada-vesta" && /sport/i.test(`${car.id} ${car.trim}`)) {
       return BRAND_THEMES["lada-vesta-sport"];
     }
-    return BRAND_THEMES[car.groupId] || { rgb: "245, 158, 11", hex: "#F59E0B" };
+    return BRAND_THEMES[car.groupId] || { rgb: "255, 195, 150", hex: "#ffc396" };
   }
 
   function applyBrandAtmosphere(car) {
@@ -351,11 +422,129 @@
 
   const featuredCars = [
     cars.find((c) => c.id === "bmw-m5-g90-sedan"),
+    cars.find(c => c.groupId === "lada-azimut"),
     cars.find((c) => c.id === "porsche-911-gt3-rs-992-kupe-parallelnyy-import"),
-    cars.find((c) => c.id === "volga-k50-komfort"),
+
     cars.find((c) => c.id === "jetour-t2-prestizh-plyus"),
     cars.find((c) => c.id === "lada-vesta-ng-sedan"),
   ].filter((c) => c && c.cover);
+
+  // Одна позиция на модель. Поиск и карточки подставляют точную версию.
+  for (const c of cars) {
+    if (!featuredCars.some(fc=>fc.groupId===c.groupId)) featuredCars.push(c);
+  }
+  const stageStorage="revaro_stage_v1";
+  let startIndex=0, windowStart=0;
+  try {
+    const saved=cars.find(c=>c.id===localStorage.getItem(stageStorage));
+    if(saved){
+      startIndex=featuredCars.findIndex(c=>c.groupId===saved.groupId);
+      featuredCars[startIndex]=saved;
+    }
+  } catch {}
+  const chooser=document.getElementById("chooseCar");
+  const searchStage=document.getElementById("chooseSearch");
+  const choices=document.getElementById("chooseList");
+  const pinIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10 12 3 21 10V21H14V14H10V21H3Z"/></svg>';
+  function stageControl(c){
+    return '<button type="button" class="put-stage" data-to-stage="'+c.id+'" title="Показать '+escapeHtml(c.fullTitle)+' на главном экране">'+pinIcon+'<span>На главный экран</span></button>';
+  }
+  const versionsMode=document.getElementById("versionsMode");
+  versionsMode.onclick=()=>{
+    versionsMode.setAttribute("aria-pressed",String(versionsMode.getAttribute("aria-pressed")!=="true"));
+    showChoices();
+  };
+  function showChoices(){
+    const filter=searchStage.value.trim();
+    const expanded=versionsMode.getAttribute("aria-pressed")==="true";
+    const list=filter?cars.filter(c=>matchesSearchQuery(c,filter)):(expanded?cars:featuredCars);
+    versionsMode.hidden=!!filter;
+    choices.innerHTML=list.map(c=>{
+      const active=featuredCars[state.stageIdx].id===c.id;
+      return '<button type="button" class="choose-model" data-choice="'+c.id+'" aria-pressed="'+active+'"><img loading="lazy" src="'+c.cover+'" alt=""><span><b>'+escapeHtml(c.groupName)+'</b><small>'+escapeHtml(c.genShort+" · "+c.tabLabel)+'</small></span></button>';
+    }).join("")||'<p class="empty-search">Такой машины пока нет. Попробуй другую модель.</p>';
+    choices.scrollTop=0;
+  }
+  searchStage.addEventListener("input",showChoices);
+  searchStage.addEventListener("keydown",event=>{
+    if(event.key==="Enter") choices.querySelector("button")?.click();
+  });
+  document.getElementById("closeChooser").onclick=()=>chooser.close();
+  chooser.addEventListener("click",event=>{
+    if(event.target!==chooser)return;
+    const rect=chooser.getBoundingClientRect();
+    if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)chooser.close();
+  });
+  let passage;
+  function pinStage(id,trigger){
+    const fromCatalog=!!trigger.dataset.toStage;
+    const source=trigger.closest(".car-card")?.querySelector(".car-media img");
+    const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(passage)return;
+    if(!source || still || source.getBoundingClientRect().bottom<=0 || !document.startViewTransition){
+      return placeOnStage(id,fromCatalog);
+    }
+    const target=document.querySelector(".vehicle");
+    const root=document.documentElement;
+    root.classList.add("driving");
+    source.style.viewTransitionName="revaro-car";
+    passage=document.startViewTransition(async()=>{
+      source.style.viewTransitionName="";
+      target.style.viewTransitionName="revaro-car";
+      await placeOnStage(id,true,true);
+    });
+    passage.finished.finally(()=>{
+      source.style.viewTransitionName=target.style.viewTransitionName="";
+      root.classList.remove("driving");
+      passage=null;
+    });
+  }
+  function placeOnStage(id,fromCatalog,driving=false){
+    const c=cars.find(c=>c.id===id);
+    if(!c) return;
+    if(chooser.open)chooser.close();
+    if(fromCatalog){
+      closeCarModal();
+      switchPage("catalog",{scrollTop:false,updateHash:true});
+      history.replaceState(null,"",location.pathname+"#top");
+      // Сразу показать сцену, даже если пользователь был в конце длинной таблицы.
+      const track=document.getElementById("showcase");
+      const hero=track.querySelector(".hero");
+      const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const end=track.getBoundingClientRect().bottom+scrollY-hero.offsetHeight-document.getElementById("topbar").offsetHeight;
+      window.scrollTo({top:reduced?0:Math.floor(end),behavior:"instant"});
+    }
+    const idx=featuredCars.findIndex(fc=>fc.groupId===c.groupId);
+    featuredCars[idx]=c;
+    const ready=renderStage(idx,driving);
+    if(driving)document.dispatchEvent(new Event("revaro:arrive"));
+    document.querySelector(".stage-thumb.active")?.focus({preventScroll:true});
+    haptic("light");
+    return ready;
+  }
+  function renderShortlist(){
+    const thumbs=document.getElementById("stageThumbs");
+    const count=4;
+    if(state.stageIdx<windowStart || state.stageIdx>=windowStart+count)
+      windowStart=Math.min(Math.floor(state.stageIdx/count)*count,Math.max(0,featuredCars.length-count));
+    const visible=featuredCars.slice(windowStart,windowStart+count);
+    const signature=visible.map(c=>c.id).join("|");
+    if(thumbs.dataset.list!==signature){
+      thumbs.dataset.list=signature;
+      thumbs.innerHTML=visible.map((fc,i)=>{
+        const spec=RevaroLights.specFor(fc);
+        const thumb=spec.src.replace(/^assets\/(night\/[^/]+-solo|sunset\/[^/]+)\.webp$/,(_,path)=>'assets/thumbs/'+path.split('/')[1]+'.webp');
+        const photo=spec.frame?'<span class="mini-frame"><img style="'+RevaroLights.placement(spec.frame)+'" src="'+thumb+'" alt=""></span>':'<img src="'+thumb+'" alt="">';
+        const desc=escapeHtml(fc.groupName+" · "+fc.tabLabel);
+        return '<button type="button" class="stage-thumb" aria-label="Показать '+desc+'" title="'+desc+'" data-stage-idx="'+(i+windowStart)+'" >'+photo+'</button>';
+      }).join("")+'<button type="button" class="stage-all" aria-label="Все машины. Выбрать модель и версию" aria-haspopup="dialog" aria-controls="chooseCar"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="6.5" height="6.5" rx="1.5"/><rect x="9" width="6.5" height="6.5" rx="1.5"/><rect y="9" width="6.5" height="6.5" rx="1.5"/><rect x="9" y="9" width="6.5" height="6.5" rx="1.5"/></svg>Все</button>';
+    }
+    thumbs.querySelectorAll(".stage-thumb").forEach(btn=>{
+      const active=Number(btn.dataset.stageIdx)===state.stageIdx;
+      btn.classList.toggle("active",active);
+      btn.setAttribute("aria-pressed",String(active));
+    });
+  }
 
   function formatAltPriceHtml(car) {
     if (!car.altPriceText) return "";
@@ -367,9 +556,11 @@
 
   function swapImageSmooth(imgEl, nextSrc, nextAlt) {
     if (!imgEl || !nextSrc) return;
+    clearTimeout(imgEl.swapTimer);
+    imgEl.classList.remove("is-fading");
     if (imgEl.getAttribute("src") === nextSrc) return;
     imgEl.classList.add("is-fading");
-    setTimeout(() => {
+    imgEl.swapTimer=setTimeout(() => {
       imgEl.src = nextSrc;
       if (nextAlt) imgEl.alt = nextAlt;
       imgEl.classList.remove("is-fading");
@@ -393,105 +584,111 @@
     if (prices.length) {
       document.getElementById("statMinPrice").textContent = `от ${fmtShortPrice(Math.min(...prices))}`;
     }
-    const maxDisc = Math.max(0, ...cars.map((c) => c.discount || 0));
+    const maxDisc = cars.filter(c=>c.source).length;
     if (maxDisc > 0) {
-      document.getElementById("statMaxDiscount").textContent = `-${fmtShortPrice(maxDisc)}`;
+      document.getElementById("statMaxDiscount").textContent = maxDisc+" версий";
     }
 
-    // В тикер выводим по 1–2 ярких хита с каждого семейства (новые + культовые дорестайлы)
-    const tickerIds = [
-      "lada-vesta-ng-sedan",
-      "lada-vesta-dorest-sport",
-      "bmw-m5-g90-sedan",
-      "bmw-m5-f90-lci-comp",
-      "porsche-911-gt3-rs-992-kupe-parallelnyy-import",
-      "porsche-911-991-2-carrera-s",
-      "volga-k50-komfort",
-      "jetour-t2-prestizh-plyus",
-      "changan-cs75-plus-new-lyuks-tehno",
-      "lada-azimut-drayv-1-6-1-8",
-      "skoda-karoq-dorest-14-2wd",
-      "lada-niva-bronto-tehno-1-8-2026",
-    ];
-    const tickerCars = tickerIds.map((id) => cars.find((c) => c.id === id)).filter(Boolean);
-    const list = tickerCars.length ? tickerCars : cars.slice(0, 12);
-
     const track = document.getElementById("tickerTrack");
-    const itemsHtml = list
-      .map(
-        (c) => `
-        <button type="button" class="ticker-item" data-open-car="${c.id}">
-          <strong>${escapeHtml(c.groupName)}</strong>
-          <span>${escapeHtml(c.genShort)} · ${escapeHtml(c.tabLabel)}</span>
-          <span class="ticker-price">${escapeHtml(c.priceText)}</span>
-        </button>`
-      )
-      .join("");
-    track.innerHTML = itemsHtml + itemsHtml;
+    const control = document.getElementById("tickerControl");
+    const reel = track.parentElement;
+    const listed = new Set();
+    const featured = cars.filter(c => {
+      if (!c.source || listed.has(c.groupId)) return false;
+      listed.add(c.groupId);
+      return true;
+    });
+    function tape(copy){
+      const buttons = featured.map(c=>`<button class="ticker-item" type="button" data-open-car="${c.id}" ${copy?'tabindex="-1"':''}>
+        <strong>${escapeHtml(c.groupName)}</strong>
+        <span class="ticker-price">${escapeHtml(c.priceText)}</span>
+        <span class="ticker-kind">${escapeHtml(c.sourceLabel)}</span></button>`).join("");
+      return '<div class="ticker-set"'+(copy?' aria-hidden="true"':'')+'>'+buttons+'</div>';
+    }
+    track.innerHTML = tape(false)+tape(true);
+    const motion=matchMedia("(prefers-reduced-motion: reduce)");
+    const loopTime=Math.max(32,track.firstElementChild.offsetWidth/59);
+    track.style.setProperty("--tape-time",loopTime+"s");
+    const pause = paused=>{
+      if(control.parentElement.classList.contains("paused")===paused)return;
+      const offset=track.getBoundingClientRect().left-reel.getBoundingClientRect().left;
+      const half=track.firstElementChild.offsetWidth;
+      control.closest(".ticker-wrap").classList.toggle("paused",paused);
+      control.setAttribute("aria-label",paused?"Запустить строку цен":"Остановить строку цен");
+      if(paused) reel.scrollLeft=(-offset+half)%half;
+      else {
+        const pos=reel.scrollLeft%half;
+        reel.scrollLeft=0;
+        track.style.animationDelay=-(pos/half)*loopTime+"s";
+      }
+    };
+    if(motion.matches) pause(true);
+    motion.addEventListener("change",()=>pause(motion.matches));
+    control.onclick=()=>pause(!control.parentElement.classList.contains("paused"));
+    track.addEventListener("focusin",e=>{
+      if(!e.target.matches(":focus-visible"))return;
+      pause(true);
+      e.target.scrollIntoView({block:"nearest",inline:"center",behavior:"instant"});
+    });
   }
 
   // =========================================================================
   // 2. Интерактивный шоурум в Hero
   // =========================================================================
-  let stageTimer = null;
-
-  function renderStage(idx) {
+  function renderStage(idx,driving=false) {
     if (!featuredCars.length) return;
     state.stageIdx = (idx + featuredCars.length) % featuredCars.length;
     const car = featuredCars[state.stageIdx];
 
     const img = document.getElementById("stageImg");
-    img.style.opacity = "0.2";
-    setTimeout(() => {
-      img.src = car.cover;
-      img.alt = `${car.groupName} ${car.trim}`;
-      img.style.opacity = "1";
-    }, 100);
-
-    document.getElementById("stageBadge").textContent = car.badge;
+    const hero = img.closest(".hero");
+    const wasOpen=!!img.dataset.car;
+    img.dataset.car=car.id;
+    const ready=RevaroLights.select(car,driving);
+    if(wasOpen)sfx.model(RevaroLights.specFor(car).tone);
+    try { localStorage.setItem(stageStorage,car.id) } catch {}
+    const unknown=car.ownership?.unavailable;
+    hero.querySelector(".focus-name").textContent=unknown?"Мощность двигателя":"Расход по оценке REVARO";
+    hero.querySelector(".focus-litres").textContent=unknown?(car.hp?car.hp+" л.с.":car.engine):car.ownership.consumption.toLocaleString("ru-RU")+" л / 100 км";
+    const cost=hero.querySelector("#focusCost");
+    cost.hidden=!!unknown;
+    cost.dataset.calcCar=car.id;
+    img.alt=car.groupName+" "+car.trim;
+    document.getElementById("inspectCar").setAttribute("aria-label","Открыть паспорт "+car.groupName);
+    document.getElementById("stageBadge").textContent = car.tabLabel;
     document.getElementById("stageDate").textContent = car.years;
     document.getElementById("stageTrim").textContent = `${car.genLabel} · ${car.trim}`;
     document.getElementById("stageModel").textContent = car.groupName;
-    animatePriceLabel(document.getElementById("stagePrice"), car);
+    const range = car.priceText.match(/^([\d\s]+)\s*[–-]\s*([\d\s]+)\s*₽/);
+    const millions = n=>(Number(n.replace(/\s/g,""))/1e6).toLocaleString("ru-RU",{maximumFractionDigits:3});
+    const priceText = range ? millions(range[1])+"–"+millions(range[2])+" млн ₽" : car.priceText;
+    animatePriceLabel(document.getElementById("stagePrice"), {...car,priceText});
     applyBrandAtmosphere(car);
     const altEl = document.getElementById("stageAltPrice");
-    altEl.textContent = car.altPriceText ? `${car.altPriceLabel}: ${car.altPriceText}` : "";
+    altEl.textContent = car.altPriceText ? `${car.altPriceLabel}: ${car.altPriceText.replace(/(\d)\s+(?=\d|₽)/g, "$1\u00a0")}` : "";
 
-    document.getElementById("stageEngine").textContent = car.engine;
-    document.getElementById("stageKpp").textContent = car.kpp;
-    document.getElementById("stageDrive").textContent = car.drive;
+    document.getElementById("stageEngine").textContent = shortEngineSpec(car);
+    document.getElementById("stageKpp").textContent = shortKppSpec(car.kpp);
+    document.getElementById("stageDrive").textContent = shortDriveSpec(car.drive);
 
     const openCar = () => openCarModal(car.id);
     document.getElementById("stageOpenBtn").onclick = openCar;
     document.querySelector(".stage-media").onclick = openCar;
+    document.getElementById("inspectCar").onclick = openCar;
 
-    const thumbs = document.getElementById("stageThumbs");
-    thumbs.innerHTML = featuredCars
-      .map(
-        (fc, i) => `
-        <button type="button" class="stage-thumb ${i === state.stageIdx ? "active" : ""}"
-          aria-label="Показать ${escapeHtml(fc.groupName)}"
-          aria-selected="${i === state.stageIdx}"
-          data-stage-idx="${i}">
-          <img src="${fc.cover}" alt="" />
-        </button>`
-      )
-      .join("");
-  }
-
-  function startStageAutoplay() {
-    clearInterval(stageTimer);
-    stageTimer = setInterval(() => renderStage(state.stageIdx + 1), 5500);
+    renderShortlist();
+    return ready;
   }
 
   // =========================================================================
-  // 3. Каталог: Поколения → Модификации (точечное обновление без моргания!)
+  // 3. Каталог: Поколения / Модификации (точечное обновление без моргания!)
   // =========================================================================
   function matchesCarFilter(c) {
+    if (state.onlySaved && !saved.has(c.id)) return false;
     if (state.tier !== "all" && c.tier !== state.tier) return false;
     if (state.maxBudget && (c.priceNum || 0) > state.maxBudget) return false;
     for (const t of state.tags) {
-      if (!c.tags.includes(t)) return false;
+      if (t === "sourced" ? !c.source : !c.tags.includes(t)) return false;
     }
     if (state.search.trim() && !matchesSearchQuery(c, state.search)) return false;
     return true;
@@ -524,6 +721,7 @@
       })
       .filter(Boolean);
 
+    if(state.sort==="default") list.sort((a,b)=>b.latestDate.localeCompare(a.latestDate));
     if (state.sort === "price-asc") {
       list.sort((a, b) => a.filteredMinPrice - b.filteredMinPrice);
     } else if (state.sort === "price-desc") {
@@ -536,6 +734,7 @@
 
   function getFilteredCars() {
     let list = cars.filter(matchesCarFilter);
+    if(state.sort==="default") list.sort((a,b)=>b.date.localeCompare(a.date));
     if (state.sort === "price-asc") {
       list = [...list].sort((a, b) => (a.priceNum || 9e9) - (b.priceNum || 9e9));
     } else if (state.sort === "price-desc") {
@@ -598,7 +797,7 @@
         <div class="spec-pill"><span>КПП</span><strong title="${escapeHtml(c.kpp)}">${escapeHtml(shortKppSpec(c.kpp))}</strong></div>
         <div class="spec-pill"><span>Привод</span><strong title="${escapeHtml(c.drive)}">${escapeHtml(shortDriveSpec(c.drive))}</strong></div>
       </div>
-      <p class="car-note">${escapeHtml(c.notes)}</p>
+      ${sourceLine(c)}
     `;
   }
 
@@ -686,12 +885,14 @@
 
     // 1. Плавная смена фото поколения/модификации
     const imgEl = cardEl.querySelector(".car-media img");
-    swapImageSmooth(imgEl, car.cover, `${car.groupName} ${car.genLabel}`);
+    cardEl.querySelector(".save-car").outerHTML=saveControl(car);
+    swapImageSmooth(imgEl, photo(car), `${car.groupName} ${car.genLabel}`);
 
     // 2. Бейджи и HUD-подзаголовок на фото
     const badges = cardEl.querySelector(".car-badges");
     if (badges) badges.innerHTML = buildBadgesHtml(car);
 
+    cardEl.querySelector(".put-stage").outerHTML=stageControl(car);
     const hudSub = cardEl.querySelector(".car-media-sub");
     if (hudSub) hudSub.textContent = `${car.trim} · ${car.years}`;
 
@@ -748,12 +949,22 @@
     const tblWrap = document.getElementById("liveTableWrap");
     const tblBody = document.getElementById("liveTableBody");
     const empty = document.getElementById("emptyState");
+    const noBookmarks = state.onlySaved && !saved.size;
+    empty.querySelector("h3").textContent = noBookmarks ? "В избранном пока пусто" : "По таким фильтрам машин пока нет";
+    empty.querySelector("p").textContent = noBookmarks
+      ? "Нажми на закладку в углу фотографии, чтобы сохранить выбранную версию."
+      : "Измени параметры или сбрось фильтры, чтобы увидеть всю подборку.";
     const countEl = document.getElementById("resultsCount");
     const resetBtn = document.getElementById("resetFiltersBtn");
 
-    const hasActiveFilter =
+    garageStatus();
+    const hasActiveFilter = state.onlySaved ||
       state.search.trim() !== "" || state.tier !== "all" || state.tags.size > 0 || state.maxBudget !== null;
     resetBtn.hidden = !hasActiveFilter;
+    const tally = document.querySelector("#openFilters b");
+    const filters = state.tags.size + Number(state.maxBudget !== null) + Number(state.tier !== "all");
+    tally.hidden = !filters;
+    tally.textContent = filters;
 
     if (state.view === "cards") {
       const list = getFilteredGroups();
@@ -776,15 +987,11 @@
         .map((fg, cardIdx) => {
           const { gen, car } = resolveActiveCarForGroup(fg);
           const isCompared = isCarInBattle(car.id);
-          const pillCount =
-            fg.visibleGens.length > 1
-              ? `${fg.visibleGens.length} пок. · ${fg.visibleTrims.length} верс.`
-              : `${fg.visibleTrims.length} ${plural(fg.visibleTrims.length, ["версия", "версии", "версий"])}`;
-
           return `
           <article class="car-card spotlight-card" style="--card-i:${cardIdx}" data-card-group="${fg.groupId}">
+            ${saveControl(car)}
             <div class="car-media" data-open-car="${car.id}" data-cursor="СМОТРЕТЬ">
-              <img src="${car.cover}" alt="${escapeHtml(fg.name)}" loading="lazy" />
+              <img src="${photo(car)}" alt="${escapeHtml(fg.name)}" loading="lazy" />
               <div class="car-media-grad"></div>
               <div class="car-badges">${buildBadgesHtml(car)}</div>
               <div class="car-media-hud">
@@ -792,17 +999,19 @@
                   <h3 class="car-media-title">${escapeHtml(fg.name)}</h3>
                   <div class="car-media-sub">${escapeHtml(car.trim)} · ${escapeHtml(car.years)}</div>
                 </div>
-                <span class="trim-count-pill">${pillCount}</span>
+                ${stageControl(car)}
               </div>
             </div>
             <div class="car-body">
               <div class="card-config">
+                ${car.videoTag?`<span class="editionTag">${car.videoTag==="Карусель"?"Из карусели":"Из видео: "+escapeHtml(car.videoTag)}</span>`:""}
                 ${buildGenTabsHtml(fg, gen)}
                 <div class="variant-pills-slot">${buildVariantPillsHtml(fg, gen, car)}</div>
               </div>
 
               <div class="car-dynamic">${buildCardDynamicHtml(car)}</div>
 
+              ${EVOLUTION_PAIRS.some(p=>p.before.groupId===fg.groupId) ? `<button class="studio-link" data-studio="${fg.groupId}"><span class="split-symbol"></span>Эволюция модели</button>` : ""}
               <div class="car-actions">
                 <button type="button" class="btn-card-open" data-open-car="${car.id}">Паспорт модели</button>
                 <button type="button" class="btn-compare-toggle ${isCompared ? "selected" : ""}" data-toggle-compare="${car.id}">
@@ -843,10 +1052,10 @@
               <div class="tbl-sub">${escapeHtml(c.drive)}</div>
             </td>
             <td><strong>${escapeHtml(c.kpp)}</strong></td>
-            <td class="tbl-price">${escapeHtml(c.priceText)}</td>
+            <td class="tbl-price">${escapeHtml(c.priceText)}${sourceLine(c)}</td>
             <td style="color:var(--text-muted);">${c.altPriceText ? `${escapeHtml(c.altPriceLabel)}: ${escapeHtml(c.altPriceText)}` : "—"}</td>
             <td style="max-width:260px; color: var(--text-muted); font-size:12.5px;">${escapeHtml(c.notes)}</td>
-            <td><button type="button" class="btn btn-ghost btn-sm" data-open-car="${c.id}">Открыть</button></td>
+            <td><button type="button" class="btn btn-ghost btn-sm" data-open-car="${c.id}">Открыть</button>${stageControl(c)}</td>
           </tr>`
         )
         .join("");
@@ -877,7 +1086,7 @@
     root.innerHTML = `
       <button type="button" class="car-picker-trigger" aria-haspopup="listbox" aria-expanded="false">
         <span class="picker-trigger-main"></span>
-        <svg class="picker-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        <svg class="picker-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 16h14"/></svg>
       </button>
       <div class="car-picker-menu" hidden>
         <div class="car-picker-search-wrap">
@@ -900,10 +1109,10 @@
         return;
       }
       triggerMain.innerHTML = `
-        <img class="picker-trigger-thumb" src="${car.cover}" alt="" />
+        <img class="picker-trigger-thumb" loading="lazy" src="${car.cover}" alt="" />
         <span class="picker-trigger-text">
           <span class="picker-trigger-title">${escapeHtml(car.groupName)} · ${escapeHtml(car.trim)}</span>
-          <span class="picker-trigger-sub">${escapeHtml(car.genShort)} (${escapeHtml(car.years)}) · ${escapeHtml(car.priceText)}</span>
+          <span class="picker-trigger-sub">${escapeHtml(car.genShort)} (${escapeHtml(car.years)}) · <span class="picker-amount">${escapeHtml(car.priceText)}</span></span>
         </span>
       `;
     }
@@ -1052,13 +1261,16 @@
     const badge = document.getElementById("navCompareBadge");
     const active = activeBattleIds();
     const count = active.length;
+    const mobileBadge = document.getElementById("miniBattle");
+    mobileBadge.hidden = !count;
+    mobileBadge.textContent = String(count);
 
     if (badge) {
       badge.textContent = String(count);
       badge.hidden = count === 0;
     }
 
-    if (count === 0 || isCompareSectionVisible || state.page === "compare") {
+    if (count === 0 || isCompareSectionVisible || state.page !== "catalog") {
       dock.hidden = true;
       return;
     }
@@ -1161,12 +1373,12 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <div class="compare-hero-img" data-open-car="${car.id}" style="cursor:pointer;">
-          <img src="${car.cover}" alt="${escapeHtml(car.groupName)}" />
+          <img loading="lazy" src="${car.cover}" alt="${escapeHtml(car.groupName)}" />
           <span class="badge badge-${car.badgeType} compare-slot-badge">${escapeHtml(car.marketLabel)} · ${escapeHtml(car.years)}</span>
           <div class="compare-img-hud">
             <div style="min-width:0;">
               <h3 class="compare-img-title">${escapeHtml(car.groupName)}</h3>
-              <div class="compare-img-sub">${escapeHtml(car.genLabel)} · ${escapeHtml(car.trim)}</div>
+              <div class="compare-img-sub">${escapeHtml([...new Set([car.genLabel,car.trim])].join(" · "))}</div>
             </div>
             <div class="compare-img-price">${formatPriceClean(car.priceText)}</div>
           </div>
@@ -1175,10 +1387,133 @@
       </div>`;
   }
 
+  function centerBattleChoices() {
+    const active = "#presetDuels [aria-pressed=true], #compareBoard .compare-slot-controls button.active";
+    document.querySelectorAll(active).forEach(button => {
+      const row = button.parentElement;
+      if (row.scrollWidth > row.clientWidth) {
+        row.scrollLeft += button.getBoundingClientRect().left - row.getBoundingClientRect().left
+          - (row.clientWidth - button.offsetWidth) / 2;
+      }
+    });
+  }
+
+  // Одинаковая дистанция для двух машин и подробного калькулятора.
+  const kmControl=document.getElementById("calcKmRange");
+  const insurance=document.getElementById("calcKaskoCheck");
+  const mileageKey="revaro_annual_km";
+  try{
+    const km=Number(localStorage.getItem(mileageKey));
+    if(km>=+kmControl.min && km<=+kmControl.max)kmControl.value=km;
+  }catch{}
+  let costMonths=1;
+  function yearlyExpenses(own,km,price,withKasko,enhanced=false){
+    return [
+      km/100*own.consumption*own.fuelPrice,
+      own.serviceYear,
+      own.taxYear*(enhanced?3:1),
+      own.osago,
+      withKasko?Math.round(price*own.kaskoPct/100):0
+    ];
+  }
+  function comparisonCosts(a,b){
+    const pair=[a,b];
+    const missing=pair.filter(c=>c.ownership?.unavailable || !c.ownership);
+    if(missing.length)return '<section class="road-cost"><h3>Расходы на содержание</h3><p>Для '+missing.map(c=>escapeHtml(c.groupName)).join(" и ")+' пока нет полной оценки расходов. Сравнение сумм недоступно.</p></section>';
+    return `<section class="road-cost" aria-label="Сравнение расходов">
+      <div class="cost-head">
+        <h3>Расходы на содержание</h3>
+        <div class="cost-period" role="group" aria-label="Период расчёта">
+          ${[[1,"Месяц"],[12,"Год"],[36,"3 года"]].map(([m,title])=>`<button type="button" data-months="${m}" aria-pressed="${costMonths===m}">${title}</button>`).join("")}
+        </div>
+      </div>
+      <div class="cost-pair">${pair.map(c=>`<div class="cost-side">
+        <span>${escapeHtml(c.groupName)} · ${escapeHtml(c.genShort)} · ${escapeHtml(c.tabLabel)}</span>
+        <strong></strong><small></small><div class="cost-track"><i></i></div>
+      </div>`).join("")}</div>
+      <div class="cost-controls">
+        <div><label for="pairKm">Пробег в год <output for="pairKm" id="pairDistance"></output></label>
+        <input id="pairKm" type="range" min="${kmControl.min}" max="${kmControl.max}" step="${kmControl.step}" value="${kmControl.value}"></div>
+        <label><input id="pairInsurance" type="checkbox" ${insurance.checked?"checked":""}> С каско</label>
+      </div>
+      <div class="cost-foot">
+        <b id="pairDelta" aria-live="polite"></b>
+        <details><summary>Из чего складывается сумма</summary>
+          <table><thead><tr><th>Статья</th>${pair.map(c=>`<th>${escapeHtml(c.groupName)} · ${escapeHtml(c.tabLabel)}</th>`).join("")}</tr></thead>
+          <tbody>${["Топливо","ТО","Налог","ОСАГО","Каско"].map(k=>`<tr><th scope="row">${k}</th><td></td><td></td></tr>`).join("")}</tbody></table>
+          <p>Оценка REVARO по данным каталога. Налог рассчитан для Москвы без повышающего коэффициента. Каско зависит от цены в каталоге. Стоимость топлива и годовые расходы в расчёте постоянны. Покупка, кредит, потеря стоимости и внеплановый ремонт исключены. Округление до рубля.</p>
+        </details>
+      </div>
+    </section>`;
+  }
+  function showExpenses(){
+    const distance=document.getElementById("pairKm");
+    if(!distance)return;
+    const km=Number(kmControl.value);
+    const pair=state.compareSlots.map(id=>cars.find(c=>c.id===id));
+    const box=distance.closest(".road-cost");
+    const rows=box.querySelectorAll("tbody tr");
+    const amounts=pair.map(c=>yearlyExpenses(c.ownership,km,c.priceNum,insurance.checked));
+    const totals=amounts.map(items=>items.reduce((sum,n)=>sum+n,0));
+    const display=totals.map(n=>Math.round(n*costMonths/12));
+    distance.value=km;
+    distance.setAttribute("aria-valuetext",fmtNum(km)+" км в год");
+    box.querySelector("#pairInsurance").checked=insurance.checked;
+    box.querySelector("#pairDistance").textContent=fmtNum(km)+" км";
+    distance.style.setProperty("--distance",100*(km-distance.min)/(distance.max-distance.min)+"%");
+    box.querySelectorAll(".cost-side").forEach((side,i)=>{
+      side.querySelector("strong").textContent=fmtRub(display[i]);
+      side.querySelector("small").textContent=(totals[i]/km).toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})+" ₽/км";
+      side.querySelector("i").style.transform="scaleX("+totals[i]/Math.max(...totals)+")";
+      rows.forEach((row,j)=>row.cells[i+1].textContent=fmtRub(amounts[i][j]*costMonths/12));
+    });
+    rows[4].hidden=!insurance.checked;
+    const diff=Math.abs(display[0]-display[1]);
+    const cheaper=pair[display[0]<display[1]?0:1];
+    const name=pair[0].groupName!==pair[1].groupName?cheaper.groupName:
+      pair[0].genShort===pair[1].genShort?cheaper.tabLabel:cheaper.genShort+" · "+cheaper.tabLabel;
+    const period={1:"в месяц",12:"в год",36:"за 3 года"}[costMonths];
+    box.querySelector("#pairDelta").textContent=diff?name+" обходится на "+fmtRub(diff)+" дешевле "+period:"Расходы совпадают";
+  }
+  const board=document.getElementById("compareBoard");
+  board.addEventListener("click",event=>{
+    const button=event.target.closest("[data-months]");
+    if(!button)return;
+    costMonths=Number(button.dataset.months);
+    board.querySelectorAll("[data-months]").forEach(b=>b.setAttribute("aria-pressed",b===button));
+    showExpenses();
+  });
+  board.addEventListener("input",event=>{
+    if(event.target.id==="pairKm")kmControl.value=event.target.value;
+    else if(event.target.id==="pairInsurance")insurance.checked=event.target.checked;
+    else return;
+    showExpenses();
+  });
+  function saveMileage(){
+    try{localStorage.setItem(mileageKey,kmControl.value)}catch{}
+  }
+  board.addEventListener("change",e=>{if(e.target.id==="pairKm")saveMileage()});
+  kmControl.addEventListener("change",saveMileage);
+  kmControl.addEventListener("input",showExpenses);
+  insurance.addEventListener("change",showExpenses);
+
   function renderCompare() {
+    document.querySelectorAll("#presetDuels [data-pair]").forEach(button => {
+      button.setAttribute("aria-pressed", button.dataset.pair === state.compareSlots.join("|"));
+    });
+    if (state.page === "compare") requestAnimationFrame(centerBattleChoices);
     const carA = state.compareSlots[0] ? cars.find((c) => c.id === state.compareSlots[0]) : null;
     const carB = state.compareSlots[1] ? cars.find((c) => c.id === state.compareSlots[1]) : null;
 
+    if(state.page==="compare"){
+      try{
+        const address=new URL(location.href);
+        if(carA && carB)address.searchParams.set("battle",carA.id+"|"+carB.id);
+        else address.searchParams.delete("battle");
+        address.searchParams.delete("car");
+        history.replaceState(null,"",address.href);
+      }catch{}
+    }
     if (pickers.compareA) pickers.compareA.setValue(carA ? carA.id : null);
     if (pickers.compareB) pickers.compareB.setValue(carB ? carB.id : null);
     updateCompareDock();
@@ -1209,7 +1544,7 @@
     }
 
     const diff = Math.abs((carA.priceNum || 0) - (carB.priceNum || 0));
-    let diffText = "Обе версии в одном бюджете — всё решает поколение, кузов и состояние.";
+    let diffText = diff ? "Разница в цене — <strong>"+fmtRub(diff)+"</strong>." : "Цены в каталоге совпадают.";
     if (diff >= 50000) {
       const cheaper = carA.priceNum < carB.priceNum ? carA : carB;
       diffText = `<strong>${escapeHtml(cheaper.groupName)} (${escapeHtml(cheaper.genShort)} · ${escapeHtml(cheaper.tabLabel)})</strong> доступнее на <strong>${fmtRub(diff)}</strong>.`;
@@ -1239,7 +1574,10 @@
         </div>
       </div>
 
+      ${Plus.duel(carA,carB)}
+      ${comparisonCosts(carA,carB)}
       <div class="compare-rows">
+        <div class="pinned-pair">${[carA,carB].map(item=>'<span>'+escapeHtml(item.groupName)+' · '+escapeHtml(item.tabLabel)+'</span>').join("")}</div>
         <div class="compare-row">
           <div class="compare-cell">${escapeHtml(carA.genLabel)} <span style="color:var(--text-dim);">(${escapeHtml(carA.years)})</span></div>
           <div class="compare-row-label">Поколение / годы</div>
@@ -1250,7 +1588,7 @@
           <div class="compare-row-label">Статус рынка</div>
           <div class="compare-cell right">${escapeHtml(carB.marketLabel)}</div>
         </div>
-        <div class="compare-row">
+        <div class="compare-row price-row" data-amounts="${carA.priceNum}|${carB.priceNum}">
           <div class="compare-cell ${aCheaper ? "win" : ""}">${formatPriceClean(carA.priceText)}${aCheaper ? `<span class="win-pill">Выгоднее</span>` : ""}</div>
           <div class="compare-row-label">Цена в РФ</div>
           <div class="compare-cell right ${bCheaper ? "win" : ""}">${bCheaper ? `<span class="win-pill">Выгоднее</span>` : ""}${formatPriceClean(carB.priceText)}</div>
@@ -1260,7 +1598,7 @@
           <div class="compare-row-label">Ориентир / без скидок</div>
           <div class="compare-cell right">${carB.altPriceText ? `${escapeHtml(carB.altPriceLabel)}: ${formatPriceClean(carB.altPriceText)}` : "—"}</div>
         </div>
-        <div class="compare-row">
+        <div class="compare-row" data-amounts="${carA.hp}|${carB.hp}">
           <div class="compare-cell ${aMoreHp ? "win" : ""}">${escapeHtml(carA.engine)}${aMoreHp ? `<span class="win-pill">Мощнее</span>` : ""}</div>
           <div class="compare-row-label">Двигатель</div>
           <div class="compare-cell right ${bMoreHp ? "win" : ""}">${bMoreHp ? `<span class="win-pill">Мощнее</span>` : ""}${escapeHtml(carB.engine)}</div>
@@ -1275,15 +1613,15 @@
           <div class="compare-row-label">Привод</div>
           <div class="compare-cell right">${escapeHtml(carB.drive)}</div>
         </div>
-        <div class="compare-row">
-          <div class="compare-cell ${aLessFuel ? "win" : ""}">${consA} л / 100 км · ${escapeHtml(carA.ownership?.fuelType || "")}${aLessFuel ? `<span class="win-pill">Экономичнее</span>` : ""}</div>
+        <div class="compare-row" data-amounts="${consA}|${consB}">
+          <div class="compare-cell ${aLessFuel ? "win" : ""}">${consA ? consA+" л / 100 км · "+carA.ownership.fuelType : "Нет оценки"}${aLessFuel ? `<span class="win-pill">Экономичнее</span>` : ""}</div>
           <div class="compare-row-label">Расход и топливо</div>
-          <div class="compare-cell right ${bLessFuel ? "win" : ""}">${bLessFuel ? `<span class="win-pill">Экономичнее</span>` : ""}${consB} л / 100 км · ${escapeHtml(carB.ownership?.fuelType || "")}</div>
+          <div class="compare-cell right ${bLessFuel ? "win" : ""}">${bLessFuel ? `<span class="win-pill">Экономичнее</span>` : ""}${consB ? consB+" л / 100 км · "+carB.ownership.fuelType : "Нет оценки"}</div>
         </div>
-        <div class="compare-row">
-          <div class="compare-cell ${aLessTax ? "win" : ""}">${fmtRub(taxA)}/год${aLessTax ? `<span class="win-pill">Ниже налог</span>` : ""}</div>
-          <div class="compare-row-label">Налог (Москва 2026)</div>
-          <div class="compare-cell right ${bLessTax ? "win" : ""}">${bLessTax ? `<span class="win-pill">Ниже налог</span>` : ""}${fmtRub(taxB)}/год</div>
+        <div class="compare-row" data-amounts="${taxA}|${taxB}">
+          <div class="compare-cell ${aLessTax ? "win" : ""}">${taxA ? fmtRub(taxA)+"/год" : "Нет оценки"}${aLessTax ? `<span class="win-pill">Ниже налог</span>` : ""}</div>
+          <div class="compare-row-label">Базовый налог (Москва)</div>
+          <div class="compare-cell right ${bLessTax ? "win" : ""}">${bLessTax ? `<span class="win-pill">Ниже налог</span>` : ""}${taxB ? fmtRub(taxB)+"/год" : "Нет оценки"}</div>
         </div>
         <div class="compare-row">
           <div class="compare-cell" style="color:var(--text-muted); font-weight:500;">${escapeHtml(carA.notes)}</div>
@@ -1299,22 +1637,23 @@
           </div>
           <div class="battle-export-copy">
             <span class="battle-export-kicker">ЭКСПОРТ БАТТЛА · 1080×1350</span>
-            <strong>Сохрани карточку сравнения или отправь другу</strong>
-            <span>Готовый PNG-постер для сторис и Telegram-чатов, либо прямая ссылка на эту пару</span>
+            <strong>Сохрани сравнение</strong>
+            <span>PNG-постер для сторис и Telegram или ссылка на эту пару</span>
           </div>
         </div>
         <div class="battle-share-btns">
           <button type="button" class="btn btn-amber btn-poster" id="battlePosterBtn" data-poster-a="${carA.id}" data-poster-b="${carB.id}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
             <span>Скачать постер</span>
           </button>
           <button type="button" class="btn btn-glass btn-poster" id="battleShareBtn" data-share-a="${carA.id}" data-share-b="${carB.id}">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>Ссылка на баттл</span>
+            <span>Поделиться сравнением</span>
           </button>
         </div>
       </div>
     `;
+    showExpenses();
   }
 
   function toggleCompare(carId) {
@@ -1366,10 +1705,12 @@
     ["calcPriceRange", "calcDownRange", "calcYearsRange", "calcRateRange", "calcKmRange"].forEach((id) => {
       document.getElementById(id).addEventListener("input", updateCalculator);
     });
+    document.getElementById("calcTaxFactor").addEventListener("change", updateCalculator);
     document.getElementById("calcKaskoCheck").addEventListener("change", updateCalculator);
   }
 
   function applyCarToCalculator(car) {
+    if (state.currentCalcCar?.id !== car.id) document.getElementById("calcTaxFactor").checked = false;
     state.currentCalcCar = car;
     const price = car.priceNum || 3_500_000;
     const priceInput = document.getElementById("calcPriceRange");
@@ -1396,7 +1737,7 @@
     const car = state.currentCalcCar || cars[0];
     const own = car.ownership || {
       fuelType: "АИ-95",
-      fuelPrice: 77.12,
+      fuelPrice: 77.86,
       consumption: 9.0,
       taxHp: 150,
       luxury: false,
@@ -1413,15 +1754,10 @@
     const kmYear = Number(document.getElementById("calcKmRange").value);
     const withKasko = document.getElementById("calcKaskoCheck").checked;
 
-    const fuelYearly = (kmYear / 100) * own.consumption * own.fuelPrice;
-    const fuelMonthly = fuelYearly / 12;
-
-    const kaskoYearly = withKasko ? Math.round((price * own.kaskoPct) / 100) : 0;
-    const insYearly = own.osago + kaskoYearly;
-
-    const serviceYearly = own.serviceYear;
-    const taxYearly = own.taxYear;
-
+    const enhancedTax = document.getElementById("calcTaxFactor").checked;
+    const [fuelYearly,serviceYearly,taxYearly,osago,kaskoYearly]=yearlyExpenses(own,kmYear,price,withKasko,enhancedTax);
+    const fuelMonthly=fuelYearly/12;
+    const insYearly=osago+kaskoYearly;
     const runMonthly = (fuelYearly + insYearly + serviceYearly + taxYearly) / 12;
 
     const downSum = Math.round((price * downPct) / 100);
@@ -1472,11 +1808,28 @@
     animateOdometer(document.getElementById("calcFuelMonthly"), Math.round(fuelMonthly), fmtRub, 220);
     animateOdometer(document.getElementById("calcInsYearly"), Math.round(insYearly), fmtRub, 220);
     animateOdometer(document.getElementById("calcServiceYearly"), Math.round(serviceYearly), fmtRub, 220);
-    document.getElementById("calcTaxLabel").textContent = own.luxury
-      ? `Налог (${own.taxHp} л.с. · ×3 роскошь)`
+    document.getElementById("calcTaxLabel").textContent = enhancedTax
+      ? `Налог (${own.taxHp} л.с. · ×3)`
       : `Налог Москва (${own.taxHp} л.с.)`;
     animateOdometer(document.getElementById("calcTaxYearly"), Math.round(taxYearly), fmtRub, 220);
 
+    const noCosts=Boolean(own.unavailable);
+    for(const id of ["calcKmRange","calcKaskoCheck","calcTaxFactor"]){
+      const control = document.getElementById(id);
+      control.disabled = noCosts;
+      control.closest(".calc-field,.calc-checkbox").hidden = noCosts;
+    }
+    for(const id of ["calcFuelMonthly","calcInsYearly","calcServiceYearly","calcTaxYearly"]){
+      document.getElementById(id).parentNode.hidden=noCosts;
+    }
+    const result=document.querySelector(".calc-result-body");
+    result.classList.toggle("loan-only",noCosts);
+    if(noCosts){
+      document.getElementById("calcFuelSpec").textContent="Расходы не подтверждены";
+      document.getElementById("calcEyebrow").textContent=state.calcMode==="credit"?"ТОЛЬКО ПЛАТЁЖ ПО КРЕДИТУ":"СТОИМОСТЬ ПОКУПКИ";
+      if(state.calcMode==="cash") animateOdometer(document.getElementById("calcTotalMonthly"),price,fmtRub,220);
+      document.getElementById("calcTotalSub").textContent="Пока нет полной оценки расходов на содержание.";
+    }
     const loanStrip = document.getElementById("calcLoanStrip");
     loanStrip.hidden = state.calcMode === "cash";
     animateOdometer(document.getElementById("calcLoanAmount"), Math.round(loan), fmtRub, 220);
@@ -1502,17 +1855,14 @@
     const body = document.getElementById("modalBody");
     const isCompared = isCarInBattle(car.id);
 
-    const thumbsHtml =
-      car.images && car.images.length > 1
-        ? `<div class="modal-thumbs">${car.images
-            .map(
-              (src, i) => `
-              <button type="button" class="modal-thumb ${i === 0 ? "active" : ""}" data-modal-img="${src}">
-                <img src="${src}" alt="" />
-              </button>`
-            )
-            .join("")}</div>`
-        : "";
+    const editorial=car.id===car.groupId;
+    const shots=galleryFor(car);
+    const start=state.page==="catalog"?Object.keys(scenes).indexOf(state.photos):0;
+    const first=shots[start];
+    const thumbsHtml=`<div class="modal-thumbs" aria-label="Галерея модели">${shots.map(({src,thumb,label},i)=>
+      `<button type="button" class="modal-thumb ${i===start?"active":""}" aria-pressed="${i===start}" aria-label="${label}" data-modal-img="${src}" data-label="${label}" data-number="${i+1}">
+         <img loading="lazy" src="${thumb}" alt="">
+       </button>`).join("")}</div>`;
 
     const modalGenTabs =
       gens.length > 1
@@ -1552,43 +1902,53 @@
 
     body.innerHTML = `
       <div class="modal-gallery" id="modalGallery">
-        <img id="modalMainImg" src="${car.cover}" alt="${escapeHtml(car.groupName)}" />
+        <img id="modalMainImg" src="${first.src}" alt="${escapeHtml(car.groupName)}" draggable="false" />
+        <button type="button" class="shotMove prev" aria-label="Предыдущий кадр" data-step="-1">‹</button>
+        <button type="button" class="shotMove next" aria-label="Следующий кадр" data-step="1">›</button>
       </div>
       ${thumbsHtml}
+      <div class="gallery-info"><span id="shotLabel" aria-live="polite">${start+1} / ${shots.length} · ${first.label}</span><a id="openPhoto" href="${first.src}" target="_blank" rel="noopener">Полный размер</a></div>
       <div class="modal-content">
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <span class="badge badge-${car.badgeType}">${escapeHtml(car.badge)}</span>
-          <span class="badge">${escapeHtml(car.marketLabel)} · ${escapeHtml(car.years)}</span>
+          ${car.marketLabel===car.years?"":`<span class="badge">${escapeHtml(car.years)}</span>`}
         </div>
         <h2 id="modalTitle" style="font-family:var(--font-display); font-size:24px; margin:0 0 4px;">${escapeHtml(car.groupName)}</h2>
-        <div style="color:var(--text-muted); font-size:14px; margin-bottom:12px;">${escapeHtml(car.genLabel)} · ${escapeHtml(car.trim)}</div>
+        <div style="color:var(--text-muted); font-size:14px; margin-bottom:12px;">${escapeHtml([...new Set([car.genLabel,car.trim])].join(" · "))}</div>
 
         ${modalGenTabs}
         ${modalVarPills}
 
-        ${car.genNote ? `<p class="modal-gen-note"><strong style="color:var(--text);">Поколение:</strong> ${escapeHtml(car.genNote)}</p>` : ""}
+        ${car.genNote && !editorial ? `<p class="modal-gen-note"><strong style="color:var(--text);">Поколение:</strong> ${escapeHtml(car.genNote)}</p>` : ""}
 
         <div class="car-prices" style="margin-bottom:16px;">
           <div>
-            <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase;">Реальная цена в РФ</div>
+            <div style="font-size:11px; color:var(--text-dim); text-transform:uppercase;">Цена в России</div>
             <div class="car-price-main" style="font-size:20px;">${escapeHtml(car.priceText)}</div>
           </div>
           ${altBlock}
         </div>
 
+        ${sourceLine(car)}
+        ${car.id==="lada-vesta-ng-sport"?'<div class="sport-source">Оригинал у <a target="_blank" rel="noopener" href="https://www.avtogermes.ru/images/marks/lada/vesta_sport/i-restajling/colors/633/lada-vesta-sport-sport-i-restajling-temno-seryj-metallik.02065489ad9226c5ab8ec7ae0d212bcf.png">АвтоГЕРМЕС</a> · <a target="_blank" rel="noopener" href="https://www.lada.ru/press-releases/122361">Материалы LADA</a></div>':""}
         <div class="modal-specs-grid">
           <div class="spec-pill"><span>Двигатель</span><strong>${escapeHtml(car.engine)}</strong></div>
           <div class="spec-pill"><span>Коробка передач</span><strong>${escapeHtml(car.kpp)}</strong></div>
           <div class="spec-pill"><span>Привод</span><strong>${escapeHtml(car.drive)}</strong></div>
-          <div class="spec-pill"><span>Налог Москва 2026</span><strong>${fmtRub(car.ownership?.taxYear || 0)} / год</strong></div>
+          <div class="spec-pill"><span>Базовый налог · Москва</span><strong>${car.ownership?.unavailable?"Нет оценки":fmtRub(car.ownership.taxYear)+" / год"}</strong></div>
         </div>
 
         <div class="modal-note-box">
           <strong style="display:block; color:var(--amber-bright); font-size:11.5px; letter-spacing:0.08em; margin-bottom:4px;">ГЛАВНЫЙ НЮАНС REVARO</strong>
           ${escapeHtml(car.notes)}
+          ${!editorial&&car.guide?.length?`<details class="guidePrices"><summary>Цены из выпусков REVARO</summary>${car.guide.map(m=>`<p>${escapeHtml(m.version)} · ${escapeHtml(m.date)}<br>${escapeHtml(m.price)}${m.rrc!==m.price?"<br>"+escapeHtml(m.rrc):""}</p>`).join("")}</details>`:""}
         </div>
 
+        ${["lada-vesta-ng-sportline","lada-vesta-ng-sport"].includes(car.id)
+          ? '<a href="?battle=lada-vesta-ng-sportline%7Clada-vesta-ng-sport#compare" class="studio-link sport-pair"><span class="split-symbol"></span>Сравнить Sportline и Sport 147</a>' : ""}
+        ${Plus.tools(car)}
         <div class="modal-cta-row">
+          ${stageControl(car)}
           <button type="button" class="btn btn-amber" data-calc-car="${car.id}">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
             <span>Посчитать в месяц</span>
@@ -1597,13 +1957,27 @@
             <span>${isCompared ? "✓ В баттле" : "+ В сравнение"}</span>
           </button>
           <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn btn-ghost">
-            <span>Telegram ↗</span>
+            <span>Telegram</span>
           </a>
         </div>
       </div>
     `;
 
     modal.hidden = false;
+    const gallery=body.querySelector("#modalGallery");
+    let startTouch;
+    gallery.addEventListener("touchstart",e=>{startTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
+    gallery.addEventListener("touchend",e=>{
+      if(!startTouch)return;
+      const dx=e.changedTouches[0].clientX-startTouch.clientX;
+      const dy=e.changedTouches[0].clientY-startTouch.clientY;
+      if(Math.abs(dx)>44&&Math.abs(dx)>1.5*Math.abs(dy))stepGallery(dx<0?1:-1);
+      startTouch=null;
+    },{passive:true});
+    body.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>stepGallery(+b.dataset.step));
+    modal.querySelector(".modal-sheet").scrollTop=0;
+    const rail=body.querySelector(".modal-thumbs");
+    rail.scrollLeft=rail.querySelector(".active").offsetLeft-rail.clientWidth/2+32;
     document.body.style.overflow = "hidden";
   }
 
@@ -1613,125 +1987,34 @@
   }
 
   // =========================================================================
-  // 7. Интерактивный нейтральный фон (точки убегают волной от мышки)
-  // =========================================================================
-  function initAeroBackground() {
-    const canvas = document.getElementById("aeroBg");
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    let width = 0;
-    let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let points = [];
-    const mouse = { x: -9999, y: -9999, active: false };
-
-    const SPACING = 36;
-    const RADIUS = 185;
-    const PUSH_STRENGTH = 46;
-
-    function buildGrid() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      points = [];
-      const cols = Math.ceil(width / SPACING) + 1;
-      const rows = Math.ceil(height / SPACING) + 1;
-      const offsetX = (width - (cols - 1) * SPACING) / 2;
-      const offsetY = (height - (rows - 1) * SPACING) / 2;
-
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const bx = offsetX + c * SPACING;
-          const by = offsetY + r * SPACING;
-          points.push({ bx, by, x: bx, y: by, vx: 0, vy: 0 });
-        }
-      }
-    }
-
-    const onMove = (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
-    };
-
-    window.addEventListener("resize", buildGrid);
-    window.addEventListener("mousemove", onMove, { passive: true });
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("mouseleave", () => {
-      mouse.active = false;
-      mouse.x = -9999;
-      mouse.y = -9999;
+  function initShowroomGestures() {
+    const button=document.getElementById("inspectCar");
+    let start=null;
+    let swiped=false;
+    button.addEventListener("pointerdown",e=>{
+      if(!e.isPrimary || e.button!==0) return;
+      start={x:e.clientX,y:e.clientY,id:e.pointerId};
+      swiped=false;
+      button.setPointerCapture(e.pointerId);
     });
-
-    buildGrid();
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        let glow = 0;
-
-        if (mouse.active) {
-          const dx = p.x - mouse.x;
-          const dy = p.y - mouse.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq < RADIUS * RADIUS && distSq > 0.01) {
-            const dist = Math.sqrt(distSq);
-            const force = 1 - dist / RADIUS;
-            const push = force * force * PUSH_STRENGTH;
-            p.vx += (dx / dist) * push * 0.22;
-            p.vy += (dy / dist) * push * 0.22;
-            glow = force;
-          }
-        }
-
-        p.vx += (p.bx - p.x) * 0.09;
-        p.vy += (p.by - p.y) * 0.09;
-        p.vx *= 0.76;
-        p.vy *= 0.76;
-        p.x += p.vx;
-        p.y += p.vy;
-
-        const disp = Math.hypot(p.x - p.bx, p.y - p.by);
-        const intensity = Math.min(1, Math.max(glow, disp / 16));
-
-        if (intensity > 0.04) {
-          const r = 1.5 + intensity * 1.9;
-          ctx.fillStyle = `rgba(251, 191, 36, ${(0.24 + intensity * 0.68).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.fillStyle = "rgba(180, 196, 222, 0.24)";
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.35, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      requestAnimationFrame(draw);
-    }
-
-    requestAnimationFrame(draw);
-  }
-
-  function initHeroTilt() {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const card = document.getElementById("stageCard");
-    if (!card) return;
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(1000px) rotateX(${(-y * 3.5).toFixed(2)}deg) rotateY(${(x * 4.5).toFixed(2)}deg)`;
+    button.addEventListener("pointercancel",()=>{start=null;});
+    button.addEventListener("pointerup",e=>{
+      if(!start || e.pointerId!==start.id)return;
+      const dx=e.clientX-start.x,dy=e.clientY-start.y;
+      start=null;
+      swiped=Math.abs(dx)>40 && Math.abs(dx)>1.45*Math.abs(dy);
+      if(swiped)renderStage(state.stageIdx+(dx<0?1:-1));
     });
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
+    button.addEventListener("click",e=>{
+      if(swiped && e.detail){e.preventDefault();e.stopImmediatePropagation();}
+      swiped=false;
+    },true);
+    const thumbs=document.getElementById("stageThumbs");
+    thumbs.addEventListener("keydown",e=>{
+      if (!["ArrowRight","ArrowLeft"].includes(e.key))return;
+      e.preventDefault();
+      renderStage(state.stageIdx+(e.key==="ArrowRight"?1:-1));
+      thumbs.querySelector(".stage-thumb.active").focus({preventScroll:true});
     });
   }
 
@@ -1777,7 +2060,33 @@
     if (window.location.hash) els.forEach((el) => el.classList.add("in-view"));
   }
 
+  function saveVersion(id){
+      if(saved.has(id)) saved.delete(id); else saved.add(id);
+      let message=saved.has(id)?"Добавлено в избранное":"Убрано из избранного";
+      try{localStorage.setItem(garageKey,JSON.stringify([...saved]))}
+      catch{message+=" · только до закрытия страницы"}
+      document.querySelectorAll("[data-save]").forEach(b=>{
+        if(b.dataset.save===id) b.outerHTML=saveControl(cars.find(c=>c.id===id));
+      });
+      if(state.onlySaved) renderCatalog();
+      garageStatus();showToast(message);
+  }
   function bindGlobalEvents() {
+    document.getElementById("garageFilter").onclick=()=>{
+      state.onlySaved=!state.onlySaved;
+      renderCatalog();
+    };
+    document.querySelectorAll("[data-photos]").forEach(b=>b.onclick=()=>{
+      state.photos=b.dataset.photos;
+      document.querySelectorAll("[data-photos]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+      renderCatalog();
+    });
+    document.addEventListener("click",e=>{
+      const btn=e.target.closest("[data-save]");
+      if(!btn) return;
+      const id=btn.dataset.save;
+      saveVersion(id);
+    });
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
       renderCatalog();
@@ -1820,6 +2129,7 @@
     });
 
     const resetAll = () => {
+      state.onlySaved=false;
       state.search = "";
       state.tier = "all";
       state.maxBudget = null;
@@ -1851,6 +2161,13 @@
       });
     });
 
+    document.addEventListener("click",e=>{
+      if(!e.target.closest(".sport-pair") || e.metaKey || e.ctrlKey || e.shiftKey)return;
+      e.preventDefault();
+      closeCarModal();
+      document.querySelector('#presetDuels [data-pair^="lada-vesta-ng-sportline|"]').click();
+      switchPage("compare");
+    });
     document.getElementById("presetDuels").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-pair]");
       if (!btn) return;
@@ -1980,12 +2297,24 @@
         return;
       }
 
+      const put=e.target.closest("[data-to-stage],[data-choice]");
+      if(put){
+        pinStage(put.dataset.toStage||put.dataset.choice,put);
+        return;
+      }
+      if(e.target.closest(".stage-all")){
+        searchStage.value="";
+        versionsMode.setAttribute("aria-pressed","false");
+        showChoices();
+        chooser.showModal();
+        if(matchMedia("(pointer:fine)").matches)searchStage.focus();
+        sfx.open();
+        return;
+      }
       const thumb = e.target.closest("[data-stage-idx]");
       if (thumb) {
         renderStage(Number(thumb.dataset.stageIdx));
-        startStageAutoplay();
         haptic("light");
-        sfx.tick();
         return;
       }
 
@@ -2016,10 +2345,18 @@
       if (modalThumb) {
         const main = document.getElementById("modalMainImg");
         if (main) main.src = modalThumb.dataset.modalImg;
-        document.querySelectorAll(".modal-thumb").forEach((t) => t.classList.toggle("active", t === modalThumb));
+        document.getElementById("openPhoto").href=modalThumb.dataset.modalImg;
+        const rail=modalThumb.parentElement;
+        document.getElementById("shotLabel").textContent=modalThumb.dataset.number+" / "+rail.children.length+" · "+modalThumb.dataset.label;
+        rail.querySelectorAll(".modal-thumb").forEach(t=>{
+          t.classList.toggle("active",t===modalThumb);
+          t.setAttribute("aria-pressed",t===modalThumb);
+        });
+        rail.scrollLeft=modalThumb.offsetLeft-rail.clientWidth/2+modalThumb.offsetWidth/2;
         return;
       }
 
+      if (e.target.closest("a")) return;
       const openTarget = e.target.closest("[data-open-car]");
       if (openTarget) {
         openCarModal(openTarget.dataset.openCar);
@@ -2031,6 +2368,10 @@
       if (e.target.id === "carModal") closeCarModal();
     });
     document.addEventListener("keydown", (e) => {
+      if(chooser.open||Plus.open)return;
+      if(!document.getElementById("carModal").hidden&&["ArrowRight","ArrowLeft"].includes(e.key)){
+        e.preventDefault();stepGallery(e.key==="ArrowRight"?1:-1);return;
+      }
       if (e.key === "Escape") {
         closeCarModal();
         closeCmdk();
@@ -2051,10 +2392,6 @@
       }
     });
 
-    const stageCard = document.getElementById("stageCard");
-    stageCard.addEventListener("mouseenter", () => clearInterval(stageTimer));
-    stageCard.addEventListener("mouseleave", startStageAutoplay);
-
     document.querySelectorAll(".tab-item").forEach((item) => {
       item.addEventListener("click", () => {
         document.querySelectorAll(".tab-item").forEach((t) => t.classList.toggle("active", t === item));
@@ -2069,9 +2406,28 @@
   // =========================================================================
   const VALID_PAGES = new Set(["catalog", "evolution", "compare", "calculator"]);
 
+  let firstBattle = true;
+  let ensureStudio;
   function switchPage(pageId, { updateHash = true, scrollTop = true, scrollToId = null } = {}) {
     const target = VALID_PAGES.has(pageId) ? pageId : "catalog";
+    const changed = state.page !== target;
+    if (target === "compare" && firstBattle) {
+      firstBattle=false;
+      if (!state.compareSlots.some(Boolean) && !new URLSearchParams(location.search).has("battle")) {
+        state.compareSlots=document.querySelector("#presetDuels [data-pair]").dataset.pair.split("|");
+        renderCompare();
+        syncCompareButtonsInPlace();
+      }
+    }
+    const behavior = changed || matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
     state.page = target;
+    if(document.body.dataset.view !== target) document.body.dataset.view = target;
+    if (target === "compare") requestAnimationFrame(centerBattleChoices);
+    if (target === "calculator" && state.currentCalcCar) updateCalculator();
+    document.querySelectorAll("[data-page-link]").forEach(link=>{
+      if(link.dataset.pageLink===target)link.setAttribute("aria-current","page");
+      else link.removeAttribute("aria-current");
+    });
 
     document.querySelectorAll(".app-page").forEach((el) => {
       const active = el.dataset.page === target;
@@ -2082,6 +2438,7 @@
       }
     });
 
+    if(target==="evolution")ensureStudio?.();
     document.querySelectorAll("[data-page-link]").forEach((a) => {
       a.classList.toggle("active", a.dataset.pageLink === target);
     });
@@ -2092,6 +2449,11 @@
       const hashTarget = scrollToId || target;
       try {
         const u = new URL(window.location.href);
+        if(u.searchParams.has("calc")||u.searchParams.has("battle"))
+          for(const k of ["calc","mode","period","km","kasko","tax","price","down","years","rate"])u.searchParams.delete(k);
+        u.searchParams.delete("car");
+        if (target==="compare" && state.compareSlots.every(Boolean)) u.searchParams.set("battle",state.compareSlots.join("|"));
+        else u.searchParams.delete("battle");
         u.hash = hashTarget;
         window.history.replaceState(null, "", u.toString());
       } catch (_) {}
@@ -2099,10 +2461,10 @@
 
     if (scrollToId) {
       setTimeout(() => {
-        document.getElementById(scrollToId)?.scrollIntoView({ behavior: "smooth" });
+        document.getElementById(scrollToId)?.scrollIntoView({ behavior });
       }, 40);
     } else if (scrollTop) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior });
     }
   }
 
@@ -2114,7 +2476,7 @@
         const target = pageLink.dataset.pageLink;
         sfx.tick();
         haptic("light");
-        switchPage(target, { updateHash: true, scrollTop: true });
+        switchPage(target, { updateHash: true, scrollToId: target==="catalog" ? "catalog" : null });
         return;
       }
 
@@ -2124,7 +2486,8 @@
       const hash = anchor.getAttribute("href").slice(1);
       if (hash === "top") {
         e.preventDefault();
-        switchPage("catalog", { updateHash: false, scrollTop: true });
+        switchPage("catalog", { updateHash: true, scrollTop: true });
+        history.replaceState(null,"",location.pathname+"#top");
       } else if (hash === "catalog") {
         e.preventDefault();
         switchPage("catalog", { updateHash: true, scrollTop: false, scrollToId: "catalog" });
@@ -2154,7 +2517,7 @@
     if (initHash === "table-pdf") {
       switchPage("calculator", { updateHash: false, scrollTop: false, scrollToId: "table-pdf" });
     } else if (VALID_PAGES.has(initHash)) {
-      switchPage(initHash, { updateHash: false, scrollTop: false });
+      switchPage(initHash, { updateHash: false, scrollTop: initHash!=="catalog" });
     } else {
       switchPage("catalog", { updateHash: false, scrollTop: false });
     }
@@ -2163,185 +2526,307 @@
   // =========================================================================
   // 7. Пункт 1: Шторка «Эволюция кузова» (студийный CGI Pixel-Lock гараж REVARO)
   // =========================================================================
+  // Одна пара связывает карточку каталога, студийную сцену и Баттл.
   const EVOLUTION_PAIRS = [
-    {
-      slug: "bmw-m5",
-      label: "BMW M5 · F90 ↔ G90",
-      beforeId: "bmw-m5-f90-lci-comp",
-      afterId: "bmw-m5-g90-sedan",
-      summary:
-        "Переход с чистого битурбо V8 (625 л.с.) на гибрид 727 л.с., светящаяся решётка Iconic Glow, расширенные арки и полностью новый салон.",
-    },
-    {
-      slug: "vesta-sport",
-      label: "LADA Vesta Sport · Дорест ↔ NG",
-      beforeId: "lada-vesta-dorest-sport",
-      afterId: "lada-vesta-ng-sportline",
-      summary:
-        "Узкая LED-оптика вместо классических галогеновых фар, свежий X-face бампер, чёрная крыша, вертикальный планшет и акценты Sportline.",
-    },
-  ];
+    ["bmw-m5","BMW M5","bmw-m5-f90-lci-comp","bmw-m5-g90-sedan","F90","G90","У M5 появился электромотор. Вместе с бензиновым V8 он выдаёт 727 л.с. Снаружи новое поколение выдают широкие арки и узкие фары."],
+    ["porsche-911","Porsche 911","porsche-911-991-2-carrera-s","porsche-911-992-2-carrera","991.2","992.2","Узнаваемая линия крыши сохранилась. Посмотри на передний бампер и оптику. В салоне у 992.2 приборная панель стала полностью цифровой."],
+    ["vesta-sport","LADA Vesta","lada-vesta-dorest-sport","lada-vesta-ng-sportline","Sport","Sportline","У Vesta NG изменились фары и рисунок бампера. В этой паре ранняя Sport мощнее новой Sportline. Это две разные спортивные версии."],
+    ["vesta-ng","Vesta NG","lada-vesta-ng-sportline","lada-vesta-ng-sport","Sportline","Sport","Две версии одного поколения. У Sport двигатель 1,8 л и шестиступенчатая механика. Sportline оснащена мотором 1,6 л и пятиступенчатой коробкой."],
+    ["changan-cs75","CS75 Plus","changan-cs75-ii-fl","changan-cs75-plus-new-lyuks-tehno","II FL","IV","У нового CS75 Plus решётка почти сливается с бампером. В салоне три экрана, один из них предназначен для переднего пассажира."],
+    ["skoda-karoq","Škoda Karoq","skoda-karoq-dorest-14-2wd","skoda-karoq-eu-15tsi","1.4 TSI","1.5 TSI","После обновления у Karoq изменились решётка и форма фар. В этой паре объём двигателя вырос, а мощность осталась прежней."],
+    ["niva-bronto","Niva Bronto","lada-niva-bronto-dorest","lada-niva-bronto-tehno-1-8-2026","1.7","1.8","Знакомый силуэт скрывает главную перемену. У версии «Техно» под капотом двигатель объёмом 1,8 литра, а раздаткой теперь управляет один рычаг."]
+  ].map(([slug,name,beforeId,afterId,left,right,summary])=>({
+    slug,name,left,right,summary,before:cars.find(c=>c.id===beforeId),after:cars.find(c=>c.id===afterId)
+  })).filter(p=>p.before && p.after);
 
   function initEvolutionSlider() {
-    const tabsEl = document.getElementById("evoTabs");
-    const stageEl = document.getElementById("evoStage");
-    const imgBefore = document.getElementById("evoImgBefore");
-    const imgAfter = document.getElementById("evoImgAfter");
-    const toBattleBtn = document.getElementById("evoToBattleBtn");
-    if (!tabsEl || !stageEl || !imgBefore || !imgAfter) return;
-
-    const validPairs = EVOLUTION_PAIRS.map((p) => ({
-      ...p,
-      before: cars.find((c) => c.id === p.beforeId),
-      after: cars.find((c) => c.id === p.afterId),
-    })).filter((p) => p.before && p.after);
-
-    if (!validPairs.length) return;
-
-    let currentPos = 50;
-    function setPos(pct) {
-      currentPos = Math.max(4, Math.min(96, pct));
-      stageEl.style.setProperty("--evo-pos", `${currentPos}%`);
-      stageEl.setAttribute("aria-valuenow", String(Math.round(currentPos)));
+    if (!EVOLUTION_PAIRS.length) return;
+    const get = id=>document.getElementById(id);
+    const tabs=get("evoTabs"), stage=get("evoStage"), sweep=get("sweep");
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    let position=50, frame=0, pointer=null, mode="split";
+    const source = (pair,side) => pair.slug==="vesta-ng" ? (side==="before"?"assets/night/sportline-hd.webp":"assets/night/vesta-sport-ng.webp")
+      : ["bmw-m5","vesta-sport"].includes(pair.slug)
+      ? "assets/cars/evo-cgi-"+pair.slug+"-"+side+".jpg"
+      : "assets/cars/studio-"+pair.slug+"-"+side+".webp";
+    const current=()=>EVOLUTION_PAIRS[state.evoIdx];
+    const parts=get("partChoices"), hint=get("partHint");
+    const layers=[get("partBefore"),get("partAfter")];
+    let selected=-1, crop=384, zones=[], preview=-1;
+    function light(idx){
+      const visible=preview<0?idx:preview;
+      Array.from(parts.children).forEach((btn,j)=>{
+        btn.setAttribute("aria-pressed",j===idx);
+        btn.classList.toggle("lit",j===visible);
+      });
+      layers.forEach(layer=>Array.from(layer.children).forEach((group,j)=>group.classList.toggle("lit",j===visible)));
+      hint.textContent=visible<0?"":zones[visible].note;
     }
-
-    function renderEvo(idx, withEffects = false) {
-      state.evoIdx = (idx + validPairs.length) % validPairs.length;
-      const pair = validPairs[state.evoIdx];
-      const { before, after } = pair;
-
-      tabsEl.innerHTML = validPairs
-        .map(
-          (p, i) => `
-          <button type="button" class="evo-tab ${i === state.evoIdx ? "active" : ""}"
-            role="tab" aria-selected="${i === state.evoIdx}" data-evo-idx="${i}">
-            ${escapeHtml(p.label)}
-          </button>`
-        )
-        .join("");
-
-      const beforeSrc = `assets/cars/evo-cgi-${pair.slug}-before.jpg`;
-      const afterSrc = `assets/cars/evo-cgi-${pair.slug}-after.jpg`;
-
-      if (withEffects) {
-        imgBefore.style.opacity = "0.25";
-        imgAfter.style.opacity = "0.25";
-        setTimeout(() => {
-          imgBefore.src = beforeSrc;
-          imgBefore.alt = `${before.groupName} ${before.genLabel}`;
-          imgAfter.src = afterSrc;
-          imgAfter.alt = `${after.groupName} ${after.genLabel}`;
-          imgBefore.style.opacity = "1";
-          imgAfter.style.opacity = "1";
-        }, 90);
-      } else {
-        imgBefore.src = beforeSrc;
-        imgBefore.alt = `${before.groupName} ${before.genLabel}`;
-        imgAfter.src = afterSrc;
-        imgAfter.alt = `${after.groupName} ${after.genLabel}`;
-        imgBefore.style.opacity = "1";
-        imgAfter.style.opacity = "1";
-      }
-
-      document.getElementById("evoTitleBefore").textContent = `${before.genShort} · ${before.tabLabel}`;
-      document.getElementById("evoPriceBefore").innerHTML = formatPriceClean(before.priceText);
-      document.getElementById("evoTitleAfter").textContent = `${after.genShort} · ${after.tabLabel}`;
-      document.getElementById("evoPriceAfter").innerHTML = formatPriceClean(after.priceText);
-      document.getElementById("evoSummaryText").textContent = pair.summary;
-
-      const deltaPrice = (after.priceNum || 0) - (before.priceNum || 0);
-      const deltaPriceEl = document.getElementById("evoDeltaPrice");
-      const signP = deltaPrice >= 0 ? "+" : "−";
-      animateOdometer(
-        deltaPriceEl,
-        Math.abs(deltaPrice),
-        (v) => `${signP}${fmtRub(Math.round(v / 1000) * 1000)}`,
-        280
-      );
-
-      const deltaHp = (after.hp || 0) - (before.hp || 0);
-      const deltaHpEl = document.getElementById("evoDeltaHp");
-      if (deltaHp === 0) {
-        deltaHpEl.textContent = `Одинаково (${after.hp} л.с.)`;
-      } else {
-        deltaHpEl.textContent = `${deltaHp > 0 ? "+" : ""}${deltaHp} л.с. (${before.hp} → ${after.hp})`;
-      }
-
-      if (toBattleBtn) {
-        toBattleBtn.onclick = () => {
-          state.compareSlots = [before.id, after.id];
-          renderCompare();
-          syncCompareButtonsInPlace();
-          sfx.switch();
-          haptic("medium");
-          switchPage("compare");
-        };
-      }
-
-      if (withEffects) {
-        applyBrandAtmosphere(after);
-        sfx.switch();
-        haptic("light");
-      }
-      setPos(50);
+    function selectDetail(idx){
+      if(selected===idx && preview<0)return;
+      preview=-1;
+      selected=idx;
+      light(idx);
     }
-
-    tabsEl.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-evo-idx]");
-      if (!btn) return;
-      renderEvo(Number(btn.dataset.evoIdx), true);
-    });
-
-    let dragging = false;
-    function updateFromClientX(clientX) {
-      const rect = stageEl.getBoundingClientRect();
-      if (!rect.width) return;
-      const pct = ((clientX - rect.left) / rect.width) * 100;
-      setPos(pct);
+    function measure(){
+      if(!stage.clientHeight)return;
+      crop=Math.min(384,216*stage.clientWidth/stage.clientHeight);
+      stage.style.setProperty('--pen',((stage.clientWidth<600?1.1:1.42)*crop/stage.clientWidth).toFixed(3));
+      zones.forEach((zone,i)=>{
+        const boxes=layers.map(layer=>layer.children[i].firstElementChild.getBBox());
+        const left=Math.min(...boxes.map(b=>b.x)),right=Math.max(...boxes.map(b=>b.x+b.width));
+        zone.center=(left+right)/2;
+        zone.radius=(right-left)/2;
+      });
     }
-
-    stageEl.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      stageEl.classList.add("is-dragging", "has-interacted");
-      stageEl.setPointerCapture(e.pointerId);
-      updateFromClientX(e.clientX);
-      sfx.tick();
-    });
-
-    stageEl.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      updateFromClientX(e.clientX);
-    });
-
-    const endDrag = () => {
-      if (!dragging) return;
-      dragging = false;
-      stageEl.classList.remove("is-dragging");
+    function makeDetails(pair){
+      selected=preview=-1;
+      hint.textContent="";
+      const list=RevaroDetails[pair.slug];
+      zones=list.map(([label,note])=>({label,note}));
+      parts.innerHTML=zones.map(({label,note},i)=>`<button type="button" aria-pressed="false" aria-description="${note}" data-detail="${i}">${label}</button>`).join("");
+      layers.forEach((layer,side)=>{
+        layer.innerHTML=list.map((item,i)=>`<g data-zone="${i}"><path class="halo" d="${item[side+2]}"/><path class="seam" d="${item[side+2]}" pathLength="1"/></g>`).join("");
+      });
+      measure();
+    }
+    function trackDetail(){
+      if(mode!=="split")return;
+      const x=192+(position/100-.5)*crop;
+      let nearest=-1, best=Infinity;
+      zones.forEach(({center,radius},idx)=>{
+        const delta=Math.abs(x-center);
+        if(delta<radius+3 && delta<best){nearest=idx;best=delta}
+      });
+      selectDetail(nearest);
+    }
+    new ResizeObserver(measure).observe(stage);
+    function inspect(i){
+      measure();
+      const {center:cx,radius:rx}=zones[i];
+      const center=50+(cx-192)*100/crop;
+      const offset=(rx+5)*100/crop;
+      move(Math.min(100,Math.max(0,position>center?center-offset:center+offset)),false,i);
+    }
+    parts.onclick=event=>{
+      const button=event.target.closest("[data-detail]");
+      if(button)inspect(+button.dataset.detail);
     };
-    stageEl.addEventListener("pointerup", endDrag);
-    stageEl.addEventListener("pointercancel", endDrag);
-
-    stageEl.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        stageEl.classList.add("has-interacted");
-        setPos(currentPos - 5);
-        sfx.tick();
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        stageEl.classList.add("has-interacted");
-        setPos(currentPos + 5);
-        sfx.tick();
-      }
+    function hover(idx){
+      if(pointer!==null || frame || idx===preview)return;
+      preview=idx;
+      light(selected);
+    }
+    stage.addEventListener("pointermove",e=>{
+      if(e.pointerType==="mouse")hover(Number(e.target.closest("[data-zone]")?.dataset.zone??-1));
     });
+    stage.addEventListener("pointerleave",()=>hover(-1));
+    // Сменяем оба слоя в одном кадре после декодирования.
+    let requestId=0;
+    async function renderFrames(pair) {
+      const id=++requestId;
+      const frames=["Before","After"].map(side=>{
+        const img=get("evoImg"+side).cloneNode(false);
+        img.src=source(pair,side.toLowerCase());
+        img.alt=pair.name+" "+(side==="Before"?pair.left:pair.right);
+        return img;
+      });
+      stage.setAttribute("aria-busy","true");
+      try {
+        await Promise.all(frames.map(img=>img.decode()));
+        if(id!==requestId) return;
+        for(const img of frames) get(img.id).replaceWith(img);
+      } catch {
+        if(id===requestId) layout("duo");
+      } finally {
+        if(id===requestId) stage.removeAttribute("aria-busy");
+      }
+    }
 
-    renderEvo(0, false);
+    function setPosition(value,detail) {
+      position=Math.min(100,Math.max(0,value));
+      stage.style.setProperty("--evo-pos",position+"%");
+      if(detail==null)trackDetail();else selectDetail(detail);
+      stage.setAttribute("aria-valuenow",Math.round(position));
+      stage.setAttribute("aria-valuetext",current().left+" "+Math.round(position)+"%, "+current().right+" "+Math.round(100-position)+"%");
+      for(const b of get("studioTools").querySelectorAll("[data-stop]"))
+        b.setAttribute("aria-pressed",Number(b.dataset.stop)===position);
+    }
+    function stop(){
+      cancelAnimationFrame(frame);
+      frame=0;
+      sweep.textContent="▷ Показать переход";
+    }
+    function move(target, tour=false,detail) {
+      stop();
+      if(reduced.matches) return setPosition(target,detail??-1);
+      const initial=position, start=performance.now();
+      // В автопросмотре шторка замедляется на каждой детали.
+      const beats=[];
+      let elapsed=0;
+      function beat(to,ms,focus){
+        beats.push({from:beats.at(-1)?.to??initial,to,ms,focus,start:elapsed});
+        elapsed+=ms;
+      }
+      if(tour){
+        sweep.textContent="Ⅱ Остановить";
+        beat(100,650,-1);
+        measure();
+        const regions=[...zones.keys()].sort((a,b)=>zones[a].center-zones[b].center);
+        for(let i=regions.length-1;i>=0;i--){
+          const {center:cx,radius:rx}=zones[regions[i]];
+          const center=50+(cx-192)*100/crop;
+          const radius=(rx+5)*100/crop;
+          beat(Math.min(100,center+radius),400,regions[i]);
+          beat(Math.max(0,center-radius),1350,regions[i]);
+        }
+        beat(0,420,-1);
+        beat(50,720,-1);
+      }else beat(target,410,detail??-1);
+      function tick(now){
+        const time=now-start;
+        const b=beats.find(b=>time<b.start+b.ms)??beats.at(-1);
+        const t=Math.max(0,Math.min(1,(time-b.start)/b.ms));
+        setPosition(b.from+(b.to-b.from)*(1-Math.cos(Math.PI*t))/2,b.focus);
+        if(time<elapsed)frame=requestAnimationFrame(tick);
+        else stop();
+      }
+      frame=requestAnimationFrame(tick);
+    }
+    function layout(next){
+      stop();
+      mode=next;
+      const split=mode==="split";
+      get("partPanel").hidden=stage.hidden=get("studioTools").hidden=get("expandStudio").hidden=!split;
+      get("duo").hidden=split;
+      get("studioNote").textContent=split?"ИИ-иллюстрация · Масштаб выровнен для сравнения дизайна":"Фото из каталога · Нажми на машину, чтобы открыть её паспорт";
+      document.querySelectorAll("[data-layout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.layout===mode));
+    }
+    function show(i){
+      if(!tabs.childElementCount)tabs.innerHTML=EVOLUTION_PAIRS.map((p,i)=>`<button data-index="${i}"><img loading="lazy" decoding="async" src="${source(p,"after")}" alt=""><span>${p.name}</span></button>`).join("");
+      state.evoIdx=i;
+      const pair=current(), {before,after,left,right}=pair;
+      layout(mode);
+      [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+      tabs.scrollLeft=tabs.children[i].offsetLeft-(tabs.clientWidth-tabs.children[i].offsetWidth)/2;
+      makeDetails(pair);
+      renderFrames(pair);
+      theater.setAttribute("aria-label",pair.name+" · "+left+" и "+right);
+      get("duo").innerHTML=[before,after].map((c,j)=>`<button data-open-car="${c.id}"><img src="${c.images[0]}" alt="${escapeHtml(c.groupName)}"><span>${j?right:left} · ${c.years}</span></button>`).join("");
+      get("studioTools").firstElementChild.textContent=left;
+      get("studioTools").children[2].textContent=right;
+      const diff=after.hp-before.hp;
+      // В каталоге Carrera и Carrera S объединены в одну запись.
+      const powerRange=before.engine.match(/(\d+–\d+) л\.с/);
+      const change=powerRange ? "Carrera / S / Carrera" : (diff>0?"+":"")+diff+" л.с.";
+      get("studioDetails").innerHTML=`
+        <div class="studio-index">0${i+1} / 0${EVOLUTION_PAIRS.length} &nbsp; · &nbsp; ${before.years.slice(0,4)} — ${after.years.slice(-4)}</div>
+        <h3>${escapeHtml(after.groupName)}</h3>
+        <p>${pair.summary}</p>
+        <div class="studio-power">Мощность <b>${change}</b></div>
+        ${[before,after].map((c,j)=>`<button class="studio-version" data-open-car="${c.id}">
+          <strong>${j?right:left} <small>${c.years}</small></strong><b>${!j && powerRange ? powerRange[1] : c.hp} л.с.</b>
+          <i><i style="width:${100*c.hp/Math.max(before.hp,after.hp)}%"></i></i>
+          <span>${escapeHtml(c.priceText)}</span></button>`).join("")}`;
+      setPosition(50,-1);
+      if(!reduced.matches) {
+        for(const node of [get("studioDetails"),mode==="split"?stage:get("duo")])
+          node.animate([{opacity:.55,transform:"translateY(5px)"},{opacity:1,transform:"none"}],{duration:320,easing:"ease-out"});
+      }
+    }
+    tabs.onclick=e=>{
+      const b=e.target.closest("[data-index]");
+      if(b) show(Number(b.dataset.index));
+    };
+    document.addEventListener("click",e=>{
+      const b=e.target.closest("[data-studio]");
+      if(!b) return;
+      const version=b.closest(".car-card")?.querySelector(".btn-card-open")?.dataset.openCar;
+      const i=EVOLUTION_PAIRS.findIndex(p=>version==="lada-vesta-ng-sport" || version==="lada-vesta-ng-sportline"
+        ? p.slug==="vesta-ng" : p.before.groupId===b.dataset.studio);
+      if(i>=0){ensureStudio=null;switchPage("evolution");show(i)}
+    });
+    document.querySelectorAll("[data-layout]").forEach(b=>b.onclick=()=>{layout(b.dataset.layout)});
+    get("studioTools").querySelectorAll("[data-stop]").forEach(b=>b.onclick=()=>move(Number(b.dataset.stop)));
+    sweep.onclick=()=>frame?stop():move(50,true);
+    reduced.addEventListener("change",()=>{stop();sweep.hidden=reduced.matches});
+    sweep.hidden=reduced.matches;
+    new MutationObserver(()=>{if(state.page!=="evolution")stop()})
+      .observe(document.body,{attributes:true,attributeFilter:["data-view"]});
+    get("evoToBattleBtn").onclick=()=>{
+      state.compareSlots=[current().before.id,current().after.id];
+      renderCompare();
+      syncCompareButtonsInPlace();
+      switchPage("compare");
+    };
+    let tap=null;
+    function drag(e){
+      if(pointer!==e.pointerId) return;
+      if(tap && Math.abs(e.clientX-tap.x)<5)return;
+      tap=null;
+      const rect=stage.getBoundingClientRect();
+      setPosition(100*(e.clientX-rect.left)/rect.width);
+    }
+    stage.onpointerdown=e=>{
+      if(!e.isPrimary || e.button!==0) return;
+      stop();
+      const part=e.target.closest("[data-zone]");
+      const rect=stage.getBoundingClientRect();
+      tap=part && Math.abs(e.clientX-rect.left-rect.width*position/100)>18 ? {idx:+part.dataset.zone,x:e.clientX} : null;
+      pointer=e.pointerId;
+      stage.setPointerCapture(pointer);
+      stage.classList.add("is-dragging");
+      drag(e);
+    };
+    stage.onpointermove=drag;
+    stage.onpointerup=e=>{
+      if(pointer===e.pointerId && tap)inspect(tap.idx);
+      tap=null;
+    };
+    const screen=stage.closest(".studio-screen");
+    const theater=get("studioTheater");
+    const expand=get("expandStudio");
+    expand.onclick=()=>{
+      if(theater.open) return closeTheater();
+      theater.append(screen);
+      expand.setAttribute("aria-label","Закрыть крупный план");
+      expand.title="Закрыть (Esc)";
+      theater.showModal();
+      stage.focus({preventScroll:true});
+    };
+    function closeTheater(){
+      theater.close();
+      get("evoShell").prepend(screen);
+      expand.setAttribute("aria-label","Открыть крупный план");
+      expand.title="Крупный план";
+      expand.focus({preventScroll:true});
+    }
+    theater.onclick=e=>{if(e.target===theater) closeTheater()};
+    theater.oncancel=e=>{e.preventDefault(); closeTheater()};
+    document.addEventListener("keydown",e=>{
+      if(theater.open && (e.key==="/" || ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="k"))) { e.preventDefault(); e.stopImmediatePropagation(); }
+    },true);
+    stage.onlostpointercapture=()=>{pointer=null;tap=null;stage.classList.remove("is-dragging")};
+    stage.onkeydown=e=>{
+      const values={ArrowLeft:position-5,ArrowRight:position+5,Home:0,End:100};
+      if(!Object.hasOwn(values,e.key)) return;
+      e.preventDefault();stop();setPosition(values[e.key]);
+    };
+    ensureStudio=()=>{ensureStudio=null;show(0)};
   }
 
-  // =========================================================================
-  // 8. Пункт 2: Генератор editorial-постера Баттла 1080×1350 и Deep Link
-  // =========================================================================
-  function loadImageForCanvas(src) {
+  let localBundle;
+  async function loadImageForCanvas(src) {
+    if(location.protocol==="file:"){
+      if(!localBundle) localBundle=new Promise((resolve,reject)=>{
+        const script=document.createElement("script");
+        script.src="assets/night/posters.js?v=studio15";
+        script.onload=()=>resolve(window.REVARO_POSTERS);
+        script.onerror=()=>{localBundle=null;reject(new Error("Нет обложек для экспорта"));};
+        document.head.appendChild(script);
+      });
+      src=(await localBundle)[src];
+    }
     return new Promise((resolve) => {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -2384,7 +2869,7 @@
     }
     const grad = ctx.createLinearGradient(0, y + h * 0.4, 0, y + h);
     grad.addColorStop(0, "rgba(7, 9, 14, 0)");
-    grad.addColorStop(1, "rgba(7, 9, 14, 0.88)");
+    grad.addColorStop(1, "rgba(7, 9, 14, 0.12)");
     ctx.fillStyle = grad;
     ctx.fillRect(x, y, w, h);
     ctx.restore();
@@ -2414,6 +2899,7 @@
         loadImageForCanvas(carB.cover),
       ]);
 
+      if(!imgA || !imgB)throw new Error("Нет изображения для постера");
       const themeA = getBrandTheme(carA);
       const themeB = getBrandTheme(carB);
 
@@ -2450,7 +2936,7 @@
       }
 
       // Верхняя полоса бренда REVARO
-      ctx.fillStyle = "#F59E0B";
+      ctx.fillStyle = "#ffc396";
       drawRoundedRect(ctx, 56, 54, 10, 40, 5);
       ctx.fill();
 
@@ -2465,8 +2951,8 @@
       ctx.textAlign = "left";
 
       // Заголовок дуэли (если одна марка — показываем поколения!)
-      const duelTitle =
-        carA.groupId === carB.groupId
+      const duelTitle = carA.groupId === carB.groupId && carA.genId===carB.genId
+        ? carA.tabLabel+"  /  "+carB.tabLabel : carA.groupId === carB.groupId
           ? `${carA.groupName}: ${carA.genShort.split("·")[0].trim()} VS ${carB.genShort.split("·")[0].trim()}`
           : `${carA.groupName}  VS  ${carB.groupName}`;
       ctx.fillStyle = "#F8FAFC";
@@ -2484,15 +2970,17 @@
         { car: carA, img: imgA, x: leftX, theme: themeA },
         { car: carB, img: imgB, x: rightX, theme: themeB },
       ].forEach(({ car, img, x, theme }) => {
-        drawCoverImage(ctx, img, x, cardY, cardW, cardH, 26);
+        ctx.fillStyle="#151f2c";
+        drawRoundedRect(ctx,x,cardY,cardW,cardH,26);ctx.fill();
+        drawCoverImage(ctx, img, x, cardY, cardW, cardH-91, 26);
 
         ctx.strokeStyle = `rgba(${theme.rgb}, 0.45)`;
         ctx.lineWidth = 2;
         drawRoundedRect(ctx, x, cardY, cardW, cardH, 26);
         ctx.stroke();
 
-        // Бейдж поколения сверху (динамическая ширина под текст без обрезки)
-        const badgeText = `${car.genShort} · ${car.marketLabel}`;
+        // У каждой цены свой источник и своя дата проверки.
+        const badgeText = `${car.source ? car.sourceLabel : "Ориентир REVARO"} · ${car.date}`;
         ctx.font = "700 14.5px Inter, sans-serif";
         const badgeW = Math.min(cardW - 36, Math.max(180, ctx.measureText(badgeText).width + 28));
         ctx.fillStyle = "rgba(8, 11, 18, 0.84)";
@@ -2507,7 +2995,7 @@
         ctx.fillText(fitText(ctx, `${car.trim} (${car.years})`, cardW - 44), x + 22, cardY + cardH - 64);
 
         const priceFontSize = car.priceText.length > 20 ? 21 : car.priceText.length > 15 ? 24 : 27;
-        ctx.fillStyle = "#FFFFFF";
+        ctx.fillStyle = "#FF9D33";
         ctx.font = `800 ${priceFontSize}px Unbounded, Inter, sans-serif`;
         ctx.fillText(fitText(ctx, car.priceText, cardW - 44), x + 22, cardY + cardH - 26);
       });
@@ -2515,13 +3003,13 @@
       // Кружок VS по центру
       ctx.save();
       ctx.fillStyle = "#0B0E16";
-      ctx.strokeStyle = "#F59E0B";
+      ctx.strokeStyle = "#ffc396";
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(W / 2, cardY + cardH / 2, 36, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = "#FBBF24";
+      ctx.fillStyle = "#ffc396";
       ctx.font = "800 22px Unbounded, Inter, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText("VS", W / 2, cardY + cardH / 2 + 8);
@@ -2540,8 +3028,8 @@
           label: "МОТОР",
           a: carA.engine,
           b: carB.engine,
-          winA: carA.hp > carB.hp,
-          winB: carB.hp > carA.hp,
+          winA: carB.hp && carA.hp > carB.hp,
+          winB: carA.hp && carB.hp > carA.hp,
         },
         {
           label: "КОРОБКА / ПРИВОД",
@@ -2552,17 +3040,17 @@
         },
         {
           label: "РАСХОД / ТОПЛИВО",
-          a: `${carA.ownership?.consumption || "—"} л · ${carA.ownership?.fuelType || ""}`,
-          b: `${carB.ownership?.consumption || "—"} л · ${carB.ownership?.fuelType || ""}`,
-          winA: (carA.ownership?.consumption || 99) < (carB.ownership?.consumption || 99),
-          winB: (carB.ownership?.consumption || 99) < (carA.ownership?.consumption || 99),
+          a: carA.ownership.unavailable?"Нет оценки":`${carA.ownership?.consumption || "—"} л · ${carA.ownership?.fuelType || ""}`,
+          b: carB.ownership.unavailable?"Нет оценки":`${carB.ownership?.consumption || "—"} л · ${carB.ownership?.fuelType || ""}`,
+          winA: !carA.ownership.unavailable && !carB.ownership.unavailable && (carA.ownership?.consumption || 99) < (carB.ownership?.consumption || 99),
+          winB: !carA.ownership.unavailable && !carB.ownership.unavailable && (carB.ownership?.consumption || 99) < (carA.ownership?.consumption || 99),
         },
         {
-          label: "НАЛОГ (МОСКВА)",
-          a: `${fmtRub(carA.ownership?.taxYear || 0)}/год`,
-          b: `${fmtRub(carB.ownership?.taxYear || 0)}/год`,
-          winA: (carA.ownership?.taxYear || 9e9) < (carB.ownership?.taxYear || 9e9),
-          winB: (carB.ownership?.taxYear || 9e9) < (carA.ownership?.taxYear || 9e9),
+          label: "БАЗОВЫЙ НАЛОГ (МОСКВА)",
+          a: carA.ownership.unavailable?"Нет оценки":fmtRub(carA.ownership.taxYear)+"/год",
+          b: carB.ownership.unavailable?"Нет оценки":fmtRub(carB.ownership.taxYear)+"/год",
+          winA: !carA.ownership.unavailable && !carB.ownership.unavailable && (carA.ownership?.taxYear || 9e9) < (carB.ownership?.taxYear || 9e9),
+          winB: !carA.ownership.unavailable && !carB.ownership.unavailable && (carB.ownership?.taxYear || 9e9) < (carA.ownership?.taxYear || 9e9),
         },
       ];
 
@@ -2599,7 +3087,7 @@
 
       // Итоговая плашка вердикта
       const diff = Math.abs((carA.priceNum || 0) - (carB.priceNum || 0));
-      let verdict = "Обе версии в одном бюджете — решает поколение и состояние.";
+      let verdict = diff ? "Разница по каталогу — "+fmtRub(diff) : "Цены в каталоге совпадают.";
       if (diff >= 50000) {
         const ch = carA.priceNum < carB.priceNum ? carA : carB;
         verdict = `${ch.groupName} (${ch.genShort}) доступнее на ${fmtRub(diff)}`;
@@ -2608,19 +3096,19 @@
       const stronger = carA.hp > carB.hp ? carA : carB;
       const hpNote =
         hpDiff >= 10
-          ? `${stronger.groupName} (${stronger.genShort}) мощнее на ${hpDiff} л.с.`
+          ? `${stronger.groupName} (${stronger.tabLabel}) мощнее на ${hpDiff} л.с.`
           : "Сопоставимая отдача моторов";
 
       const vY = curY + 12;
-      ctx.fillStyle = "rgba(245, 158, 11, 0.14)";
-      ctx.strokeStyle = "rgba(245, 158, 11, 0.42)";
+      ctx.fillStyle = "rgba(255, 195, 150, 0.14)";
+      ctx.strokeStyle = "rgba(255, 195, 150, 0.42)";
       ctx.lineWidth = 2;
       drawRoundedRect(ctx, 56, vY, W - 112, 106, 20);
       ctx.fill();
       ctx.stroke();
 
       ctx.textAlign = "left";
-      ctx.fillStyle = "#FBBF24";
+      ctx.fillStyle = "#ffc396";
       ctx.font = "800 14px Inter, sans-serif";
       ctx.fillText("ВЕРДИКТ БАТТЛА REVARO", 84, vY + 34);
 
@@ -2635,10 +3123,10 @@
       // Подвал постера
       ctx.fillStyle = "#94A3B8";
       ctx.font = "600 18px Inter, sans-serif";
-      ctx.fillText("Реальные цены РФ, поколения и калькулятор владения", 56, H - 46);
+      ctx.fillText("Цены по каталогу REVARO · условия могут отличаться", 56, H - 46);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "#FBBF24";
+      ctx.fillStyle = "#ffc396";
       ctx.font = "800 22px Unbounded, Inter, sans-serif";
       ctx.fillText("@revarocars", W - 56, H - 44);
 
@@ -2658,33 +3146,54 @@
     }
   }
 
-  function copyBattleLink(idA, idB) {
-    const url = new URL(window.location.href);
-    url.searchParams.delete("car");
-    url.searchParams.set("battle", `${idA}|${idB}`);
-    url.hash = "compare";
-    const full = url.toString();
-
-    try {
-      window.history.replaceState(null, "", full);
-    } catch (_) {}
-
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard
-        .writeText(full)
-        .then(() => {
-          sfx.snap();
-          haptic("light");
-          showToast("Ссылка на баттл скопирована!");
-        })
-        .catch(() => showToast("Ссылка обновлена в адресной строке"));
-    } else {
-      showToast("Ссылка обновлена в адресной строке");
+  const ranges={km:"calcKmRange",price:"calcPriceRange",down:"calcDownRange",years:"calcYearsRange",rate:"calcRateRange"};
+  function shareUrl(page){
+    const url=new URL(location.pathname,location.href);
+    url.hash=page;
+    url.searchParams.set("km",kmControl.value);
+    url.searchParams.set("kasko",Number(insurance.checked));
+    return url;
+  }
+  async function copyUrl(url){
+    try{
+      await navigator.clipboard.writeText(url.href);
+      showToast(url.protocol==="file:"?"Локальная ссылка скопирована. Работает на этом устройстве.":"Ссылка скопирована");
+    }catch{
+      window.prompt("Скопируй ссылку",url.href);
     }
   }
-
+  function copyBattleLink(idA,idB){
+    const url=shareUrl("compare");
+    url.searchParams.set("battle",idA+"|"+idB);
+    url.searchParams.set("period",costMonths);
+    copyUrl(url);
+  }
+  document.getElementById("shareCalc").onclick=()=>{
+    const url=shareUrl("calculator");
+    url.searchParams.set("calc",state.currentCalcCar.id);
+    url.searchParams.set("mode",state.calcMode);
+    for(const [key,id] of Object.entries(ranges))url.searchParams.set(key,document.getElementById(id).value);
+    url.searchParams.set("tax",Number(document.getElementById("calcTaxFactor").checked));
+    copyUrl(url);
+  };
   function applyUrlDeepLink() {
     const params = new URLSearchParams(window.location.search);
+    const calc=cars.find(c=>c.id===params.get("calc"));
+    if(calc){
+      pickers.calc.setValue(calc.id);applyCarToCalculator(calc);
+      document.querySelector('[data-calc-mode="'+(params.get('mode')==='cash'?'cash':'credit')+'"]').click();
+    }
+    if(calc||params.has("battle")){
+      for(const [key,id] of Object.entries(ranges)){
+        const control=document.getElementById(id),n=Number(params.get(key));
+        if((calc||key==="km")&&params.has(key)&&n>=+control.min&&n<=+control.max)control.value=n;
+      }
+      if(["1","0"].includes(params.get("kasko")))insurance.checked=params.get("kasko")==="1";
+      if(calc)document.getElementById("calcTaxFactor").checked=params.get("tax")==="1";
+      if([1,12,36].includes(+params.get("period")))costMonths=+params.get("period");
+      updateCalculator();
+      if(calc){switchPage("calculator",{updateHash:false,scrollTop:true});return}
+    }
     const battleParam = params.get("battle");
     if (battleParam && battleParam.includes("|")) {
       const [idA, idB] = battleParam.split("|");
@@ -2754,7 +3263,7 @@
       parts.push(`<strong>${fitNew.length} новых</strong> (топ: ${escapeHtml(bestNew.groupName)} ${escapeHtml(bestNew.tabLabel)})`);
     }
     if (fitUsed.length && bestUsed) {
-      parts.push(`<strong>${fitUsed.length} с пробегом</strong> (до ${escapeHtml(bestUsed.groupName)} ${escapeHtml(bestUsed.genShort)} · ${bestUsed.hp} л.с.)`);
+      parts.push(`<strong>${fitUsed.length} с пробегом</strong> (до ${escapeHtml(bestUsed.groupName)} ${escapeHtml(bestUsed.genShort)} · ${escapeHtml(shortEngineSpec(bestUsed))})`);
     }
 
     insightEl.hidden = false;
@@ -2805,6 +3314,20 @@
     closeCarModal();
     closeAllPickers();
     modal.hidden = false;
+    const gallery=body.querySelector("#modalGallery");
+    let startTouch;
+    gallery.addEventListener("touchstart",e=>{startTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
+    gallery.addEventListener("touchend",e=>{
+      if(!startTouch)return;
+      const dx=e.changedTouches[0].clientX-startTouch.clientX;
+      const dy=e.changedTouches[0].clientY-startTouch.clientY;
+      if(Math.abs(dx)>44&&Math.abs(dx)>1.5*Math.abs(dy))stepGallery(dx<0?1:-1);
+      startTouch=null;
+    },{passive:true});
+    body.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>stepGallery(+b.dataset.step));
+    modal.querySelector(".modal-sheet").scrollTop=0;
+    const rail=body.querySelector(".modal-thumbs");
+    rail.scrollLeft=rail.querySelector(".active").offsetLeft-rail.clientWidth/2+32;
     document.body.style.overflow = "hidden";
     input.value = "";
     cmdkActiveIdx = 0;
@@ -2835,8 +3358,8 @@
     const quickActions = [
       {
         type: "action",
-        title: "Эволюция кузова: Дорест ↔ Рест",
-        sub: "Студийный гараж REVARO — 6 пар в одном масштабе",
+        title: "Эволюция моделей",
+        sub: "Поколения модели — шторка и сравнение рядом",
         run: () => {
           closeCmdk();
           switchPage("evolution");
@@ -2884,7 +3407,7 @@
         cars.find((c) => c.id === "lada-vesta-dorest-sport"),
         cars.find((c) => c.id === "bmw-m5-g90-sedan"),
         cars.find((c) => c.id === "porsche-911-992-2-carrera"),
-        cars.find((c) => c.id === "volga-k50-komfort"),
+
         cars.find((c) => c.id === "jetour-t2-prestizh-plyus"),
         cars.find((c) => c.id === "skoda-karoq-dorest-14-4wd"),
       ].filter(Boolean);
@@ -2932,7 +3455,7 @@
         cmdkItems.push({ run: act.run });
         html += `
           <div class="cmdk-item ${idx === cmdkActiveIdx ? "is-active" : ""}" role="option" data-cmdk-idx="${idx}">
-            <div class="cmdk-icon-box">→</div>
+            <div class="cmdk-icon-box">⌘</div>
             <div class="cmdk-item-main">
               <div class="cmdk-item-title">${escapeHtml(act.title)}</div>
               <div class="cmdk-item-sub">${escapeHtml(act.sub)}</div>
@@ -3012,20 +3535,21 @@
   function initSfxToggle() {
     const btn = document.getElementById("sfxToggleBtn");
     if (!btn) return;
+    btn.title=sfx.isEnabled()?"Выключить звук":"Включить звук";
     btn.classList.toggle("is-on", sfx.isEnabled());
     btn.setAttribute("aria-pressed", String(sfx.isEnabled()));
     btn.addEventListener("click", () => {
       const next = !sfx.isEnabled();
       sfx.setEnabled(next);
       haptic("light");
-      showToast(next ? "Тактильный звук интерфейса включён" : "Звук интерфейса выключен");
+      showToast(next ? "Звук включён" : "Звук выключен");
     });
   }
 
   // Старт
   initHeaderAndTicker();
-  renderStage(0);
-  startStageAutoplay();
+  renderStage(startIndex);
+
   initBudgetFinder();
   renderCatalog();
   initEvolutionSlider();
@@ -3039,8 +3563,11 @@
   initPageRouter();
   bindSpotlightCards();
   initScrollReveal();
-  initAeroBackground();
-  initHeroTilt();
+
+
+  initShowroomGestures();
+
+  Plus.init({saved,save:saveVersion,openCarModal,battle(a,b){closeCarModal();state.compareSlots=[a,b];renderCompare();syncCompareButtonsInPlace();switchPage("compare")}});
   initScrollProgress();
   applyUrlDeepLink();
 })();

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://yzmmgttnmxmwmgezhmwl.supabase.co; img-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>REVARO · Вход</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="stylesheet" href="account.css">
+<script src="account.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="../"><img src="../assets/revaro-brand-header.png" width="32" height="32" alt="">REVARO</a><a href="../">На сайт</a><button id="exit" hidden>Выйти</button></header>
+<main>
+<form id="login" hidden>
+<small>REVARO</small><h1>Вход в кабинет</h1>
+<label>Электронная почта<input type="email" id="email" autocomplete="username" required></label>
+<label>Пароль<input type="password" id="password" autocomplete="current-password" required></label>
+<button class="primary" type="submit">Войти</button>
+<p id="error" role="alert"></p>
+</form>
+<section id="workspace" hidden>
+<nav id="tabs"></nav>
+<div class="line"><p id="sync"></p><button id="reload">Обновить</button></div>
+<div id="content"></div>
+</section>
+</main>
+</body></html>

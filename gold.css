@@ -1,0 +1,134 @@
+/* REVARO • оригинальная палитра */
+body{--signal:#fbbf24;--amber:#f59e0b;--amber-bright:#fbbf24;--amber-deep:#d97706}
+.hero-title .text-gradient{
+  background:linear-gradient(120deg,#FEF08A 0%,#F59E0B 45%,#EA580C 90%,#FDE68A 100%);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-title .text-gradient{animation:gradientFlow 7s linear infinite}
+}
+.btn-amber,.chip.active,.view-btn.active,.budget-quick-pill.active{
+  background:linear-gradient(130deg,#ffdc57,#ffb313 55%,#f69706);
+  color:#1b1303;border-color:#ffc01d;box-shadow:inset 0 1px 0 #fff6;
+}
+.btn-amber:hover{background:#ffcf37;color:#171002;box-shadow:0 6px 26px #ffae002e}
+.hero .status-chip,.stage-price,.car-price-main,.section-kicker{color:#ffcb33}
+.hero .pulse-dot{background:#ffc222;box-shadow:0 0 14px #ffb700bd}
+.model-type{letter-spacing:-.03em;scale:.96 1;background:linear-gradient(180deg,#fff3be 0%,#ffb32670 80%,#ffc43209);background-clip:text}
+.hero .stage-thumb.active,.hero .stage-thumb:hover{border-color:var(--signal);box-shadow:0 0 0 1px #ffb70c87,0 3px 14px #ffb70c33}
+#sfxToggleBtn.is-on{color:#ffd456;background:#ffc01817;border-color:#ffba216e}
+#focusCost[hidden]{display:none}
+#catalog{background:linear-gradient(180deg,#111316c9,transparent 380px);border-color:#ffcc492b}
+.bg-ambient{background:#090a0d}
+.bg-ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,#0b0d1080 18%,#080b10b5 50%,#0b0d1080 82%,transparent 100%)}
+.bg-ambient .noise-overlay{opacity:.025}
+.car-card{box-shadow:0 16px 46px #0005}
+/* Небо и горы уже отражаются в лаке. Оставляем нейтральные тени. */
+.hero.sunset-car .vehicle #stageImg{max-width:none;max-height:none;object-fit:fill;filter:brightness(.93) saturate(.91);pointer-events:none}
+.hero.sunset-car .vehicle:before{bottom:1%;opacity:.49}
+.hero.sunset-car .wheel-shadow{overflow:visible}
+.hero.sunset-car .lamp-beam{opacity:.08}
+.hero.sunset-car .lamp-led path{opacity:.2}
+.hero .stage-thumb{position:relative;overflow:hidden}
+.stage-all,.put-stage{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-shrink:0;cursor:pointer;color:#ffcf50;border:1px solid #ffc32e52;background:#ffb2040c;border-radius:10px;font:600 12px/1.2 var(--font-sans);padding:10px 12px;transition:background .22s,color .22s}
+.stage-all{height:clamp(36px,3vw,60px)}
+.put-stage:hover,.stage-all:hover{color:#13120f;background:#ffbf20}
+.car-media .put-stage{pointer-events:auto;font-size:11px;padding:10px 9px;min-height:38px;gap:6px}
+.car-media .put-stage span{text-align:left}
+.modal-cta-row .put-stage{padding:13px;font-size:14px}
+td .put-stage{margin-top:5px}
+.stage-trim{overflow-wrap:anywhere}
+.stage-bottom-hud>div:first-child{min-width:0}
+.stage-model{text-wrap:balance}
+.stage-price-box{min-width:0}
+.stage-price,.stage-rrc{white-space:normal}
+#chooseCar{padding:24px;width:min(680px,94vw);max-height:88svh;border-radius:22px;border:1px solid #ffffff24;background:#14171c;color:#fff;box-shadow:0 35px 100px #000b;margin:auto;overflow:hidden}
+#chooseCar[open]{display:flex;flex-direction:column;gap:18px}
+#chooseCar::backdrop{background:#030408ba;backdrop-filter:blur(10px)}
+body:has(#chooseCar[open]){overflow:hidden}
+.choose-top{display:flex;align-items:center;justify-content:space-between}
+.choose-top h2{font:650 clamp(16px,4vw,25px)/1.15 var(--font-display);letter-spacing:-.04em;margin:0}
+#closeChooser{font:300 28px/1 var(--font-sans);height:40px;width:40px;color:white;background:#ffffff0b;border:1px solid #fff2;border-radius:14px}
+#chooseSearch{border:1px solid #ffffff30;color:#fff;background:#090c10;padding:13px 15px;border-radius:12px;width:100%;font-size:16px}
+#chooseSearch:focus{border-color:#ffc134}
+#chooseList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;overflow:auto;overscroll-behavior:contain;padding:2px;scrollbar-color:#ffc43b66 transparent}
+.choose-model{display:flex;gap:10px;align-items:center;text-align:left;border-radius:12px;padding:6px 9px 6px 6px;border:1px solid #ffffff0f;color:white;background:#ffffff06}
+.choose-model img{width:36%;height:64px;object-fit:cover;border-radius:8px}
+.choose-model span{display:grid;gap:4px;min-width:0}
+.choose-model b{font:650 14px var(--font-sans)}
+.choose-model small{font-size:11px;line-height:1.35;color:#bec2cb}
+.choose-model:is(:hover,[aria-pressed=true]){color:var(--signal);background:#ffbe1711;border-color:#ffbe1770}
+.empty-search{grid-column:1/-1;color:#e3e3e3}
+@media(prefers-reduced-motion:no-preference){#chooseCar[open]{animation:present-list .3s var(--ease-out)}@keyframes present-list{from{opacity:0;translate:0 14px;scale:.98}}}
+/* Лента цен */
+.ticker-wrap{background:linear-gradient(90deg,#2c2514,#161614 16%,#121418 55%,#191711);border-block:1px solid #ffc32e24;isolation:isolate}
+.ticker-control,.ticker-control:hover{position:relative;gap:10px;background:linear-gradient(110deg,#ffdc54,#ffb000);color:#1d1604;padding-inline:clamp(18px,3.8vw,78px) clamp(28px,3.4vw,64px);clip-path:polygon(0 0,100% 0,calc(100% - 15px) 100%,0 100%);font:800 11px var(--font-display);letter-spacing:.06em}
+.ticker-control:hover{filter:brightness(1.1)}
+.ticker-control i{position:absolute;right:13px;height:110%;width:4px;transform:skewX(-20deg);background:#241901;box-shadow:-7px 0 #241901}
+.ticker-control span{width:9px;height:11px;border-inline-width:3px}
+.ticker-window{min-width:0}
+.ticker-item,.ticker-item:hover{height:42px;padding-inline:19px;gap:12px;font:500 13px var(--font-sans)}
+.ticker-item strong{font-weight:550;color:#ececed}
+.ticker-price{color:#ffce44;font-variant-numeric:tabular-nums;font-weight:650}
+.ticker-item:before{height:12px;width:3px;border-radius:0;transform:skewX(-22deg);margin-right:20px;background:#ffb61266;box-shadow:5px 0 #ffb61236}
+.ticker-item:hover{background:#ffbf130b}
+.ticker-item:hover strong{color:#ffdf80}
+@media(max-width:1100px){
+  .stage-all{padding-inline:9px;gap:5px}
+  .stage-all svg{width:11px}
+  .hero .stage-model{font-size:14px}
+}
+@media(max-width:760px){
+  .stage-all{height:clamp(32px,8.5vw,43px);font-size:11px;padding-inline:6px}
+  .stage-all svg{display:none}
+  .ticker-control,.ticker-control:hover{padding-inline:13px 25px;gap:7px;font-size:9px}
+  .ticker-control i{width:2px;right:11px;box-shadow:-4px 0 #241901}
+  .ticker-item,.ticker-item:hover{font-size:12px;height:36px;padding:0 9px;gap:8px}
+  .ticker-item:before{margin-right:10px;height:10px}
+  .hero .stage-model{font-size:clamp(13px,3.8vw,18px)}
+  .stage-trim{font-size:10px}
+}
+@media(max-width:600px){
+  #chooseCar{padding:15px;gap:12px}
+  #chooseList{grid-template-columns:1fr}
+  .choose-model img{width:92px;height:54px}
+}
+/* Силуэты в миниатюрах используют тот же контур, что и большая машина. */
+.wheel-shadow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.stage-thumb .mini-frame{display:block;width:94%;aspect-ratio:1672/941;position:absolute;left:50%;top:50%;translate:-50% -50%}
+.hero .stage-thumb .mini-frame img{display:block;position:absolute;max-width:none;object-fit:fill;padding:0}
+
+.car-media .put-stage{padding:7px 10px;gap:7px;line-height:1.24}
+.car-media .put-stage span{max-width:70px;text-wrap:balance}
+.car-media .put-stage svg{width:15px}
+.car-media-title{overflow-wrap:normal;word-break:normal;text-wrap:balance}
+.choose-filters{display:flex;align-items:stretch;gap:8px}
+#chooseSearch{min-width:0}
+#versionsMode{flex:none;padding:0 16px;min-height:44px;background:#ffffff0b;border:1px solid #fff2;border-radius:12px;color:#ffe58f;font:600 13px var(--font-sans)}
+#versionsMode:is(:hover,[aria-pressed=true]){background:#ffbf20;color:#12100c}
+@media(max-width:600px){
+ #versionsMode{padding:0 11px;font-size:12px}
+ #chooseSearch{padding-inline:10px}
+ #chooseSearch::placeholder{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-title .text-gradient{animation:none}
+}
+
+/* Суммы отделены от справочной цены и пояснений. */
+body{--price-ink:#ff9e38}
+body :is(#stagePrice,.ticker-price,.car-price-main,.compare-img-price,.tbl-price,.picker-opt-price,.picker-amount,.cmdk-price,.studio-version>span,#calcPriceVal,#calcTotalMonthly),
+body .compare-row.price-row .compare-cell{color:var(--price-ink);font-variant-numeric:tabular-nums}
+body :is(.car-price-main,#stagePrice,.compare-img-price,#calcTotalMonthly){
+  background:linear-gradient(112deg,#ffc254 6%,#ffa32e 40%,#ff8728 84%);
+  width:fit-content;max-width:100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+#stagePrice{margin-left:auto}
+#calcTotalMonthly span{-webkit-text-fill-color:var(--text-muted)}
+body .studio-version>span{font-weight:650;text-decoration-color:#ff9e3866}
+body .price-row .win-pill{color:var(--text)}
+@media(forced-colors:active){
+ body :is(.car-price-main,#stagePrice,.compare-img-price,#calcTotalMonthly){-webkit-text-fill-color:currentColor}
+}
