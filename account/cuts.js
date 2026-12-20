@@ -20,16 +20,16 @@ function usage(){
   const draw=()=>{
     panel.replaceChildren();
     const u=data.usage;
-    el(panel,'p',u?'Остаток на '+clockTime(u.at)+' · опрос Mac каждые 5 минут':'Нет замера с Mac');
-    if(u&&Date.now()-u.at>600000)el(panel,'p','Данные устарели. Mac может спать или выполнять задание.','down');
+    el(panel,'p',u?'Остаток на '+clockTime(u.at)+' · опрос раз в минуту':'Нет замера с Mac');
+    if(u&&Date.now()-u.at>180000)el(panel,'p','Данные устарели. Проверь, что Mac в сети и не спит.','down');
     const cards=el(panel,'div',null,'quota-grid');
-    // Owner's app shows the opposite quota groups from agy usage. Keep each reset with its bucket.
-    for(const [name,title,service,theme] of [
-      ['Codex Main','Codex Main','OpenAI','mint'],
-      ['Codex Резерв','Codex Резерв','OpenAI','violet'],
-      ['Antigravity · Claude / GPT','Gemini','Antigravity','blue'],
-      ['Antigravity · Gemini','Claude / GPT','Antigravity','amber']
+    for(const [title,service,theme] of [
+      ['Codex Main','OpenAI','mint'],
+      ['Codex Резерв','OpenAI','violet'],
+      ['Gemini','Antigravity','blue'],
+      ['Claude / GPT','Antigravity','amber']
     ]){
+      const name=service==='Antigravity'?'Antigravity · '+title:title;
       const card=el(cards,'section',null,'quota-card '+theme);
       el(card,'small',service);
       el(card,'h3',title);
@@ -40,7 +40,8 @@ function usage(){
         el(row,'b',win===300?'5 часов':'Неделя');
         const record=u?.rows.find(r=>r[0]===name&&r[1]===win);
         if(!record){el(row,'span','Нет данных');continue}
-        const [,,left,reset]=record;
+        const [,,raw,reset]=record;
+        const left=service==='Antigravity'?Math.round(raw):raw;
         if(reset==null||reset>Date.now()){
           el(row,'strong',format(left)+'%',left<=15?'down':'');
           const meter=el(row,'progress');meter.max=100;meter.value=left;
@@ -60,19 +61,25 @@ function usage(){
   link.href='https://aistudio.google.com/usage?tab=rate-limit';link.target='_blank';link.rel='noreferrer';
   el(box,'p','Задания выполняются по одному, до 30 запусков в час. Проверка очереди каждые 30 секунд. Mac должен быть в сети и не спать.');
   el(box,'p','Codex и Antigravity запускаются через командную строку. История заданий остаётся здесь.');
-  let fetched=0;
+  let loading=false, failed=false;
   const tick=async()=>{
-    if(!box.open||!box.isConnected||document.hidden)return;
-    draw();
-    if(Date.now()-fetched<60000)return;
-    fetched=Date.now();
+    if(!box.open||!box.isConnected||document.hidden||loading)return;
+    loading=true;
     try{
-      const latest=await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+fetched);
-      if(box.isConnected&&data){data.usage=latest.usage;draw()}
-    }catch{if(box.isConnected)el(panel,'p','Ошибка обновления. Повтор через минуту.','down')}
+      const latest=await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+Date.now());
+      if(!box.isConnected||!data)return;
+      if(!latest.usage)throw Error();
+      if(latest.usage.at>=(data.usage?.at||0))data.usage=latest.usage;
+      failed=false;
+    }catch{failed=true}
+    finally{loading=false}
+    if(!box.isConnected||!data)return;
+    draw();
+    if(failed)el(panel,'p','Не удалось обновить лимиты. Повтор через 30 секунд.','down');
   };
   box.ontoggle=tick;
-  usageTimer=setInterval(tick,15000);
+  usageTimer=setInterval(tick,30000);
+  document.onvisibilitychange=tick;
 }
 function mediaURL(path){
   if(!/^\/object\/(upload\/)?sign\/revaro-cuts\/[a-f0-9-]{36}\/\d+\.mp4\?token=[A-Za-z0-9_.-]+$/.test(path))throw Error();
