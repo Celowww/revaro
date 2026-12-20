@@ -1,5 +1,5 @@
 'use strict';
-const agents={codex:'Codex Main',codex_reserve:'Codex Резерв',gemini:'Gemini',antigravity:'Antigravity'};
+const agents={codex:'Codex Main',codex_reserve:'Codex Резерв',gemini:'Gemini · Резервная',antigravity:'Antigravity · Работа'};
 const kinds={board:'Сделать ролик',brief:'Текст или идея',analytics:'Разбор статистики',story:'Черновик сценария',review:'Разбор проверки Режиссёра'};
 const stages={queued:'В очереди',started:'Mac принял задание',working:'Агент готовит ответ',done:'Готово',error:'Ошибка'};
 let jobTimer;
@@ -36,12 +36,15 @@ function jobs(){
   };
   who.onchange=()=>{
     model.replaceChildren();
-    for(const id of Object.keys(data.models?.[who.value]||{}))el(model,'option',modelName(id)).value=id;
+    for(const id of Object.keys(data.models?.[who.value]||{})){
+      if(who.value==='gemini'&&!['gemini-4-neon','gemini-4-carbon','gemini-helium','gemini-4-hydrogen'].includes(id))continue;
+      el(model,'option',modelName(id)).value=id;
+    }
     model.onchange();
   };
   effort.onchange=explain;
   who.onchange();
-  el(form,'p','Выбор действует для ответа, плана и правок. Проверки Режиссёра отдельно выполняют '+(data.directorModels||[]).join(' и ')+'.');
+  el(form,'p','Gemini и Antigravity открывают отдельный чат в выбранном приложении на Mac. Модель и усилие действуют для ответа, плана и правок. Режиссёр проверяет ролики отдельно через API.');
   const kind=choose('Тип задания',kinds);
   kind.value='board';
   const pack=choose('Видеоматериалы',{auto:'Автоподбор · достаточно темы',phone:'Загрузить с телефона',roads:'С Mac · дорога, трасса, рассвет',service:'С Mac · двигатель и замена масла'});
@@ -119,7 +122,8 @@ function jobs(){
         const result=results[row.item];
         const state=result?.state||'queued';
         const card=el(history,'article');
-        el(card,'small',agents[job.agent]+' · '+(kinds[job.kind]||videoActions[job.kind]));
+        const legacy=job.agent==='gemini'&&/^gemini-3/.test(job.model||'');
+        el(card,'small',(legacy?'Gemini API':agents[job.agent])+' · '+(kinds[job.kind]||videoActions[job.kind]));
         el(card,'p',job.model?modelName(job.model)+' · '+effortNames[job.effort]+' ('+job.effort+')':'Параметры модели не записаны','selection');
         el(card,'h3',job.text);
         const position=rows.slice(rows.indexOf(row)).filter(r=>!results[r.item]).length;

@@ -61,11 +61,11 @@ function usage(){
   const api=el(box,'div',null,'quota-card api');
   el(api,'small','Google AI Studio');
   el(api,'h3','Gemini API');
-  el(api,'p','Отдельная квота для агента Gemini и Режиссёра. Остаток доступен в проекте Google.');
+  el(api,'p','Отдельная квота для проверок Режиссёра. Остаток доступен в проекте Google.');
   const link=el(api,'a','Открыть лимиты ↗');
   link.href='https://aistudio.google.com/usage?tab=rate-limit';link.target='_blank';link.rel='noreferrer';
   el(box,'p','Задания выполняются по одному, до 30 запусков в час. Проверка очереди каждые 30 секунд. Mac должен быть в сети и не спать.');
-  el(box,'p','Codex и Antigravity запускаются через командную строку. История заданий остаётся здесь.');
+  el(box,'p','Для заданий Gemini и Antigravity оставь выбранное приложение открытым. Ответ появится в чате приложения и в истории кабинета.');
   let loading=false, failed=false;
   const tick=async()=>{
     if(!box.open||!box.isConnected||document.hidden||loading)return;
