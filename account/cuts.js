@@ -26,24 +26,17 @@ function usage(){
     for(const [title,service,theme] of [
       ['Codex Main','OpenAI','mint'],
       ['Codex Резерв','OpenAI','violet'],
-      ['Gemini · Работа','Gemini для Mac','work'],
+      ['Gemini · Резервная','Gemini для Mac','work'],
       ['Gemini','Antigravity','blue'],
       ['Claude / GPT','Antigravity','amber']
     ]){
       const name=service==='Antigravity'?'Antigravity · '+title:title;
       const card=el(cards,'section',null,'quota-card '+theme);
-      el(card,'small',service==='Antigravity'?'Antigravity · Резерв':service);
+      el(card,'small',service==='Antigravity'?'Antigravity · Работа':service);
       el(card,'h3',title);
       const problem=u?.status?.[name]||u?.status?.[service];
       if(problem){
         el(card,'p',problem,'down');
-        const prev=theme==='work'&&u.previousWork;
-        if(prev&&Date.now()-prev.at<86400000){
-          el(card,'p','Последний замер · '+date(prev.at));
-          el(card,'p','5 часов · '+format(prev.values[300])+'%');
-          el(card,'p','Неделя · '+format(prev.values[10080])+'%');
-          el(card,'p','Сейчас данные не обновляются.');
-        }
         continue;
       }
       for(const win of [300,10080]){
@@ -64,6 +57,7 @@ function usage(){
     }
   };
   draw();
+  el(box,'p','Лимиты поступают из открытых приложений Gemini и Antigravity на Mac. У каждого приложения свой аккаунт.');
   const api=el(box,'div',null,'quota-card api');
   el(api,'small','Google AI Studio');
   el(api,'h3','Gemini API');
