@@ -8,6 +8,7 @@ const labels = {youtube:'YouTube', instagram:'Instagram', threads:'Threads', tik
 const format = value => value == null ? '—' : Number(value).toLocaleString('ru-RU',{maximumFractionDigits:1});
 const date = value => value ? new Date(value).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}) : '—';
 const notes = new Map();
+const pair = [null,null];
 let token, data, expiry, selected = 'youtube', active = 'Обзор', selectedReport, selectedPlan;
 if (window.top === window.self) login.hidden = false;
 
@@ -55,12 +56,15 @@ async function request(path, method='GET', body) {
     if (response.status===401 && token) closeSession();
     throw Error(response.status===429 ? 'Слишком много попыток. Попробуй позже.' : 'Проверь данные для входа и подключение.');
   }
-  return response.status===204 || response.status===201 ? null : response.json();
+  if (response.status===204 || path.startsWith('rest/') && body) return null;
+  return response.json();
 }
 function closeSession() {
   clearTimeout(expiry);
   token = data = null;
   notes.clear();
+  $('tabs').replaceChildren();
+  $('sync').textContent = '';
   content.replaceChildren();
   $('workspace').hidden = $('exit').hidden = true;
   login.reset();
@@ -124,13 +128,14 @@ function note(box,item) {
   field.maxLength = 1000;
   const save = button(box,'Сохранить',async () => {
     save.disabled = true;
+    field.disabled = true;
     const value = field.value.trim();
     try {
       await request('rest/v1/revaro_feedback','POST',{item,note:value,updated:new Date().toISOString()});
       notes.set(item,value);
       save.textContent = 'Сохранено';
     } catch { save.textContent = 'Повторить сохранение'; }
-    finally { save.disabled = false; }
+    finally { save.disabled = false; field.disabled = false; }
   });
   field.oninput = () => { save.textContent='Сохранить'; };
 }
@@ -152,13 +157,37 @@ function overview() {
 }
 function compare() {
   const posts = data.own.youtube.items.filter(post=>post.hist.length);
-  const keys = ['views','likes','shares','comments'];
-  const names = ['Просмотры','Лайки','Пересылки','Комментарии'];
-  el(content,'p','YouTube · Последние доступные замеры');
-  for (const post of posts) {
-    const box = details(post.title);
-    stats(box,Object.fromEntries(keys.map((key,i)=>[names[i],post[key]])));
-    for (const point of post.hist.slice(-12).reverse()) el(box,'p',date(point.t)+' · '+format(point.views)+' просмотров');
+  if (posts.length < 2) return el(content,'p','Для сравнения нужны два ролика на YouTube.');
+  el(content,'p','Выбери два ролика YouTube. Показатели приведены на дату последнего замера.');
+  const columns = el(content,'div',null,'pair');
+  const metrics = {views:'Просмотры',likes:'Лайки',shares:'Пересылки',comments:'Комментарии',avd_sec:'Средний просмотр, с',avp_pct:'Просмотрено, %'};
+  for (const index of [0,1]) {
+    const post = posts.find(item=>item.id===pair[index]) || posts.find(item=>item.id!==pair[1-index]);
+    pair[index] = post.id;
+    const column = el(columns,'article');
+    const control = el(column,'select');
+    control.setAttribute('aria-label','Ролик '+(index+1));
+    for (const item of posts) {
+      const option = el(control,'option',item.title);
+      option.value = item.id;
+      option.disabled = item.id===pair[1-index];
+    }
+    control.value = post.id;
+    control.onchange = () => {
+      if (control.value===pair[1-index]) pair[1-index]=post.id;
+      pair[index]=control.value;
+      render();
+    };
+    el(column,'h3',post.title);
+    el(column,'p',date(post.published_at));
+    for (const [key,label] of Object.entries(metrics)) {
+      const metric = el(column,'div',null,'metric');
+      el(metric,'span',label);
+      el(metric,'strong',format(post[key]));
+    }
+    const log = el(column,'details');
+    el(log,'summary','Замеры');
+    for (const point of post.hist.slice(-12).reverse()) el(log,'p',date(point.t)+' · '+format(point.views));
   }
 }
 function competitors() {
@@ -193,7 +222,9 @@ function director() {
     const report = reports.find(r=>r.id===selectedReport) || reports[0];
     if (!report) return el(content,'p','Проверок пока нет.');
     const modes = {review:'Монтаж',asset:'Исходник',plan:'Сценарий',reference:'Пример'};
+    el(content,'h3','Что проверяли');
     select(reports.map(r=>[r.id,modes[r.mode]+' · '+projectName(r.title)+(r.mode==='asset'?' · '+(r.rows[0]?.['В кадре']||'').slice(0,55):'')]),report.id,id=>{selectedReport=id;render()});
+    el(content,'p',projectName(report.title));
     report.rows.forEach((row,i)=>{
       const box = details((i+1)+'. '+(row.end ? row.start+'–'+row.end+' с · ':'')+(row['Вердикт']||row['Проблема']||row['Задача']||row['Реплика']||'Разбор'));
       for (const [key,value] of Object.entries(row)) {
@@ -205,10 +236,18 @@ function director() {
     });
   } else {
     const plan = plans.find(p=>p.id===selectedPlan) || plans[0];
+    el(content,'h3','Ролик');
     select(plans.map(p=>[p.id,projectName(p.title)]),plan.id,id=>{selectedPlan=id;render()});
     plan.scenes.forEach((scene,i)=>{
       const box = details((i+1)+'. '+scene.text.split(' · ').slice(0,2).join(' · ').replaceAll('`','').replace(/full-bleed|framed/g,'').replace(/\s*\([^)]*\.(mp4|jpg|webp|png)[^)]*\)/gi,''));
-      el(box,'p',scene.text.split(' · ').slice(3).join(' · ').replaceAll('`',''));
+      const parts = scene.text.split(' · ');
+      if (parts.length >= 5) {
+        el(box,'p','На экране · '+parts.at(-2).replaceAll('`',''));
+        el(box,'p','Звук · '+parts.at(-1).replaceAll('`',''));
+      }
+      const raw = el(box,'details');
+      el(raw,'summary','Технические детали');
+      el(raw,'p',scene.text);
       if (scene.action) el(box,'p','Идея монтажа · '+scene.action,'note');
       note(box,'scene:'+plan.id+':'+scene.key);
     });

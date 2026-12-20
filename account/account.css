@@ -40,3 +40,11 @@ select{width:100%;margin-bottom:10px}
 details button{margin-top:8px}
 .note{color:#f6f7fa}
 @media(max-width:600px){header{gap:9px}.brand{font-size:17px}.brand img{width:24px;height:24px}button{padding:9px 11px;font-size:13px}article,details,.stat{padding:14px}nav{gap:6px}.stats{grid-template-columns:1fr 1fr}.line{gap:6px}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair article{min-width:0}
+.pair h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;height:3.6em}
+.pair details{padding:9px}
+.metric{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
+.metric span{color:var(--muted)}
+.metric strong{font-size:18px}
+@media(max-width:640px){.pair{gap:7px}.pair article{padding:10px}.pair h3{font-size:14px}.pair select{padding:9px 5px}.pair p,.pair summary{font-size:12px}.metric{display:block}.metric span{display:block;font-size:12px;height:3em}}
