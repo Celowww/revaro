@@ -59,7 +59,7 @@ async function request(path, method='GET', body) {
   if (response.status===204 || path.startsWith('rest/') && body) return null;
   return response.json();
 }
-function closeSession() {
+function closeSession() { clearInterval(jobTimer);
   clearTimeout(expiry);
   token = data = null;
   notes.clear();
@@ -81,7 +81,7 @@ async function refresh() {
   const current = token;
   const [snapshot, feedback] = await Promise.all([
     request('storage/v1/object/authenticated/revaro-owner/dashboard.json'),
-    request('rest/v1/revaro_feedback?select=item,note&order=updated.desc&limit=1000')
+    request('rest/v1/revaro_feedback?select=item,note&item=not.like.job:*&order=updated.desc&limit=1000')
   ]);
   if (!current || token!==current) return;
   data = snapshot;
@@ -145,11 +145,13 @@ function overview() {
     if (data.own[id]) button(bar,label,()=>{selected=id;render()},selected===id);
   }
   const platform = data.own[selected];
-  const last = platform.timeline.at(-1);
-  stats(content,{'Подписчики':last?.subs,'Публикации':platform.posts,'Просмотры канала':last?.views});
+  trends(platform);
+  if(platform.timeline.at(-1)?.views!=null) el(content,'p','Подписчики · '+format(platform.timeline.at(-1).subs));
   el(content,'p','Последний замер · '+date(platform.at));
   for (const post of platform.items.toSorted((a,b)=>(b.views||0)-(a.views||0))) {
     const box = details(format(post.views)+' просмотров · '+(post.title||post.id));
+    delta(box.querySelector('summary'),seriesOf(post.hist||[],'views'));
+    box.ontoggle=()=>{if(box.open&&!box.querySelector('.plot'))postChart(box,post)};
     stats(box,{'Отметки нравится':post.likes,'Комментарии':post.comments,'Пересылки':post.shares,'Сохранения':post.saves,'Средний просмотр, с':post.avd_sec,'Просмотрено, %':post.avp_pct});
     el(box,'p',date(post.published_at));
     if (/^https:\/\//.test(post.url)) el(box,'a','Открыть публикацию ↗').href=post.url;
@@ -185,6 +187,7 @@ function compare() {
       el(metric,'span',label);
       el(metric,'strong',format(post[key]));
     }
+    postChart(column,post);
     const log = el(column,'details');
     el(log,'summary','Замеры');
     for (const point of post.hist.slice(-12).reverse()) el(log,'p',date(point.t)+' · '+format(point.views));
@@ -261,8 +264,8 @@ function battle() {
     el(row,'p','Оценки по критериям · '+battle.scores[i].join(' / '));
   });
 }
-function render() {
-  const sections={'Обзор':overview,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
+function render() { clearInterval(jobTimer);
+  const sections={'Обзор':overview,'Задания':jobs,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
   $('tabs').replaceChildren();
   for (const name of Object.keys(sections)) button($('tabs'),name,()=>{active=name;render()},active===name);
   content.replaceChildren();

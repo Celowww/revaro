@@ -48,3 +48,21 @@ details button{margin-top:8px}
 .metric span{color:var(--muted)}
 .metric strong{font-size:18px}
 @media(max-width:640px){.pair{gap:7px}.pair article{padding:10px}.pair h3{font-size:14px}.pair select{padding:9px 5px}.pair p,.pair summary{font-size:12px}.metric{display:block}.metric span{display:block;font-size:12px;height:3em}}
+.period{margin:16px 0}
+.period button{font-size:13px;padding:7px 10px}
+.plot{margin:16px 0;min-width:0}
+.plot svg{display:block;width:100%;touch-action:pan-y}
+.plot .total{display:inline-block;font-size:30px;letter-spacing:-.04em;margin:12px 12px 0 0}
+.change{font-size:13px;font-weight:650;color:var(--muted);display:inline-block}
+.up{color:#53e1ac}.down{color:#ff817e}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:10px}
+.plot input{accent-color:var(--accent);padding:0}
+.plot p,.plot button{font-size:12px}
+.plot button{padding:7px 9px;margin:0}
+summary .change{display:block;margin-top:6px}
+.pair .axis{flex-wrap:wrap}
+.pair .plot .total{font-size:22px}
+label select{margin-top:7px}
+.event{font-size:12px;margin:4px 0}
+.answer{white-space:pre-wrap;padding:14px 0;border-top:1px solid var(--line);margin-top:14px}
+article button+button{margin:5px 0 0 5px}
