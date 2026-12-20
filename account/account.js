@@ -59,7 +59,7 @@ async function request(path, method='GET', body) {
   if (response.status===204 || path.startsWith('rest/') && body) return null;
   return response.json();
 }
-function closeSession() { clearInterval(jobTimer);
+function closeSession() { clearInterval(jobTimer); clearVideos();
   clearTimeout(expiry);
   token = data = null;
   notes.clear();
@@ -264,7 +264,7 @@ function battle() {
     el(row,'p','Оценки по критериям · '+battle.scores[i].join(' / '));
   });
 }
-function render() { clearInterval(jobTimer);
+function render() { clearInterval(jobTimer); clearVideos();
   const sections={'Обзор':overview,'Задания':jobs,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
   $('tabs').replaceChildren();
   for (const name of Object.keys(sections)) button($('tabs'),name,()=>{active=name;render()},active===name);

@@ -1,9 +1,10 @@
 'use strict';
 const agents={codex:'Codex',gemini:'Gemini',antigravity:'Antigravity'};
-const kinds={brief:'Текст или идея',analytics:'Разбор статистики',story:'Черновик сценария',review:'Разбор проверки Режиссёра'};
+const kinds={board:'Сделать ролик',brief:'Текст или идея',analytics:'Разбор статистики',story:'Черновик сценария',review:'Разбор проверки Режиссёра'};
 const stages={queued:'В очереди',started:'Mac принял задание',working:'Агент готовит ответ',done:'Готово',error:'Ошибка'};
 let jobTimer;
 function jobs(){
+  usage();
   const form=el(content,'article');
   function choose(title,options){
     const select=el(el(form,'label',title),'select');
@@ -12,13 +13,20 @@ function jobs(){
   }
   const who=choose('Исполнитель',agents);
   const kind=choose('Тип задания',kinds);
+  kind.value='brief';
+  const pack=choose('Видеоматериалы',{phone:'Загрузить с телефона',roads:'С Mac · дорога, трасса, рассвет',service:'С Mac · двигатель и замена масла'});
+  const hint=el(form,'p');
   const report=choose('Проверка',Object.fromEntries(data.reports.map(r=>[r.id,r.title])));
-  kind.onchange=()=>{report.parentElement.hidden=kind.value!=='review'};
+  kind.onchange=()=>{
+    report.parentElement.hidden=kind.value!=='review';
+    const video=kind.value==='board';
+    pack.parentElement.hidden=!video;
+    hint.textContent=video?'План → согласование → черновик → правки → финал. 3–24 плана, до 36 секунд. Для озвучки попроси Algenib. С телефона можно загрузить 1–4 клипа MP4 или MOV от 1080p, по 1,6–180 секунд до 45 МБ. Кнопка выбора появится в истории после ответа Mac. Клипы проверяет Gemini.':'Результат — текст. Чтобы получить MP4, выбери «Сделать ролик».';
+  };
   kind.onchange();
   const field=el(el(form,'label','Что сделать?'),'textarea');
   field.placeholder='Например, придумай три начала ролика про Tundra';
   field.maxLength=700;
-  el(form,'p','Результат — текст. Для анализа агент получит метрики или выбранный отчёт. Монтаж и публикация отсюда не запускаются.');
   const send=button(form,'Отправить на Mac',submit);
   send.className='primary';
   const notice=el(form,'p');
@@ -32,7 +40,8 @@ function jobs(){
     if(!text || (kind.value==='review'&&!report.value)){
       notice.textContent='Укажи задание и проверь выбор отчёта.';return;
     }
-    const note=JSON.stringify({agent:who.value,kind:kind.value,text,report:kind.value==='review'?report.value:''});
+    const video=kind.value==='board';
+    const note=JSON.stringify({agent:who.value,kind:video&&pack.value==='phone'?'slots':kind.value,pack:video?pack.value:'',text,report:kind.value==='review'?report.value:''});
     if(pending?.note!==note) pending={item:'job:'+crypto.randomUUID(),note,updated:new Date().toISOString()};
     send.disabled=true;
     try{
@@ -51,28 +60,49 @@ function jobs(){
     try{
       const rows=await request('rest/v1/revaro_feedback?select=item,note,updated&item=like.job:*&note=neq.&order=updated.desc&limit=40');
       if(rows.some(r=>!['done','error'].includes(results[r.item]?.state))){
-        results=(await request('storage/v1/object/authenticated/revaro-owner/dashboard.json')).jobs||{};
+        results=(await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+Date.now())).jobs||{};
       }
       if(!history.isConnected)return;
       const snapshot=JSON.stringify([rows,results]);
       status.textContent=rows.length?'Проверено '+new Date().toLocaleTimeString('ru-RU')+' · Mac забирает задания по одному, пока включён и не спит.':'Заданий пока нет.';
       if(previous===snapshot)return;
       previous=snapshot;
+      if(history.querySelector('input:focus,textarea:focus')||[...history.querySelectorAll('textarea,input')].some(e=>e.value)){
+        previous='';return;
+      }
+      clearVideos();
       history.replaceChildren();
+      const advanced=new Set();
+      for(const row of rows){
+        try{
+          const child=JSON.parse(row.note);
+          if(child.parent&&child.kind!=='renew'&&results[row.item]?.state!=='error')advanced.add(child.parent);
+        }catch{}
+      }
       for(const row of rows){
         let job;
         try{job=JSON.parse(row.note)}catch{continue}
-        if(!job||!Object.hasOwn(agents,job.agent)||!Object.hasOwn(kinds,job.kind))continue;
+        if(!job||!Object.hasOwn(agents,job.agent)||!Object.hasOwn({...kinds,...videoActions},job.kind))continue;
         const result=results[row.item];
         const state=result?.state||'queued';
         const card=el(history,'article');
-        el(card,'small',agents[job.agent]+' · '+kinds[job.kind]);
+        el(card,'small',agents[job.agent]+' · '+(kinds[job.kind]||videoActions[job.kind]));
         el(card,'h3',job.text);
-        el(card,'b',stages[state],state==='done'?'up':state==='error'?'down':'');
+        const position=rows.slice(rows.indexOf(row)).filter(r=>!results[r.item]).length;
+        if(state==='queued')el(card,'p','Ожидает Mac. Проверка очереди примерно каждые 30 секунд. Если Mac спит или занят, придётся подождать.');
+        el(card,'b',state==='queued'?'В очереди · № '+position:(stages[state]||videoStages[state]),state==='done'?'up':state==='error'?'down':'');
         const events=[{at:row.updated,state:'queued'},...(result?.events||[])];
-        for(const e of events)el(card,'p',date(e.at)+' · '+stages[e.state],'event');
+        for(const e of events)el(card,'p',clockTime(e.at)+' · '+(stages[e.state]||videoStages[e.state]),'event');
         if(result?.answer){
           el(card,'p',result.answer,'note answer');
+          if(result.cut&&state==='done'){
+            cutCard(card,job,row.item,result,poll,advanced.has(row.item));
+            continue;
+          }
+          if(!Object.hasOwn(kinds,job.kind)){
+            if(state==='error')el(card,'p','Вернись к предыдущей карточке выпуска, чтобы повторить этап.');
+            continue;
+          }
           if(state==='done')button(card,'Скачать текст',()=>{
             const a=document.createElement('a');
             a.download='REVARO-'+job.agent+'-'+row.item.slice(4,12)+'.txt';

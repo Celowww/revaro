@@ -66,3 +66,10 @@ label select{margin-top:7px}
 .event{font-size:12px;margin:4px 0}
 .answer{white-space:pre-wrap;padding:14px 0;border-top:1px solid var(--line);margin-top:14px}
 article button+button{margin:5px 0 0 5px}
+.quota{display:grid;grid-template-columns:1fr auto;gap:4px;padding-top:12px}
+.quota progress,.quota p{grid-column:1/-1;width:100%;margin:0;accent-color:var(--accent)}
+.quota p{font-size:12px}
+video{display:block;width:min(100%,360px);max-height:68vh;border-radius:14px;background:#000;margin:14px auto}
+.download,.decision{display:block;margin:14px 0;padding-top:12px;border-top:1px solid var(--line)}
+.download{color:var(--accent);font-weight:bold;text-align:center}
+.decision>button:first-child{background:var(--accent);color:#171717}
