@@ -1,9 +1,14 @@
 'use strict';
-let days=7, plotId=0;
+let days="today", plotId=0;
 const tones={views:'#82b3ff',plays:'#52d9c2',subs:'#b9a2ff',likes:'#ff93b2',comments:'#ffc170',shares:'#59d5f7'};
 function seriesOf(rows,key) {
   const valid=rows.filter(p=>Number.isFinite(p[key])&&Number.isFinite(Date.parse(p.t)))
     .map(p=>({x:Date.parse(p.t),y:p[key]})).sort((a,b)=>a.x-b.x);
+  if(days==='today'){
+    const offset=3*3600000;
+    const midnight=Math.floor((Date.now()+offset)/86400000)*86400000-offset;
+    return valid.filter(p=>p.x>=midnight);
+  }
   return days ? valid.filter(p=>p.x>=valid.at(-1).x-days*86400000) : valid;
 }
 function delta(parent,points) {
@@ -78,9 +83,10 @@ function plot(parent,rows,keys) {
 }
 function trends(platform) {
   const period=el(content,'div',null,'tools period');
-  for(const [d,title] of [[1,'24 часа'],[7,'7 дней'],[30,'30 дней'],[0,'Всё время']])
+  for(const [d,title] of [['today','Сегодня'],[1,'24 часа'],[7,'7 дней'],[30,'30 дней'],[0,'Всё время']])
     button(period,title,()=>{days=d;render()},days===d);
-  const panel=el(content,'article');
+  growth(platform);
+  const panel=details('Графики и другие показатели');
   const posts=platform.items.filter(p=>p.hist?.some(x=>Number.isFinite(x.views)));
   const sums=new Map();
   for(const post of posts){

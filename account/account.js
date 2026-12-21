@@ -151,13 +151,13 @@ function sortedPosts(items,now=Date.now()){
     });
 }
 function overview() {
-  const bar = el(content,'div',null,'tools');
+  const bar = el(content,'div',null,'tools platforms');
   for (const [id,label] of Object.entries(labels)) {
     if (data.own[id]) button(bar,label,()=>{selected=id;render()},selected===id);
   }
   const platform = data.own[selected];
   trends(platform);
-  if(platform.timeline.at(-1)?.views!=null) el(content,'p','Подписчики · '+format(platform.timeline.at(-1).subs));
+
   el(content,'p','Последний замер · '+date(platform.at));
   const heading=el(content,'h2');
   const filters=el(content,'div',null,'post-filters');
@@ -296,9 +296,10 @@ function battle() {
   });
 }
 function render() { clearInterval(jobTimer); clearInterval(usageTimer); document.onvisibilitychange=null; clearVideos();
-  const sections={'Обзор':overview,'Задания':jobs,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
+  const sections={'Обзор':overview,'Задания':jobs,'Уведомления':notifications,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
   $('tabs').replaceChildren();
-  for (const name of Object.keys(sections)) button($('tabs'),name,()=>{active=name;render()},active===name);
+  const unread=activity().filter(e=>e.end.x>readAt).length;
+  for (const name of Object.keys(sections)) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name);
   content.replaceChildren();
   el(content,'h1',active);
   sections[active]();

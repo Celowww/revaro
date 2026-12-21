@@ -8,7 +8,16 @@ function modelName(id){
   return id.replace(/^claude-(opus|sonnet)-5-5$/,(_,n)=>'Claude '+n[0].toUpperCase()+n.slice(1)+' 5.5')
     .replace(/^gemini-4-/,'Gemini ').replace(/^gemini-/,'Gemini ').replace(/^gpt-/,'GPT-').replace(/-(?=[a-z])/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
 }
-const partner={codex:'codex_reserve',codex_reserve:'codex',antigravity:'gemini',gemini:'antigravity'};
+function alternatives(agent,model,effort){
+  const routes=[];
+  for(const other of Object.keys(agents)){
+    if(other===agent)continue;
+    for(const [id,levels] of Object.entries(data.models?.[other]||{})){
+      if(levels.length)routes.push({agent:other,model:id,effort:levels.includes(effort)?effort:levels.includes('medium')?'medium':levels[0],switchFrom:agent});
+    }
+  }
+  return routes.sort((a,b)=>Number(b.model===model)-Number(a.model===model));
+}
 function exhausted(agent,model){
   const u=data.usage;
   const name=agent==='antigravity'?'Antigravity · '+(model?.startsWith('gemini')?'Gemini':'Claude / GPT'):agents[agent];
@@ -125,8 +134,8 @@ function jobs(){
     if(!anchor){
       const {job,result}=entries.at(-1);
       if(result?.state==='error'&&!job.replyTo&&['brief','analytics','story','review'].includes(job.kind)&&(result.quota||exhausted(job.agent,job.model))){
-        const other=partner[job.agent],options=data.models?.[other]||{};
-        const next=[job.model,...Object.keys(options)].find(id=>options[id]?.length&&!exhausted(other,id));
+        const {agent:other,model:next}=alternatives(job.agent,job.model,job.effort).find(r=>!exhausted(r.agent,r.model))||{};
+        const options=data.models?.[other]||{};
         if(next)button(box,'Повторить через '+agents[other],()=>{
           who.value=other;who.onchange();model.value=next;model.onchange();
           if(options[next].includes(job.effort))effort.value=job.effort;
@@ -143,25 +152,42 @@ function jobs(){
     const {agent,model,effort}=anchor.job;
     const busy=entries.some(e=>!['done','error'].includes(e.result?.state));
     const compose=el(box,'div',null,'thread-compose');
-    const other=partner[agent],last=entries.at(-1);
+    const last=entries.at(-1);
     const failed=last.result?.state==='error'&&last.job.replyTo===anchor.row.item;
     const limited=exhausted(agent,model)||(failed&&last.job.agent===agent&&last.result.quota);
-    const routes=[{agent,model,effort}];
-    const available=Object.entries(data.models?.[other]||{}).sort(([a],[b])=>Number(b===model)-Number(a===model));
-    for(const [id,levels] of available){
-      if(levels.length)routes.push({agent:other,model:id,effort:levels.includes(effort)?effort:levels.includes('medium')?'medium':levels[0],switchFrom:agent});
+    const routes=[{agent,model,effort},...alternatives(agent,model,effort)];
+    el(compose,'small','Сейчас отвечает · '+agents[agent]);
+    const controls=el(compose,'div',null,'route-controls');
+    const account=el(el(controls,'label','Аккаунт'),'select');
+    const select=el(el(controls,'label','Модель и усилие'),'select');
+    for(const [id,title] of Object.entries(agents)){
+      const choices=routes.filter(r=>r.agent===id);
+      const option=el(account,'option',title+(!choices.length?' · нет связи':choices.every(r=>exhausted(id,r.model))?' · 0%':''));
+      option.value=id;
+      option.disabled=!choices.length;
     }
-    const label=r=>agents[r.agent]+' · '+(r.model?modelName(r.model)+' · '+effortNames[r.effort]:'по умолчанию');
-    const select=el(el(compose,'label','Кто ответит в этом чате'),'select');
-    for(const r of routes)el(select,'option',label(r)+(exhausted(r.agent,r.model)?' · 0%':'')).value=JSON.stringify(r);
-    const saved=selections.get(anchor.row.item);
-    if(saved&&routes.some(r=>JSON.stringify(r)===saved))select.value=saved;
-    select.disabled=busy||routes.length===1;
+    const saved=routes.find(r=>JSON.stringify(r)===selections.get(anchor.row.item));
+    function chooseRoute(route){
+      account.value=route.agent;
+      select.replaceChildren();
+      for(const r of routes.filter(r=>r.agent===route.agent)){
+        const name=r.model?modelName(r.model)+' · '+effortNames[r.effort]:'По умолчанию';
+        el(select,'option',name+(exhausted(r.agent,r.model)?' · 0%':'')).value=JSON.stringify(r);
+      }
+      select.value=JSON.stringify(route);
+      select.disabled=busy||select.options.length===1;
+      select.onchange();
+    }
+    account.disabled=busy||routes.length===1;
+    account.onchange=()=>{
+      const choices=routes.filter(r=>r.agent===account.value);
+      chooseRoute(choices.find(r=>!exhausted(r.agent,r.model))||choices[0]);
+    };
     const alternative=routes.find(r=>r.switchFrom&&!exhausted(r.agent,r.model));
     if(limited&&!busy){
       el(compose,'p',agents[agent]+' · лимит исчерпан.'+(alternative?' Перейти на другой аккаунт?':' Доступной замены сейчас нет.'),'down');
-      if(alternative)button(compose,'Выбрать '+agents[other],()=>{
-        select.value=JSON.stringify(alternative);select.onchange();input.focus();
+      if(alternative)button(compose,'Выбрать '+agents[alternative.agent],()=>{
+        chooseRoute(alternative);input.focus();
       });
     }
     const transfer=el(compose,'p',null,'selection');
@@ -176,7 +202,7 @@ function jobs(){
       const route=JSON.parse(select.value);
       const note=JSON.stringify({...route,kind:'brief',replyTo:anchor.row.item,text});
       if(outbox.get(root)?.note!==note)outbox.set(root,{item:'job:'+crypto.randomUUID(),updated:new Date().toISOString(),note});
-      select.disabled=reply.disabled=input.disabled=true;
+      account.disabled=select.disabled=reply.disabled=input.disabled=true;
       try{
         await request('rest/v1/revaro_feedback','POST',outbox.get(root));
         input.value='';selections.delete(anchor.row.item);drafts.delete(root);outbox.delete(root);
@@ -185,7 +211,7 @@ function jobs(){
         await poll();
       }catch{
         info.textContent='Отправка не подтверждена. Проверь переписку перед повтором.';
-        reply.disabled=input.disabled=false;select.disabled=routes.length===1;
+        reply.disabled=input.disabled=false;account.disabled=routes.length===1;select.disabled=select.options.length===1;
       }
     });
     reply.className='primary';
@@ -193,10 +219,10 @@ function jobs(){
     select.onchange=()=>{
       selections.set(anchor.row.item,select.value);
       const r=JSON.parse(select.value);
-      transfer.textContent=r.switchFrom?'При отправке '+agents[other]+' получит историю этого чата, включая исходные данные задания.':'';
-      if(!busy)reply.textContent=r.switchFrom?'Перейти и отправить · '+agents[other]:'Отправить в этот чат';
+      transfer.textContent=r.switchFrom?'При отправке '+agents[r.agent]+' получит историю этого чата, включая исходные данные задания.':'';
+      if(!busy)reply.textContent=r.switchFrom?'Перейти и отправить · '+agents[r.agent]:'Отправить в этот чат';
     };
-    select.onchange();
+    chooseRoute(saved||routes[0]);
     const info=el(compose,'p');
     info.setAttribute('role','status');
   }
