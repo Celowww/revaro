@@ -188,61 +188,8 @@ function overview() {
   }
   drawPosts();
 }
-function compare() {
-  const posts = data.own.youtube.items.filter(post=>post.hist.length);
-  if (posts.length < 2) return el(content,'p','Для сравнения нужны два ролика на YouTube.');
-  el(content,'p','Выбери два ролика YouTube. Показатели приведены на дату последнего замера.');
-  const columns = el(content,'div',null,'pair');
-  const metrics = {views:'Просмотры',likes:'Лайки',shares:'Пересылки',comments:'Комментарии',avd_sec:'Средний просмотр, с',avp_pct:'Просмотрено, %'};
-  for (const index of [0,1]) {
-    const post = posts.find(item=>item.id===pair[index]) || posts.find(item=>item.id!==pair[1-index]);
-    pair[index] = post.id;
-    const column = el(columns,'article');
-    const control = el(column,'select');
-    control.setAttribute('aria-label','Ролик '+(index+1));
-    for (const item of posts) {
-      const option = el(control,'option',item.title);
-      option.value = item.id;
-      option.disabled = item.id===pair[1-index];
-    }
-    control.value = post.id;
-    control.onchange = () => {
-      if (control.value===pair[1-index]) pair[1-index]=post.id;
-      pair[index]=control.value;
-      render();
-    };
-    el(column,'h3',post.title);
-    el(column,'p',date(post.published_at));
-    for (const [key,label] of Object.entries(metrics)) {
-      const metric = el(column,'div',null,'metric');
-      el(metric,'span',label);
-      el(metric,'strong',format(post[key]));
-    }
-    postChart(column,post);
-    const log = el(column,'details');
-    el(log,'summary','Замеры');
-    for (const point of post.hist.slice(-12).reverse()) el(log,'p',date(point.t)+' · '+format(point.views));
-  }
-}
-function competitors() {
-  for (const channel of data.channels) {
-    const box = details(channel.name+' · медиана '+format(channel.median));
-    for (const video of channel.items.toSorted((a,b)=>b.views-a.views).slice(0,12)) {
-      const row = el(box,'p');
-      el(row,'a',format(video.views)+' · '+video.title).href='https://youtu.be/'+encodeURIComponent(video.id);
-    }
-  }
-}
-function topics() {
-  for (const idea of data.ideas) {
-    const box = details((notes.get('idea:'+idea.id)?'● ':'')+idea.title);
-    el(box,'p',idea.test);
-    el(box,'p','Проверить · '+idea.fact);
-    note(box,'idea:'+idea.id);
-  }
-}
 function projectName(title) {
-  return title.replace(/^Shot list:\s*/i,'').replace(/\s*\(v\d+ .+$/,'');
+  return cleanText(title).replace(/^Shot list:\s*/i,'').replace(/\s*\(v\d+ .+$/,'');
 }
 function director() {
   const plans = data.plans;
@@ -264,7 +211,7 @@ function director() {
       for (const [key,value] of Object.entries(row)) {
         if (typeof value !== 'string'||!value) continue;
         el(box,'h3',key);
-        el(box,'p',value);
+        el(box,'p',cleanText(value));
       }
       note(box,'report:'+report.id+':'+i);
     });
@@ -272,28 +219,10 @@ function director() {
     const plan = plans.find(p=>p.id===selectedPlan) || plans[0];
     el(content,'h3','Ролик');
     select(plans.map(p=>[p.id,projectName(p.title)]),plan.id,id=>{selectedPlan=id;render()});
-    plan.scenes.forEach((scene,i)=>{
-      const box = details((i+1)+'. '+scene.text.split(' · ').slice(0,2).join(' · ').replaceAll('`','').replace(/full-bleed|framed/g,'').replace(/\s*\([^)]*\.(mp4|jpg|webp|png)[^)]*\)/gi,''));
-      const parts = scene.text.split(' · ');
-      if (parts.length >= 5) {
-        el(box,'p','На экране · '+parts.at(-2).replaceAll('`',''));
-        el(box,'p','Звук · '+parts.at(-1).replaceAll('`',''));
-      }
-      const raw = el(box,'details');
-      el(raw,'summary','Технические детали');
-      el(raw,'p',scene.text);
-      if (scene.action) el(box,'p','Идея монтажа · '+scene.action,'note');
-      note(box,'scene:'+plan.id+':'+scene.key);
-    });
+    el(content,'h3',projectName(plan.title));
+    el(content,'p','Сцен в плане · '+plan.scenes.length);
+    plan.scenes.forEach((scene,i)=>sceneCard(plan,scene,i));
   }
-}
-function battle() {
-  const battle = data.battle;
-  battle.order.forEach((name,i)=>{
-    const row=el(content,'article');
-    el(row,'h3',name+(i===battle.selected?' · Выбран':''));
-    el(row,'p','Оценки по критериям · '+battle.scores[i].join(' / '));
-  });
 }
 function render() { clearInterval(jobTimer); clearInterval(usageTimer); document.onvisibilitychange=null; clearVideos();
   const sections={'Обзор':overview,'Задания':jobs,'Уведомления':notifications,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
