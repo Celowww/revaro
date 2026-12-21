@@ -62,7 +62,7 @@ function growthRow(list,item,platform){
   el(text,'span',' · '+format(item.start.y)+' → '+format(item.end.y),'before-after');
   el(text,'p',item.range,'event');
 }
-const readKey='revaro.owner.activity.v1';
+let readKey='revaro.owner.activity.v1';
 let readAt=0;
 try{readAt=Number(localStorage.getItem(readKey))||0}catch{}
 function activity(){

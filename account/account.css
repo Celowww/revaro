@@ -403,3 +403,13 @@ form,article,details,.stat,.activity details,.figure.blue,.figure.purple{backgro
 }
 
 .studio-launch a{color:var(--accent);font-size:18px;font-weight:650}
+
+/* Project switch */
+#projects{grid-column:1/-1;display:flex;gap:4px;padding:4px;background:#17191e;border:1px solid var(--line);border-radius:15px;width:fit-content;margin-bottom:-10px}
+#projects button{background:transparent;color:#b5bac4;min-height:40px;padding:8px 18px;border:1px solid transparent;white-space:nowrap}
+#projects button[aria-pressed=true]{color:var(--accent);background:#30271a;border-color:#604829}
+#workspace[data-project=ai]{--accent:#56dfe9}
+#workspace[data-project=ai] :is(#projects,#tabs) button[aria-pressed=true]{background:#102e34;border-color:#25545c;color:var(--accent)}
+.account-handle{color:var(--accent);font-weight:600;margin:12px 0}
+@media(max-width:1150px){#projects{margin:0 0 16px}}
+@media(max-width:600px){#projects{width:100%}#projects button{flex:1;padding:7px 4px}}

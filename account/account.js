@@ -61,7 +61,8 @@ async function request(path, method='GET', body) {
 }
 function closeSession() { clearInterval(jobTimer); clearInterval(usageTimer); document.onvisibilitychange=null; clearVideos();
   clearTimeout(expiry);
-  token = data = null;
+  token = data = dashboard = null;
+  $('projects').replaceChildren();
   notes.clear();
   $('tabs').replaceChildren();
   $('sync').textContent = '';
@@ -84,10 +85,37 @@ async function refresh() {
     request('rest/v1/revaro_feedback?select=item,note&item=not.like.job:*&order=updated.desc&limit=1000')
   ]);
   if (!current || token!==current) return;
-  data = snapshot;
+  dashboard = snapshot;
   notes.clear();
   for (const row of feedback) notes.set(row.item,row.note);
-  $('sync').textContent = 'Обновлено '+when(data.updated);
+  showProject();
+}
+
+let dashboard, project='auto';
+try{if(localStorage.getItem('revaro.project')==='ai')project='ai'}catch{}
+function showProject(){
+  const ai=project==='ai';
+  const own=dashboard.aiOwn||{};
+  data=ai?{own,updated:Object.values(own).map(p=>p.at).filter(Boolean).sort().at(-1)}:dashboard;
+  readKey='revaro.owner.activity.v1'+(ai?'.ai':'');
+  readAt=0;
+  try{readAt=Number(localStorage.getItem(readKey))||0}catch{}
+  if(ai&&!['Обзор','Сравнение','Уведомления'].includes(active))active='Обзор';
+  if(!data.own[selected])selected=Object.keys(labels).find(k=>data.own[k])||'youtube';
+  const bar=$('projects');
+  bar.replaceChildren();
+  $('workspace').dataset.project=project;
+  for(const [id,title] of [['auto','REVARO Авто'],['ai','REVARO AI']]){
+    button(bar,title,()=>{
+      if(project===id)return;
+      project=id;
+      pair.fill(null);
+      postPeriod='0';
+      try{localStorage.setItem('revaro.project',id)}catch{}
+      showProject();
+    },project===id);
+  }
+  $('sync').textContent=data.updated?'Обновлено '+when(data.updated):'Ждём первый замер';
   $('sync').title=data.hourly?.at?'Последний сбор в облаке '+when(data.hourly.at):'';
   render();
 }
@@ -161,6 +189,9 @@ function overview() {
   if(!data.own[selected])selected=Object.keys(labels).find(k=>data.own[k])||'youtube';
   const platform = data.own[selected];
   if(!platform)return el(content,'p','Публикаций пока нет. Они появятся после первого сбора.');
+  if(platform.handle)el(content,'p',platform.handle,'account-handle');
+  if(project==='ai'&&selected==='youtube')el(content,'p','Счётчик YouTube включает историю канала до запуска REVARO AI. В списке только публичные видео.','caption');
+  if(platform.feedOk===false)el(content,'p','Telegram не вернул свежие публикации.','down');
   const compact=el(content,'div',null,'compact-period');
   const network=optionsFor(compact,'Площадка',Object.entries(labels).filter(([k])=>data.own[k]));
   network.value=selected;
@@ -255,7 +286,7 @@ function render() { clearInterval(jobTimer); clearInterval(usageTimer); document
   const sections={'Обзор':overview,'Задания':jobs,'Уведомления':notifications,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
   $('tabs').replaceChildren();
   const unread=activity().filter(e=>e.end.x>readAt).length;
-  for (const name of Object.keys(sections)) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name).prepend(glyph(name));
+  for (const name of (project==='ai'?['Обзор','Уведомления','Сравнение']:Object.keys(sections))) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name).prepend(glyph(name));
   const currentTab=$('tabs').querySelector('[aria-pressed=true]');
   if(currentTab)$('tabs').scrollLeft=currentTab.offsetLeft-$('tabs').offsetLeft-12;
   content.replaceChildren();
