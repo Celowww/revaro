@@ -40,27 +40,43 @@ function cover(parent,post,platform='youtube'){
   }else if(/^https:\/\/[a-z0-9.-]+\.(cdninstagram\.com|fbcdn\.net)\//i.test(post.cover||'')){
     src=post.cover;
   }
-  const local=!src&&['threads','tiktok'].includes(platform)&&typeof post.localPreview==='string'&&
-    post.localPreview.length<=43700&&post.localPreview.startsWith('/9j/');
-  if(!src&&!local){placeholder();return}
-  if(local){
-    frame.classList.add('local-cover');
-    const label=platform==='threads'?'Иллюстрация':'Из выпуска';
-    frame.title=platform==='threads'?'Иллюстрация к текстовой записи из архива REVARO':'Обложка выпуска из архива REVARO';
-    el(frame,'span',label,'cover-source');
-  }
+  if(platform==='tiktok'&&/^https:\/\/[a-z0-9.-]+\.tiktokcdn(?:-us|-eu)?\.com\//i.test(post.cover||''))src=post.cover;
+  const inline=post.localPreview;
+  if(!src&&!inline){placeholder();return}
   const img=el(frame,'img');
   img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-  img.onerror=placeholder;
-  function show(){
-    if(!local){img.src=src;return}
+  let tried=false;
+  function fallback(){
+    if(tried||!frame.isConnected)return;
+    tried=true;
+    clearTimeout(timer);
+    img.onload=img.onerror=null;
+    img.removeAttribute('src');
     try{
-      const bytes=Uint8Array.from(atob(post.localPreview),c=>c.charCodeAt(0));
+      const jpeg=inline;
+      if(typeof jpeg!=='string'||jpeg.length>43700||!jpeg.startsWith('/9j/'))return placeholder();
+      frame.classList.remove('yt');
+      frame.classList.add('local-cover');
+      const illustration=platform==='threads'&&!post.previewAt;
+      frame.title=illustration?'Иллюстрация к текстовой записи из архива REVARO':'Обложка выпуска из архива REVARO';
+      el(frame,'span',illustration?'Иллюстрация':'Из выпуска','cover-source');
+      const bytes=Uint8Array.from(atob(jpeg),c=>c.charCodeAt(0));
       const url=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));
       img.onload=()=>URL.revokeObjectURL(url);
       img.onerror=()=>{URL.revokeObjectURL(url);placeholder()};
       img.src=url;
     }catch{placeholder()}
+  }
+  let timer;
+  function show(){
+    if(!src)return fallback();
+    img.onerror=fallback;
+    img.onload=()=>{
+      clearTimeout(timer);
+      if(img.naturalWidth<100||img.naturalHeight<80||(platform==='youtube'&&img.naturalWidth<=120))fallback();
+    };
+    if(inline)timer=setTimeout(fallback,9000);
+    img.src=src;
   }
   if(!window.IntersectionObserver){show();return}
   const observer=new IntersectionObserver(entries=>{
