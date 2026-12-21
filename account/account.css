@@ -104,3 +104,16 @@ article button.primary{margin:12px 0}
 
 .quota-card.work{--tone:#62dbea}
 @media(min-width:950px){.quota-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.quota-grid .quota-card{grid-column:span 2}.quota-grid .quota-card:nth-child(-n+2){grid-column:span 3}}
+.conversation{padding:14px 18px}
+.conversation>summary{line-height:1.55}
+.thread-agent{color:var(--accent);font-size:13px}
+.thread-name,.thread-time{display:block;margin-top:4px}
+.thread-time{font-size:12px;color:var(--muted);font-weight:400}
+.thread-actions{text-align:right}
+.thread-actions button,.conversation article button:not(.primary){font-size:13px;padding:8px 11px}
+.conversation article{background:#101217;padding:16px}
+.conversation article h3{white-space:pre-wrap;line-height:1.45}
+.thread-events{padding:0;border:none;background:none;color:var(--muted);font-size:12px}
+.thread-compose{border-top:1px solid var(--line);padding-top:16px}
+.thread-compose textarea{min-height:86px}
+.thread-compose .primary{margin:0}

@@ -44,7 +44,7 @@ function jobs(){
   };
   effort.onchange=explain;
   who.onchange();
-  el(form,'p','Gemini и Antigravity открывают отдельный чат в выбранном приложении на Mac. Модель и усилие действуют для ответа, плана и правок. Режиссёр проверяет ролики отдельно через API.');
+  el(form,'p','Верхняя форма создаёт новый чат. Для правок открой переписку ниже и ответь в ней. Модель и усилие действуют для ответа, плана и правок. Режиссёр проверяет ролики отдельно через API.');
   const kind=choose('Тип задания',kinds);
   kind.value='board';
   const pack=choose('Видеоматериалы',{auto:'Автоподбор · достаточно темы',phone:'Загрузить с телефона',roads:'С Mac · дорога, трасса, рассвет',service:'С Mac · двигатель и замена масла'});
@@ -65,7 +65,96 @@ function jobs(){
   send.className='primary';
   const notice=el(form,'p');
   notice.setAttribute('role','status');
-  el(content,'h2','Ход работы');
+  el(content,'h2','Переписки и задания');
+  const tabs=el(content,'div',null,'tools');
+  const archiveKey='revaro.owner.hiddenThreads.v1';
+  let archived=false;
+  const hidden=new Set(),expanded=new Set(),drafts=new Map(),outbox=new Map();
+  try{for(const id of JSON.parse(localStorage.getItem(archiveKey)||'[]'))hidden.add(id)}catch{}
+  const visibleTab=button(tabs,'Активные',()=>filter(false),true);
+  const hiddenTab=button(tabs,'Скрытые',()=>filter(true),false);
+  const help=el(content,'p','Скрытие действует в этом браузере. Чат в приложении и его история сохранятся.','event');
+  function filter(show){
+    archived=show;
+    let count=0,total=0;
+    for(const node of history.children){
+      const removed=hidden.has(node.dataset.thread);
+      if(removed)count++;
+      node.hidden=removed!==show;
+      node.querySelector('.hide-thread').textContent=removed?'Восстановить':'Скрыть';
+      total++;
+    }
+    hiddenTab.textContent='Скрытые · '+count;
+    visibleTab.textContent='Активные · '+(total-count);
+    hiddenTab.setAttribute('aria-pressed',String(show));
+    visibleTab.setAttribute('aria-pressed',String(!show));
+  }
+  function conversation(root,entries,first){
+    const box=el(history,'details',null,'conversation');
+    box.dataset.thread=root;
+    const initial=entries[0].job,last=entries.at(-1);
+    const top=el(box,'div',null,'thread-actions');
+    const toggle=button(top,'Скрыть',()=>{
+      if(hidden.has(root))hidden.delete(root);else hidden.add(root);
+      try{localStorage.setItem(archiveKey,JSON.stringify([...hidden]))}
+      catch{help.textContent='Скрытие сохранится только до закрытия страницы.'}
+      filter(archived);
+    });
+    toggle.className='hide-thread';
+    const title=document.createElement('summary');
+    box.prepend(title);
+    const legacy=initial.agent==='gemini'&&/^gemini-3/.test(initial.model||'');
+    el(title,'span',legacy?'Gemini API':agents[initial.agent],'thread-agent');
+    el(title,'span',initial.text.slice(0,95)+(initial.text.length>95?'…':''),'thread-name');
+    el(title,'span',clockTime(last.row.updated)+' · '+stageName(last.result?.state||'queued'),'thread-time');
+    box.open=expanded.has(root)||(first&&!hidden.has(root)&&!archived&&!previousOpen);
+    box.ontoggle=()=>{
+      if(!box.isConnected)return;
+      if(box.open)expanded.add(root);else expanded.delete(root);
+    };
+    return box;
+  }
+  function composer(box,root,entries){
+    const anchor=entries.findLast(e=>e.result?.linked&&e.result.state==='done'&&Object.hasOwn(kinds,e.job.kind)&&!e.result.cut);
+    if(!anchor){
+      const {job,result}=entries.at(-1);
+      if(['gemini','antigravity'].includes(job.agent)&&result?.state==='done'&&!result.cut&&Object.hasOwn(kinds,job.kind))
+        el(box,'p','У этого старого задания нет связи с чатом приложения. Его можно скопировать в новое задание.','event');
+      return;
+    }
+    const {agent,model,effort}=anchor.job;
+    const busy=entries.some(e=>!['done','error'].includes(e.result?.state));
+    const compose=el(box,'div',null,'thread-compose');
+    el(compose,'small',agents[agent]+' · '+modelName(model)+' · '+effortNames[effort]);
+    const input=el(el(compose,'label','Продолжить переписку'),'textarea');
+    input.maxLength=700;
+    input.placeholder='Напиши уточнение или правки…';
+    input.value=drafts.get(root)||'';
+    input.oninput=()=>drafts.set(root,input.value);
+    const reply=button(compose,busy?'Ждём ответ…':'Отправить в этот чат',async()=>{
+      const text=input.value.trim();
+      if(!text||!token){input.focus();return}
+      const note=JSON.stringify({agent,model,effort,kind:'brief',replyTo:anchor.row.item,text});
+      if(outbox.get(root)?.note!==note)outbox.set(root,{item:'job:'+crypto.randomUUID(),updated:new Date().toISOString(),note});
+      reply.disabled=input.disabled=true;
+      try{
+        await request('rest/v1/revaro_feedback','POST',outbox.get(root));
+        input.value='';drafts.delete(root);outbox.delete(root);
+        expanded.add(root);
+        info.textContent='Отправлено. Ответ появится здесь.';
+        await poll();
+      }catch{
+        info.textContent='Отправка не подтверждена. Проверь переписку перед повтором.';
+        reply.disabled=input.disabled=false;
+      }
+    });
+    reply.className='primary';
+    reply.disabled=busy;
+    const info=el(compose,'p');
+    info.setAttribute('role','status');
+  }
+  let previousOpen=false;
+
   const status=el(content,'p');
   const history=el(content,'div');
   let pending,loading=false,previous='',results=data.jobs||{};
@@ -83,7 +172,9 @@ function jobs(){
       await request('rest/v1/revaro_feedback','POST',pending);
       if(!form.isConnected)return;
       if(field.value.trim()===text)field.value='';
+      expanded.add(pending.item);
       pending=null;
+      filter(false);
       notice.textContent='В очереди. Можно закрыть страницу.';
       await poll();
     }catch{notice.textContent='Отправка не подтверждена. Проверь историю и повтори.'}
@@ -94,18 +185,24 @@ function jobs(){
     if(!history.isConnected||!token||loading||document.hidden)return;
     loading=true;
     try{
-      const rows=await request('rest/v1/revaro_feedback?select=item,note,updated&item=like.job:*&note=neq.&order=updated.desc&limit=40');
+      const rows=await request('rest/v1/revaro_feedback?select=item,note,updated&item=like.job:*&note=neq.&order=updated.desc&limit=100');
       if(rows.some(r=>!['done','error'].includes(results[r.item]?.state))){
         results=(await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+Date.now())).jobs||{};
       }
       if(!history.isConnected)return;
+      data.jobs=results;
       const snapshot=JSON.stringify([rows,results]);
       status.textContent=rows.length?'Проверено '+new Date().toLocaleTimeString('ru-RU')+' · Mac забирает задания по одному, пока включён и не спит.':'Заданий пока нет.';
       if(previous===snapshot)return;
       previous=snapshot;
-      if(history.querySelector('input:focus,textarea:focus')||[...history.querySelectorAll('textarea,input')].some(e=>e.value)){
+      if([...history.querySelectorAll('textarea,input')].some(e=>!e.closest('.thread-compose')&&(e.value||e===document.activeElement))){
+
         previous='';return;
       }
+      const editing=document.activeElement||document.body;
+      const focus=editing.closest('.thread-compose')?editing.closest('.conversation').dataset.thread:null;
+      const selection=focus?[editing.selectionStart,editing.selectionEnd]:null;
+      for(const node of history.children)if(node.open)expanded.add(node.dataset.thread);
       clearVideos();
       history.replaceChildren();
       const advanced=new Set();
@@ -115,48 +212,69 @@ function jobs(){
           if(child.parent&&child.kind!=='renew'&&results[row.item]?.state!=='error')advanced.add(child.parent);
         }catch{}
       }
-      for(const row of rows){
+      const groups=new Map(),roots=new Map();
+      for(const row of [...rows].reverse()){
         let job;
         try{job=JSON.parse(row.note)}catch{continue}
-        if(!job||!Object.hasOwn(agents,job.agent)||!Object.hasOwn({...kinds,...videoActions},job.kind))continue;
+        if(!job||typeof job.text!=='string'||!Object.hasOwn(agents,job.agent)||!Object.hasOwn({...kinds,...videoActions},job.kind))continue;
         const result=results[row.item];
-        const state=result?.state||'queued';
-        const card=el(history,'article');
-        const legacy=job.agent==='gemini'&&/^gemini-3/.test(job.model||'');
-        el(card,'small',(legacy?'Gemini API':agents[job.agent])+' · '+(kinds[job.kind]||videoActions[job.kind]));
-        el(card,'p',job.model?modelName(job.model)+' · '+effortNames[job.effort]+' ('+job.effort+')':'Параметры модели не записаны','selection');
-        el(card,'h3',job.text);
-        const position=rows.slice(rows.indexOf(row)).filter(r=>!results[r.item]).length;
-        if(state==='queued')el(card,'p','Ожидает Mac. Проверка очереди примерно каждые 30 секунд. Если Mac спит или занят, придётся подождать.');
-        el(card,'b',state==='queued'?'В очереди · № '+position:(result?.cut?.step==='missing'?'Ждём клипы':stageName(state)),state==='done'?'up':state==='error'?'down':'');
-        const events=[{at:row.updated,state:'queued'},...(result?.events||[])];
-        for(const e of events)el(card,'p',clockTime(e.at)+' · '+stageName(e.state),'event');
-        if(result?.answer){
-          el(card,'p',result.answer,'note answer');
-          if(result.cut&&state==='done'){
-            cutCard(card,job,row.item,result,poll,advanced.has(row.item));
-            continue;
-          }
-          if(!Object.hasOwn(kinds,job.kind)){
-            if(state==='error')el(card,'p','Вернись к предыдущей карточке выпуска, чтобы повторить этап.');
-            continue;
-          }
-          if(state==='done')button(card,'Скачать текст',()=>{
-            const a=document.createElement('a');
-            a.download='REVARO-'+job.agent+'-'+row.item.slice(4,12)+'.txt';
-            a.href=URL.createObjectURL(new Blob([result.answer],{type:'text/plain;charset=utf-8'}));
-            a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-          });
-          button(card,'Использовать задание',()=>{
-            who.value=job.agent;who.onchange();
-            if(data.models?.[job.agent]?.[job.model]?.includes(job.effort)){
-              model.value=job.model;model.onchange();effort.value=job.effort;explain();
+        const parent=job.replyTo||job.parent;
+        const root=result?.thread||roots.get(parent)||parent||row.item;
+        roots.set(row.item,root);
+        const entries=groups.get(root)||[];
+        entries.push({row,job,result});
+        groups.delete(root);groups.set(root,entries);
+      }
+      for(const [root,entries] of [...groups].reverse()){
+        const box=conversation(root,entries,!history.childElementCount);
+        for(const {job,row,result} of entries){
+          const state=result?.state||'queued';
+          const card=el(box,'article');
+          const legacy=job.agent==='gemini'&&/^gemini-3/.test(job.model||'');
+          el(card,'small',(legacy?'Gemini API':agents[job.agent])+' · '+(kinds[job.kind]||videoActions[job.kind]));
+          el(card,'p',job.model?modelName(job.model)+' · '+effortNames[job.effort]+' ('+job.effort+')':'Параметры модели не записаны','selection');
+          el(card,'h3',job.text);
+          const position=rows.slice(rows.indexOf(row)).filter(r=>!results[r.item]).length;
+          if(state==='queued')el(card,'p','Ожидает Mac. Проверка очереди примерно каждые 30 секунд. Если Mac спит или занят, придётся подождать.');
+          el(card,'b',state==='queued'?'В очереди · № '+position:(result?.cut?.step==='missing'?'Ждём клипы':stageName(state)),state==='done'?'up':state==='error'?'down':'');
+          const timeline=el(card,'details',null,'thread-events');
+          el(timeline,'summary','Ход работы');
+          const events=[{at:row.updated,state:'queued'},...(result?.events||[])];
+          for(const e of events)el(timeline,'p',clockTime(e.at)+' · '+stageName(e.state),'event');
+          if(result?.answer){
+            el(card,'p',result.answer,'note answer');
+            if(result.cut&&state==='done'){
+              cutCard(card,job,row.item,result,poll,advanced.has(row.item));
+              continue;
             }
-            kind.value=job.kind;kind.onchange();report.value=job.report||report.value;
-            field.value=job.text;field.focus();
-          });
+            if(!Object.hasOwn(kinds,job.kind)){
+              if(state==='error')el(card,'p','Вернись к предыдущей карточке выпуска, чтобы повторить этап.');
+              continue;
+            }
+            if(state==='done')button(card,'Скачать текст',()=>{
+              const a=document.createElement('a');
+              a.download='REVARO-'+job.agent+'-'+row.item.slice(4,12)+'.txt';
+              a.href=URL.createObjectURL(new Blob([result.answer],{type:'text/plain;charset=utf-8'}));
+              a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+            });
+            button(card,'Скопировать в новое задание',()=>{
+              who.value=job.agent;who.onchange();
+              if(data.models?.[job.agent]?.[job.model]?.includes(job.effort)){
+                model.value=job.model;model.onchange();effort.value=job.effort;explain();
+              }
+              kind.value=job.kind;kind.onchange();report.value=job.report||report.value;
+              field.value=job.text;field.focus();
+            });
+          }
+        }
+        composer(box,root,entries);
+        if(focus===root){
+          const field=box.querySelector('.thread-compose textarea');
+          if(field){field.focus({preventScroll:true});field.setSelectionRange(...selection)}
         }
       }
+      previousOpen=true;
+      filter(archived);
     }catch{status.textContent='Нет связи. Повторяем запрос автоматически.'}
     finally{loading=false}
   }
