@@ -8,6 +8,12 @@ function modelName(id){
   return id.replace(/^claude-(opus|sonnet)-5-5$/,(_,n)=>'Claude '+n[0].toUpperCase()+n.slice(1)+' 5.5')
     .replace(/^gemini-4-/,'Gemini ').replace(/^gemini-/,'Gemini ').replace(/^gpt-/,'GPT-').replace(/-(?=[a-z])/g,' ').replace(/\b[a-z]/g,c=>c.toUpperCase());
 }
+const partner={codex:'codex_reserve',codex_reserve:'codex',antigravity:'gemini',gemini:'antigravity'};
+function exhausted(agent,model){
+  const u=data.usage;
+  const name=agent==='antigravity'?'Antigravity · '+(model?.startsWith('gemini')?'Gemini':'Claude / GPT'):agents[agent];
+  return Date.now()-u?.at<180000&&u.rows.some(([id,,left,reset])=>id===name&&left===0&&(!reset||reset>Date.now()));
+}
 function jobs(){
   usage();
   const form=el(content,'article');
@@ -69,7 +75,7 @@ function jobs(){
   const tabs=el(content,'div',null,'tools');
   const archiveKey='revaro.owner.hiddenThreads.v1';
   let archived=false;
-  const hidden=new Set(),expanded=new Set(),drafts=new Map(),outbox=new Map();
+  const selections=new Map(),hidden=new Set(),expanded=new Set(),drafts=new Map(),outbox=new Map();
   try{for(const id of JSON.parse(localStorage.getItem(archiveKey)||'[]'))hidden.add(id)}catch{}
   const visibleTab=button(tabs,'Активные',()=>filter(false),true);
   const hiddenTab=button(tabs,'Скрытые',()=>filter(true),false);
@@ -104,7 +110,7 @@ function jobs(){
     const title=document.createElement('summary');
     box.prepend(title);
     const legacy=initial.agent==='gemini'&&/^gemini-3/.test(initial.model||'');
-    el(title,'span',legacy?'Gemini API':agents[initial.agent],'thread-agent');
+    el(title,'span',legacy?'Gemini API':agents[entries.findLast(e=>e.result?.linked)?.job.agent||initial.agent],'thread-agent');
     el(title,'span',initial.text.slice(0,95)+(initial.text.length>95?'…':''),'thread-name');
     el(title,'span',clockTime(last.row.updated)+' · '+stageName(last.result?.state||'queued'),'thread-time');
     box.open=expanded.has(root)||(first&&!hidden.has(root)&&!archived&&!previousOpen);
@@ -118,6 +124,18 @@ function jobs(){
     const anchor=entries.findLast(e=>e.result?.linked&&e.result.state==='done'&&Object.hasOwn(kinds,e.job.kind)&&!e.result.cut);
     if(!anchor){
       const {job,result}=entries.at(-1);
+      if(result?.state==='error'&&!job.replyTo&&['brief','analytics','story','review'].includes(job.kind)&&(result.quota||exhausted(job.agent,job.model))){
+        const other=partner[job.agent],options=data.models?.[other]||{};
+        const next=[job.model,...Object.keys(options)].find(id=>options[id]?.length&&!exhausted(other,id));
+        if(next)button(box,'Повторить через '+agents[other],()=>{
+          who.value=other;who.onchange();model.value=next;model.onchange();
+          if(options[next].includes(job.effort))effort.value=job.effort;
+          explain();kind.value=job.kind;kind.onchange();field.value=job.text;
+          if(job.report)report.value=job.report;
+          notice.textContent='Проверь модель и отправь задание с другого аккаунта.';
+          field.focus();
+        });
+      }
       if(['gemini','antigravity'].includes(job.agent)&&result?.state==='done'&&!result.cut&&Object.hasOwn(kinds,job.kind))
         el(box,'p','У этого старого задания нет связи с чатом приложения. Его можно скопировать в новое задание.','event');
       return;
@@ -125,31 +143,60 @@ function jobs(){
     const {agent,model,effort}=anchor.job;
     const busy=entries.some(e=>!['done','error'].includes(e.result?.state));
     const compose=el(box,'div',null,'thread-compose');
-    el(compose,'small',agents[agent]+' · '+modelName(model)+' · '+effortNames[effort]);
+    const other=partner[agent],last=entries.at(-1);
+    const failed=last.result?.state==='error'&&last.job.replyTo===anchor.row.item;
+    const limited=exhausted(agent,model)||(failed&&last.job.agent===agent&&last.result.quota);
+    const routes=[{agent,model,effort}];
+    const available=Object.entries(data.models?.[other]||{}).sort(([a],[b])=>Number(b===model)-Number(a===model));
+    for(const [id,levels] of available){
+      if(levels.length)routes.push({agent:other,model:id,effort:levels.includes(effort)?effort:levels.includes('medium')?'medium':levels[0],switchFrom:agent});
+    }
+    const label=r=>agents[r.agent]+' · '+(r.model?modelName(r.model)+' · '+effortNames[r.effort]:'по умолчанию');
+    const select=el(el(compose,'label','Кто ответит в этом чате'),'select');
+    for(const r of routes)el(select,'option',label(r)+(exhausted(r.agent,r.model)?' · 0%':'')).value=JSON.stringify(r);
+    const saved=selections.get(anchor.row.item);
+    if(saved&&routes.some(r=>JSON.stringify(r)===saved))select.value=saved;
+    select.disabled=busy||routes.length===1;
+    const alternative=routes.find(r=>r.switchFrom&&!exhausted(r.agent,r.model));
+    if(limited&&!busy){
+      el(compose,'p',agents[agent]+' · лимит исчерпан.'+(alternative?' Перейти на другой аккаунт?':' Доступной замены сейчас нет.'),'down');
+      if(alternative)button(compose,'Выбрать '+agents[other],()=>{
+        select.value=JSON.stringify(alternative);select.onchange();input.focus();
+      });
+    }
+    const transfer=el(compose,'p',null,'selection');
     const input=el(el(compose,'label','Продолжить переписку'),'textarea');
     input.maxLength=700;
     input.placeholder='Напиши уточнение или правки…';
-    input.value=drafts.get(root)||'';
+    input.value=drafts.get(root)??(failed?last.job.text:'');
     input.oninput=()=>drafts.set(root,input.value);
     const reply=button(compose,busy?'Ждём ответ…':'Отправить в этот чат',async()=>{
       const text=input.value.trim();
       if(!text||!token){input.focus();return}
-      const note=JSON.stringify({agent,model,effort,kind:'brief',replyTo:anchor.row.item,text});
+      const route=JSON.parse(select.value);
+      const note=JSON.stringify({...route,kind:'brief',replyTo:anchor.row.item,text});
       if(outbox.get(root)?.note!==note)outbox.set(root,{item:'job:'+crypto.randomUUID(),updated:new Date().toISOString(),note});
-      reply.disabled=input.disabled=true;
+      select.disabled=reply.disabled=input.disabled=true;
       try{
         await request('rest/v1/revaro_feedback','POST',outbox.get(root));
-        input.value='';drafts.delete(root);outbox.delete(root);
+        input.value='';selections.delete(anchor.row.item);drafts.delete(root);outbox.delete(root);
         expanded.add(root);
         info.textContent='Отправлено. Ответ появится здесь.';
         await poll();
       }catch{
         info.textContent='Отправка не подтверждена. Проверь переписку перед повтором.';
-        reply.disabled=input.disabled=false;
+        reply.disabled=input.disabled=false;select.disabled=routes.length===1;
       }
     });
     reply.className='primary';
     reply.disabled=busy;
+    select.onchange=()=>{
+      selections.set(anchor.row.item,select.value);
+      const r=JSON.parse(select.value);
+      transfer.textContent=r.switchFrom?'При отправке '+agents[other]+' получит историю этого чата, включая исходные данные задания.':'';
+      if(!busy)reply.textContent=r.switchFrom?'Перейти и отправить · '+agents[other]:'Отправить в этот чат';
+    };
+    select.onchange();
     const info=el(compose,'p');
     info.setAttribute('role','status');
   }
@@ -157,7 +204,7 @@ function jobs(){
 
   const status=el(content,'p');
   const history=el(content,'div');
-  let pending,loading=false,previous='',results=data.jobs||{};
+  let refreshed=0,pending,loading=false,previous='',results=data.jobs||{};
   async function submit(){
     if(!model.value||!effort.value){notice.textContent='Выбери модель и усилие.';return}
     const text=field.value.trim();
@@ -186,12 +233,16 @@ function jobs(){
     loading=true;
     try{
       const rows=await request('rest/v1/revaro_feedback?select=item,note,updated&item=like.job:*&note=neq.&order=updated.desc&limit=100');
-      if(rows.some(r=>!['done','error'].includes(results[r.item]?.state))){
-        results=(await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+Date.now())).jobs||{};
+      if(Date.now()-refreshed>55000||rows.some(r=>!['done','error'].includes(results[r.item]?.state))){
+        const latest=await request('storage/v1/object/authenticated/revaro-owner/dashboard.json?t='+Date.now());
+        if(!history.isConnected)return;
+        results=latest.jobs||{};
+        data.usage=latest.usage;data.models=latest.models;
+        refreshed=Date.now();
       }
       if(!history.isConnected)return;
       data.jobs=results;
-      const snapshot=JSON.stringify([rows,results]);
+      const snapshot=JSON.stringify([rows,results,data.models,data.usage?.rows?.map(([id,,v,t])=>[id,v===0&&(!t||t>Date.now())]),Date.now()-data.usage?.at<180000]);
       status.textContent=rows.length?'Проверено '+new Date().toLocaleTimeString('ru-RU')+' · Mac забирает задания по одному, пока включён и не спит.':'Заданий пока нет.';
       if(previous===snapshot)return;
       previous=snapshot;
@@ -200,7 +251,7 @@ function jobs(){
         previous='';return;
       }
       const editing=document.activeElement||document.body;
-      const focus=editing.closest('.thread-compose')?editing.closest('.conversation').dataset.thread:null;
+      const focus=editing.matches('.thread-compose textarea')?editing.closest('.conversation').dataset.thread:null;
       const selection=focus?[editing.selectionStart,editing.selectionEnd]:null;
       for(const node of history.children)if(node.open)expanded.add(node.dataset.thread);
       clearVideos();
