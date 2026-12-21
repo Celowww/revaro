@@ -401,3 +401,5 @@ form,article,details,.stat,.activity details,.figure.blue,.figure.purple{backgro
   #tabs{mask-image:linear-gradient(to right,#000 94%,transparent)}
   #tabs button:last-child{margin-right:20px}
 }
+
+.studio-launch a{color:var(--accent);font-size:18px;font-weight:650}

@@ -32,7 +32,15 @@ function chatAnswer(parent,text){
   }
 }
 function jobs(){
-  const form=details('＋ Новое задание');
+  const studio=data.cloudStudio;
+  const available=/^https:\/\/revaro-studio(?:-[a-z0-9-]+)?\.onrender\.com\/$/.test(studio?.url||'');
+  if(available){
+    const panel=el(content,'article',null,'studio-launch');
+    const link=el(panel,'a','Открыть облачную студию ↗');
+    link.href=studio.url;link.target='_blank';link.rel='noopener noreferrer';
+    el(panel,'p',(studio.ai?'Gemini, режиссёр и монтаж':'Монтаж без ИИ')+' · Работает без Mac. Отдельный пароль студии. Скачай результат сразу — файлы временные.','caption');
+  }
+  const form=details(available?'＋ Новое задание на Mac':'＋ Новое задание');
   form.className='new-task';
   usage();
   const kind=choose('Что нужно сделать',kinds);
