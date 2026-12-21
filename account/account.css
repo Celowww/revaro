@@ -237,3 +237,6 @@ details[open]>summary .chevron{transform:rotate(180deg)}
   .inbox button{font-size:12px;padding:8px}
   .thread-compose select,.new-task select{font-size:16px}
 }
+.cover.local-cover{aspect-ratio:9/16;background:#0b0c0f}
+.local-cover img{object-fit:contain}
+.cover-source{position:absolute;bottom:0;inset-inline:0;background:#101217e8;color:#fff;padding:4px 1px;font-size:10px;font-weight:600}

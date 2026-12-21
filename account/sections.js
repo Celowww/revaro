@@ -40,15 +40,33 @@ function cover(parent,post,platform='youtube'){
   }else if(/^https:\/\/[a-z0-9.-]+\.(cdninstagram\.com|fbcdn\.net)\//i.test(post.cover||'')){
     src=post.cover;
   }
-  if(!src){placeholder();return}
+  const local=!src&&['threads','tiktok'].includes(platform)&&typeof post.localPreview==='string'&&
+    post.localPreview.length<=43700&&post.localPreview.startsWith('/9j/');
+  if(!src&&!local){placeholder();return}
+  if(local){
+    frame.classList.add('local-cover');
+    const label=platform==='threads'?'Иллюстрация':'Из выпуска';
+    frame.title=platform==='threads'?'Иллюстрация к текстовой записи из архива REVARO':'Обложка выпуска из архива REVARO';
+    el(frame,'span',label,'cover-source');
+  }
   const img=el(frame,'img');
   img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
   img.onerror=placeholder;
-  if(!window.IntersectionObserver){img.src=src;return}
+  function show(){
+    if(!local){img.src=src;return}
+    try{
+      const bytes=Uint8Array.from(atob(post.localPreview),c=>c.charCodeAt(0));
+      const url=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));
+      img.onload=()=>URL.revokeObjectURL(url);
+      img.onerror=()=>{URL.revokeObjectURL(url);placeholder()};
+      img.src=url;
+    }catch{placeholder()}
+  }
+  if(!window.IntersectionObserver){show();return}
   const observer=new IntersectionObserver(entries=>{
     if(entries.some(e=>e.isIntersecting)||!img.isConnected){
       observer.disconnect();
-      if(img.isConnected)img.src=src;
+      if(img.isConnected)show();
     }
   },{rootMargin:'180px'});
   observer.observe(frame);
