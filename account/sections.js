@@ -32,7 +32,8 @@ function moreList(parent,items,size,draw){
 }
 function cover(parent,post,platform='youtube'){
   const frame=el(parent,'span',null,'cover');
-  const placeholder=()=>{frame.textContent='Без обложки';frame.classList.add('unpictured')};
+  frame.setAttribute('aria-label','Загрузка обложки');
+  const placeholder=()=>{frame.removeAttribute('aria-label');frame.textContent='Без обложки';frame.classList.add('unpictured')};
   let src;
   if(platform==='youtube'&&/^[a-zA-Z0-9_-]{11}$/.test(post.id)){
     src='https://i.ytimg.com/vi/'+post.id+'/hqdefault.jpg';
@@ -44,7 +45,7 @@ function cover(parent,post,platform='youtube'){
   const inline=post.localPreview;
   if(!src&&!inline){placeholder();return}
   const img=el(frame,'img');
-  img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.alt='Обложка · '+readable(post.title);img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
   let tried=false;
   function fallback(){
     if(tried||!frame.isConnected)return;
@@ -62,7 +63,7 @@ function cover(parent,post,platform='youtube'){
       el(frame,'span',illustration?'Иллюстрация':'Из выпуска','cover-source');
       const bytes=Uint8Array.from(atob(jpeg),c=>c.charCodeAt(0));
       const url=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));
-      img.onload=()=>URL.revokeObjectURL(url);
+      img.onload=()=>{frame.removeAttribute('aria-label');URL.revokeObjectURL(url)};
       img.onerror=()=>{URL.revokeObjectURL(url);placeholder()};
       img.src=url;
     }catch{placeholder()}
@@ -73,6 +74,7 @@ function cover(parent,post,platform='youtube'){
     img.onerror=fallback;
     img.onload=()=>{
       clearTimeout(timer);
+      frame.removeAttribute("aria-label");
       if(img.naturalWidth<100||img.naturalHeight<80||(platform==='youtube'&&img.naturalWidth<=120))fallback();
     };
     if(inline)timer=setTimeout(fallback,9000);
@@ -95,8 +97,9 @@ function videoLink(parent,id,title){
 }
 function competitors(){
   const channels=data.channels||[];
-  el(content,'p','Медиана — середина списка по просмотрам. Упорядочиваем ролики и берём центральное значение. Если роликов чётное число, берём среднее двух центральных.');
+  el(content,'p',channels.length+' каналов · '+channels.reduce((a,c)=>a+c.items.length,0)+' роликов YouTube','summary-line');
   const info=details('Как отбирались ролики YouTube');
+  el(info,'p','Медиана — середина списка по просмотрам. Упорядочиваем ролики и берём центральное значение. Если роликов чётное число, берём среднее двух центральных.');
   el(info,'p','Из последних 50 загрузок каждого канала на дату сбора брали ролики длиной 1–90 секунд и возрастом 7–180 дней включительно. Нужны минимум 6 роликов со счётчиком просмотров и ненулевая медиана.');
   el(info,'p','Указаны накопленные просмотры на дату сбора. Даты публикаций в выборке приведены по UTC. Выборка не охватывает весь канал.');
   const query=searchField(content,'Найти канал или ролик');
@@ -131,6 +134,7 @@ function competitors(){
 }
 function topics(){
   const ideas=data.ideas||[];
+  el(content,'p',ideas.length+' тем · с замечаниями '+ideas.filter(i=>notes.get('idea:'+i.id)).length,'summary-line');
   const filters=el(content,'div',null,'pickers');
   const query=searchField(filters,'Поиск по теме, идее и фактам');
   const cats=[...new Set(ideas.map(i=>i.cat).filter(Boolean))].sort();
@@ -188,9 +192,11 @@ function battle(){
       el(hero,'p','Наибольший вклад в отрыв дали оценки за '+top.join(' и ')+'.');
     }
   }
-  el(content,'p','Для каждого критерия оценку делим на 10 и умножаем на его вес. Вклад всех критериев складываем.');
+  scoreboard(rows);
+  const scoring=details('Как рассчитаны баллы и что отметили в версиях');
+  el(scoring,'p','Для каждого критерия оценку делим на 10 и умножаем на его вес. Вклад всех критериев складываем.');
   for(const r of rows){
-    const box=details(r.name+' · '+numberText(r.total,' из 100'));
+    const box=details(r.name+' · '+numberText(r.total,' из 100'),scoring);
     box.open=r===rows[0];
     for(const [j,[label,w]] of rubric.entries()){
       const v=r.scores[j],line=el(box,'div',null,'score-row');
@@ -320,15 +326,21 @@ function compare(){
   };
   metric.onchange();
 }
-function sceneCard(plan,scene,i){
+function sceneCard(plan,scene,i,planList){
   const f=scene.fields;
   const clean=v=>cleanText(v).replace(/\s*\([RT]-\d{3}(?:, [RT]-\d{3})*\)/g,'').replace(/\s*\([^()]*\.(?:mp4|jpg|png|webp|mov)[^()]*\)/gi,'');
   const timing=f?.time||scene.text?.match(/^\d+:\d+[.,\d]*[–-]\d+:\d+[.,\d]*/)?.[0];
   const caption=clean(f?.caption);
   const soundNames={sub_hit:'басовый удар',servo_tick:'щелчок сервопривода',air_riser:'нарастающий шум воздуха',sfx_mud_engine:'звук мотора в грязи',mech_click:'механический щелчок',sfx_door_slam:'хлопок двери',turbo_spool:'раскрутка турбины',limit_break:'звуковой акцент','J-cut':'звук до смены кадра','L-cut':'звук после смены кадра'};
   const headline=caption.match(/«([^»]+)»/)?.[1]||clean(f?.visual).split(' (')[0]||'';
-  const box=details('Сцена '+(i+1)+(timing?' · '+timing:''));
-  if(headline)el(box.querySelector('summary'),'span',headline,'scene-title');
+  const box=details('',planList);
+  box.className='scene';
+  const head=box.querySelector('summary');
+  el(head,'span',String(i+1).padStart(2,'0'),'step');
+  el(head,'span',timing||'Без таймкода','clock');
+  const title=(headline||caption||clean(scene.text)||'Сцена '+(i+1)).replace(/^ХУК.*?Живой момент — /i,'');
+  el(head,'span',title.length>72?title.slice(0,70).replace(/\s+\S*$/,'')+'…':title,'scene-title');
+  el(head,'span','⌄','chevron');
   function field(label,value){
     if(!value)return;
     el(box,'h3',label);el(box,'p',value);

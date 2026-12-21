@@ -19,7 +19,9 @@ function growth(platform){
   function figure(title,pts,theme){
     if(!pts.length)return;
     const card=el(metrics,'div',null,'figure '+theme);
+    card.append(glyph(theme==='blue'?'eye':'person'));
     el(card,'span',title);
+    spark(card,pts);
     el(card,'strong',format(pts.at(-1).y));
     const c=changeOf(pts);
     if(!c){el(card,'p','Один замер · '+stamp(pts[0].x)+' МСК');return}

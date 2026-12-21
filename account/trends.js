@@ -81,9 +81,10 @@ function plot(parent,rows,keys) {
   }
   draw(available[0]);
 }
+const periodChoices=[['today','Сегодня'],[1,'24 часа'],[7,'7 дней'],[30,'30 дней'],[0,'Всё время']];
 function trends(platform) {
   const period=el(content,'div',null,'tools period');
-  for(const [d,title] of [['today','Сегодня'],[1,'24 часа'],[7,'7 дней'],[30,'30 дней'],[0,'Всё время']])
+  for(const [d,title] of periodChoices)
     button(period,title,()=>{days=d;render()},days===d);
   growth(platform);
   const panel=details('Графики и другие показатели');

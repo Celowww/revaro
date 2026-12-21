@@ -87,7 +87,8 @@ async function refresh() {
   data = snapshot;
   notes.clear();
   for (const row of feedback) notes.set(row.item,row.note);
-  $('sync').textContent = 'Данные с Mac · '+when(data.updated);
+  $('sync').textContent = 'Обновлено '+when(data.updated);
+  $('sync').title=data.hourly?.at?'Последний сбор в облаке '+when(data.hourly.at):'';
   render();
 }
 login.onsubmit = async event => {
@@ -101,6 +102,7 @@ login.onsubmit = async event => {
     });
     token = session.access_token;
     expiry = setTimeout(closeSession, Math.min(3600,session.expires_in)*1000);
+    $('error').textContent='Загружаем кабинет…';
     await refresh();
     if (!data) return;
     login.hidden = true;
@@ -117,6 +119,7 @@ login.onsubmit = async event => {
 };
 $('reload').onclick = async () => {
   $('reload').disabled = true;
+  $('sync').textContent='Обновляем данные…';
   try { await refresh(); } catch { $('sync').textContent = 'Не удалось обновить данные'; }
   finally { $('reload').disabled = false; }
 };
@@ -155,10 +158,20 @@ function overview() {
   for (const [id,label] of Object.entries(labels)) {
     if (data.own[id]) button(bar,label,()=>{selected=id;render()},selected===id);
   }
+  if(!data.own[selected])selected=Object.keys(labels).find(k=>data.own[k])||'youtube';
   const platform = data.own[selected];
+  if(!platform)return el(content,'p','Публикаций пока нет. Они появятся после первого сбора.');
+  const compact=el(content,'div',null,'compact-period');
+  const network=optionsFor(compact,'Площадка',Object.entries(labels).filter(([k])=>data.own[k]));
+  network.value=selected;
+  network.onchange=()=>{selected=network.value;render()};
+  const interval=optionsFor(compact,'Период',periodChoices);
+  interval.value=String(days);
+  interval.onchange=()=>{days=interval.value==='today'?'today':Number(interval.value);render()};
   trends(platform);
 
-  el(content,'p','Последний замер · '+when(platform.at),'caption');
+  const freshness=el(content,'p','Последний замер · '+when(platform.at),'caption');
+  if(data.hourly?.at)freshness.textContent+=' · Облако '+when(data.hourly.at);
   const heading=el(content,'h2');
   const query=searchField(content,'Найти публикацию');
   query.oninput=()=>drawPosts();
@@ -203,13 +216,14 @@ function projectName(title) {
   return cleanText(title).replace(/^Shot list:\s*/i,'').replace(/\s*\(v\d+ .+$/,'');
 }
 function director() {
-  const plans = data.plans;
-  const reports = data.reports;
+  const plans = data.plans||[];
+  const reports = data.reports||[];
   const bar = el(content,'div',null,'tools');
   const showReports = selectedPlan === null || !plans.length;
   button(bar,'Сцены ролика',()=>{selectedPlan=plans[0]?.id;render()},!showReports);
   button(bar,'Проверки ИИ',()=>{selectedPlan=null;render()},showReports);
-  el(content,'p','Открой сцену и оставь замечание. Сборщик на Mac передаст его агенту при синхронизации.');
+  if(!plans.length&&!reports.length)return el(content,'p','Пока нет планов и проверок. Они появятся после синхронизации с Mac.');
+  if(!showReports)el(content,'p','Открой сцену, чтобы оставить замечание. Агент получит его при синхронизации с Mac.');
   if (showReports) {
     const report = reports.find(r=>r.id===selectedReport) || reports[0];
     if (!report) return el(content,'p','Проверок пока нет.');
@@ -231,17 +245,28 @@ function director() {
     el(content,'h3','Ролик');
     select(plans.map(p=>[p.id,projectName(p.title)]),plan.id,id=>{selectedPlan=id;render()});
     el(content,'h3',projectName(plan.title));
-    el(content,'p','Сцен в плане · '+plan.scenes.length);
-    plan.scenes.forEach((scene,i)=>sceneCard(plan,scene,i));
+    el(content,'p','Сцен в плане · '+plan.scenes.length+'   /   С замечаниями · '+plan.scenes.filter(s=>notes.get('scene:'+plan.id+':'+s.key)).length,'summary-line');
+    if(!plan.scenes.length)return el(content,'p','Сцен в плане пока нет.');
+    const timeline=el(content,'div',null,'timeline');
+    plan.scenes.forEach((scene,i)=>sceneCard(plan,scene,i,timeline));
   }
 }
 function render() { clearInterval(jobTimer); clearInterval(usageTimer); document.onvisibilitychange=null; clearVideos();
   const sections={'Обзор':overview,'Задания':jobs,'Уведомления':notifications,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
   $('tabs').replaceChildren();
   const unread=activity().filter(e=>e.end.x>readAt).length;
-  for (const name of Object.keys(sections)) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name);
+  for (const name of Object.keys(sections)) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name).prepend(glyph(name));
+  const currentTab=$('tabs').querySelector('[aria-pressed=true]');
+  if(currentTab)$('tabs').scrollLeft=currentTab.offsetLeft-$('tabs').offsetLeft-12;
   content.replaceChildren();
   el(content,'h1',active);
   content.dataset.section=active;
-  sections[active]();
+  if(active==='Обзор'&&data.hourly?.failed?.length)el(content,'p','Облако не получило данные · '+data.hourly.failed.map(k=>labels[k]).join(', ')+'. Показаны доступные замеры.','down');
+  if(active==='Обзор'&&Date.now()-Date.parse(data.hourly?.at)>3*3600000)el(content,'p','Последний облачный сбор · '+when(data.hourly.at)+'. Проверь расписание GitHub Actions.','down');
+  try{sections[active]()}catch(error){
+    el(content,'p','Не удалось показать раздел. Обнови данные или выбери другую вкладку.','down').role='alert';
+    console.error(error);
+  }
 }
+
+$('reload').prepend(glyph('reload'));
