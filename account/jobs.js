@@ -23,9 +23,20 @@ function exhausted(agent,model){
   const name=agent==='antigravity'?'Antigravity · '+(model?.startsWith('gemini')?'Gemini':'Claude / GPT'):agents[agent];
   return Date.now()-u?.at<180000&&u.rows.some(([id,,left,reset])=>id===name&&left===0&&(!reset||reset>Date.now()));
 }
+function chatAnswer(parent,text){
+  const body=el(parent,'p',null,'note');
+  for(const part of text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)){
+    if(part.startsWith('**')&&part.endsWith('**')&&part.length>4)el(body,'strong',part.slice(2,-2));
+    else if(part.startsWith('`')&&part.endsWith('`')&&part.length>2)el(body,'code',part.slice(1,-1));
+    else body.append(document.createTextNode(part));
+  }
+}
 function jobs(){
+  const form=details('＋ Новое задание');
+  form.className='new-task';
   usage();
-  const form=el(content,'article');
+  const kind=choose('Что нужно сделать',kinds);
+  kind.value='board';
   function choose(title,options){
     const select=el(el(form,'label',title),'select');
     for(const [id,name] of Object.entries(options))el(select,'option',name).value=id;
@@ -41,11 +52,13 @@ function jobs(){
   if(who.selectedOptions[0]?.disabled)who.selectedIndex=[...who.options].findIndex(o=>!o.disabled);
   const model=choose('Модель',{});
   const effort=choose('Усилие',{});
-  const summary=el(form,'p',null,'selection');
-  const explain=()=>{summary.textContent=model.value?agents[who.value]+' · '+modelName(model.value)+' · '+effortNames[effort.value]:'Нет списка моделей. Обнови кабинет.'};
+  const settings=details('Модель и усилие',form);
+  settings.append(model.parentElement,effort.parentElement);
+  const summary=el(settings.querySelector('summary'),'span',null,'caption');
+  const explain=()=>{summary.textContent=model.value?modelName(model.value)+' · '+effortNames[effort.value]:'Нет списка моделей. Обнови кабинет.'};
   model.onchange=()=>{
     effort.replaceChildren();
-    for(const id of data.models?.[who.value]?.[model.value]||[])el(effort,'option',effortNames[id]+' · '+id).value=id;
+    for(const id of data.models?.[who.value]?.[model.value]||[])el(effort,'option',effortNames[id]).value=id;
     if([...effort.options].some(o=>o.value==='medium'))effort.value='medium';
     explain();
   };
@@ -59,11 +72,9 @@ function jobs(){
   };
   effort.onchange=explain;
   who.onchange();
-  el(form,'p','Верхняя форма создаёт новый чат. Для правок открой переписку ниже и ответь в ней. Модель и усилие действуют для ответа, плана и правок. Режиссёр проверяет ролики отдельно через API.');
-  const kind=choose('Тип задания',kinds);
-  kind.value='board';
   const pack=choose('Видеоматериалы',{auto:'Автоподбор · достаточно темы',phone:'Загрузить с телефона',roads:'С Mac · дорога, трасса, рассвет',service:'С Mac · двигатель и замена масла'});
-  const hint=el(form,'p');
+  const guide=details('Как проходит работа',form);
+  const hint=el(guide,'p');
   const report=choose('Проверка',Object.fromEntries(data.reports.map(r=>[r.id,r.title])));
   kind.onchange=()=>{
     report.parentElement.hidden=kind.value!=='review';
@@ -74,13 +85,22 @@ function jobs(){
   pack.onchange=kind.onchange;
   kind.onchange();
   const field=el(el(form,'label','Что сделать?'),'textarea');
+  form.insertBefore(field.parentElement,who.parentElement);
+  const chars=el(field.parentElement,'span','0 из 700','caption');
+  field.oninput=()=>{chars.textContent=field.value.length+' из 700'};
   field.placeholder='Например, почему нельзя переливать масло в двигатель?';
   field.maxLength=700;
   const send=button(form,'Отправить на Mac',submit);
   send.className='primary';
   const notice=el(form,'p');
   notice.setAttribute('role','status');
-  el(content,'h2','Переписки и задания');
+  el(content,'h2','Переписки');
+  const query=searchField(content,'Поиск по чатам');
+  query.placeholder='Чат или ответ';
+  const stateFilter=optionsFor(content,'Статус',[['','Все статусы'],['pending','В работе и в очереди'],['input','Нужны клипы'],['done','Готово'],['error','Ошибка']]);
+  const search=el(content,'div',null,'job-search');
+  search.append(query.parentElement,stateFilter.parentElement);
+  query.oninput=stateFilter.onchange=()=>filter(archived);
   const tabs=el(content,'div',null,'tools');
   const archiveKey='revaro.owner.hiddenThreads.v1';
   let archived=false;
@@ -88,26 +108,35 @@ function jobs(){
   try{for(const id of JSON.parse(localStorage.getItem(archiveKey)||'[]'))hidden.add(id)}catch{}
   const visibleTab=button(tabs,'Активные',()=>filter(false),true);
   const hiddenTab=button(tabs,'Скрытые',()=>filter(true),false);
-  const help=el(content,'p','Скрытие действует в этом браузере. Чат в приложении и его история сохранятся.','event');
+  const help=el(content,'p',null,'event');
+  let limit=6;
+  const more=button(content,'Показать ещё',()=>{limit+=6;filter(archived)});
   function filter(show){
     archived=show;
-    let count=0,total=0;
+    let count=0,total=0,matched=0;
     for(const node of history.children){
       const removed=hidden.has(node.dataset.thread);
       if(removed)count++;
-      node.hidden=removed!==show;
+      const matches=removed===show&&(!stateFilter.value||node.dataset.state===stateFilter.value)&&findText(query.value,node.searchText);
+      if(matches)matched++;
+      node.hidden=!matches||matched>limit;
       node.querySelector('.hide-thread').textContent=removed?'Восстановить':'Скрыть';
       total++;
     }
+    more.hidden=matched<=limit;
+    more.textContent='Показать ещё · '+Math.min(limit,matched)+' из '+matched;
+    help.textContent=total&&!matched?'Нет переписок по этим условиям.':show?'Скрытые чаты доступны в этом браузере.':'';
     hiddenTab.textContent='Скрытые · '+count;
     visibleTab.textContent='Активные · '+(total-count);
     hiddenTab.setAttribute('aria-pressed',String(show));
     visibleTab.setAttribute('aria-pressed',String(!show));
   }
-  function conversation(root,entries,first){
+  function conversation(root,entries){
     const box=el(history,'details',null,'conversation');
     box.dataset.thread=root;
     const initial=entries[0].job,last=entries.at(-1);
+    box.searchText=entries.map(e=>[e.job.text,e.result?.answer,agents[e.job.agent]].join(' ')).join(' ');
+    box.dataset.state=last.result?.cut?.step==='missing'?'input':['done','error'].includes(last.result?.state)?last.result.state:'pending';
     const top=el(box,'div',null,'thread-actions');
     const toggle=button(top,'Скрыть',()=>{
       if(hidden.has(root))hidden.delete(root);else hidden.add(root);
@@ -121,8 +150,9 @@ function jobs(){
     const legacy=initial.agent==='gemini'&&/^gemini-3/.test(initial.model||'');
     el(title,'span',legacy?'Gemini API':agents[entries.findLast(e=>e.result?.linked)?.job.agent||initial.agent],'thread-agent');
     el(title,'span',initial.text.slice(0,95)+(initial.text.length>95?'…':''),'thread-name');
-    el(title,'span',clockTime(last.row.updated)+' · '+stageName(last.result?.state||'queued'),'thread-time');
-    box.open=expanded.has(root)||(first&&!hidden.has(root)&&!archived&&!previousOpen);
+    el(title,'span',last.result?.cut?.step==='missing'?'Нужны клипы':stageName(last.result?.state||'queued'),'chat-state '+(box.dataset.state==='error'?'down':box.dataset.state==='done'?'up':''));
+    el(title,'span',clockTime(last.row.updated)+' · Сообщений '+entries.length,'thread-time');
+    box.open=expanded.has(root);
     box.ontoggle=()=>{
       if(!box.isConnected)return;
       if(box.open)expanded.add(root);else expanded.delete(root);
@@ -139,10 +169,10 @@ function jobs(){
         if(next)button(box,'Повторить через '+agents[other],()=>{
           who.value=other;who.onchange();model.value=next;model.onchange();
           if(options[next].includes(job.effort))effort.value=job.effort;
-          explain();kind.value=job.kind;kind.onchange();field.value=job.text;
+          explain();kind.value=job.kind;kind.onchange();field.value=job.text;field.oninput();
           if(job.report)report.value=job.report;
           notice.textContent='Проверь модель и отправь задание с другого аккаунта.';
-          field.focus();
+          form.open=true;field.focus();
         });
       }
       if(['gemini','antigravity'].includes(job.agent)&&result?.state==='done'&&!result.cut&&Object.hasOwn(kinds,job.kind))
@@ -207,6 +237,7 @@ function jobs(){
         await request('rest/v1/revaro_feedback','POST',outbox.get(root));
         input.value='';selections.delete(anchor.row.item);drafts.delete(root);outbox.delete(root);
         expanded.add(root);
+        stateFilter.value='';query.value='';
         info.textContent='Отправлено. Ответ появится здесь.';
         await poll();
       }catch{
@@ -226,10 +257,13 @@ function jobs(){
     const info=el(compose,'p');
     info.setAttribute('role','status');
   }
-  let previousOpen=false;
+
 
   const status=el(content,'p');
   const history=el(content,'div');
+  content.append(more);
+  more.hidden=true;
+  status.className='caption';
   let refreshed=0,pending,loading=false,previous='',results=data.jobs||{};
   async function submit(){
     if(!model.value||!effort.value){notice.textContent='Выбери модель и усилие.';return}
@@ -244,12 +278,13 @@ function jobs(){
     try{
       await request('rest/v1/revaro_feedback','POST',pending);
       if(!form.isConnected)return;
-      if(field.value.trim()===text)field.value='';
+      if(field.value.trim()===text){field.value='';field.oninput()}
       expanded.add(pending.item);
-      pending=null;
+      pending=null;form.open=false;query.value=stateFilter.value='';
       filter(false);
       notice.textContent='В очереди. Можно закрыть страницу.';
       await poll();
+      if(form.isConnected)history.scrollIntoView();
     }catch{notice.textContent='Отправка не подтверждена. Проверь историю и повтори.'}
     finally{send.disabled=false}
   }
@@ -269,7 +304,7 @@ function jobs(){
       if(!history.isConnected)return;
       data.jobs=results;
       const snapshot=JSON.stringify([rows,results,data.models,data.usage?.rows?.map(([id,,v,t])=>[id,v===0&&(!t||t>Date.now())]),Date.now()-data.usage?.at<180000]);
-      status.textContent=rows.length?'Проверено '+new Date().toLocaleTimeString('ru-RU')+' · Mac забирает задания по одному, пока включён и не спит.':'Заданий пока нет.';
+      status.textContent=rows.length?'Проверено '+new Date().toLocaleTimeString('ru-RU')+' · По одному заданию на Mac.':'Заданий пока нет.';
       if(previous===snapshot)return;
       previous=snapshot;
       if([...history.querySelectorAll('textarea,input')].some(e=>!e.closest('.thread-compose')&&(e.value||e===document.activeElement))){
@@ -303,13 +338,13 @@ function jobs(){
         groups.delete(root);groups.set(root,entries);
       }
       for(const [root,entries] of [...groups].reverse()){
-        const box=conversation(root,entries,!history.childElementCount);
+        const box=conversation(root,entries);
         for(const {job,row,result} of entries){
           const state=result?.state||'queued';
           const card=el(box,'article');
           const legacy=job.agent==='gemini'&&/^gemini-3/.test(job.model||'');
           el(card,'small',(legacy?'Gemini API':agents[job.agent])+' · '+(kinds[job.kind]||videoActions[job.kind]));
-          el(card,'p',job.model?modelName(job.model)+' · '+effortNames[job.effort]+' ('+job.effort+')':'Параметры модели не записаны','selection');
+          el(card,'p',job.model?modelName(job.model)+' · '+effortNames[job.effort]:'Параметры модели не записаны','selection');
           el(card,'h3',job.text);
           const position=rows.slice(rows.indexOf(row)).filter(r=>!results[r.item]).length;
           if(state==='queued')el(card,'p','Ожидает Mac. Проверка очереди примерно каждые 30 секунд. Если Mac спит или занят, придётся подождать.');
@@ -319,7 +354,14 @@ function jobs(){
           const events=[{at:row.updated,state:'queued'},...(result?.events||[])];
           for(const e of events)el(timeline,'p',clockTime(e.at)+' · '+stageName(e.state),'event');
           if(result?.answer){
-            el(card,'p',result.answer,'note answer');
+            const answer=el(card,'div',null,'note answer');
+            if(result.answer.length>650){
+              const full=details('Ответ полностью',answer);
+              const preview=el(answer,'p',cleanText(result.answer.slice(0,210))+'…');
+              answer.prepend(preview);
+              full.ontoggle=()=>{preview.hidden=full.open};
+              chatAnswer(full,result.answer);
+            }else chatAnswer(answer,result.answer);
             if(result.cut&&state==='done'){
               cutCard(card,job,row.item,result,poll,advanced.has(row.item));
               continue;
@@ -340,7 +382,7 @@ function jobs(){
                 model.value=job.model;model.onchange();effort.value=job.effort;explain();
               }
               kind.value=job.kind;kind.onchange();report.value=job.report||report.value;
-              field.value=job.text;field.focus();
+              form.open=true;field.value=job.text;field.oninput();field.focus();
             });
           }
         }
@@ -350,7 +392,7 @@ function jobs(){
           if(field){field.focus({preventScroll:true});field.setSelectionRange(...selection)}
         }
       }
-      previousOpen=true;
+
       filter(archived);
     }catch{status.textContent='Нет связи. Повторяем запрос автоматически.'}
     finally{loading=false}

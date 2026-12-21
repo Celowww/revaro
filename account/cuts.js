@@ -15,7 +15,7 @@ function remaining(ms){
   return 'Через '+[d&&d+' д',h&&h+' ч',!d&&m%60&&m%60+' мин'].filter(Boolean).join(' ');
 }
 function usage(){
-  const box=details('Лимиты и работа Mac');
+  const box=details('Остаток лимитов и работа Mac');
   const panel=el(box,'div');
   const draw=()=>{
     panel.replaceChildren();
@@ -41,9 +41,9 @@ function usage(){
       }
       for(const win of [300,10080]){
         const row=el(card,'div',null,'quota');
-        el(row,'b',win===300?'5 часов':'Неделя');
+        el(row,'b',win===300?'Лимит на 5 часов':'Недельный лимит');
         const record=u?.rows.find(r=>r[0]===name&&r[1]===win);
-        if(!record){el(row,'span','Нет данных');continue}
+        if(!Number.isFinite(record?.[2])){el(row,'span','Нет данных');continue}
         const [,,raw,reset]=record;
         const left=service==='OpenAI'?raw:Math.round(raw);
         if(reset==null||reset>Date.now()){
@@ -52,7 +52,7 @@ function usage(){
         }else el(row,'span','—');
         if(reset==null){el(row,'p','Время сброса не указано');continue}
         el(row,'p',remaining(reset-Date.now()),'countdown');
-        el(row,'p',date(reset));
+        el(row,'p','Обновление лимита · '+date(reset));
       }
     }
   };

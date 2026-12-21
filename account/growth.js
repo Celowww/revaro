@@ -25,7 +25,7 @@ function growth(platform){
     if(!c){el(card,'p','Один замер · '+stamp(pts[0].x)+' МСК');return}
     const pct=c.start.y&&c.diff?'  ·  '+signed(c.diff/c.start.y*100)+'%':'';
     el(card,'b',c.diff?signed(c.diff)+pct:'Без изменений',direction(c.diff));
-    el(card,'p','Было '+format(c.start.y)+' → стало '+format(c.end.y));
+    el(card,'p','Было '+format(c.start.y));
     el(card,'p',c.range,'event');
   }
   const views=seriesOf(platform.timeline,'views');
@@ -46,19 +46,19 @@ function growth(platform){
   const top=leaders(platform).slice(0,3);
   if(!top.length)return;
   const list=el(panel,'article',null,'leaders');
-  el(list,'h3','Какие публикации выросли');
-  el(list,'p','По приросту просмотров. Канал и публикации обновляются отдельно.');
-  for(const item of top){
-    const row=el(list,'div',null,'leader');
-    const text=el(row,'div');
-    const title=item.post.title||item.post.id;
-    const link=el(text,/^https:\/\//.test(item.post.url)?'a':'span',title);
-    if(link.tagName==='A'){link.href=item.post.url;link.target='_blank';link.rel='noopener noreferrer'}
-    el(text,'p',item.range,'event');
-    const count=el(row,'div');
-    el(count,'b',signed(item.diff),'up');
-    el(count,'p',format(item.start.y)+' → '+format(item.end.y),'event');
-  }
+  el(list,'h3','Лидеры по приросту просмотров');
+  for(const item of top)growthRow(list,item,selected);
+  el(list,'p','У канала и роликов разные часы замеров. Прирост роликов может отличаться от общего.','caption');
+}
+function growthRow(list,item,platform){
+  const row=el(list,'div',null,'ranked');
+  cover(row,item.post,platform);
+  const text=el(row,'div');
+  const link=el(text,/^https:\/\//.test(item.post.url)?'a':'span',readable(item.post.title),'post-name');
+  if(link.tagName==='A'){link.href=item.post.url;link.target='_blank';link.rel='noopener noreferrer'}
+  el(text,'b',signed(item.diff),direction(item.diff));
+  el(text,'span',' · '+format(item.start.y)+' → '+format(item.end.y),'before-after');
+  el(text,'p',item.range,'event');
 }
 const readKey='revaro.owner.activity.v1';
 let readAt=0;
@@ -77,22 +77,74 @@ function activity(){
   }
   return events.sort((a,b)=>b.end.x-a.end.x||Math.abs(b.diff)-Math.abs(a.diff));
 }
+const dayTitle=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'Europe/Moscow'});
 function notifications(){
   const events=activity();
-  const bar=el(content,'div',null,'tools');
-  el(bar,'p','Изменения за 48 часов · время московское');
-  const mark=button(bar,'Отметить прочитанными',()=>{
-    readAt=events[0]?.end.x||readAt;
+  const count=events.filter(e=>e.end.x>readAt).length;
+  const bar=el(content,'div',null,'tools inbox');
+  el(bar,'p','За 48 часов · МСК');
+  const mark=button(bar,'Отметить все прочитанными',()=>{
+    readAt=Math.max(readAt,events[0]?.end.x||0);
     try{localStorage.setItem(readKey,String(readAt))}catch{}
     render();
   });
-  mark.disabled=!events.some(e=>e.end.x>readAt);
-  if(!events.length)el(content,'p','За это время изменений в замерах каналов нет.');
-  for(const e of events){
-    const card=el(content,'article',null,'activity');
-    el(card,'small',(e.end.x>readAt?'● Новое · ':'')+labels[e.id]);
-    el(card,'h3',e.name+'  '+signed(e.diff),direction(e.diff));
-    el(card,'p',format(e.start.y)+' → '+format(e.end.y)+'  ·  '+e.range);
-    button(card,'Открыть канал',()=>{selected=e.id;active='Обзор';days=Date.now()-e.end.x>dayMs?7:1;render()});
+  mark.disabled=!count;
+  const tabs=el(content,'div',null,'tools');
+  const pane=el(content,'div');
+  const modes=[['all','Все'],['new','Новые · '+count],['posts','По роликам']];
+  const filters=modes.map(([id,name])=>button(tabs,name,()=>draw(id)));
+  function draw(mode){
+    pane.replaceChildren();
+    filters.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(modes[i][0]===mode)));
+    if(mode==='posts'){
+      const changes=[];
+      for(const [platform,p] of Object.entries(data.own))for(const post of p.items){
+        const points=(post.hist||[]).filter(h=>Number.isFinite(h.views)&&Date.parse(h.t)>=Date.now()-2*dayMs)
+          .map(h=>({x:Date.parse(h.t),y:h.views})).sort((a,b)=>a.x-b.x);
+        const c=changeOf(points);
+        if(c?.diff)changes.push({platform,post,...c});
+      }
+      el(pane,'p',changes.length?'Изменение просмотров между первым и последним замерами за 48 часов. Сначала самые большие изменения.':'Нет роликов с изменением просмотров и двумя замерами за 48 часов.');
+      moreList(pane,changes.sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff)),6,(root,c)=>{
+        const row=el(root,'article',null,'video-alert');
+        el(row,'small',labels[c.platform]);growthRow(row,c,c.platform);
+      });
+      return;
+    }
+    const groups=new Map();
+    for(const e of events){
+      if(mode==='new'&&e.end.x<=readAt)continue;
+      const day=dayTitle.format(e.end.x);
+      const key=day+e.id+e.name;
+      if(!groups.has(key))groups.set(key,{day,rows:[]});
+      groups.get(key).rows.push(e);
+    }
+    if(!groups.size)el(pane,'p',mode==='new'?'Новых уведомлений нет.':'Нет изменений в замерах каналов за 48 часов.');
+    let heading;
+    for(const {day,rows} of groups.values()){
+      if(heading!==day){el(pane,'h2',day);heading=day}
+      const latest=rows[0],first=rows.at(-1);
+      const diff=latest.end.y-first.start.y;
+      const card=el(pane,'article',null,'activity');
+      const fresh=rows.filter(e=>e.end.x>readAt).length;
+      el(card,'small',labels[latest.id]+(fresh?' · Новых '+fresh:''));
+      const line=el(card,'div',null,'inbox-metric');
+      el(line,'b',latest.name);
+      el(line,'strong',diff?signed(diff):'Без изменений',direction(diff));
+      el(card,'p',format(first.start.y)+' → '+format(latest.end.y));
+      el(card,'p',stamp(first.start.x)+' → '+stamp(latest.end.x)+' МСК','caption');
+      if(rows.length>1){
+        const log=details('История изменений · '+rows.length,card);
+        for(const e of rows){
+          el(log,'p',e.range,'caption');
+          el(log,'b',format(e.start.y)+' → '+format(e.end.y)+'  ('+signed(e.diff)+')',direction(e.diff));
+        }
+      }
+      button(card,'Открыть '+labels[latest.id]+' ↗',()=>{
+        selected=latest.id;active='Обзор';days=Date.now()-first.start.x>dayMs?7:1;render();content.scrollIntoView();
+      });
+    }
   }
+  draw('all');
+  el(content,'p','Счётчик учитывает отдельные изменения каналов. Отметки о прочтении сохраняются в этом браузере.','caption');
 }

@@ -30,6 +30,29 @@ function moreList(parent,items,size,draw){
   }
   append();
 }
+function cover(parent,post,platform='youtube'){
+  const frame=el(parent,'span',null,'cover');
+  const placeholder=()=>{frame.textContent='Без обложки';frame.classList.add('unpictured')};
+  let src;
+  if(platform==='youtube'&&/^[a-zA-Z0-9_-]{11}$/.test(post.id)){
+    src='https://i.ytimg.com/vi/'+post.id+'/hqdefault.jpg';
+    frame.classList.add('yt');
+  }else if(/^https:\/\/[a-z0-9.-]+\.(cdninstagram\.com|fbcdn\.net)\//i.test(post.cover||'')){
+    src=post.cover;
+  }
+  if(!src){placeholder();return}
+  const img=el(frame,'img');
+  img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.onerror=placeholder;
+  if(!window.IntersectionObserver){img.src=src;return}
+  const observer=new IntersectionObserver(entries=>{
+    if(entries.some(e=>e.isIntersecting)||!img.isConnected){
+      observer.disconnect();
+      if(img.isConnected)img.src=src;
+    }
+  },{rootMargin:'180px'});
+  observer.observe(frame);
+}
 function videoLink(parent,id,title){
   if(!id)return el(parent,'span',title);
   const a=el(parent,'a',title+' ↗');
@@ -64,7 +87,7 @@ function competitors(){
       el(box,'p','Показано по поиску · '+videos.length+'. Медиана считается по всей выборке канала.');
       moreList(box,videos.toSorted((a,b)=>(b.views??-1)-(a.views??-1)),5,(row,v)=>{
         const item=el(row,'div',null,'result-row');
-        videoLink(item,v.id,readable(v.title));
+        cover(item,v);videoLink(item,v.id,readable(v.title));
         el(item,'p','Просмотры · '+numberText(v.views)+'  ·  '+numberText(v.seconds,' с')+'  ·  '+(Number.isFinite(Date.parse(v.date))?day(v.date):'Дата неизвестна'));
         el(item,'p','Лайки · '+numberText(v.likes)+'  ·  Комментарии · '+numberText(v.comments),'caption');
       });
@@ -95,7 +118,7 @@ function topics(){
       el(box.querySelector('summary'),'span',readable(i.cat)+(notes.get('idea:'+i.id)?' · Есть замечание':''),'caption');
       el(box,'h3','Что показать');el(box,'p',readable(i.test));
       el(box,'h3','Что проверить');el(box,'p',readable(i.fact));
-      if(i.ref)videoLink(box,i.ref,'Посмотреть пример');
+      if(i.ref){const ref=el(box,'div',null,'result-row');cover(ref,{id:i.ref});videoLink(ref,i.ref,'Посмотреть пример')}
       note(box,'idea:'+i.id);
     });
   }
@@ -169,7 +192,7 @@ function compare(){
   const cards=el(content,'div',null,'video-pair');
   chosen.forEach((post,i)=>{
     const card=el(cards,'article');
-    el(card,'small','Ролик '+(i+1));
+    cover(card,post);el(card,'small','Ролик '+(i+1));
     el(card,'h3',readable(post.title));
     el(card,'p','Вышел · '+when(post.published_at),'caption');
     el(card,'p','Замер · '+when(post.at),'caption');
@@ -181,7 +204,8 @@ function compare(){
       const matches=posts.filter(p=>!pair.includes(p.id)&&findText(query.value,p.title,p.id));
       el(results,'p','Доступно для замены · '+matches.length);
       moreList(results,matches,4,(root,p)=>{
-        const pick=button(root,readable(p.title),()=>{pair[i]=p.id;render()});
+        const pick=button(root,'',()=>{pair[i]=p.id;render()});
+        cover(pick,p);el(pick,'span',readable(p.title));
         pick.className='video-choice';
         el(pick,'span',when(p.published_at)+' · Просмотры '+numberText(p.views),'caption');
       });

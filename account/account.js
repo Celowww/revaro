@@ -41,7 +41,7 @@ function stats(parent, values) {
   for (const [name,value] of Object.entries(values)) {
     const card = el(grid,'div',null,'stat');
     el(card,'span',name);
-    el(card,'strong',format(value));
+    el(card,'strong',value==null?'Нет данных':format(value));
   }
 }
 async function request(path, method='GET', body) {
@@ -87,7 +87,7 @@ async function refresh() {
   data = snapshot;
   notes.clear();
   for (const row of feedback) notes.set(row.item,row.note);
-  $('sync').textContent = 'Данные с Mac · '+date(data.updated);
+  $('sync').textContent = 'Данные с Mac · '+when(data.updated);
   render();
 }
 login.onsubmit = async event => {
@@ -158,8 +158,10 @@ function overview() {
   const platform = data.own[selected];
   trends(platform);
 
-  el(content,'p','Последний замер · '+date(platform.at));
+  el(content,'p','Последний замер · '+when(platform.at),'caption');
   const heading=el(content,'h2');
+  const query=searchField(content,'Найти публикацию');
+  query.oninput=()=>drawPosts();
   const filters=el(content,'div',null,'post-filters');
   function filter(title,options,value,change){
     const select=el(el(filters,'label',title),'select');
@@ -171,20 +173,29 @@ function overview() {
   filter('Сортировка',[['new','Сначала новые'],['old','Сначала старые'],['views','Больше просмотров'],['likes','Больше лайков'],['comments','Больше комментариев']],postOrder,v=>postOrder=v);
   const list=el(content,'div',null,'post-list');
   function drawPosts(){
-    const posts=sortedPosts(platform.items);
+    const posts=sortedPosts(platform.items).filter(p=>findText(query.value,p.title,p.id));
     list.replaceChildren();
     heading.textContent='Публикации · '+posts.length;
     if(postPeriod!=='0'&&platform.items.some(p=>!Number.isFinite(Date.parse(p.published_at))))
       el(list,'p','Публикации без даты видны за всё время.');
-    if(!posts.length)el(list,'p','Нет публикаций за выбранный период.');
-    for (const post of posts) {
-      const box = details(format(post.views)+' просмотров · '+(post.title||post.id),list);
-      el(box.querySelector('summary'),'span',date(post.published_at)+' · Лайки '+format(post.likes)+' · Комментарии '+format(post.comments),'post-meta');
-      delta(box.querySelector('summary'),seriesOf(post.hist||[],'views'));
+    if(!posts.length)el(list,'p',!platform.items.length?'Для этой площадки нет данных по публикациям.':'По этим условиям ничего не найдено.');
+    moreList(list,posts,6,(root,post)=>{
+      const box=details('',root),head=box.querySelector('summary');
+      cover(head,post,selected);
+      const body=el(head,'span',null,'post-copy');
+      el(body,'b',readable(post.title),'post-name');
+      el(body,'span','Просмотры · '+numberText(post.views),'post-total');
+      const change=changeOf(seriesOf(post.hist||[],'views'));
+      if(change)el(body,'span',change.diff?signed(change.diff)+' за период':'Без изменений',direction(change.diff));
+      else el(body,'span','Мало замеров за период','flat');
+      el(head,'span','⌄','chevron');
+      el(box,'p','Дата выхода · '+when(post.published_at),'caption');
+      el(box,'p','Замер · '+when(post.at),'caption');
+      if(change)el(box,'p',change.range+' · '+format(change.start.y)+' → '+format(change.end.y));
       box.ontoggle=()=>{if(box.open&&!box.querySelector('.plot'))postChart(box,post)};
       stats(box,{'Отметки нравится':post.likes,'Комментарии':post.comments,'Пересылки':post.shares,'Сохранения':post.saves,'Средний просмотр, с':post.avd_sec,'Просмотрено, %':post.avp_pct});
-      if (/^https:\/\//.test(post.url)) el(box,'a','Открыть публикацию ↗').href=post.url;
-    }
+      if (/^https:\/\//.test(post.url)) {const link=el(box,'a','Открыть публикацию ↗');link.href=post.url;link.target='_blank';link.rel='noopener noreferrer'}
+    });
   }
   drawPosts();
 }
@@ -231,5 +242,6 @@ function render() { clearInterval(jobTimer); clearInterval(usageTimer); document
   for (const name of Object.keys(sections)) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name);
   content.replaceChildren();
   el(content,'h1',active);
+  content.dataset.section=active;
   sections[active]();
 }
