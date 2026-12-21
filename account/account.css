@@ -410,6 +410,40 @@ form,article,details,.stat,.activity details,.figure.blue,.figure.purple{backgro
 #projects button[aria-pressed=true]{color:var(--accent);background:#30271a;border-color:#604829}
 #workspace[data-project=ai]{--accent:#56dfe9}
 #workspace[data-project=ai] :is(#projects,#tabs) button[aria-pressed=true]{background:#102e34;border-color:#25545c;color:var(--accent)}
-.account-handle{color:var(--accent);font-weight:600;margin:12px 0}
 @media(max-width:1150px){#projects{margin:0 0 16px}}
 @media(max-width:600px){#projects{width:100%}#projects button{flex:1;padding:7px 4px}}
+
+.profile-banner{--network:#229ed9;--art:url('../assets/night/m5-solo.webp');position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:16px;border:1px solid #ffffff20;border-radius:18px;padding:17px 22px;margin:14px 0 18px;background:#10131a;color:white}
+.profile-banner.youtube{--network:#f21d37}
+.profile-banner.instagram{--network:#d32aa4}
+.profile-banner.threads{--network:#848895}
+.profile-banner.tiktok{--network:#00bfb9}
+.profile-banner::before,.profile-banner::after{content:'';position:absolute;inset:0;z-index:-1}
+.profile-banner::before{background:var(--art) 85% 55% / 68% auto no-repeat;transition:transform .35s ease}
+.profile-banner::after{background:linear-gradient(90deg,#101117 7%,#101117fa 28%,transparent 60%,#0b0c11bf 95%),linear-gradient(115deg,transparent 55%,color-mix(in srgb,var(--network) 34%,transparent))}
+[data-project=ai] .profile-banner{--art:url('signal.svg');background:radial-gradient(ellipse at 68% 115%,#09335b,#070c1e 70%)}
+[data-project=ai] .profile-banner::before{background-size:80% 100%;background-position:right}
+.profile-banner:hover,.profile-banner:focus-visible{color:white;border-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.profile-banner:hover::before{transform:scale(1.045)}}
+.portrait{position:relative;flex:none;width:62px;height:62px}
+.portrait img{display:block;width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px #ffffff38}
+.portrait .network-icon{position:absolute;bottom:-2px;right:-4px;width:26px;height:26px;padding:5px;box-shadow:0 0 0 2px #11131a;background:var(--network)}
+.instagram .network-icon{background:linear-gradient(35deg,#ffb534,#ed206b,#842ee7)}
+.threads .network-icon,.tiktok .network-icon{background:#050505}
+.tiktok .network-icon{filter:drop-shadow(1px 0 #f23) drop-shadow(-1px 0 cyan)}
+.profile-copy{display:grid;line-height:1.28;gap:4px;text-shadow:0 1px 5px #000}
+.profile-copy b{font-size:21px;letter-spacing:-.04em}
+.account-handle{font-size:14px;color:#d4d8e1}
+.profile-open{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid #ffffff40;background:#070a10ab;border-radius:22px;padding:7px 12px;font-size:13px;font-weight:600}
+.profile-open .icon{width:17px;height:17px}
+@media(max-width:600px){
+  .profile-banner{margin:4px 0 12px;padding:12px;gap:12px;border-radius:14px}
+  .portrait{width:46px;height:46px}
+  .portrait .network-icon{width:21px;height:21px;padding:4px}
+  .profile-copy b{font-size:17px}
+  .account-handle{font-size:13px}
+  .profile-open{padding:7px}
+  .profile-open span{display:none}
+  .profile-banner::before{background-size:74% auto;background-position:136% 53%}
+  .profile-banner::after{background:linear-gradient(90deg,#101117 14%,#101117ed 46%,#10111730 86%)}
+}

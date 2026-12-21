@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 112" preserveAspectRatio="none">
+<defs><linearGradient id="wave"><stop stop-color="#124ed5"/><stop offset=".46" stop-color="#56fffa"/><stop offset=".72" stop-color="#2676ff"/><stop offset="1" stop-color="#bc6cff"/></linearGradient></defs>
+<g fill="none" stroke="url(#wave)" stroke-width="1.2">
+<path opacity="0.30" d="M0 34 C160 195 200 -98 325 35 S485 -36 640 50"/>
+<path opacity="0.32" d="M0 36 C160 191 200 -92 325 37 S485 -31 640 47"/>
+<path opacity="0.33" d="M0 38 C160 187 200 -86 325 39 S485 -26 640 44"/>
+<path opacity="0.35" d="M0 40 C160 183 200 -80 325 41 S485 -21 640 41"/>
+<path opacity="0.37" d="M0 42 C160 179 200 -74 325 43 S485 -16 640 38"/>
+<path opacity="0.38" d="M0 44 C160 175 200 -68 325 45 S485 -11 640 35"/>
+<path opacity="0.40" d="M0 46 C160 171 200 -62 325 47 S485 -6 640 32"/>
+<path opacity="0.42" d="M0 48 C160 167 200 -56 325 49 S485 -1 640 29"/>
+<path opacity="0.43" d="M0 50 C160 163 200 -50 325 51 S485 4 640 26"/>
+<path opacity="0.45" d="M0 52 C160 159 200 -44 325 53 S485 9 640 23"/>
+<path opacity="0.47" d="M0 54 C160 155 200 -38 325 55 S485 14 640 20"/>
+<path opacity="0.48" d="M0 56 C160 151 200 -32 325 57 S485 19 640 17"/>
+<path opacity="0.50" d="M0 58 C160 147 200 -26 325 59 S485 24 640 14"/>
+<path opacity="0.52" d="M0 60 C160 143 200 -20 325 61 S485 29 640 11"/>
+<path opacity="0.53" d="M0 62 C160 139 200 -14 325 63 S485 34 640 8"/>
+<path opacity="0.55" d="M0 64 C160 135 200 -8 325 65 S485 39 640 5"/>
+<path opacity="0.57" d="M0 66 C160 131 200 -2 325 67 S485 44 640 2"/>
+<path opacity="0.58" d="M0 68 C160 127 200 4 325 69 S485 49 640 -1"/>
+<path opacity="0.60" d="M0 70 C160 123 200 10 325 71 S485 54 640 -4"/>
+<path opacity="0.62" d="M0 72 C160 119 200 16 325 73 S485 59 640 -7"/>
+<path opacity="0.63" d="M0 74 C160 115 200 22 325 75 S485 64 640 -10"/>
+<path opacity="0.65" d="M0 76 C160 111 200 28 325 77 S485 69 640 -13"/>
+<path opacity="0.67" d="M0 78 C160 107 200 34 325 79 S485 74 640 -16"/>
+<path opacity="0.68" d="M0 80 C160 103 200 40 325 81 S485 79 640 -19"/>
+<path opacity="0.70" d="M0 82 C160 99 200 46 325 83 S485 84 640 -22"/>
+<path opacity="0.72" d="M0 84 C160 95 200 52 325 85 S485 89 640 -25"/>
+<path opacity="0.73" d="M0 86 C160 91 200 58 325 87 S485 94 640 -28"/>
+<path opacity="0.75" d="M0 88 C160 87 200 64 325 89 S485 99 640 -31"/>
+<path opacity="0.77" d="M0 90 C160 83 200 70 325 91 S485 104 640 -34"/>
+<path opacity="0.78" d="M0 92 C160 79 200 76 325 93 S485 109 640 -37"/>
+<path opacity="0.80" d="M0 94 C160 75 200 82 325 95 S485 114 640 -40"/>
+<path opacity="0.82" d="M0 96 C160 71 200 88 325 97 S485 119 640 -43"/>
+<path opacity="0.83" d="M0 98 C160 67 200 94 325 99 S485 124 640 -46"/>
+<path opacity="0.85" d="M0 100 C160 63 200 100 325 101 S485 129 640 -49"/>
+</g></svg>

@@ -181,6 +181,37 @@ function sortedPosts(items,now=Date.now()){
       return (postOrder==='old'?x-y:y-x)||(time(b)-time(a))||0;
     });
 }
+function profileBanner(){
+  const ai=project==='ai';
+  const compact=ai?'revaroai':'revarocars';
+  const dotted=ai?'revaro.ai':'revaro.cars';
+  const profiles={
+    youtube:['https://www.youtube.com/@',compact],
+    instagram:['https://www.instagram.com/',dotted],
+    telegram:['https://t.me/',compact],
+    tiktok:['https://www.tiktok.com/@',dotted],
+    threads:['https://www.threads.com/@',dotted]
+  };
+  const [baseUrl,name]=profiles[selected];
+  const banner=el(content,'a',null,'profile-banner '+selected);
+  banner.href=baseUrl+name;
+  banner.target='_blank';
+  banner.rel='noopener noreferrer';
+  banner.setAttribute('aria-label','Открыть '+labels[selected]+' · @'+name+' в новой вкладке');
+  const portrait=el(banner,'span',null,'portrait');
+  const avatar=el(portrait,'img');
+  avatar.src=project+'.jpg';
+  avatar.alt='';
+  const badge=el(portrait,'img',null,'network-icon');
+  badge.src=selected+'.svg';
+  badge.alt='';
+  const copy=el(banner,'span',null,'profile-copy');
+  el(copy,'b',ai?'REVARO AI':'REVARO Авто');
+  el(copy,'span','@'+name,'account-handle');
+  const open=el(banner,'span',null,'profile-open');
+  el(open,'span',labels[selected]);
+  open.append(glyph('external'));
+}
 function overview() {
   const bar = el(content,'div',null,'tools platforms');
   for (const [id,label] of Object.entries(labels)) {
@@ -189,7 +220,7 @@ function overview() {
   if(!data.own[selected])selected=Object.keys(labels).find(k=>data.own[k])||'youtube';
   const platform = data.own[selected];
   if(!platform)return el(content,'p','Публикаций пока нет. Они появятся после первого сбора.');
-  if(platform.handle)el(content,'p',platform.handle,'account-handle');
+  profileBanner();
   if(project==='ai'&&selected==='youtube')el(content,'p','Счётчик YouTube включает историю канала до запуска REVARO AI. В списке только публичные видео.','caption');
   if(platform.feedOk===false)el(content,'p','Telegram не вернул свежие публикации.','down');
   const compact=el(content,'div',null,'compact-period');
