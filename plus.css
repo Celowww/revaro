@@ -331,3 +331,7 @@ html,body{background-color:#090d13}
 
 #catalog .reveal {opacity:1;transform:none;transition:none}
 #catalog .filter-dock {backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Keep the navigation surface independent of the photos passing underneath. */
+.topbar,.mobile-tabbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+.topbar{background:#090c10}
+.mobile-tabbar{background:#0e131bf7}

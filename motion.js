@@ -73,6 +73,11 @@
     let p=0,exit=0;
     if(catalog){
       const bounds=track.getBoundingClientRect();
+      // Do not repaint the showroom when a fast scroll skips past it.
+      if(bounds.bottom<=0 && !motion.matches){
+        if(!document.body.classList.contains("in-parking"))document.body.classList.add("in-parking");
+        return;
+      }
       const distance=bounds.height-hero.offsetHeight;
       const delta=nav.offsetHeight-bounds.top;
       if(!motion.matches && distance>0) {

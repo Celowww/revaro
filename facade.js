@@ -61,7 +61,8 @@
     const reduce=still.matches,dt=Math.min(now-last,64);
     if(!reduce&&dt<28&&!sceneVisible&&!dirty){queue();return}
     last=now;
-    const live=roadVisible && document.body.dataset.view==="catalog";
+    const catalog=document.body.dataset.view==="catalog";
+    const live=roadVisible && catalog;
     const ease=reduce?1:1-Math.exp(-dt/86);
     x+=((reduce ? .5 : mx)-x)*ease;
     y+=((reduce ? .5 : my)-y)*ease;
@@ -72,8 +73,11 @@
       hero.style.setProperty("--sky-x",((.5-x)*36).toFixed(2)+"px");
       hero.style.setProperty("--sky-y",((.5-y)*16).toFixed(2)+"px");
     }
-    canvas.hidden=!live;
-    const moving=live&&drawDots(ease);
+    // Keep the fixed layer mounted when crossing the hero boundary.
+    // The hero covers the dots. Reuse the last drawing while it is offscreen.
+    const hidden=!catalog;
+    if(canvas.hidden!==hidden)canvas.hidden=hidden;
+    const moving=catalog&&(live||dirty)&&drawDots(ease);
     dirty=false;
     if(!reduce&&(moving||(sceneVisible&&Math.abs(mx-x)+Math.abs(my-y)>.001)))queue();
   }

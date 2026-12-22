@@ -948,12 +948,21 @@
   catalogGrid.addEventListener("error", event => {
     const img = event.target;
     if (!img.matches(".car-media img")) return;
+    const failed = img.src;
+    if (img.dataset.retried !== failed) {
+      img.dataset.retried = failed;
+      setTimeout(() => {
+        if (img.isConnected && img.src === failed && !img.naturalWidth) img.src = failed;
+      }, 650);
+      return;
+    }
     img.classList.remove("photo-loading");
     img.classList.add("photo-missing");
   }, true);
   catalogGrid.addEventListener("load", event => {
     const img = event.target;
     if (!img.matches(".car-media img")) return;
+    delete img.dataset.retried;
     img.classList.remove("photo-missing", "photo-loading");
     // Decode away from the scroll handler, before the next row comes on screen.
     if (img.decode && !navigator.connection?.saveData) img.decode().catch(() => {});
