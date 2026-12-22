@@ -3,7 +3,7 @@
 Единый веб-сервис REVARO, который работает одновременно как полноценный сайт и как нативный **Telegram Mini App** (подключён `Telegram.WebApp` SDK).
 
 ## Что уже реализовано (на 08.12.2026)
-- **Единый источник данных:** [catalog_extended.json](data/catalog_extended.json) + [REVARO-Прайсы-РФ.csv](../../Telegram/Таблицы/REVARO-Прайсы-РФ.csv) → `python3 Сайт/База-REVARO/build_site.py` собирает расширенную энциклопедию всех поколений, рестайлингов, дорестайлингов и версий (`data/cars.js` + оптимизированные 3/4 фото для каждого поколения).
+- **Единый источник данных:** [catalog_extended.json](data/catalog_extended.json) + [REVARO-Прайсы-РФ.csv](../../Telegram/Таблицы/REVARO-Прайсы-РФ.csv) → `python3 REVARO-Cars/build_site.py` собирает расширенную энциклопедию всех поколений, рестайлингов, дорестайлингов и версий (`data/cars.js` + оптимизированные 3/4 фото для каждого поколения).
 - **Дизайн и интерактив:**
   - Dark Luxury Automotive Editorial + Bento UI в фирменных цветах REVARO (`#050608` + `#F59E0B`).
   - Интерактивный нейтральный Canvas-фон с матрицей микро-точек, которые плавно убегают волной от курсора мыши и подсвечиваются янтарём.
@@ -38,12 +38,12 @@
 - **Репозиторий:** https://github.com/Celowww/revaro (ветка `main`, корень `/`, `.nojekyll`)
 - **Обновление сайта в 1 команду после правок:**
 ```bash
-cd Сайт/База-REVARO && git add -A && git commit -m "Update REVARO site" && git push
+cd REVARO-Cars && git add -A && git commit -m "Update REVARO site" && git push
 ```
 
 ## Локальный запуск
 ```bash
-python3 -m http.server 8770 --directory Сайт/База-REVARO
+python3 -m http.server 8770 --directory REVARO-Cars
 ```
 
 ## Следующий этап

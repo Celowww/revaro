@@ -69,28 +69,15 @@
      v.node.stop(t+.12);
    }
    function cue(e,group,t,volume){
-     const pool=e.samples[group];
-     const buffer=pool[e.count[group]++%pool.length];
-     const v=voice(e,buffer,t);
+     const v=voice(e,e.samples[group],t);
      v.level.setTargetAtTime(volume,t,.012);
      return v;
    }
-   function pedal(e,down,t,load){
-     fade(e.main,t);fade(e.pop,t);
+   function pedal(e,down,t){
+     fade(e.main,t);
      e.down=down;
-     if(down){
-       // M5's first two attacks include the end of one limiter take each.
-       if(selected.id==='f90' && load<=.48)e.count[3]=[0,1,2][e.count[2]%3];
-       e.main=cue(e,load>.48?3:2,t,.84);
-       e.blip=Math.max(e.blip,t+.32);
-     }else{
-       e.main=cue(e,4,t,.25+.39*load);
-       if(load>.61 && e.samples[5].length && t>e.cooldown){
-         e.pop=cue(e,5,t+.045,.64*load);
-         e.cooldown=t+.7;
-         e.main.level.setTargetAtTime(.32,t+.04,.03);
-       }
-     }
+     e.main=down?cue(e,2,t,.84):cue(e,4,t,.58);
+     if(down)e.blip=Math.max(e.blip,t+.32);
    }
    function tick(){
      const e=engine,t=ctx.currentTime,dt=Math.min(.1,t-e.last);
@@ -104,7 +91,7 @@
      }else{
        e.starting=false;
        e.rpm=Math.max(idle,e.rpm);
-       if(down!==e.down)pedal(e,down,t,(e.rpm-idle)/span);
+       if(down!==e.down)pedal(e,down,t);
        if(down){
          const rise=Math.min(.88,e.main.end-e.main.start);
          e.rpm=Math.min(max,e.rpm+dt*span/rise);
@@ -143,7 +130,7 @@
        const t=ctx.currentTime;
        engine.bus.gain.setTargetAtTime(0,t,.009);
        engine.idle.node.stop(t+.06);
-       fade(engine.main,t);fade(engine.pop,t);
+       fade(engine.main,t);
      }
      engine=null;
      ignition.setAttribute('aria-pressed','false');
@@ -166,14 +153,14 @@
        const [session]=await Promise.all([loadSamples(selected.id),ctx.resume()]);
        if(current!==engine)return;
        const [delay,groups]=session;
-       const samples=groups.map(group=>group.map(data=>decode(ctx,data)));
+       const samples=groups.slice(0,5).map(([first])=>decode(ctx,first));
        const bus=ctx.createGain(),meter=ctx.createAnalyser();
        meter.fftSize=1024;
        bus.connect(meter).connect(mix);
        const last=ctx.currentTime;
        Object.assign(current,{bus,meter,wave:new Float32Array(1024),samples,delay,last,
-         down:false,count:groups.map(()=>0),cooldown:0,starting:!rev});
-       current.idle=voice(current,samples[1][0],last,true);
+         down:false,starting:!rev});
+       current.idle=voice(current,samples[1],last,true);
        if(rev||current.blip)current.blip=last+.32;
        else current.main=cue(current,0,last,.79);
        tick();
@@ -182,8 +169,11 @@
    function press(){
      if(pressed)return;
      pressed=true;gas.setAttribute('aria-pressed','true');
-     if(engine)engine.blip=ctx.currentTime+.105;
-     else start(true);
+     if(!engine)return start(true);
+     if(!engine.samples){engine.blip=1;return}
+     // Start on input even if a busy frame outlasts the entire tap.
+     engine.starting=false;
+     pedal(engine,true,ctx.currentTime);
    }
    function light(){
      $('.motorImage img').src=selected.photo.replace('.webp','-'+scene+'.webp');
@@ -202,7 +192,7 @@
      $('.motorScale').innerHTML=Array.from({length:6},(_,i)=>'<span>'+Math.round(spec[2]*i/5)+'</span>').join('');
      $('.motorInfo').innerHTML=`<details><summary>Дополнительная запись и источник</summary>
        <audio controls preload="none" aria-label="${label}" src="assets/audio/${id}.ogg"></audio>
-       Запись этого поколения, версия может отличаться. Обороты смоделированы. Запуск и перегазовки собраны из записей без изменения скорости. Температура мотора неизвестна. Отсечка смоделирована. ${id==='f90'?'Запуск и газ — M5 с Akrapovič. Хлопки — отдельная запись M5.':''}
+       Запись этого поколения, версия может отличаться. Обороты смоделированы. Запуск и перегазовки собраны из записей без изменения скорости. Температура мотора неизвестна. Отсечка смоделирована. ${id==='f90'?'Запуск и газ — M5 с Akrapovič.':''}
        <a href="${url}" rel="noopener" target="_blank">${by} · Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></details>`;
      const player=$('audio');
      if(player){

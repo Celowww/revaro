@@ -127,7 +127,7 @@ html.driving::view-transition-new(revaro-nav){animation:none;opacity:1}
 #hour [data-hour=night][aria-pressed=true]{color:#c6e7ff;background:#3979b950;box-shadow:inset 0 0 0 1px #a5d6ff55}
 body[data-hour=night] .midnight{background-image:url(assets/night/midnight.webp);opacity:1}
 body[data-hour=night] .hero .vehicle #stageImg{filter:url(#nightPaint) contrast(1.04) saturate(1.08)}
-body[data-hour=night] .lightwash{background:radial-gradient(ellipse 42% 52% at var(--lamp,66%) var(--lampY,41%),#75bdff15,transparent)}
+body[data-hour=night] .lightwash{background:radial-gradient(ellipse 42% 52% at center,#75bdff15,transparent)}
 body[data-hour=night] .hero .lamp-beam{opacity:.42}
 body[data-hour=night] .hero .lamp-led path{opacity:.78}
 body[data-hour=night] .hero .stage-thumb{background:linear-gradient(#102039,#507397 68%,#172333 78%)}
@@ -195,3 +195,6 @@ body #catalog{background:linear-gradient(#090c12c9,transparent 165px)}
 
 .hero[data-model="sunset-ferrari-458"] .vehicle #stageImg{filter:saturate(1.12) contrast(1.04) brightness(1.07)}
 body[data-hour=night] .hero[data-model="sunset-ferrari-458"] .vehicle #stageImg{filter:url(#nightPaint) saturate(1.17) contrast(1.06) brightness(1.1)}
+
+.hero .lightwash{background:radial-gradient(ellipse 32% 50% at center,#ffb51427,transparent)}
+.in-parking .hero *,.in-parking .hero *::before,.in-parking .hero *::after{animation-play-state:paused}

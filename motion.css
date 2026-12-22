@@ -43,7 +43,7 @@ body{--signal:#ffb514;--amber-bright:#ffd663;--amber-deep:#f59e0b;--nav:68px;--p
 .headlight:after{content:"";position:absolute;left:-42%;right:-42%;top:50%;height:2px;background:linear-gradient(90deg,transparent,#ceecffbd,transparent)}
 .hero[data-scene=studio] .vehicle{width:70%;height:100%;bottom:0;left:67%;transform:translateX(calc(-50% - var(--p)*14%)) scale(calc(1 + var(--p)*.06))}
 .hero[data-scene=studio] #stageImg{width:100%;height:100%;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}
-#inspectCar{inset:15% 3% 6% calc(43% - 19%*var(--p))}
+#inspectCar{inset:15% 3% 6% 43%;transform-origin:right;transform:scaleX(calc(1 + 19/54*var(--p)))}
 .hero-copy{width:46%;min-height:var(--scene);padding:24px 0;transform:translate3d(calc(var(--lift)*-12%),calc(var(--lift)*-9%),0);opacity:calc(1 - var(--lift))}
 .hero-title{font:650 clamp(32px,min(5vw,8svh),98px)/1.07 var(--font-display);letter-spacing:-.07em;margin:0 0 23px}
 .hero-title .text-gradient{font:inherit;letter-spacing:inherit;background:linear-gradient(107deg,#ff9552,#ffd663 43%,#ff915d);background-clip:text;color:transparent}
@@ -165,7 +165,7 @@ body:not(.in-parking) .compare-dock{display:none}
   .focus-line{margin:0 auto 12px}
   .focus-name{font-size:clamp(22px,6vw,32px)}
   .focus-engine{max-width:none}
-  #inspectCar{inset:12% 2% 5%}
+  #inspectCar{inset:12% 2% 5%;transform:none}
   .hero[data-scene=studio] .vehicle{width:100%;left:50%;height:100%;transform:translateX(-50%);mask-image:linear-gradient(transparent,black 24%,black 85%,transparent)}
   .hero[data-scene=studio] #stageImg{width:100%;mask-image:none;object-fit:cover}
   .hero .stage-card{display:block;min-height:0;padding:13px 0 20px}

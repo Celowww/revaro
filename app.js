@@ -964,8 +964,6 @@
     if (!img.matches(".car-media img")) return;
     delete img.dataset.retried;
     img.classList.remove("photo-missing", "photo-loading");
-    // Decode away from the scroll handler, before the next row comes on screen.
-    if (img.decode && !navigator.connection?.saveData) img.decode().catch(() => {});
   }, true);
 
   function renderCatalog() {
@@ -1016,8 +1014,8 @@
             ${saveControl(car)}
             <div class="car-media" data-open-car="${car.id}" data-cursor="СМОТРЕТЬ">
               <img class="photo-loading" src="${photo(car)}" alt="${escapeHtml(fg.name)}"
-                loading="${cardIdx >= 6 && navigator.connection?.saveData ? 'lazy' : 'eager'}"
-                fetchpriority="${cardIdx < 3 ? 'auto' : 'low'}" />
+                loading="${cardIdx >= 6 ? 'lazy' : 'eager'}"
+                decoding="async" fetchpriority="${cardIdx < 3 ? 'auto' : 'low'}" />
               <div class="car-media-grad"></div>
               <div class="car-badges">${buildBadgesHtml(car)}</div>
               <div class="car-media-hud">

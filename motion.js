@@ -65,6 +65,9 @@
     }).observe(root,{childList:true});
   }
   const nav=q("#topbar");
+  const focus=q(".focus-info");
+  const camera=all(".landscape,.vehicle,.model-type,#inspectCar",hero);
+  const title=q(".model-type",hero);
   let nextFrame=0, approachArmed=true, previousP, previousExit;
   function queue(){if(!nextFrame)nextFrame=requestAnimationFrame(draw)}
   function draw(){
@@ -95,9 +98,10 @@
     if(p!==previousP || exit!==previousExit){
       previousP=p;
       previousExit=exit;
-      hero.style.setProperty("--p",p.toFixed(4));
-      hero.style.setProperty("--lift",smooth(p/.54).toFixed(4));
-      hero.style.setProperty("--enter",smooth((p-.42)/.55).toFixed(4));
+      for(const part of camera)part.style.setProperty("--p",p.toFixed(4));
+      intro.style.setProperty("--lift",smooth(p/.54).toFixed(4));
+      title.style.setProperty("--enter",smooth((p-.42)/.55).toFixed(4));
+      focus.style.setProperty("--enter",smooth((p-.42)/.55).toFixed(4));
       hero.style.setProperty("--exit",exit.toFixed(4));
     }
     if(p<.10)approachArmed=true;
@@ -106,7 +110,6 @@
       if(!exit)RevaroLights.approach();
     }
     if(intro.inert !== (p>.48))intro.inert=p>.48;
-    const focus=q(".focus-info");
     if(focus.inert !== (p<.58))focus.inert=p<.58;
     items.forEach(([node,value])=>node.style.setProperty("--travel",value.toFixed(4)));
   }
