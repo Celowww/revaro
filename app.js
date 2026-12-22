@@ -944,6 +944,21 @@
     });
   }
 
+  const catalogGrid = document.getElementById("carsGrid");
+  catalogGrid.addEventListener("error", event => {
+    const img = event.target;
+    if (!img.matches(".car-media img")) return;
+    img.classList.remove("photo-loading");
+    img.classList.add("photo-missing");
+  }, true);
+  catalogGrid.addEventListener("load", event => {
+    const img = event.target;
+    if (!img.matches(".car-media img")) return;
+    img.classList.remove("photo-missing", "photo-loading");
+    // Decode away from the scroll handler, before the next row comes on screen.
+    if (img.decode && !navigator.connection?.saveData) img.decode().catch(() => {});
+  }, true);
+
   function renderCatalog() {
     const grid = document.getElementById("carsGrid");
     const tblWrap = document.getElementById("liveTableWrap");
@@ -991,7 +1006,9 @@
           <article class="car-card spotlight-card" style="--card-i:${cardIdx}" data-card-group="${fg.groupId}">
             ${saveControl(car)}
             <div class="car-media" data-open-car="${car.id}" data-cursor="СМОТРЕТЬ">
-              <img src="${photo(car)}" alt="${escapeHtml(fg.name)}" loading="lazy" />
+              <img class="photo-loading" src="${photo(car)}" alt="${escapeHtml(fg.name)}"
+                loading="${cardIdx >= 6 && navigator.connection?.saveData ? 'lazy' : 'eager'}"
+                fetchpriority="${cardIdx < 3 ? 'auto' : 'low'}" />
               <div class="car-media-grad"></div>
               <div class="car-badges">${buildBadgesHtml(car)}</div>
               <div class="car-media-hud">
@@ -2021,11 +2038,18 @@
   function initScrollProgress() {
     const bar = document.getElementById("scrollProgress");
     if (!bar) return;
-    const onScroll = () => {
+    let pending = false;
+    const update = () => {
+      pending = false;
       const h = document.documentElement.scrollHeight - window.innerHeight;
       const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
-      bar.style.width = `${pct}%`;
+      bar.style.transform = `scaleX(${pct / 100})`;
     };
+    const onScroll = () => {
+      if (!pending) requestAnimationFrame(update);
+      pending = true;
+    };
+    new ResizeObserver(onScroll).observe(document.body);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }

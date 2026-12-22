@@ -308,3 +308,26 @@ body #catalog{background:linear-gradient(#090c1290,transparent 135px)}
 #rvLab .motorCars img{transform:scale(1.16);transform-origin:50% 70%;clip-path:inset(10% 0 4%)}
 
 .topbar .brand { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+
+.footer-col .project-link{display:inline-flex;align-items:center;gap:9px;min-height:30px}
+.project-link svg{color:var(--signal);flex:none}
+#scrollProgress{width:100%;transform:scaleX(0);transform-origin:left;transition:none}
+html,body{background-color:#090d13}
+#carsGrid .car-card,#carsGrid .car-card *{-webkit-backdrop-filter:none;backdrop-filter:none}
+#carsGrid .car-card{background:linear-gradient(145deg,#1c2128,#10141b);box-shadow:0 6px 16px #0003}
+#carsGrid .car-media{background:radial-gradient(ellipse at 50% 32%,#263140,#0d1119 78%)}
+#carsGrid .photo-missing{visibility:hidden}
+#carsGrid .car-media:has(.photo-missing)::before{
+ content:"Фото недоступно";position:absolute;inset:30% 0 auto;text-align:center;color:#b8c2ce;font-size:13px;
+}
+#carsGrid .car-media:has(.photo-loading)::before{
+ content:"REVARO";position:absolute;inset:23% 0 auto;text-align:center;color:#ffffff30;
+ font:800 22px var(--font-display);letter-spacing:.08em;
+}
+@media (prefers-reduced-motion:no-preference){
+ #carsGrid .car-media img:not(.photo-loading){animation:photo-ready .2s ease-out}
+ @keyframes photo-ready{from{opacity:.74}to{opacity:1}}
+}
+
+#catalog .reveal {opacity:1;transform:none;transition:none}
+#catalog .filter-dock {backdrop-filter:none;-webkit-backdrop-filter:none}

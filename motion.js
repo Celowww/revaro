@@ -4,7 +4,7 @@
   const all = (selector, root=document) => [...root.querySelectorAll(selector)];
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const hero = q(".hero"), track = q("#showcase"), intro=q(".hero-copy");
-  const board = q("#compareBoard"), grid=q("#carsGrid");
+  const board = q("#compareBoard");
   const ease = "cubic-bezier(.16,.76,.22,1)";
   const clamp = x => Math.max(0,Math.min(x,1));
   const smooth = x => clamp(x)**2*(3 - 2*clamp(x));
@@ -45,17 +45,15 @@
         });
       }
       if(motion.matches || el.matches(".compare-cards-row"))continue;
-      if(el.matches(".car-card")){
-        const col=Math.max(0, Math.round(entry.boundingClientRect.left/entry.boundingClientRect.width));
-        play(el,[{opacity:.15,translate:"0 65px",scale:.95},{opacity:1,translate:"0 0",scale:1}],720,col*75);
-      }else rise(el);
+      rise(el);
     }
     queue();
   },{rootMargin:"0px 0px -2% 0px"});
   function watchCards(container){
-    all(".car-card,.compare-row,.compare-cards-row",container).forEach(node=>observer.observe(node));
+    all(".compare-row,.compare-cards-row",container).forEach(node=>observer.observe(node));
   }
-  for(const root of [grid,board]) {
+  if (board) {
+    const root = board;
     watchCards(root);
     new MutationObserver(records=>{
       for(const row of records)for(const el of row.removedNodes){
@@ -67,7 +65,7 @@
     }).observe(root,{childList:true});
   }
   const nav=q("#topbar");
-  let nextFrame=0, approachArmed=true;
+  let nextFrame=0, approachArmed=true, previousP, previousExit;
   function queue(){if(!nextFrame)nextFrame=requestAnimationFrame(draw)}
   function draw(){
     nextFrame=0;
@@ -85,14 +83,18 @@
     }
     const items=[];
     if(!motion.matches)for(const node of visible) {
-      if(!node.matches(".compare-cards-row,.car-card"))continue;
+      if(!node.matches(".compare-cards-row"))continue;
       const r=node.getBoundingClientRect();
       items.push([node,clamp((innerHeight-r.top)/(innerHeight+r.height))]);
     }
-    hero.style.setProperty("--p",p.toFixed(4));
-    hero.style.setProperty("--lift",smooth(p/.54).toFixed(4));
-    hero.style.setProperty("--enter",smooth((p-.42)/.55).toFixed(4));
-    hero.style.setProperty("--exit",exit.toFixed(4));
+    if(p!==previousP || exit!==previousExit){
+      previousP=p;
+      previousExit=exit;
+      hero.style.setProperty("--p",p.toFixed(4));
+      hero.style.setProperty("--lift",smooth(p/.54).toFixed(4));
+      hero.style.setProperty("--enter",smooth((p-.42)/.55).toFixed(4));
+      hero.style.setProperty("--exit",exit.toFixed(4));
+    }
     if(p<.10)approachArmed=true;
     if(approachArmed && p>.31) {
       approachArmed=false;

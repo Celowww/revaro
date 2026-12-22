@@ -206,7 +206,7 @@ body:not(.in-parking) .compare-dock{display:none}
  .headlight{animation:light-on 1.8s .4s both}
  @keyframes light-on{0%,30%{opacity:0}50%{opacity:1;scale:1.6}100%{opacity:.54;scale:1}}
  .hero{border-radius:0 0 calc(var(--exit,0)*90px) calc(var(--exit,0)*90px);scale:calc(1 - var(--exit,0)*.13);transform-origin:center bottom}
- .compare-cards-row .compare-hero-img img,.car-card .car-media img {scale:calc(1 + .11*var(--travel,0));transform-origin:50% 70%}
+ .compare-cards-row .compare-hero-img img {scale:calc(1 + .11*var(--travel,0));transform-origin:50% 70%}
  .compare-cards-row .compare-hero-img,.car-media {overflow:hidden}
  .btn:hover,.filter-row-top button:hover,.stage-thumb:hover,.chip:hover{translate:0 -2px}
  .btn,.filter-row-top button,.chip{transition:translate .24s var(--ease-out),background .25s,border-color .25s}
