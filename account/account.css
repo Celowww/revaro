@@ -404,14 +404,6 @@ form,article,details,.stat,.activity details,.figure.blue,.figure.purple{backgro
 
 .studio-launch a{color:var(--accent);font-size:18px;font-weight:650}
 
-/* Project switch */
-#projects{grid-column:1/-1;display:flex;gap:4px;padding:4px;background:#17191e;border:1px solid var(--line);border-radius:15px;width:fit-content;margin-bottom:-10px}
-#projects button{background:transparent;color:#b5bac4;min-height:40px;padding:8px 18px;border:1px solid transparent;white-space:nowrap}
-#projects button[aria-pressed=true]{color:var(--accent);background:#30271a;border-color:#604829}
-#workspace[data-project=ai]{--accent:#56dfe9}
-#workspace[data-project=ai] :is(#projects,#tabs) button[aria-pressed=true]{background:#102e34;border-color:#25545c;color:var(--accent)}
-@media(max-width:1150px){#projects{margin:0 0 16px}}
-@media(max-width:600px){#projects{width:100%}#projects button{flex:1;padding:7px 4px}}
 
 .profile-banner{--network:#229ed9;--art:url('../assets/night/m5-solo.webp');position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:16px;border:1px solid #ffffff20;border-radius:18px;padding:17px 22px;margin:14px 0 18px;background:#10131a;color:white}
 .profile-banner.youtube{--network:#f21d37}
@@ -421,8 +413,6 @@ form,article,details,.stat,.activity details,.figure.blue,.figure.purple{backgro
 .profile-banner::before,.profile-banner::after{content:'';position:absolute;inset:0;z-index:-1}
 .profile-banner::before{background:var(--art) 85% 55% / 68% auto no-repeat;transition:transform .35s ease}
 .profile-banner::after{background:linear-gradient(90deg,#101117 7%,#101117fa 28%,transparent 60%,#0b0c11bf 95%),linear-gradient(115deg,transparent 55%,color-mix(in srgb,var(--network) 34%,transparent))}
-[data-project=ai] .profile-banner{--art:url('signal.svg');background:radial-gradient(ellipse at 68% 115%,#09335b,#070c1e 70%)}
-[data-project=ai] .profile-banner::before{background-size:80% 100%;background-position:right}
 .profile-banner:hover,.profile-banner:focus-visible{color:white;border-color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){.profile-banner:hover::before{transform:scale(1.045)}}
 .portrait{position:relative;flex:none;width:62px;height:62px}

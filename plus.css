@@ -306,3 +306,5 @@ body #catalog{background:linear-gradient(#090c1290,transparent 135px)}
 }
 #rvLab .motorImage img{transform:scale(1.18);transform-origin:50% 63%}
 #rvLab .motorCars img{transform:scale(1.16);transform-origin:50% 70%;clip-path:inset(10% 0 4%)}
+
+.topbar .brand { touch-action: manipulation; -webkit-user-select: none; user-select: none; }

@@ -10,7 +10,12 @@ const date = value => value ? new Date(value).toLocaleString('ru-RU',{dateStyle:
 const notes = new Map();
 const pair = [null,null];
 let token, data, expiry, selected = 'youtube', active = 'Обзор', selectedReport, selectedPlan;
-if (window.top === window.self) login.hidden = false;
+let generation=0, expiresAt=0;
+const standalone=window.top===window.self;
+login.hidden=!standalone;
+document.addEventListener('visibilitychange',()=>{
+  if(token && Date.now()>=expiresAt)closeSession();
+});
 
 function el(parent, tag, text, cls) {
   const node = document.createElement(tag);
@@ -48,12 +53,16 @@ async function request(path, method='GET', body) {
   const headers = {apikey, 'Content-Type':'application/json'};
   if (token) headers.Authorization = 'Bearer '+token;
   if (path.startsWith('rest/') && body) headers.Prefer = 'resolution=merge-duplicates,return=minimal';
+  const epoch=generation;
   const response = await fetch(base+path, {
     method, headers, body:JSON.stringify(body), cache:'no-store', credentials:'omit', redirect:'error',
     signal:AbortSignal.timeout(25000)
   });
   if (!response.ok) {
-    if (response.status===401 && token) closeSession();
+    if ([401,403].includes(response.status) && token && epoch===generation){
+      closeSession();
+      $('error').textContent='Доступ закрыт. Войди снова.';
+    }
     throw Error(response.status===429 ? 'Слишком много попыток. Попробуй позже.' : 'Проверь данные для входа и подключение.');
   }
   if (response.status===204 || path.startsWith('rest/') && body) return null;
@@ -61,16 +70,21 @@ async function request(path, method='GET', body) {
 }
 function closeSession() { clearInterval(jobTimer); clearInterval(usageTimer); document.onvisibilitychange=null; clearVideos();
   clearTimeout(expiry);
-  token = data = dashboard = null;
-  $('projects').replaceChildren();
+  token = data = null;
   notes.clear();
   $('tabs').replaceChildren();
   $('sync').textContent = '';
   content.replaceChildren();
   $('workspace').hidden = $('exit').hidden = true;
   login.reset();
-  login.hidden = false;
-  document.title = 'REVARO · Вход';
+  generation++;
+  login.hidden=!standalone;
+  login.querySelector('button').disabled=false;
+  $('reload').disabled=false;
+  $('sync').title='';
+  $('error').textContent='';
+  selected='youtube'; active='Обзор'; pair.fill(null);
+  document.title = 'REVARO Cars · Вход';
 }
 $('exit').onclick = () => {
   request('auth/v1/logout?scope=local','POST').catch(()=>{});
@@ -78,43 +92,42 @@ $('exit').onclick = () => {
 };
 window.addEventListener('pagehide', closeSession);
 
+function rows(list){
+  return Array.isArray(list)?list.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)):[];
+}
+function publicationLink(raw){
+  try{
+    const url=new URL(raw);
+    const hosts=['youtube.com','youtu.be','instagram.com','threads.net','threads.com','t.me','tiktok.com'];
+    if(url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&hosts.some(h=>url.hostname===h||url.hostname.endsWith('.'+h)))return url.href;
+  }catch{}
+  return '';
+}
+function platforms(source){
+  const own={};
+  for(const key of Object.keys(labels)){
+    const row=source?.[key];
+    if(!row||typeof row!=='object'||Array.isArray(row))continue;
+    own[key]={...row,timeline:rows(row.timeline),items:rows(row.items).map(p=>({
+      ...p,url:publicationLink(p.url),hist:rows(p.hist)
+    }))};
+  }
+  return own;
+}
 async function refresh() {
-  const current = token;
+  const current = token,revision=generation;
   const [snapshot, feedback] = await Promise.all([
     request('storage/v1/object/authenticated/revaro-owner/dashboard.json'),
     request('rest/v1/revaro_feedback?select=item,note&item=not.like.job:*&order=updated.desc&limit=1000')
   ]);
-  if (!current || token!==current) return;
-  dashboard = snapshot;
+  if (!current || token!==current||revision!==generation) return;
+  if(Date.now()>=expiresAt)return closeSession();
+  if(!snapshot||typeof snapshot!=='object'||Array.isArray(snapshot))throw Error('Не удалось прочитать данные.');
+  const {aiOwn, ...cars}=snapshot;
+  data={...cars,own:platforms(cars.own)};
   notes.clear();
   for (const row of feedback) notes.set(row.item,row.note);
-  showProject();
-}
-
-let dashboard, project='auto';
-try{if(localStorage.getItem('revaro.project')==='ai')project='ai'}catch{}
-function showProject(){
-  const ai=project==='ai';
-  const own=dashboard.aiOwn||{};
-  data=ai?{own,updated:Object.values(own).map(p=>p.at).filter(Boolean).sort().at(-1)}:dashboard;
-  readKey='revaro.owner.activity.v1'+(ai?'.ai':'');
-  readAt=0;
-  try{readAt=Number(localStorage.getItem(readKey))||0}catch{}
-  if(ai&&!['Обзор','Сравнение','Уведомления'].includes(active))active='Обзор';
   if(!data.own[selected])selected=Object.keys(labels).find(k=>data.own[k])||'youtube';
-  const bar=$('projects');
-  bar.replaceChildren();
-  $('workspace').dataset.project=project;
-  for(const [id,title] of [['auto','REVARO Авто'],['ai','REVARO AI']]){
-    button(bar,title,()=>{
-      if(project===id)return;
-      project=id;
-      pair.fill(null);
-      postPeriod='0';
-      try{localStorage.setItem('revaro.project',id)}catch{}
-      showProject();
-    },project===id);
-  }
   $('sync').textContent=data.updated?'Обновлено '+when(data.updated):'Ждём первый замер';
   $('sync').title=data.hourly?.at?'Последний сбор в облаке '+when(data.hourly.at):'';
   render();
@@ -122,33 +135,41 @@ function showProject(){
 login.onsubmit = async event => {
   event.preventDefault();
   const submit = login.querySelector('button');
+  if(!standalone||token||submit.disabled)return;
+  const epoch=++generation;
   submit.disabled = true;
   $('error').textContent = 'Проверяем доступ…';
   try {
     const session = await request('auth/v1/token?grant_type=password','POST',{
       email:$('email').value.trim(), password:$('password').value
     });
+    if(epoch!==generation)return;
+    if(!session?.access_token||!(session.expires_in>0))throw Error('Войди снова.');
+    $('password').value='';
+    expiresAt=Date.now()+Math.min(3600,session.expires_in)*1000;
     token = session.access_token;
     expiry = setTimeout(closeSession, Math.min(3600,session.expires_in)*1000);
     $('error').textContent='Загружаем кабинет…';
     await refresh();
-    if (!data) return;
+    if (!data||epoch!==generation) return;
     login.hidden = true;
     $('workspace').hidden = $('exit').hidden = false;
-    document.title = 'REVARO · Кабинет';
+    document.title = 'REVARO Cars · Кабинет';
     $('error').textContent = '';
   } catch (error) {
+    if(epoch!==generation)return;
     closeSession();
     $('error').textContent = error instanceof TypeError ? 'Сервис недоступен. Проверь подключение.' : error.message;
   } finally {
-    $('password').value = '';
-    submit.disabled = false;
+    if(epoch===generation){$('password').value = '';submit.disabled=false;}
   }
 };
 $('reload').onclick = async () => {
+  if(!token)return;
+  const epoch=generation;
   $('reload').disabled = true;
   $('sync').textContent='Обновляем данные…';
-  try { await refresh(); } catch { $('sync').textContent = 'Не удалось обновить данные'; }
+  try { await refresh(); } catch { if(epoch===generation)$('sync').textContent = 'Не удалось обновить данные'; }
   finally { $('reload').disabled = false; }
 };
 
@@ -182,9 +203,7 @@ function sortedPosts(items,now=Date.now()){
     });
 }
 function profileBanner(){
-  const ai=project==='ai';
-  const compact=ai?'revaroai':'revarocars';
-  const dotted=ai?'revaro.ai':'revaro.cars';
+  const compact='revarocars', dotted='revaro.cars';
   const profiles={
     youtube:['https://www.youtube.com/@',compact],
     instagram:['https://www.instagram.com/',dotted],
@@ -200,13 +219,13 @@ function profileBanner(){
   banner.setAttribute('aria-label','Открыть '+labels[selected]+' · @'+name+' в новой вкладке');
   const portrait=el(banner,'span',null,'portrait');
   const avatar=el(portrait,'img');
-  avatar.src=project+'.jpg';
+  avatar.src='auto.jpg';
   avatar.alt='';
   const badge=el(portrait,'img',null,'network-icon');
   badge.src=selected+'.svg';
   badge.alt='';
   const copy=el(banner,'span',null,'profile-copy');
-  el(copy,'b',ai?'REVARO AI':'REVARO Авто');
+  el(copy,'b','REVARO Cars');
   el(copy,'span','@'+name,'account-handle');
   const open=el(banner,'span',null,'profile-open');
   el(open,'span',labels[selected]);
@@ -221,7 +240,6 @@ function overview() {
   const platform = data.own[selected];
   if(!platform)return el(content,'p','Публикаций пока нет. Они появятся после первого сбора.');
   profileBanner();
-  if(project==='ai'&&selected==='youtube')el(content,'p','Счётчик YouTube включает историю канала до запуска REVARO AI. В списке только публичные видео.','caption');
   if(platform.feedOk===false)el(content,'p','Telegram не вернул свежие публикации.','down');
   const compact=el(content,'div',null,'compact-period');
   const network=optionsFor(compact,'Площадка',Object.entries(labels).filter(([k])=>data.own[k]));
@@ -233,7 +251,13 @@ function overview() {
   trends(platform);
 
   const freshness=el(content,'p','Последний замер · '+when(platform.at),'caption');
-  if(data.hourly?.at)freshness.textContent+=' · Облако '+when(data.hourly.at);
+  if(data.hourly?.failed?.includes(selected)){
+    el(content,'p','Облачный сбор для '+labels[selected]+' не удался. Показан последний доступный замер.','down');
+  }else if(data.hourly?.at){
+    freshness.textContent+=' · Облако '+when(data.hourly.at);
+  }
+  if(Date.now()-Date.parse(data.hourly?.at)>3*3600000)
+    el(content,'p','Последний облачный сбор · '+when(data.hourly.at)+'. Проверь расписание GitHub Actions.','down');
   const heading=el(content,'h2');
   const query=searchField(content,'Найти публикацию');
   query.oninput=()=>drawPosts();
@@ -317,14 +341,12 @@ function render() { clearInterval(jobTimer); clearInterval(usageTimer); document
   const sections={'Обзор':overview,'Задания':jobs,'Уведомления':notifications,'Сравнение':compare,'Конкуренты':competitors,'Банк тем':topics,'Режиссёр':director,'Баттл':battle};
   $('tabs').replaceChildren();
   const unread=activity().filter(e=>e.end.x>readAt).length;
-  for (const name of (project==='ai'?['Обзор','Уведомления','Сравнение']:Object.keys(sections))) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name).prepend(glyph(name));
+  for (const name of Object.keys(sections)) button($('tabs'),name==='Уведомления'&&unread?name+' · '+unread:name,()=>{active=name;render()},active===name).prepend(glyph(name));
   const currentTab=$('tabs').querySelector('[aria-pressed=true]');
   if(currentTab)$('tabs').scrollLeft=currentTab.offsetLeft-$('tabs').offsetLeft-12;
   content.replaceChildren();
   el(content,'h1',active);
   content.dataset.section=active;
-  if(active==='Обзор'&&data.hourly?.failed?.length)el(content,'p','Облако не получило данные · '+data.hourly.failed.map(k=>labels[k]).join(', ')+'. Показаны доступные замеры.','down');
-  if(active==='Обзор'&&Date.now()-Date.parse(data.hourly?.at)>3*3600000)el(content,'p','Последний облачный сбор · '+when(data.hourly.at)+'. Проверь расписание GitHub Actions.','down');
   try{sections[active]()}catch(error){
     el(content,'p','Не удалось показать раздел. Обнови данные или выбери другую вкладку.','down').role='alert';
     console.error(error);
