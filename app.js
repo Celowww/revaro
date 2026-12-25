@@ -645,6 +645,13 @@
     document.getElementById("stageOpenBtn").onclick = openCar;
     document.querySelector(".stage-media").onclick = openCar;
     document.getElementById("inspectCar").onclick = openCar;
+    const sndBtn = document.getElementById("stageSoundBtn");
+    if (sndBtn) {
+      const hasSnd = window.Plus?.hasSound?.(car);
+      sndBtn.dataset.ref = hasSnd ? car.id : "bmw-m5-f90-lci-comp";
+      sndBtn.querySelector("span").textContent = hasSnd ? "Звук" : "Моторы";
+      sndBtn.title = hasSnd ? "Послушать " + car.groupName : "Открыть звук моторов";
+    }
 
     renderShortlist();
     return ready;
@@ -992,7 +999,7 @@
                 loading="${cardIdx >= 6 ? 'lazy' : 'eager'}"
                 decoding="async" fetchpriority="${cardIdx < 3 ? 'auto' : 'low'}" />
               <div class="car-media-grad"></div>
-              <div class="car-badges">${buildBadgesHtml(car)}</div>
+              <div class="car-badges">${buildBadgesHtml(car)}${window.Plus?.hasSound?.(car) ? `<button type="button" class="badge badge-sound" data-plus="audio" data-ref="${car.id}" aria-label="Послушать звук мотора ${escapeHtml(fg.name)}" title="Звук мотора"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg><span>Звук</span></button>` : ""}</div>
               <div class="car-media-hud">
                 <div style="min-width:0;">
                   <h3 class="car-media-title">${escapeHtml(fg.name)}</h3>
@@ -1565,37 +1572,24 @@
     document.getElementById("compareBoard").innerHTML = `
       ${cardsRowHtml}
 
-      <div class="compare-diff-banner">
-        <span>${diffText}</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-ghost btn-sm" data-calc-car="${carA.id}">Расчёт: ${escapeHtml(carA.tabLabel)}</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-calc-car="${carB.id}">Расчёт: ${escapeHtml(carB.tabLabel)}</button>
-        </div>
-      </div>
-
       ${Plus.duel(carA,carB)}
       ${comparisonCosts(carA,carB)}
       <div class="compare-rows">
         <div class="pinned-pair">${[carA,carB].map(item=>'<span>'+escapeHtml(item.groupName)+' · '+escapeHtml(item.tabLabel)+'</span>').join("")}</div>
         <div class="compare-row">
           <div class="compare-cell">${escapeHtml(carA.genLabel)} <span style="color:var(--text-dim);">(${escapeHtml(carA.years)})</span></div>
-          <div class="compare-row-label">Поколение / годы</div>
+          <div class="compare-row-label">Поколение</div>
           <div class="compare-cell right">${escapeHtml(carB.genLabel)} <span style="color:var(--text-dim);">(${escapeHtml(carB.years)})</span></div>
         </div>
         <div class="compare-row">
           <div class="compare-cell">${escapeHtml(carA.marketLabel)}</div>
-          <div class="compare-row-label">Статус рынка</div>
+          <div class="compare-row-label">Рынок</div>
           <div class="compare-cell right">${escapeHtml(carB.marketLabel)}</div>
         </div>
         <div class="compare-row price-row" data-amounts="${carA.priceNum}|${carB.priceNum}">
-          <div class="compare-cell ${aCheaper ? "win" : ""}">${formatPriceClean(carA.priceText)}${aCheaper ? `<span class="win-pill">Выгоднее</span>` : ""}</div>
+          <div class="compare-cell ${aCheaper ? "win" : ""}">${formatPriceClean(carA.priceText)}${aCheaper ? `<span class="win-pill">Дешевле</span>` : ""}</div>
           <div class="compare-row-label">Цена в РФ</div>
-          <div class="compare-cell right ${bCheaper ? "win" : ""}">${bCheaper ? `<span class="win-pill">Выгоднее</span>` : ""}${formatPriceClean(carB.priceText)}</div>
-        </div>
-        <div class="compare-row">
-          <div class="compare-cell">${carA.altPriceText ? `${escapeHtml(carA.altPriceLabel)}: ${formatPriceClean(carA.altPriceText)}` : "—"}</div>
-          <div class="compare-row-label">Ориентир / без скидок</div>
-          <div class="compare-cell right">${carB.altPriceText ? `${escapeHtml(carB.altPriceLabel)}: ${formatPriceClean(carB.altPriceText)}` : "—"}</div>
+          <div class="compare-cell right ${bCheaper ? "win" : ""}">${bCheaper ? `<span class="win-pill">Дешевле</span>` : ""}${formatPriceClean(carB.priceText)}</div>
         </div>
         <div class="compare-row" data-amounts="${carA.hp}|${carB.hp}">
           <div class="compare-cell ${aMoreHp ? "win" : ""}">${escapeHtml(carA.engine)}${aMoreHp ? `<span class="win-pill">Мощнее</span>` : ""}</div>
@@ -1613,49 +1607,30 @@
           <div class="compare-cell right">${escapeHtml(carB.drive)}</div>
         </div>
         <div class="compare-row" data-amounts="${consA}|${consB}">
-          <div class="compare-cell ${aLessFuel ? "win" : ""}">${consA ? consA+" л / 100 км · "+carA.ownership.fuelType : "Нет оценки"}${aLessFuel ? `<span class="win-pill">Экономичнее</span>` : ""}</div>
-          <div class="compare-row-label">Расход и топливо</div>
-          <div class="compare-cell right ${bLessFuel ? "win" : ""}">${bLessFuel ? `<span class="win-pill">Экономичнее</span>` : ""}${consB ? consB+" л / 100 км · "+carB.ownership.fuelType : "Нет оценки"}</div>
+          <div class="compare-cell ${aLessFuel ? "win" : ""}">${consA ? consA+" л/100 км · "+carA.ownership.fuelType : "—"}${aLessFuel ? `<span class="win-pill">Меньше</span>` : ""}</div>
+          <div class="compare-row-label">Расход</div>
+          <div class="compare-cell right ${bLessFuel ? "win" : ""}">${bLessFuel ? `<span class="win-pill">Меньше</span>` : ""}${consB ? consB+" л/100 км · "+carB.ownership.fuelType : "—"}</div>
         </div>
         <div class="compare-row" data-amounts="${taxA}|${taxB}">
-          <div class="compare-cell ${aLessTax ? "win" : ""}">${taxA ? fmtRub(taxA)+"/год" : "Нет оценки"}${aLessTax ? `<span class="win-pill">Ниже налог</span>` : ""}</div>
-          <div class="compare-row-label">Базовый налог (Москва)</div>
-          <div class="compare-cell right ${bLessTax ? "win" : ""}">${bLessTax ? `<span class="win-pill">Ниже налог</span>` : ""}${taxB ? fmtRub(taxB)+"/год" : "Нет оценки"}</div>
-        </div>
-        <div class="compare-row">
-          <div class="compare-cell" style="color:var(--text-muted); font-weight:500;">${escapeHtml(carA.notes)}</div>
-          <div class="compare-row-label">Главный нюанс</div>
-          <div class="compare-cell right" style="color:var(--text-muted); font-weight:500;">${escapeHtml(carB.notes)}</div>
+          <div class="compare-cell ${aLessTax ? "win" : ""}">${taxA ? fmtRub(taxA)+"/год" : "—"}${aLessTax ? `<span class="win-pill">Ниже</span>` : ""}</div>
+          <div class="compare-row-label">Налог / год</div>
+          <div class="compare-cell right ${bLessTax ? "win" : ""}">${bLessTax ? `<span class="win-pill">Ниже</span>` : ""}${taxB ? fmtRub(taxB)+"/год" : "—"}</div>
         </div>
       </div>
 
       <div class="battle-export-card">
-        <div class="battle-export-left">
-          <div class="battle-export-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          </div>
-          <div class="battle-export-copy">
-            <span class="battle-export-kicker">ЭКСПОРТ БАТТЛА · 1080×1350</span>
-            <strong>Сохрани сравнение</strong>
-            <span>PNG-постер для сторис и Telegram или ссылка на эту пару</span>
-          </div>
+        <div class="battle-export-copy">
+          <strong>Сохранить или отправить сравнение</strong>
+          <span>Постер 1080×1350 для сторис и Telegram</span>
         </div>
         <div class="battle-share-btns">
           <button type="button" class="btn btn-amber btn-poster" id="battlePosterBtn" data-poster-a="${carA.id}" data-poster-b="${carB.id}">
-
             <span>Скачать постер</span>
           </button>
           <button type="button" class="btn btn-glass btn-poster" id="battleShareBtn" data-share-a="${carA.id}" data-share-b="${carB.id}">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>Поделиться сравнением</span>
+            <span>Ссылка</span>
           </button>
-        </div>
-      </div>
-      <div class="battle-cta-bar">
-        <span>Актуальные разборы, реальные сделки и PDF-гид по выбору без переплат</span>
-        <div class="battle-cta-actions">
-          <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Канал @revarocars</a>
-          <a href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener" class="btn btn-amber btn-sm">PDF-гид: 12 правил</a>
+          <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn btn-glass btn-poster">Telegram</a>
         </div>
       </div>
     `;
@@ -2656,21 +2631,70 @@
       if(e.pointerType==="mouse")hover(Number(e.target.closest("[data-zone]")?.dataset.zone??-1));
     });
     stage.addEventListener("pointerleave",()=>hover(-1));
+    // Кешируем и предзагружаем фото Эволюции, чтобы переключения были мгновенными.
+    const evoCache = new Map();
+    function preloadEvoUrl(url){
+      if(!url) return Promise.resolve(null);
+      const cached = evoCache.get(url);
+      if(cached) return cached;
+      const p = new Promise(resolve=>{
+        const im = new Image();
+        im.decoding = "async";
+        im.onload = () => (im.decode ? im.decode().catch(()=>{}) : Promise.resolve()).then(()=>resolve(im));
+        im.onerror = () => { evoCache.delete(url); resolve(null); };
+        im.src = url;
+      });
+      evoCache.set(url, p);
+      return p;
+    }
+    function prefetchEvoPair(idx){
+      const p = EVOLUTION_PAIRS[(idx + EVOLUTION_PAIRS.length) % EVOLUTION_PAIRS.length];
+      if(!p) return;
+      preloadEvoUrl(source(p,"before"));
+      preloadEvoUrl(source(p,"after"));
+    }
+    let prefetchedAll = false;
+    function prefetchAllEvo(priorityIdx){
+      if(prefetchedAll) return;
+      prefetchedAll = true;
+      prefetchEvoPair(priorityIdx);
+      prefetchEvoPair(priorityIdx + 1);
+      prefetchEvoPair(priorityIdx - 1);
+      const queue = EVOLUTION_PAIRS.map((_,k)=>k).filter(k=>k!==priorityIdx);
+      let step = 0;
+      const pump = () => {
+        if(step >= queue.length) return;
+        const k = queue[step++];
+        const p = EVOLUTION_PAIRS[k];
+        Promise.all([preloadEvoUrl(source(p,"before")), preloadEvoUrl(source(p,"after"))]).finally(()=>setTimeout(pump, 40));
+      };
+      setTimeout(pump, 180);
+    }
+    // Тихая предзагрузка при наведении на вкладку «Эволюция» в навигации.
+    document.querySelectorAll('[data-page-link="evolution"]').forEach(link=>{
+      link.addEventListener("pointerenter", ()=>prefetchAllEvo(state.evoIdx), { once:true, passive:true });
+    });
+
     // Сменяем оба слоя в одном кадре после декодирования.
     let requestId=0;
     async function renderFrames(pair) {
       const id=++requestId;
-      const frames=["Before","After"].map(side=>{
-        const img=get("evoImg"+side).cloneNode(false);
-        img.src=source(pair,side.toLowerCase());
-        img.alt=pair.name+" "+(side==="Before"?pair.left:pair.right);
-        return img;
-      });
-      stage.setAttribute("aria-busy","true");
+      const urls = [source(pair,"before"), source(pair,"after")];
+      const bothReady = urls.every(u => evoCache.has(u));
+      if(!bothReady) stage.setAttribute("aria-busy","true");
       try {
-        await Promise.all(frames.map(img=>img.decode()));
+        const [imgBeforeLoaded, imgAfterLoaded] = await Promise.all(urls.map(preloadEvoUrl));
         if(id!==requestId) return;
-        for(const img of frames) get(img.id).replaceWith(img);
+        if(!imgBeforeLoaded || !imgAfterLoaded){ layout("duo"); return; }
+        const frames=["Before","After"].map((side, idx)=>{
+          const img=get("evoImg"+side);
+          const nextUrl=urls[idx];
+          const nextAlt=pair.name+" "+(side==="Before"?pair.left:pair.right);
+          if(img.getAttribute("src")!==nextUrl) img.src=nextUrl;
+          img.alt=nextAlt;
+          return img;
+        });
+        void frames;
       } catch {
         if(id===requestId) layout("duo");
       } finally {
@@ -2738,8 +2762,15 @@
       document.querySelectorAll("[data-layout]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.layout===mode));
     }
     function show(i){
-      if(!tabs.childElementCount)tabs.innerHTML=EVOLUTION_PAIRS.map((p,i)=>`<button data-index="${i}"><img loading="lazy" decoding="async" src="${source(p,"after")}" alt=""><span>${p.name}</span></button>`).join("");
+      if(!tabs.childElementCount){
+        tabs.innerHTML=EVOLUTION_PAIRS.map((p,idx)=>`<button data-index="${idx}"><img decoding="async" src="${source(p,"after")}" alt=""><span>${p.name}</span></button>`).join("");
+        tabs.addEventListener("pointerover", e=>{
+          const btn=e.target.closest("[data-index]");
+          if(btn) prefetchEvoPair(Number(btn.dataset.index));
+        }, { passive:true });
+      }
       state.evoIdx=i;
+      prefetchAllEvo(i);
       const pair=current(), {before,after,left,right}=pair;
       layout(mode);
       [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));

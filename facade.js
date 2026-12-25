@@ -43,17 +43,17 @@
       if(!force&&Math.abs(dot.dx)+Math.abs(dot.dy)<.07)dot.dx=dot.dy=0;
       const glow=Math.min(1,Math.hypot(dot.dx,dot.dy)/32);
       ctx.fillStyle=glow>.06?(night?'#98ceff':'#ffc372'):'#abc4df';
-      ctx.globalAlpha=.27+.46*glow;
+      ctx.globalAlpha=.34+.5*glow;
       ctx.beginPath();
-      ctx.arc(dot.i+dot.dx,dot.j+dot.dy,1.15+.65*glow,0,2*Math.PI);
+      ctx.arc(dot.i+dot.dx,dot.j+dot.dy,1.25+.7*glow,0,2*Math.PI);
       ctx.fill();
     }
     ctx.fillStyle='#abc4df';
-    ctx.globalAlpha=.27;
+    ctx.globalAlpha=.34;
     ctx.beginPath();
     for(const dot of resting){
-      ctx.moveTo(dot.i+1.15,dot.j);
-      ctx.arc(dot.i,dot.j,1.15,0,2*Math.PI);
+      ctx.moveTo(dot.i+1.25,dot.j);
+      ctx.arc(dot.i,dot.j,1.25,0,2*Math.PI);
     }
     ctx.fill();
     return moving;
@@ -77,7 +77,7 @@
     if(!reduce&&dt<28&&!sceneVisible&&!dirty){queue();return}
     last=now;
     const catalog=document.body.dataset.view==="catalog";
-    const live=roadVisible && catalog;
+    const live=(!catalog || roadVisible);
     const ease=reduce?1:1-Math.exp(-dt/86);
     x+=((reduce ? .5 : mx)-x)*ease;
     y+=((reduce ? .5 : my)-y)*ease;
@@ -87,11 +87,8 @@
       sky.style.setProperty("--sky-x",((.5-x)*36).toFixed(2)+"px");
       sky.style.setProperty("--sky-y",((.5-y)*16).toFixed(2)+"px");
     }
-    // Keep the fixed layer mounted when crossing the hero boundary.
-    // The hero covers the dots. Reuse the last drawing while it is offscreen.
-    const hidden=!catalog;
-    if(canvas.hidden!==hidden)canvas.hidden=hidden;
-    const moving=catalog&&(live||dirty)&&drawDots(ease);
+    if(canvas.hidden)canvas.hidden=false;
+    const moving=(live||dirty)&&drawDots(ease);
     dirty=false;
     if(!reduce&&(moving||(sceneVisible&&Math.abs(mx-x)+Math.abs(my-y)>.001)))queue();
   }

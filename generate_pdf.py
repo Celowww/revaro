@@ -186,7 +186,7 @@ def build_html(data: dict, tmp_dir: Path) -> str:
 <style>
   @page {{ size: A4 portrait; margin: 0; }}
   * {{ box-sizing: border-box; }}
-  html, body {{ margin: 0; padding: 0; background: #fff; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
+  html, body {{ margin: 0; padding: 0; background: #080c12; color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Inter, Arial, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
   .page {{
     width: 210mm;
     height: 297mm;
@@ -196,6 +196,7 @@ def build_html(data: dict, tmp_dir: Path) -> str:
     page-break-after: always;
     break-after: page;
     position: relative;
+    background: radial-gradient(ellipse 70% 42% at 8% 0%, #162436 0%, #080c12 62%), radial-gradient(ellipse 55% 38% at 95% 100%, #261b10 0%, #080c12 60%), #080c12;
   }}
   .page:last-child {{ page-break-after: auto; break-after: auto; }}
   .hdr {{
@@ -205,11 +206,12 @@ def build_html(data: dict, tmp_dir: Path) -> str:
     margin-bottom: 7mm;
   }}
   .hdr-left {{ display: flex; align-items: baseline; gap: 14px; }}
-  .logo {{ font-size: 20pt; font-weight: 900; font-style: italic; letter-spacing: -0.04em; color: #0b1220; }}
-  .hdr-meta {{ font-size: 8.5pt; font-weight: 700; letter-spacing: 0.1em; color: #334155; }}
+  .logo {{ font-size: 20pt; font-weight: 900; font-style: italic; letter-spacing: -0.04em; color: #f8fafc; }}
+  .hdr-meta {{ font-size: 8.5pt; font-weight: 700; letter-spacing: 0.1em; color: #94a3b8; }}
   .page-pill {{
-    background: #fef3c7;
-    color: #92400e;
+    background: rgba(245, 158, 11, 0.16);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.35);
     border-radius: 999px;
     padding: 4px 12px;
     font-size: 8.5pt;
@@ -217,8 +219,9 @@ def build_html(data: dict, tmp_dir: Path) -> str:
     letter-spacing: 0.08em;
   }}
   .hero-card, .summary-hero {{
-    background: #0c172a;
+    background: linear-gradient(125deg, #131c2b 0%, #0e141f 100%);
     color: #fff;
+    border: 1px solid #243044;
     border-radius: 16px;
     overflow: hidden;
     display: flex;
@@ -233,50 +236,50 @@ def build_html(data: dict, tmp_dir: Path) -> str:
     flex-direction: column;
     justify-content: center;
   }}
-  .hero-img {{ width: 50%; background: #070d18; overflow: hidden; }}
+  .hero-img {{ width: 50%; background: #070b12; overflow: hidden; }}
   .hero-img img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
-  .kicker {{ font-size: 7.5pt; font-weight: 700; letter-spacing: 0.16em; color: #fcd34d; margin-bottom: 6px; }}
-  h1 {{ margin: 0 0 8px; font-size: 22pt; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; }}
+  .kicker {{ font-size: 7.5pt; font-weight: 700; letter-spacing: 0.16em; color: #fbbf24; margin-bottom: 6px; }}
+  h1 {{ margin: 0 0 8px; font-size: 22pt; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; color: #ffffff; }}
   .hero-left p, .summary-hero p {{ margin: 0; font-size: 9.2pt; line-height: 1.48; color: #cbd5e1; }}
-  table {{ width: 100%; border-collapse: collapse; table-layout: fixed; }}
+  table {{ width: 100%; border-collapse: collapse; table-layout: fixed; background: #0e141e; border-radius: 12px; overflow: hidden; border: 1px solid #1f2a3c; }}
   thead th {{
-    background: #eef2f8;
-    color: #0f172a;
+    background: #161f2f;
+    color: #e2e8f0;
     font-size: 8.2pt;
     font-weight: 700;
     text-align: left;
     padding: 8px 10px;
-    border-bottom: 1.5px solid #cbd5e1;
+    border-bottom: 1.5px solid #2a374e;
   }}
-  thead th:first-child {{ border-radius: 8px 0 0 0; }}
-  thead th:last-child {{ border-radius: 0 8px 0 0; }}
   tbody td {{
     padding: 6.5px 9px;
     font-size: 8.3pt;
     line-height: 1.32;
-    border-bottom: 1px solid #e2e8f0;
+    color: #e2e8f0;
+    border-bottom: 1px solid #1c2636;
     vertical-align: top;
     word-wrap: break-word;
   }}
-  .price {{ font-size: 9pt; color: #0f172a; }}
-  .sub {{ font-size: 7.4pt; color: #475569; margin-top: 2px; }}
-  .src a {{ color: #0f172a; text-decoration: underline; text-decoration-color: #94a3b8; }}
+  tbody tr:last-child td {{ border-bottom: none; }}
+  .price {{ font-size: 9pt; color: #fcd34d; }}
+  .sub {{ font-size: 7.4pt; color: #94a3b8; margin-top: 2px; }}
+  .src a {{ color: #fbbf24; text-decoration: underline; text-decoration-color: rgba(251, 191, 36, 0.45); }}
   .stats-grid {{ display: grid; grid-template-columns: 1fr 1.6fr; gap: 5mm; margin-bottom: 6mm; }}
-  .stat-box {{ border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 12px; padding: 6mm; }}
-  .stat-lbl {{ font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: #475569; font-weight: 700; margin-bottom: 4px; }}
-  .stat-val {{ font-size: 20pt; font-weight: 800; color: #0c172a; }}
-  .stat-val.fuel-row {{ font-size: 10.5pt; line-height: 1.5; }}
-  .links-card {{ border: 1px solid #e2e8f0; border-radius: 14px; padding: 7mm 8mm; }}
-  .links-card h2 {{ margin: 0 0 10px; font-size: 13pt; color: #0c172a; }}
-  .links-card ul {{ margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 9.5pt; }}
-  .links-card a {{ color: #1d4ed8; text-decoration: none; font-weight: 600; }}
+  .stat-box {{ border: 1px solid #243044; background: #101723; border-radius: 12px; padding: 6mm; }}
+  .stat-lbl {{ font-size: 8pt; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; font-weight: 700; margin-bottom: 4px; }}
+  .stat-val {{ font-size: 20pt; font-weight: 800; color: #fcd34d; }}
+  .stat-val.fuel-row {{ font-size: 10.5pt; line-height: 1.5; color: #f8fafc; }}
+  .links-card {{ border: 1px solid #243044; background: #101723; border-radius: 14px; padding: 7mm 8mm; }}
+  .links-card h2 {{ margin: 0 0 10px; font-size: 13pt; color: #f8fafc; }}
+  .links-card ul {{ margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 9.5pt; color: #cbd5e1; }}
+  .links-card a {{ color: #fbbf24; text-decoration: none; font-weight: 600; }}
   .ftr {{
     margin-top: auto;
     padding-top: 4mm;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #1e293b;
     font-size: 7.2pt;
     line-height: 1.45;
-    color: #475569;
+    color: #7c8ca3;
   }}
 </style>
 </head>

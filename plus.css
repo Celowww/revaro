@@ -162,13 +162,16 @@ html:has(#rvLab[open]){overflow:hidden}
 #rvAttribution.showPhotos .cameraTools{display:none}
 #rvLab .rvBay.showPhotos iframe{visibility:hidden;pointer-events:none}
 
-/* Каталог */
+/* Единый фон на всех экранах */
 #facade[hidden]{display:none}
-body[data-view=catalog] .bg-ambient{
- background:radial-gradient(ellipse at 0 25%,#20212a66,transparent 50%),radial-gradient(ellipse at 95% 70%,#11203680,transparent 62%),#090d13
+body .bg-ambient{
+ background:radial-gradient(ellipse 64% 48% at 6% 18%,#1b3048a8,transparent 62%),radial-gradient(ellipse 56% 46% at 94% 72%,#3e291690,transparent 62%),radial-gradient(ellipse 48% 34% at 50% 0%,#1a2230a0,transparent 65%),#080c12
 }
-body[data-view=catalog] .bg-ambient:after{background:linear-gradient(180deg,#070a10aa,transparent 30%,transparent 86%,#080b1040)}
-body #catalog{background:linear-gradient(#090c1290,transparent 135px)}
+body .bg-ambient:after{background:linear-gradient(180deg,#070a1066,transparent 26%,transparent 82%,#070a1055)}
+body #catalog{background:linear-gradient(#090c1270,transparent 140px)}
+body .page-section{background:transparent}
+.app-page{background:transparent}
+.section-socials-strip{background:transparent}
 #catalog .section-eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.18em}
 #catalog .section-eyebrow:before{content:"";width:28px;height:2px;background:#ffb741}
 #catalog .rvBar button{border-radius:13px;background:#121821e0}
@@ -296,7 +299,7 @@ body #catalog{background:linear-gradient(#090c1290,transparent 135px)}
 #rvLab .motorScenes{display:flex;justify-content:center;gap:6px;margin-top:8px}
 #rvLab .motorScenes button{padding:5px 13px;font-size:12px;min-height:32px;border-radius:20px}
 #rvLab .motorScenes button[aria-pressed=true]{color:#ffcb78;border-color:#ffc35680;background:#ffb63712}
-#rvLab .motorImage{aspect-ratio:1.93}
+#rvLab .motorImage{aspect-ratio:2.6}
 .motorImage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 110%,#ffb43955,transparent 58%);opacity:var(--level,0);transition:opacity .08s}
 #rvLab .motorCars img{aspect-ratio:1.8}
 @media(max-width:580px){
@@ -306,6 +309,53 @@ body #catalog{background:linear-gradient(#090c1290,transparent 135px)}
 }
 #rvLab .motorImage img{transform:scale(1.18);transform-origin:50% 63%}
 #rvLab .motorCars img{transform:scale(1.16);transform-origin:50% 70%;clip-path:inset(10% 0 4%)}
+
+/* Мотор: CSS-атмосфера сцен поверх реальных фото */
+.motorImage .motorAtmosphere{position:absolute;inset:0;pointer-events:none;transition:background .35s ease;z-index:1}
+.motorImage .motorBadge{position:absolute;inset:0 0 auto;padding:14px 18px;background:linear-gradient(#05070be8,transparent);pointer-events:none;z-index:2}
+.motorImage[data-scene=tunnel] img{filter:brightness(.88) contrast(1.1) saturate(.92)}
+.motorImage[data-scene=tunnel] .motorAtmosphere{background:radial-gradient(ellipse at 50% 0%,#d7e8ff28,transparent 55%),radial-gradient(ellipse at 50% 105%,#ffb34742,transparent 55%)}
+.motorImage[data-scene=garage] img{filter:brightness(.98) contrast(1.04) saturate(1.02)}
+.motorImage[data-scene=garage] .motorAtmosphere{background:radial-gradient(ellipse at 50% -10%,#ffffff24,transparent 55%)}
+.motorImage[data-scene=sunset] img{filter:brightness(.96) contrast(1.06) saturate(1.18) sepia(.12)}
+.motorImage[data-scene=sunset] .motorAtmosphere{background:linear-gradient(125deg,#ff8c2438,transparent 52%,#2c193f50)}
+.motorImage[data-scene=night] img{filter:brightness(.8) contrast(1.14) saturate(1.08) hue-rotate(-6deg)}
+.motorImage[data-scene=night] .motorAtmosphere{background:radial-gradient(ellipse at 85% 20%,#5ca8ff36,transparent 58%),linear-gradient(180deg,#08142b55,transparent 65%)}
+.motorImage:after{z-index:1}
+#rvLab .motorKeys{grid-template-columns:1fr 1.25fr 1fr}
+#rvLab #blip3{font-size:13px;background:#1a2230;border-color:#ffffff2e;color:#f5f7fb}
+#rvLab #blip3:hover{border-color:#ffbf55;color:#ffd27d}
+@media(max-width:580px){
+ #rvLab .motorKeys{grid-template-columns:1fr 1fr}
+ #rvLab #blip3{grid-column:1/-1;min-height:42px}
+}
+/* Кнопка звука на витрине и карточках */
+.stage-sound-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;border-color:#ffffff33;white-space:nowrap}
+.stage-sound-btn svg{color:#ffcb55;flex-shrink:0}
+.stage-sound-btn:hover{border-color:#ffbf55;color:#ffd27d}
+.badge-sound{display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid #ffbf5566;background:#101620e0;color:#ffd27d;pointer-events:auto;transition:.18s ease}
+.badge-sound:hover{background:#ffbf55;color:#141008;border-color:#ffbf55}
+/* Компактный, человечный вердикт Баттла */
+.rvWorth{margin:14px 0 18px;padding:18px 20px;border-radius:18px;background:linear-gradient(115deg,#251f17,#121822 72%)}
+.rvWorth-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rvWorth small{display:block;font-size:12px;letter-spacing:.04em;text-transform:none;color:#ffca70;font-weight:600;margin-bottom:4px}
+.rvWorth h3{margin:0;font-size:clamp(17px,2vw,21px);line-height:1.3;font-weight:650;letter-spacing:-.02em;color:#f5f7fb}
+.rvWorth-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rvWorth-actions .btn-ghost-sm,.rvWorth-actions button{min-height:36px;padding:7px 12px;font-size:12.5px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff22;color:#e6ecf4;cursor:pointer;font-family:inherit;font-weight:600;transition:.18s}
+.rvWorth-actions .btn-ghost-sm:hover,.rvWorth-actions button:hover{border-color:#ffbf55;color:#ffd27d;transform:none}
+.rvWorth-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rvWorth-tags span{font-size:12px;font-weight:600;color:#d6dee8;background:#ffffff0c;border:1px solid #ffffff16;padding:4px 10px;border-radius:999px}
+@media(max-width:680px){
+ .rvWorth{padding:14px}
+ .rvWorth-actions{width:100%}
+ .rvWorth-actions button,.rvWorth-actions .btn-ghost-sm{flex:1;justify-content:center}
+ .stage-sound-btn span{display:none}
+ .stage-sound-btn{padding-inline:10px}
+}
+/* Компактная нижняя панель баттла */
+#compare .battle-export-card{margin-top:18px;padding:16px 20px;gap:14px}
+#compare .battle-export-copy strong{font-size:15px}
+#compare .battle-export-copy span{font-size:13px;color:#aeb9c8}
 
 .topbar .brand { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 

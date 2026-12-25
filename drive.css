@@ -163,10 +163,10 @@ body[data-hour=night] .vehicle .sun-glint{filter:brightness(1.8) saturate(.35)}
  #evoStage .evo-handle{width:26px;height:26px}
  #partHint:not(:empty){font-size:11px}
 }
-body .bg-ambient:after{background:linear-gradient(90deg,transparent 4%,#06090e52 10%,#06090e40 90%,transparent 96%),linear-gradient(180deg,#04070b87,transparent 25%,transparent 87%,#04070b75)}
-body:not([data-view=catalog]) .bg-ambient:after{background:linear-gradient(#05070c9e,#080c12a1)}
+body .bg-ambient:after{background:linear-gradient(90deg,transparent 4%,#06090e38 14%,#06090e26 86%,transparent 96%),linear-gradient(180deg,#04070b70,transparent 26%,transparent 82%,#04070b66)}
+body:not([data-view=catalog]) .bg-ambient:after{background:linear-gradient(180deg,#05080e55,transparent 30%,transparent 80%,#04070b70)}
 #catalog :is(.photo-switch,#resultsCount,.section-title,.section-eyebrow){text-shadow:0 1px 5px #05080e,0 1px 14px #05080e}
-body #catalog{background:linear-gradient(#090c12c9,transparent 165px)}
+body #catalog{background:linear-gradient(#090c12a8,transparent 140px)}
 #roadView{background:#07090c}
 @media(min-width:761px){#catalog>.container{width:min(1240px,87.6%)}}
 @media(min-width:1081px) and (max-width:1180px){

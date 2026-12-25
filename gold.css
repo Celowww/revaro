@@ -19,8 +19,8 @@ body{--signal:#fbbf24;--amber:#f59e0b;--amber-bright:#fbbf24;--amber-deep:#d9770
 #sfxToggleBtn.is-on{color:#ffd456;background:#ffc01817;border-color:#ffba216e}
 #focusCost[hidden]{display:none}
 #catalog{background:linear-gradient(180deg,#111316c9,transparent 380px);border-color:#ffcc492b}
-.bg-ambient{background:#090a0d}
-.bg-ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,#0b0d1080 18%,#080b10b5 50%,#0b0d1080 82%,transparent 100%)}
+.bg-ambient{background:radial-gradient(ellipse 68% 52% at 8% 12%,#1b314a99,transparent 65%),radial-gradient(ellipse 56% 48% at 92% 76%,#3c2a1780,transparent 64%),radial-gradient(ellipse 46% 36% at 50% 48%,#141d2a66,transparent 72%),#080c12}
+.bg-ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,#0b0d1055 18%,#080b107a 50%,#0b0d1055 82%,transparent 100%)}
 .bg-ambient .noise-overlay{opacity:.025}
 .car-card{box-shadow:0 16px 46px #0005}
 /* Небо и горы уже отражаются в лаке. Оставляем нейтральные тени. */

@@ -101,26 +101,36 @@ window.Plus=(()=>{
  menus.forEach(s=>s.onchange=paint);paint();
  }
  function duel(a,b){
- const [x,y]=[a,b].sort((a,b)=>a.priceNum-b.priceNum),gap=y.priceNum-x.priceNum;
- const delta=x.hp&&y.hp?y.hp-x.hp:null,more=[];
- if(delta)more.push(Math.abs(delta)+' л.с. '+(delta>0?'больше':'меньше'));
- if(x.drive!==y.drive)more.push('привод — '+y.drive);
- if(x.kpp!==y.kpp)more.push('коробка — '+y.kpp);
- if(x.bodyType!==y.bodyType)more.push('кузов — '+y.bodyType);
- const advice=[];
- if(!/полн/i.test(x.drive)&&/полн/i.test(y.drive))advice.push('У старшей версии есть полный привод для поездок по снегу и грунту.');
- if(y.bodyType==='Универсал'&&x.bodyType==='Седан')advice.push('Универсал удобнее для объёмного багажа.');
- if(delta>0&&gap/x.priceNum<=delta/x.hp)advice.push('В процентах прирост мощности не меньше, чем разница в цене.');
- if(delta>0&&gap/x.priceNum>delta/x.hp)advice.push('Цена выросла сильнее мощности. По цене за 1 л.с. выгоднее '+x.groupName+' '+x.tabLabel+'.');
- const fuel=y.ownership.consumption-x.ownership.consumption;
- if(fuel&&x.ownership.consumption&&y.ownership.consumption)more.push('расход на '+Math.abs(fuel).toFixed(1)+' л/100 км '+(fuel>0?'выше':'ниже'));
- return `<section class="rvWorth"><small>${gap?'+'+money(gap)+' · '+(100*gap/x.priceNum).toFixed(1)+'%':'Одинаковая расчётная цена'}</small>
- <h3>${gap?'Стоит ли доплаты?':'В чём разница?'}</h3>
- <strong>${name(y)}</strong><p>${more.length?more.join(' · '):'По доступным данным различий нет.'}</p>
- <p>${gap&&delta>0?'На каждую дополнительную лошадиную силу приходится '+money(Math.round(gap/delta))+' доплаты. ':gap&&delta!==null?'Ради мощности доплачивать смысла нет. ':''}${y.notes||''}</p>
- <p>${gap&&advice.length?advice.join(' '):gap&&!more.length?'Сначала сравни опции в прайсах. По основным характеристикам выгоднее '+x.tabLabel+'.':''}</p>
- <p>По расчётным ценам каталога. ${x.marketLabel!==y.marketLabel||x.date!==y.date?'Условия продажи или даты отличаются. ':''}Учитывай скидки и состояние машин.</p>
- ${dim(a)&&dim(b)?btn('size','Сравнить габариты',a.id+'|'+b.id):'<small>Для этой пары пока нет всех габаритов</small>'}</section>`;
+  const [x,y]=[a,b].sort((u,v)=>u.priceNum-v.priceNum),gap=y.priceNum-x.priceNum;
+  const pct=x.priceNum?Math.round(100*gap/x.priceNum):0;
+  const delta=x.hp&&y.hp?y.hp-x.hp:null;
+  const fuel=(x.ownership?.consumption&&y.ownership?.consumption)?+(y.ownership.consumption-x.ownership.consumption).toFixed(1):0;
+  const tags=[];
+  if(delta)tags.push((delta>0?'+':'−')+Math.abs(delta)+' л.с.');
+  if(x.drive!==y.drive)tags.push(y.drive);
+  if(x.kpp!==y.kpp)tags.push(y.kpp);
+  if(fuel)tags.push((fuel>0?'+':'−')+Math.abs(fuel)+' л/100 км');
+  let verdict='По цифрам версии близки — смотри комплектацию и состояние.';
+  if(gap===0)verdict='Цены совпадают — выбирай по приводу, коробке и состоянию.';
+  else if(delta!==null&&delta<0)verdict=x.groupName+' '+x.tabLabel+' дешевле и мощнее на '+Math.abs(delta)+' л.с.';
+  else if(delta>0&&gap/x.priceNum<=delta/x.hp)verdict='Доплата за '+y.groupName+' '+y.tabLabel+' оправдана прибавкой мощности.';
+  else if(!/полн/i.test(x.drive)&&/полн/i.test(y.drive))verdict='Переплату стоит брать ради полного привода.';
+  else if(y.bodyType==='Универсал'&&x.bodyType==='Седан')verdict='Универсал дороже, но заметно практичнее по багажнику.';
+  else if(delta>0)verdict=x.groupName+' '+x.tabLabel+' выгоднее по цене за 1 л.с.';
+  return `<section class="rvWorth">
+   <div class="rvWorth-top">
+    <div>
+     <small>${gap?y.groupName+' '+y.tabLabel+' дороже на '+money(gap)+' (+'+pct+'%)':'Одинаковая цена'}</small>
+     <h3>${verdict}</h3>
+    </div>
+    <div class="rvWorth-actions">
+     <button type="button" class="btn-ghost-sm" data-calc-car="${a.id}">Расчёт: ${a.tabLabel}</button>
+     <button type="button" class="btn-ghost-sm" data-calc-car="${b.id}">Расчёт: ${b.tabLabel}</button>
+     ${dim(a)&&dim(b)?btn('size','Габариты',a.id+'|'+b.id):''}
+    </div>
+   </div>
+   ${tags.length?`<div class="rvWorth-tags">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}
+  </section>`;
  }
  function prices(c){
  const entries=Object.entries(window.RevaroHistory[c.id]||{});
@@ -302,10 +312,10 @@ window.Plus=(()=>{
  }
  function init(callbacks){
  api=callbacks;
- document.querySelector('#catalog .filter-dock').insertAdjacentHTML('beforebegin',`<nav class="rvBar" aria-label="Инструменты каталога">${[['pick','Подобрать авто','M3 6h18M3 12h12M3 18h6'],['room','Гараж 3D','M3 21V7l9-4 9 4v14M7 21V10h10v11M7 14h10M7 18h10'],['size','Габариты','M2 7h20v10H2zM7 7v5M12 7v3M17 7v5'],['price','История цен','M3 18l6-8 5 4 7-10M3 21h18'],['audio','Звук мотора','M3 10v4M7 6v12M12 2v20M17 7v10M21 10v4']].filter(([key])=>key!=='room'||garageEnabled).map(([key,title,d])=>btn(key,`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${title}`)).join('')}</nav>`);
+ document.querySelector('#catalog .filter-dock').insertAdjacentHTML('beforebegin',`<nav class="rvBar" aria-label="Инструменты каталога">${[['pick','Подобрать авто','M3 6h18M3 12h12M3 18h6'],['audio','Звук мотора','M3 10v4M7 6v12M12 2v20M17 7v10M21 10v4'],['room','Гараж 3D','M3 21V7l9-4 9 4v14M7 21V10h10v11M7 14h10M7 18h10'],['size','Габариты','M2 7h20v10H2zM7 7v5M12 7v3M17 7v5'],['price','История цен','M3 18l6-8 5 4 7-10M3 21h18']].filter(([key])=>key!=='room'||garageEnabled).map(([key,title,d])=>btn(key,`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>${title}`)).join('')}</nav>`);
  const bar=document.querySelector('#catalog .rvBar');
  const compact=matchMedia('(max-width:760px)');
- const extra=[...bar.children].slice(garageEnabled?2:1);
+ const extra=[...bar.children].slice(garageEnabled?3:2);
  const more=document.createElement('button');
  more.type='button';bar.insertBefore(more,extra[0]);
  function expand(open){
@@ -334,5 +344,5 @@ window.Plus=(()=>{
  }
  });
  }
- return {init,duel,get open(){return dialog.open},tools:c=>`<div class="rvTools">${dim(c)?btn("size","Габариты · "+dim(c).slice(1,4).join(" × ")+" мм",c.id+"|"+(c.id==="bmw-m5-g90-sedan"?"bmw-m5-f90-lci-comp":"bmw-m5-g90-sedan")):""}${garageEnabled?btn('room',window.RV_MODELS[c.id]?'Гараж · 3D':'Фото в гараже',c.id):''}${btn('price','История цен',c.id)}${sound(c)?btn('audio','Звук двигателя',c.id):''}</div>`};
+ return {init,duel,hasSound:c=>Boolean(c&&sound(c)),get open(){return dialog.open},tools:c=>`<div class="rvTools">${dim(c)?btn("size","Габариты · "+dim(c).slice(1,4).join(" × ")+" мм",c.id+"|"+(c.id==="bmw-m5-g90-sedan"?"bmw-m5-f90-lci-comp":"bmw-m5-g90-sedan")):""}${garageEnabled?btn('room',window.RV_MODELS[c.id]?'Гараж · 3D':'Фото в гараже',c.id):''}${btn('price','История цен',c.id)}${sound(c)?btn('audio','Звук двигателя',c.id):''}</div>`};
 })();
