@@ -1,9 +1,9 @@
-// Автогенерация из data/catalog_extended.json + REVARO-Прайсы-РФ.csv
+// Автогенерация и расширение каталога REVARO (25.12.2026)
 window.REVARO_DATA = {
   "updated": "25.12.2026",
-  "count": 76,
-  "modelCount": 23,
-  "generationCount": 38,
+  "count": 83,
+  "modelCount": 28,
+  "generationCount": 44,
   "marketDefaults": {
     "cbrKeyRate": 14,
     "avgCreditRate": 20,
@@ -14,7 +14,7 @@ window.REVARO_DATA = {
     },
     "sourceNote": "Россия, 21.12.2026 (Росстат). Для АИ-100 взята средняя цена бензина АИ-98 и выше. Ставка ЦБ РФ на 18.12.2026 — 14%. Ставка кредита задаётся пользователем."
   },
-  "pdfUrl": "assets/REVARO-dec-13.pdf",
+  "pdfUrl": "assets/REVARO-2026-12-25.pdf",
   "tablePreview": "assets/dec-preview.jpg",
   "socials": {
     "telegram": "https://t.me/revarocars",
@@ -391,8 +391,8 @@ window.REVARO_DATA = {
       "badge": "Новая · РФ",
       "badgeType": "new",
       "images": [
-        "assets/night/vesta-sport-dealer.png",
-        "assets/night/vesta-sport-interior.png",
+        "assets/night/vesta-sport-dealer.webp",
+        "assets/night/vesta-sport-interior.webp",
         "assets/night/vesta-sport-press.jpg"
       ],
       "cover": "assets/studio/card/vesta-sport-ng.webp",
@@ -5192,6 +5192,466 @@ window.REVARO_DATA = {
         }
       ],
       "videoTag": "Манифест"
+    },
+    {
+      "id": "lada-niva-legend-classic",
+      "groupId": "lada-niva-legend",
+      "groupName": "LADA Niva Legend",
+      "genId": "niva-legend-2026",
+      "genLabel": "Legend",
+      "genShort": "2026",
+      "genNote": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км и убран лишний рычаг раздатки.",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Внедорожник 3 дв.",
+      "index": 77,
+      "model": "LADA Niva Legend",
+      "fullTitle": "LADA Niva Legend · 2026 · Classic 1.8",
+      "trim": "Classic 1.8",
+      "tabLabel": "Classic 1.8",
+      "engine": "1.8 л (90 л.с.)",
+      "hp": 90,
+      "kpp": "5МКП",
+      "drive": "Полный 4×4",
+      "priceText": "от 1 365 000 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
+      "priceNum": 1365000,
+      "basePriceNum": 1365000,
+      "discount": 0,
+      "notes": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км, убран лишний рычаг раздатки, подушка водителя; без автомата.",
+      "date": "25.12.2026",
+      "tier": "under-2",
+      "tags": [
+        "new",
+        "awd",
+        "gov"
+      ],
+      "badge": "Госскидка · Новая",
+      "badgeType": "gov",
+      "images": [
+        "assets/original/lada-niva-legend-01.webp"
+      ],
+      "cover": "assets/studio/card/lada-niva-legend.webp",
+      "retina": "assets/studio/hd/lada-niva-legend.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "fuelPrice": 78.93,
+        "consumption": 10.5,
+        "taxHp": 90,
+        "taxYear": 1260,
+        "osago": 9200,
+        "kaskoPct": 4.2,
+        "serviceYear": 28000,
+        "luxury": false
+      },
+      "guide": [
+        {
+          "model": "LADA Niva Legend",
+          "version": "Classic 1.8",
+          "price": "от 1 365 000 ₽",
+          "rrc": "от 1 365 000 ₽",
+          "date": "25.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "lada-niva-legend-luxe",
+      "groupId": "lada-niva-legend",
+      "groupName": "LADA Niva Legend",
+      "genId": "niva-legend-2026",
+      "genLabel": "Legend",
+      "genShort": "2026",
+      "genNote": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км и убран лишний рычаг раздатки.",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Внедорожник 3 дв.",
+      "index": 78,
+      "model": "LADA Niva Legend",
+      "fullTitle": "LADA Niva Legend · 2026 · Luxe / допы",
+      "trim": "Luxe / с допами",
+      "tabLabel": "Luxe / допы",
+      "engine": "1.8 л (90 л.с.)",
+      "hp": 90,
+      "kpp": "5МКП",
+      "drive": "Полный 4×4",
+      "priceText": "1 485 000 ₽",
+      "altPriceLabel": "",
+      "altPriceText": "",
+      "priceNum": 1485000,
+      "basePriceNum": 1485000,
+      "discount": 0,
+      "notes": "Реальная цена у дилеров с антикором, защитой и допами — около 1,48–1,50 млн ₽; клиренс 200 мм, понижайка и блокировка центра.",
+      "date": "25.12.2026",
+      "tier": "under-2",
+      "tags": [
+        "new",
+        "awd",
+        "gov"
+      ],
+      "badge": "Новая · РФ",
+      "badgeType": "new",
+      "images": [
+        "assets/original/lada-niva-legend-01.webp"
+      ],
+      "cover": "assets/studio/card/lada-niva-legend.webp",
+      "retina": "assets/studio/hd/lada-niva-legend.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "fuelPrice": 78.93,
+        "consumption": 10.5,
+        "taxHp": 90,
+        "taxYear": 1260,
+        "osago": 9200,
+        "kaskoPct": 4.2,
+        "serviceYear": 28000,
+        "luxury": false
+      },
+      "guide": [
+        {
+          "model": "LADA Niva Legend",
+          "version": "Luxe / с допами",
+          "price": "1 485 000 ₽",
+          "rrc": "1 485 000 ₽",
+          "date": "25.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "renault-duster-20-4x4",
+      "groupId": "renault-duster",
+      "groupName": "Renault Duster",
+      "genId": "duster-1-fl",
+      "genLabel": "I рестайлинг",
+      "genShort": "I рест · 15–21",
+      "genNote": "Главная альтернатива новой Ниве за 1,5 млн: нормальная трасса, багажник и вариант на АКПП.",
+      "years": "2015–2021",
+      "yearTokens": "2015 2016 2017 2018 2019 2020 2021",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом · РФ",
+      "bodyType": "Кроссовер",
+      "index": 79,
+      "model": "Renault Duster",
+      "fullTitle": "Renault Duster · I рест · 15–21 · 2.0 4×4",
+      "trim": "2.0 4×4 · б/у",
+      "tabLabel": "2.0 4×4",
+      "engine": "2.0 атмо (143 л.с.)",
+      "hp": 143,
+      "kpp": "6МКП / 4-АКПП",
+      "drive": "Полный 4×4",
+      "priceText": "1 150 000 – 1 550 000 ₽",
+      "altPriceLabel": "Верх рынка",
+      "altPriceText": "до 1 550 000 ₽",
+      "priceNum": 1200000,
+      "basePriceNum": 1550000,
+      "discount": 0,
+      "notes": "Главная альтернатива новой Ниве за 1,5 млн: нормальная трасса, багажник и вариант на АКПП. Под живой экземпляр за 1,2 млн оставляй 250–300 тыс. ₽ на ревизию кардана, сальников раздатки и ремня ГРМ (раз в 60 тыс.).",
+      "date": "25.12.2026",
+      "tier": "under-2",
+      "tags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "badge": "С пробегом · 2015–2021",
+      "badgeType": "used",
+      "images": [
+        "assets/original/renault-duster-01.webp"
+      ],
+      "cover": "assets/studio/card/renault-duster.webp",
+      "retina": "assets/studio/hd/renault-duster.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "fuelPrice": 78.93,
+        "consumption": 10.4,
+        "taxHp": 143,
+        "taxYear": 5005,
+        "osago": 10500,
+        "kaskoPct": 4.5,
+        "serviceYear": 42000,
+        "luxury": false
+      },
+      "guide": [
+        {
+          "model": "Renault Duster",
+          "version": "2.0 4×4 · б/у",
+          "price": "1 150 000 – 1 550 000 ₽",
+          "rrc": "до 1 550 000 ₽",
+          "date": "25.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "toyota-camry-xv70-25",
+      "groupId": "toyota-camry",
+      "groupName": "Toyota Camry",
+      "genId": "camry-xv70",
+      "genLabel": "XV70",
+      "genShort": "XV70 · 18–21",
+      "genNote": "Ресурсный атмосферник 2AR-FE и классический 6-АКПП Aisin. Проверять пробег и базу такси/корппарков.",
+      "years": "2018–2021",
+      "yearTokens": "2018 2019 2020 2021",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом · РФ",
+      "bodyType": "Седан",
+      "index": 80,
+      "model": "Toyota Camry",
+      "fullTitle": "Toyota Camry · XV70 · 18–21 · XV70 2.5",
+      "trim": "XV70 · 2.5 AT",
+      "tabLabel": "XV70 2.5",
+      "engine": "2.5 атмо (181 л.с.)",
+      "hp": 181,
+      "kpp": "6-АКПП",
+      "drive": "Передний",
+      "priceText": "2 850 000 – 3 450 000 ₽",
+      "altPriceLabel": "Живые экз.",
+      "altPriceText": "до 3 450 000 ₽",
+      "priceNum": 2850000,
+      "basePriceNum": 3450000,
+      "discount": 0,
+      "notes": "Ресурсный атмосферник 2AR-FE и классический 6-АКПП Aisin. Обязательно проверять пробег и базу такси/корппарков перед покупкой.",
+      "date": "25.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "used",
+        "akpp"
+      ],
+      "badge": "С пробегом · 2018–2021",
+      "badgeType": "used",
+      "images": [
+        "assets/original/toyota-camry-01.webp"
+      ],
+      "cover": "assets/studio/card/toyota-camry.webp",
+      "retina": "assets/studio/hd/toyota-camry.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "fuelPrice": 78.93,
+        "consumption": 9.5,
+        "taxHp": 181,
+        "taxYear": 9050,
+        "osago": 12800,
+        "kaskoPct": 4.2,
+        "serviceYear": 48000,
+        "luxury": false
+      },
+      "guide": [
+        {
+          "model": "Toyota Camry",
+          "version": "XV70 · 2.5 AT",
+          "price": "2 850 000 – 3 450 000 ₽",
+          "rrc": "до 3 450 000 ₽",
+          "date": "25.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "toyota-camry-xv55-25",
+      "groupId": "toyota-camry",
+      "groupName": "Toyota Camry",
+      "genId": "camry-xv55",
+      "genLabel": "XV55",
+      "genShort": "XV55 · 15–18",
+      "genNote": "Минимальная потеря цены (~12% за 3 года против 35% у нового китайца), но живые машины без такси редки.",
+      "years": "2015–2018",
+      "yearTokens": "2015 2016 2017 2018",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом · РФ",
+      "bodyType": "Седан",
+      "index": 81,
+      "model": "Toyota Camry",
+      "fullTitle": "Toyota Camry · XV55 · 15–18 · XV55 2.5",
+      "trim": "XV55 · 2.5 AT",
+      "tabLabel": "XV55 2.5",
+      "engine": "2.5 атмо (181 л.с.)",
+      "hp": 181,
+      "kpp": "6-АКПП",
+      "drive": "Передний",
+      "priceText": "2 350 000 – 2 650 000 ₽",
+      "altPriceLabel": "Средний рынок",
+      "altPriceText": "~2 500 000 ₽",
+      "priceNum": 2500000,
+      "basePriceNum": 2650000,
+      "discount": 0,
+      "notes": "За 3 года теряет на вторичке около 12% против 35% у нового китайца: экономия до 800 тыс. ₽ с учётом большого ТО, но живые машины не из такси встречаются редко.",
+      "date": "25.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "used",
+        "akpp"
+      ],
+      "badge": "С пробегом · 2015–2018",
+      "badgeType": "used",
+      "images": [
+        "assets/original/toyota-camry-01.webp"
+      ],
+      "cover": "assets/studio/card/toyota-camry.webp",
+      "retina": "assets/studio/hd/toyota-camry.webp",
+      "ownership": {
+        "fuelType": "АИ-95",
+        "fuelPrice": 78.93,
+        "consumption": 9.6,
+        "taxHp": 181,
+        "taxYear": 9050,
+        "osago": 12400,
+        "kaskoPct": 4.4,
+        "serviceYear": 46000,
+        "luxury": false
+      },
+      "guide": [
+        {
+          "model": "Toyota Camry",
+          "version": "XV55 · 2.5 AT",
+          "price": "2 350 000 – 2 650 000 ₽",
+          "rrc": "~2 500 000 ₽",
+          "date": "25.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "chery-tiggo-7-pro-max-16t",
+      "groupId": "chery-tiggo-7-pro-max",
+      "groupName": "Chery Tiggo 7 Pro Max",
+      "genId": "tiggo-7-2026",
+      "genLabel": "Tiggo 7 Pro Max",
+      "genShort": "2026",
+      "genNote": "Новый кроссовер с официальной гарантией и тёплыми опциями. Главный соперник б/у Camry в бюджете 2,5–3 млн ₽.",
+      "years": "2026",
+      "yearTokens": "2026",
+      "marketStatus": "new",
+      "marketLabel": "Новая · РФ",
+      "bodyType": "Кроссовер",
+      "index": 82,
+      "model": "Chery Tiggo 7 Pro Max",
+      "fullTitle": "Chery Tiggo 7 Pro Max · 2026 · 1.6T",
+      "trim": "Active / Prime 1.6T",
+      "tabLabel": "1.6T",
+      "engine": "1.6T (150 л.с.)",
+      "hp": 150,
+      "kpp": "7-DCT",
+      "drive": "Передний / AWD",
+      "priceText": "от 2 680 000 ₽",
+      "altPriceLabel": "РРЦ",
+      "altPriceText": "2 990 000 ₽",
+      "priceNum": 2680000,
+      "basePriceNum": 2990000,
+      "discount": 310000,
+      "notes": "Новый кроссовер с официальной гарантией и тёплыми опциями. Главный соперник б/у Camry в бюджете 2,5–3 млн: комфорт и 0 км, но за 3 года теряет до 35% стоимости плюс дилерские ТО и КАСКО.",
+      "date": "25.12.2026",
+      "tier": "2-4",
+      "tags": [
+        "new",
+        "awd"
+      ],
+      "badge": "Официально в РФ",
+      "badgeType": "default",
+      "images": [
+        "assets/original/chery-tiggo-7-pro-max-01.webp"
+      ],
+      "cover": "assets/studio/card/chery-tiggo-7-pro-max.webp",
+      "retina": "assets/studio/hd/chery-tiggo-7-pro-max.webp",
+      "ownership": {
+        "fuelType": "АИ-92",
+        "fuelPrice": 72.55,
+        "consumption": 9.2,
+        "taxHp": 150,
+        "taxYear": 5250,
+        "osago": 11800,
+        "kaskoPct": 4.0,
+        "serviceYear": 44000,
+        "luxury": false
+      },
+      "guide": [
+        {
+          "model": "Chery Tiggo 7 Pro Max",
+          "version": "Active / Prime 1.6T",
+          "price": "от 2 680 000 ₽",
+          "rrc": "2 990 000 ₽",
+          "date": "25.12.2026",
+          "tag": "Разбор"
+        }
+      ],
+      "videoTag": "Разбор"
+    },
+    {
+      "id": "nissan-gtr-r35",
+      "groupId": "nissan-gtr",
+      "groupName": "Nissan GT-R",
+      "genId": "gtr-r35",
+      "genLabel": "R35",
+      "genShort": "R35 · 11–23",
+      "genNote": "Легендарный VR38DETT и полный привод ATTESA E-TS. Обязательна проверка коробки GR6 и истории тюнинга.",
+      "years": "2011–2023",
+      "yearTokens": "2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023",
+      "marketStatus": "used",
+      "marketLabel": "С пробегом · РФ",
+      "bodyType": "Купе",
+      "index": 83,
+      "model": "Nissan GT-R",
+      "fullTitle": "Nissan GT-R · R35 · 11–23 · R35 3.8",
+      "trim": "R35 · 3.8 V6",
+      "tabLabel": "R35 3.8",
+      "engine": "3.8 V6 битурбо (540–570 л.с.)",
+      "hp": 540,
+      "kpp": "6-DCT GR6",
+      "drive": "Полный ATTESA",
+      "priceText": "8 500 000 – 15 500 000 ₽",
+      "altPriceLabel": "Рестайлинг",
+      "altPriceText": "до 15 500 000 ₽",
+      "priceNum": 8500000,
+      "basePriceNum": 15500000,
+      "discount": 0,
+      "notes": "Легендарный VR38DETT и полный привод ATTESA E-TS. Перед покупкой обязательна диагностика коробки GR6 (вилки, соленоиды), замер компрессии и проверка истории тюнинга Stage.",
+      "date": "25.12.2026",
+      "tier": "4-10",
+      "tags": [
+        "used",
+        "awd",
+        "sport",
+        "parallel"
+      ],
+      "badge": "Спорткар · Импорт",
+      "badgeType": "sport",
+      "images": [
+        "assets/original/nissan-gtr-01.webp"
+      ],
+      "cover": "assets/studio/card/nissan-gtr.webp",
+      "retina": "assets/studio/hd/nissan-gtr.webp",
+      "ownership": {
+        "fuelType": "АИ-100",
+        "fuelPrice": 105.45,
+        "consumption": 15.5,
+        "taxHp": 540,
+        "taxYear": 81000,
+        "osago": 16500,
+        "kaskoPct": 5.5,
+        "serviceYear": 180000,
+        "luxury": false
+      },
+      "guide": [
+        {
+          "model": "Nissan GT-R",
+          "version": "R35 · 3.8 V6",
+          "price": "8 500 000 – 15 500 000 ₽",
+          "rrc": "до 15 500 000 ₽",
+          "date": "25.12.2026",
+          "tag": "Манифест"
+        }
+      ],
+      "videoTag": "Манифест"
     }
   ],
   "groups": [
@@ -5580,8 +6040,8 @@ window.REVARO_DATA = {
               "badge": "Новая · РФ",
               "badgeType": "new",
               "images": [
-                "assets/night/vesta-sport-dealer.png",
-                "assets/night/vesta-sport-interior.png",
+                "assets/night/vesta-sport-dealer.webp",
+                "assets/night/vesta-sport-interior.webp",
                 "assets/night/vesta-sport-press.jpg"
               ],
               "cover": "assets/studio/card/vesta-sport-ng.webp",
@@ -6314,8 +6774,8 @@ window.REVARO_DATA = {
           "badge": "Новая · РФ",
           "badgeType": "new",
           "images": [
-            "assets/night/vesta-sport-dealer.png",
-            "assets/night/vesta-sport-interior.png",
+            "assets/night/vesta-sport-dealer.webp",
+            "assets/night/vesta-sport-interior.webp",
             "assets/night/vesta-sport-press.jpg"
           ],
           "cover": "assets/studio/card/vesta-sport-ng.webp",
@@ -16567,6 +17027,1117 @@ window.REVARO_DATA = {
       "allTiers": [
         "sport"
       ]
+    },
+    {
+      "groupId": "lada-niva-legend",
+      "name": "LADA Niva Legend",
+      "images": [
+        "assets/original/lada-niva-legend-01.webp"
+      ],
+      "cover": "assets/studio/card/lada-niva-legend.webp",
+      "generations": [
+        {
+          "genId": "niva-legend-2026",
+          "genLabel": "Legend",
+          "genShort": "2026",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км и убран лишний рычаг раздатки.",
+          "cover": "assets/studio/card/lada-niva-legend.webp",
+          "variants": [
+            {
+              "id": "lada-niva-legend-classic",
+              "groupId": "lada-niva-legend",
+              "groupName": "LADA Niva Legend",
+              "genId": "niva-legend-2026",
+              "genLabel": "Legend",
+              "genShort": "2026",
+              "genNote": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км и убран лишний рычаг раздатки.",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Внедорожник 3 дв.",
+              "index": 77,
+              "model": "LADA Niva Legend",
+              "fullTitle": "LADA Niva Legend · 2026 · Classic 1.8",
+              "trim": "Classic 1.8",
+              "tabLabel": "Classic 1.8",
+              "engine": "1.8 л (90 л.с.)",
+              "hp": 90,
+              "kpp": "5МКП",
+              "drive": "Полный 4×4",
+              "priceText": "от 1 365 000 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
+              "priceNum": 1365000,
+              "basePriceNum": 1365000,
+              "discount": 0,
+              "notes": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км, убран лишний рычаг раздатки, подушка водителя; без автомата.",
+              "date": "25.12.2026",
+              "tier": "under-2",
+              "tags": [
+                "new",
+                "awd",
+                "gov"
+              ],
+              "badge": "Госскидка · Новая",
+              "badgeType": "gov",
+              "images": [
+                "assets/original/lada-niva-legend-01.webp"
+              ],
+              "cover": "assets/studio/card/lada-niva-legend.webp",
+              "retina": "assets/studio/hd/lada-niva-legend.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "fuelPrice": 78.93,
+                "consumption": 10.5,
+                "taxHp": 90,
+                "taxYear": 1260,
+                "osago": 9200,
+                "kaskoPct": 4.2,
+                "serviceYear": 28000,
+                "luxury": false
+              },
+              "guide": [
+                {
+                  "model": "LADA Niva Legend",
+                  "version": "Classic 1.8",
+                  "price": "от 1 365 000 ₽",
+                  "rrc": "от 1 365 000 ₽",
+                  "date": "25.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            },
+            {
+              "id": "lada-niva-legend-luxe",
+              "groupId": "lada-niva-legend",
+              "groupName": "LADA Niva Legend",
+              "genId": "niva-legend-2026",
+              "genLabel": "Legend",
+              "genShort": "2026",
+              "genNote": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км и убран лишний рычаг раздатки.",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Внедорожник 3 дв.",
+              "index": 78,
+              "model": "LADA Niva Legend",
+              "fullTitle": "LADA Niva Legend · 2026 · Luxe / допы",
+              "trim": "Luxe / с допами",
+              "tabLabel": "Luxe / допы",
+              "engine": "1.8 л (90 л.с.)",
+              "hp": 90,
+              "kpp": "5МКП",
+              "drive": "Полный 4×4",
+              "priceText": "1 485 000 ₽",
+              "altPriceLabel": "",
+              "altPriceText": "",
+              "priceNum": 1485000,
+              "basePriceNum": 1485000,
+              "discount": 0,
+              "notes": "Реальная цена у дилеров с антикором, защитой и допами — около 1,48–1,50 млн ₽; клиренс 200 мм, понижайка и блокировка центра.",
+              "date": "25.12.2026",
+              "tier": "under-2",
+              "tags": [
+                "new",
+                "awd",
+                "gov"
+              ],
+              "badge": "Новая · РФ",
+              "badgeType": "new",
+              "images": [
+                "assets/original/lada-niva-legend-01.webp"
+              ],
+              "cover": "assets/studio/card/lada-niva-legend.webp",
+              "retina": "assets/studio/hd/lada-niva-legend.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "fuelPrice": 78.93,
+                "consumption": 10.5,
+                "taxHp": 90,
+                "taxYear": 1260,
+                "osago": 9200,
+                "kaskoPct": 4.2,
+                "serviceYear": 28000,
+                "luxury": false
+              },
+              "guide": [
+                {
+                  "model": "LADA Niva Legend",
+                  "version": "Luxe / с допами",
+                  "price": "1 485 000 ₽",
+                  "rrc": "1 485 000 ₽",
+                  "date": "25.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "lada-niva-legend-classic",
+          "groupId": "lada-niva-legend",
+          "groupName": "LADA Niva Legend",
+          "genId": "niva-legend-2026",
+          "genLabel": "Legend",
+          "genShort": "2026",
+          "genNote": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км и убран лишний рычаг раздатки.",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Внедорожник 3 дв.",
+          "index": 77,
+          "model": "LADA Niva Legend",
+          "fullTitle": "LADA Niva Legend · 2026 · Classic 1.8",
+          "trim": "Classic 1.8",
+          "tabLabel": "Classic 1.8",
+          "engine": "1.8 л (90 л.с.)",
+          "hp": 90,
+          "kpp": "5МКП",
+          "drive": "Полный 4×4",
+          "priceText": "от 1 365 000 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
+          "priceNum": 1365000,
+          "basePriceNum": 1365000,
+          "discount": 0,
+          "notes": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км, убран лишний рычаг раздатки, подушка водителя; без автомата.",
+          "date": "25.12.2026",
+          "tier": "under-2",
+          "tags": [
+            "new",
+            "awd",
+            "gov"
+          ],
+          "badge": "Госскидка · Новая",
+          "badgeType": "gov",
+          "images": [
+            "assets/original/lada-niva-legend-01.webp"
+          ],
+          "cover": "assets/studio/card/lada-niva-legend.webp",
+          "retina": "assets/studio/hd/lada-niva-legend.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "fuelPrice": 78.93,
+            "consumption": 10.5,
+            "taxHp": 90,
+            "taxYear": 1260,
+            "osago": 9200,
+            "kaskoPct": 4.2,
+            "serviceYear": 28000,
+            "luxury": false
+          },
+          "guide": [
+            {
+              "model": "LADA Niva Legend",
+              "version": "Classic 1.8",
+              "price": "от 1 365 000 ₽",
+              "rrc": "от 1 365 000 ₽",
+              "date": "25.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        },
+        {
+          "id": "lada-niva-legend-luxe",
+          "groupId": "lada-niva-legend",
+          "groupName": "LADA Niva Legend",
+          "genId": "niva-legend-2026",
+          "genLabel": "Legend",
+          "genShort": "2026",
+          "genNote": "Обновление декабря 2026: оцинкованы капот, крыша и задняя дверь, новый мотор 1.8 (90 л.с.), ТО раз в 15 000 км и убран лишний рычаг раздатки.",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Внедорожник 3 дв.",
+          "index": 78,
+          "model": "LADA Niva Legend",
+          "fullTitle": "LADA Niva Legend · 2026 · Luxe / допы",
+          "trim": "Luxe / с допами",
+          "tabLabel": "Luxe / допы",
+          "engine": "1.8 л (90 л.с.)",
+          "hp": 90,
+          "kpp": "5МКП",
+          "drive": "Полный 4×4",
+          "priceText": "1 485 000 ₽",
+          "altPriceLabel": "",
+          "altPriceText": "",
+          "priceNum": 1485000,
+          "basePriceNum": 1485000,
+          "discount": 0,
+          "notes": "Реальная цена у дилеров с антикором, защитой и допами — около 1,48–1,50 млн ₽; клиренс 200 мм, понижайка и блокировка центра.",
+          "date": "25.12.2026",
+          "tier": "under-2",
+          "tags": [
+            "new",
+            "awd",
+            "gov"
+          ],
+          "badge": "Новая · РФ",
+          "badgeType": "new",
+          "images": [
+            "assets/original/lada-niva-legend-01.webp"
+          ],
+          "cover": "assets/studio/card/lada-niva-legend.webp",
+          "retina": "assets/studio/hd/lada-niva-legend.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "fuelPrice": 78.93,
+            "consumption": 10.5,
+            "taxHp": 90,
+            "taxYear": 1260,
+            "osago": 9200,
+            "kaskoPct": 4.2,
+            "serviceYear": 28000,
+            "luxury": false
+          },
+          "guide": [
+            {
+              "model": "LADA Niva Legend",
+              "version": "Luxe / с допами",
+              "price": "1 485 000 ₽",
+              "rrc": "1 485 000 ₽",
+              "date": "25.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        }
+      ],
+      "allTags": [
+        "new",
+        "awd",
+        "gov"
+      ],
+      "allTiers": [
+        "under-2"
+      ],
+      "minPrice": 1365000,
+      "maxPrice": 1485000,
+      "maxDiscount": 0,
+      "latestDate": "25.12.2026"
+    },
+    {
+      "groupId": "renault-duster",
+      "name": "Renault Duster",
+      "images": [
+        "assets/original/renault-duster-01.webp"
+      ],
+      "cover": "assets/studio/card/renault-duster.webp",
+      "generations": [
+        {
+          "genId": "duster-1-fl",
+          "genLabel": "I рестайлинг",
+          "genShort": "I рест · 15–21",
+          "years": "2015–2021",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "genNote": "Главная альтернатива новой Ниве за 1,5 млн: нормальная трасса, багажник и вариант на АКПП.",
+          "cover": "assets/studio/card/renault-duster.webp",
+          "variants": [
+            {
+              "id": "renault-duster-20-4x4",
+              "groupId": "renault-duster",
+              "groupName": "Renault Duster",
+              "genId": "duster-1-fl",
+              "genLabel": "I рестайлинг",
+              "genShort": "I рест · 15–21",
+              "genNote": "Главная альтернатива новой Ниве за 1,5 млн: нормальная трасса, багажник и вариант на АКПП.",
+              "years": "2015–2021",
+              "yearTokens": "2015 2016 2017 2018 2019 2020 2021",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом · РФ",
+              "bodyType": "Кроссовер",
+              "index": 79,
+              "model": "Renault Duster",
+              "fullTitle": "Renault Duster · I рест · 15–21 · 2.0 4×4",
+              "trim": "2.0 4×4 · б/у",
+              "tabLabel": "2.0 4×4",
+              "engine": "2.0 атмо (143 л.с.)",
+              "hp": 143,
+              "kpp": "6МКП / 4-АКПП",
+              "drive": "Полный 4×4",
+              "priceText": "1 150 000 – 1 550 000 ₽",
+              "altPriceLabel": "Верх рынка",
+              "altPriceText": "до 1 550 000 ₽",
+              "priceNum": 1200000,
+              "basePriceNum": 1550000,
+              "discount": 0,
+              "notes": "Главная альтернатива новой Ниве за 1,5 млн: нормальная трасса, багажник и вариант на АКПП. Под живой экземпляр за 1,2 млн оставляй 250–300 тыс. ₽ на ревизию кардана, сальников раздатки и ремня ГРМ (раз в 60 тыс.).",
+              "date": "25.12.2026",
+              "tier": "under-2",
+              "tags": [
+                "used",
+                "awd",
+                "akpp"
+              ],
+              "badge": "С пробегом · 2015–2021",
+              "badgeType": "used",
+              "images": [
+                "assets/original/renault-duster-01.webp"
+              ],
+              "cover": "assets/studio/card/renault-duster.webp",
+              "retina": "assets/studio/hd/renault-duster.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "fuelPrice": 78.93,
+                "consumption": 10.4,
+                "taxHp": 143,
+                "taxYear": 5005,
+                "osago": 10500,
+                "kaskoPct": 4.5,
+                "serviceYear": 42000,
+                "luxury": false
+              },
+              "guide": [
+                {
+                  "model": "Renault Duster",
+                  "version": "2.0 4×4 · б/у",
+                  "price": "1 150 000 – 1 550 000 ₽",
+                  "rrc": "до 1 550 000 ₽",
+                  "date": "25.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "renault-duster-20-4x4",
+          "groupId": "renault-duster",
+          "groupName": "Renault Duster",
+          "genId": "duster-1-fl",
+          "genLabel": "I рестайлинг",
+          "genShort": "I рест · 15–21",
+          "genNote": "Главная альтернатива новой Ниве за 1,5 млн: нормальная трасса, багажник и вариант на АКПП.",
+          "years": "2015–2021",
+          "yearTokens": "2015 2016 2017 2018 2019 2020 2021",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "bodyType": "Кроссовер",
+          "index": 79,
+          "model": "Renault Duster",
+          "fullTitle": "Renault Duster · I рест · 15–21 · 2.0 4×4",
+          "trim": "2.0 4×4 · б/у",
+          "tabLabel": "2.0 4×4",
+          "engine": "2.0 атмо (143 л.с.)",
+          "hp": 143,
+          "kpp": "6МКП / 4-АКПП",
+          "drive": "Полный 4×4",
+          "priceText": "1 150 000 – 1 550 000 ₽",
+          "altPriceLabel": "Верх рынка",
+          "altPriceText": "до 1 550 000 ₽",
+          "priceNum": 1200000,
+          "basePriceNum": 1550000,
+          "discount": 0,
+          "notes": "Главная альтернатива новой Ниве за 1,5 млн: нормальная трасса, багажник и вариант на АКПП. Под живой экземпляр за 1,2 млн оставляй 250–300 тыс. ₽ на ревизию кардана, сальников раздатки и ремня ГРМ (раз в 60 тыс.).",
+          "date": "25.12.2026",
+          "tier": "under-2",
+          "tags": [
+            "used",
+            "awd",
+            "akpp"
+          ],
+          "badge": "С пробегом · 2015–2021",
+          "badgeType": "used",
+          "images": [
+            "assets/original/renault-duster-01.webp"
+          ],
+          "cover": "assets/studio/card/renault-duster.webp",
+          "retina": "assets/studio/hd/renault-duster.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "fuelPrice": 78.93,
+            "consumption": 10.4,
+            "taxHp": 143,
+            "taxYear": 5005,
+            "osago": 10500,
+            "kaskoPct": 4.5,
+            "serviceYear": 42000,
+            "luxury": false
+          },
+          "guide": [
+            {
+              "model": "Renault Duster",
+              "version": "2.0 4×4 · б/у",
+              "price": "1 150 000 – 1 550 000 ₽",
+              "rrc": "до 1 550 000 ₽",
+              "date": "25.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        }
+      ],
+      "allTags": [
+        "used",
+        "awd",
+        "akpp"
+      ],
+      "allTiers": [
+        "under-2"
+      ],
+      "minPrice": 1200000,
+      "maxPrice": 1200000,
+      "maxDiscount": 0,
+      "latestDate": "25.12.2026"
+    },
+    {
+      "groupId": "toyota-camry",
+      "name": "Toyota Camry",
+      "images": [
+        "assets/original/toyota-camry-01.webp"
+      ],
+      "cover": "assets/studio/card/toyota-camry.webp",
+      "generations": [
+        {
+          "genId": "camry-xv70",
+          "genLabel": "XV70",
+          "genShort": "XV70 · 18–21",
+          "years": "2018–2021",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "genNote": "Ресурсный атмосферник 2AR-FE и классический 6-АКПП Aisin. Проверять пробег и базу такси/корппарков.",
+          "cover": "assets/studio/card/toyota-camry.webp",
+          "variants": [
+            {
+              "id": "toyota-camry-xv70-25",
+              "groupId": "toyota-camry",
+              "groupName": "Toyota Camry",
+              "genId": "camry-xv70",
+              "genLabel": "XV70",
+              "genShort": "XV70 · 18–21",
+              "genNote": "Ресурсный атмосферник 2AR-FE и классический 6-АКПП Aisin. Проверять пробег и базу такси/корппарков.",
+              "years": "2018–2021",
+              "yearTokens": "2018 2019 2020 2021",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом · РФ",
+              "bodyType": "Седан",
+              "index": 80,
+              "model": "Toyota Camry",
+              "fullTitle": "Toyota Camry · XV70 · 18–21 · XV70 2.5",
+              "trim": "XV70 · 2.5 AT",
+              "tabLabel": "XV70 2.5",
+              "engine": "2.5 атмо (181 л.с.)",
+              "hp": 181,
+              "kpp": "6-АКПП",
+              "drive": "Передний",
+              "priceText": "2 850 000 – 3 450 000 ₽",
+              "altPriceLabel": "Живые экз.",
+              "altPriceText": "до 3 450 000 ₽",
+              "priceNum": 2850000,
+              "basePriceNum": 3450000,
+              "discount": 0,
+              "notes": "Ресурсный атмосферник 2AR-FE и классический 6-АКПП Aisin. Обязательно проверять пробег и базу такси/корппарков перед покупкой.",
+              "date": "25.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "used",
+                "akpp"
+              ],
+              "badge": "С пробегом · 2018–2021",
+              "badgeType": "used",
+              "images": [
+                "assets/original/toyota-camry-01.webp"
+              ],
+              "cover": "assets/studio/card/toyota-camry.webp",
+              "retina": "assets/studio/hd/toyota-camry.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "fuelPrice": 78.93,
+                "consumption": 9.5,
+                "taxHp": 181,
+                "taxYear": 9050,
+                "osago": 12800,
+                "kaskoPct": 4.2,
+                "serviceYear": 48000,
+                "luxury": false
+              },
+              "guide": [
+                {
+                  "model": "Toyota Camry",
+                  "version": "XV70 · 2.5 AT",
+                  "price": "2 850 000 – 3 450 000 ₽",
+                  "rrc": "до 3 450 000 ₽",
+                  "date": "25.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            }
+          ]
+        },
+        {
+          "genId": "camry-xv55",
+          "genLabel": "XV55",
+          "genShort": "XV55 · 15–18",
+          "years": "2015–2018",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "genNote": "Минимальная потеря цены (~12% за 3 года против 35% у нового китайца), но живые машины без такси редки.",
+          "cover": "assets/studio/card/toyota-camry.webp",
+          "variants": [
+            {
+              "id": "toyota-camry-xv55-25",
+              "groupId": "toyota-camry",
+              "groupName": "Toyota Camry",
+              "genId": "camry-xv55",
+              "genLabel": "XV55",
+              "genShort": "XV55 · 15–18",
+              "genNote": "Минимальная потеря цены (~12% за 3 года против 35% у нового китайца), но живые машины без такси редки.",
+              "years": "2015–2018",
+              "yearTokens": "2015 2016 2017 2018",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом · РФ",
+              "bodyType": "Седан",
+              "index": 81,
+              "model": "Toyota Camry",
+              "fullTitle": "Toyota Camry · XV55 · 15–18 · XV55 2.5",
+              "trim": "XV55 · 2.5 AT",
+              "tabLabel": "XV55 2.5",
+              "engine": "2.5 атмо (181 л.с.)",
+              "hp": 181,
+              "kpp": "6-АКПП",
+              "drive": "Передний",
+              "priceText": "2 350 000 – 2 650 000 ₽",
+              "altPriceLabel": "Средний рынок",
+              "altPriceText": "~2 500 000 ₽",
+              "priceNum": 2500000,
+              "basePriceNum": 2650000,
+              "discount": 0,
+              "notes": "За 3 года теряет на вторичке около 12% против 35% у нового китайца: экономия до 800 тыс. ₽ с учётом большого ТО, но живые машины не из такси встречаются редко.",
+              "date": "25.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "used",
+                "akpp"
+              ],
+              "badge": "С пробегом · 2015–2018",
+              "badgeType": "used",
+              "images": [
+                "assets/original/toyota-camry-01.webp"
+              ],
+              "cover": "assets/studio/card/toyota-camry.webp",
+              "retina": "assets/studio/hd/toyota-camry.webp",
+              "ownership": {
+                "fuelType": "АИ-95",
+                "fuelPrice": 78.93,
+                "consumption": 9.6,
+                "taxHp": 181,
+                "taxYear": 9050,
+                "osago": 12400,
+                "kaskoPct": 4.4,
+                "serviceYear": 46000,
+                "luxury": false
+              },
+              "guide": [
+                {
+                  "model": "Toyota Camry",
+                  "version": "XV55 · 2.5 AT",
+                  "price": "2 350 000 – 2 650 000 ₽",
+                  "rrc": "~2 500 000 ₽",
+                  "date": "25.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "toyota-camry-xv70-25",
+          "groupId": "toyota-camry",
+          "groupName": "Toyota Camry",
+          "genId": "camry-xv70",
+          "genLabel": "XV70",
+          "genShort": "XV70 · 18–21",
+          "genNote": "Ресурсный атмосферник 2AR-FE и классический 6-АКПП Aisin. Проверять пробег и базу такси/корппарков.",
+          "years": "2018–2021",
+          "yearTokens": "2018 2019 2020 2021",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "bodyType": "Седан",
+          "index": 80,
+          "model": "Toyota Camry",
+          "fullTitle": "Toyota Camry · XV70 · 18–21 · XV70 2.5",
+          "trim": "XV70 · 2.5 AT",
+          "tabLabel": "XV70 2.5",
+          "engine": "2.5 атмо (181 л.с.)",
+          "hp": 181,
+          "kpp": "6-АКПП",
+          "drive": "Передний",
+          "priceText": "2 850 000 – 3 450 000 ₽",
+          "altPriceLabel": "Живые экз.",
+          "altPriceText": "до 3 450 000 ₽",
+          "priceNum": 2850000,
+          "basePriceNum": 3450000,
+          "discount": 0,
+          "notes": "Ресурсный атмосферник 2AR-FE и классический 6-АКПП Aisin. Обязательно проверять пробег и базу такси/корппарков перед покупкой.",
+          "date": "25.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "used",
+            "akpp"
+          ],
+          "badge": "С пробегом · 2018–2021",
+          "badgeType": "used",
+          "images": [
+            "assets/original/toyota-camry-01.webp"
+          ],
+          "cover": "assets/studio/card/toyota-camry.webp",
+          "retina": "assets/studio/hd/toyota-camry.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "fuelPrice": 78.93,
+            "consumption": 9.5,
+            "taxHp": 181,
+            "taxYear": 9050,
+            "osago": 12800,
+            "kaskoPct": 4.2,
+            "serviceYear": 48000,
+            "luxury": false
+          },
+          "guide": [
+            {
+              "model": "Toyota Camry",
+              "version": "XV70 · 2.5 AT",
+              "price": "2 850 000 – 3 450 000 ₽",
+              "rrc": "до 3 450 000 ₽",
+              "date": "25.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        },
+        {
+          "id": "toyota-camry-xv55-25",
+          "groupId": "toyota-camry",
+          "groupName": "Toyota Camry",
+          "genId": "camry-xv55",
+          "genLabel": "XV55",
+          "genShort": "XV55 · 15–18",
+          "genNote": "Минимальная потеря цены (~12% за 3 года против 35% у нового китайца), но живые машины без такси редки.",
+          "years": "2015–2018",
+          "yearTokens": "2015 2016 2017 2018",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "bodyType": "Седан",
+          "index": 81,
+          "model": "Toyota Camry",
+          "fullTitle": "Toyota Camry · XV55 · 15–18 · XV55 2.5",
+          "trim": "XV55 · 2.5 AT",
+          "tabLabel": "XV55 2.5",
+          "engine": "2.5 атмо (181 л.с.)",
+          "hp": 181,
+          "kpp": "6-АКПП",
+          "drive": "Передний",
+          "priceText": "2 350 000 – 2 650 000 ₽",
+          "altPriceLabel": "Средний рынок",
+          "altPriceText": "~2 500 000 ₽",
+          "priceNum": 2500000,
+          "basePriceNum": 2650000,
+          "discount": 0,
+          "notes": "За 3 года теряет на вторичке около 12% против 35% у нового китайца: экономия до 800 тыс. ₽ с учётом большого ТО, но живые машины не из такси встречаются редко.",
+          "date": "25.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "used",
+            "akpp"
+          ],
+          "badge": "С пробегом · 2015–2018",
+          "badgeType": "used",
+          "images": [
+            "assets/original/toyota-camry-01.webp"
+          ],
+          "cover": "assets/studio/card/toyota-camry.webp",
+          "retina": "assets/studio/hd/toyota-camry.webp",
+          "ownership": {
+            "fuelType": "АИ-95",
+            "fuelPrice": 78.93,
+            "consumption": 9.6,
+            "taxHp": 181,
+            "taxYear": 9050,
+            "osago": 12400,
+            "kaskoPct": 4.4,
+            "serviceYear": 46000,
+            "luxury": false
+          },
+          "guide": [
+            {
+              "model": "Toyota Camry",
+              "version": "XV55 · 2.5 AT",
+              "price": "2 350 000 – 2 650 000 ₽",
+              "rrc": "~2 500 000 ₽",
+              "date": "25.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        }
+      ],
+      "allTags": [
+        "used",
+        "akpp"
+      ],
+      "allTiers": [
+        "2-4"
+      ],
+      "minPrice": 2500000,
+      "maxPrice": 2850000,
+      "maxDiscount": 0,
+      "latestDate": "25.12.2026"
+    },
+    {
+      "groupId": "chery-tiggo-7-pro-max",
+      "name": "Chery Tiggo 7 Pro Max",
+      "images": [
+        "assets/original/chery-tiggo-7-pro-max-01.webp"
+      ],
+      "cover": "assets/studio/card/chery-tiggo-7-pro-max.webp",
+      "generations": [
+        {
+          "genId": "tiggo-7-2026",
+          "genLabel": "Tiggo 7 Pro Max",
+          "genShort": "2026",
+          "years": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "genNote": "Новый кроссовер с официальной гарантией и тёплыми опциями. Главный соперник б/у Camry в бюджете 2,5–3 млн ₽.",
+          "cover": "assets/studio/card/chery-tiggo-7-pro-max.webp",
+          "variants": [
+            {
+              "id": "chery-tiggo-7-pro-max-16t",
+              "groupId": "chery-tiggo-7-pro-max",
+              "groupName": "Chery Tiggo 7 Pro Max",
+              "genId": "tiggo-7-2026",
+              "genLabel": "Tiggo 7 Pro Max",
+              "genShort": "2026",
+              "genNote": "Новый кроссовер с официальной гарантией и тёплыми опциями. Главный соперник б/у Camry в бюджете 2,5–3 млн ₽.",
+              "years": "2026",
+              "yearTokens": "2026",
+              "marketStatus": "new",
+              "marketLabel": "Новая · РФ",
+              "bodyType": "Кроссовер",
+              "index": 82,
+              "model": "Chery Tiggo 7 Pro Max",
+              "fullTitle": "Chery Tiggo 7 Pro Max · 2026 · 1.6T",
+              "trim": "Active / Prime 1.6T",
+              "tabLabel": "1.6T",
+              "engine": "1.6T (150 л.с.)",
+              "hp": 150,
+              "kpp": "7-DCT",
+              "drive": "Передний / AWD",
+              "priceText": "от 2 680 000 ₽",
+              "altPriceLabel": "РРЦ",
+              "altPriceText": "2 990 000 ₽",
+              "priceNum": 2680000,
+              "basePriceNum": 2990000,
+              "discount": 310000,
+              "notes": "Новый кроссовер с официальной гарантией и тёплыми опциями. Главный соперник б/у Camry в бюджете 2,5–3 млн: комфорт и 0 км, но за 3 года теряет до 35% стоимости плюс дилерские ТО и КАСКО.",
+              "date": "25.12.2026",
+              "tier": "2-4",
+              "tags": [
+                "new",
+                "awd"
+              ],
+              "badge": "Официально в РФ",
+              "badgeType": "default",
+              "images": [
+                "assets/original/chery-tiggo-7-pro-max-01.webp"
+              ],
+              "cover": "assets/studio/card/chery-tiggo-7-pro-max.webp",
+              "retina": "assets/studio/hd/chery-tiggo-7-pro-max.webp",
+              "ownership": {
+                "fuelType": "АИ-92",
+                "fuelPrice": 72.55,
+                "consumption": 9.2,
+                "taxHp": 150,
+                "taxYear": 5250,
+                "osago": 11800,
+                "kaskoPct": 4.0,
+                "serviceYear": 44000,
+                "luxury": false
+              },
+              "guide": [
+                {
+                  "model": "Chery Tiggo 7 Pro Max",
+                  "version": "Active / Prime 1.6T",
+                  "price": "от 2 680 000 ₽",
+                  "rrc": "2 990 000 ₽",
+                  "date": "25.12.2026",
+                  "tag": "Разбор"
+                }
+              ],
+              "videoTag": "Разбор"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "chery-tiggo-7-pro-max-16t",
+          "groupId": "chery-tiggo-7-pro-max",
+          "groupName": "Chery Tiggo 7 Pro Max",
+          "genId": "tiggo-7-2026",
+          "genLabel": "Tiggo 7 Pro Max",
+          "genShort": "2026",
+          "genNote": "Новый кроссовер с официальной гарантией и тёплыми опциями. Главный соперник б/у Camry в бюджете 2,5–3 млн ₽.",
+          "years": "2026",
+          "yearTokens": "2026",
+          "marketStatus": "new",
+          "marketLabel": "Новая · РФ",
+          "bodyType": "Кроссовер",
+          "index": 82,
+          "model": "Chery Tiggo 7 Pro Max",
+          "fullTitle": "Chery Tiggo 7 Pro Max · 2026 · 1.6T",
+          "trim": "Active / Prime 1.6T",
+          "tabLabel": "1.6T",
+          "engine": "1.6T (150 л.с.)",
+          "hp": 150,
+          "kpp": "7-DCT",
+          "drive": "Передний / AWD",
+          "priceText": "от 2 680 000 ₽",
+          "altPriceLabel": "РРЦ",
+          "altPriceText": "2 990 000 ₽",
+          "priceNum": 2680000,
+          "basePriceNum": 2990000,
+          "discount": 310000,
+          "notes": "Новый кроссовер с официальной гарантией и тёплыми опциями. Главный соперник б/у Camry в бюджете 2,5–3 млн: комфорт и 0 км, но за 3 года теряет до 35% стоимости плюс дилерские ТО и КАСКО.",
+          "date": "25.12.2026",
+          "tier": "2-4",
+          "tags": [
+            "new",
+            "awd"
+          ],
+          "badge": "Официально в РФ",
+          "badgeType": "default",
+          "images": [
+            "assets/original/chery-tiggo-7-pro-max-01.webp"
+          ],
+          "cover": "assets/studio/card/chery-tiggo-7-pro-max.webp",
+          "retina": "assets/studio/hd/chery-tiggo-7-pro-max.webp",
+          "ownership": {
+            "fuelType": "АИ-92",
+            "fuelPrice": 72.55,
+            "consumption": 9.2,
+            "taxHp": 150,
+            "taxYear": 5250,
+            "osago": 11800,
+            "kaskoPct": 4.0,
+            "serviceYear": 44000,
+            "luxury": false
+          },
+          "guide": [
+            {
+              "model": "Chery Tiggo 7 Pro Max",
+              "version": "Active / Prime 1.6T",
+              "price": "от 2 680 000 ₽",
+              "rrc": "2 990 000 ₽",
+              "date": "25.12.2026",
+              "tag": "Разбор"
+            }
+          ],
+          "videoTag": "Разбор"
+        }
+      ],
+      "allTags": [
+        "new",
+        "awd"
+      ],
+      "allTiers": [
+        "2-4"
+      ],
+      "minPrice": 2680000,
+      "maxPrice": 2680000,
+      "maxDiscount": 310000,
+      "latestDate": "25.12.2026"
+    },
+    {
+      "groupId": "nissan-gtr",
+      "name": "Nissan GT-R",
+      "images": [
+        "assets/original/nissan-gtr-01.webp"
+      ],
+      "cover": "assets/studio/card/nissan-gtr.webp",
+      "generations": [
+        {
+          "genId": "gtr-r35",
+          "genLabel": "R35",
+          "genShort": "R35 · 11–23",
+          "years": "2011–2023",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "genNote": "Легендарный VR38DETT и полный привод ATTESA E-TS. Обязательна проверка коробки GR6 и истории тюнинга.",
+          "cover": "assets/studio/card/nissan-gtr.webp",
+          "variants": [
+            {
+              "id": "nissan-gtr-r35",
+              "groupId": "nissan-gtr",
+              "groupName": "Nissan GT-R",
+              "genId": "gtr-r35",
+              "genLabel": "R35",
+              "genShort": "R35 · 11–23",
+              "genNote": "Легендарный VR38DETT и полный привод ATTESA E-TS. Обязательна проверка коробки GR6 и истории тюнинга.",
+              "years": "2011–2023",
+              "yearTokens": "2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023",
+              "marketStatus": "used",
+              "marketLabel": "С пробегом · РФ",
+              "bodyType": "Купе",
+              "index": 83,
+              "model": "Nissan GT-R",
+              "fullTitle": "Nissan GT-R · R35 · 11–23 · R35 3.8",
+              "trim": "R35 · 3.8 V6",
+              "tabLabel": "R35 3.8",
+              "engine": "3.8 V6 битурбо (540–570 л.с.)",
+              "hp": 540,
+              "kpp": "6-DCT GR6",
+              "drive": "Полный ATTESA",
+              "priceText": "8 500 000 – 15 500 000 ₽",
+              "altPriceLabel": "Рестайлинг",
+              "altPriceText": "до 15 500 000 ₽",
+              "priceNum": 8500000,
+              "basePriceNum": 15500000,
+              "discount": 0,
+              "notes": "Легендарный VR38DETT и полный привод ATTESA E-TS. Перед покупкой обязательна диагностика коробки GR6 (вилки, соленоиды), замер компрессии и проверка истории тюнинга Stage.",
+              "date": "25.12.2026",
+              "tier": "4-10",
+              "tags": [
+                "used",
+                "awd",
+                "sport",
+                "parallel"
+              ],
+              "badge": "Спорткар · Импорт",
+              "badgeType": "sport",
+              "images": [
+                "assets/original/nissan-gtr-01.webp"
+              ],
+              "cover": "assets/studio/card/nissan-gtr.webp",
+              "retina": "assets/studio/hd/nissan-gtr.webp",
+              "ownership": {
+                "fuelType": "АИ-100",
+                "fuelPrice": 105.45,
+                "consumption": 15.5,
+                "taxHp": 540,
+                "taxYear": 81000,
+                "osago": 16500,
+                "kaskoPct": 5.5,
+                "serviceYear": 180000,
+                "luxury": false
+              },
+              "guide": [
+                {
+                  "model": "Nissan GT-R",
+                  "version": "R35 · 3.8 V6",
+                  "price": "8 500 000 – 15 500 000 ₽",
+                  "rrc": "до 15 500 000 ₽",
+                  "date": "25.12.2026",
+                  "tag": "Манифест"
+                }
+              ],
+              "videoTag": "Манифест"
+            }
+          ]
+        }
+      ],
+      "trims": [
+        {
+          "id": "nissan-gtr-r35",
+          "groupId": "nissan-gtr",
+          "groupName": "Nissan GT-R",
+          "genId": "gtr-r35",
+          "genLabel": "R35",
+          "genShort": "R35 · 11–23",
+          "genNote": "Легендарный VR38DETT и полный привод ATTESA E-TS. Обязательна проверка коробки GR6 и истории тюнинга.",
+          "years": "2011–2023",
+          "yearTokens": "2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023",
+          "marketStatus": "used",
+          "marketLabel": "С пробегом · РФ",
+          "bodyType": "Купе",
+          "index": 83,
+          "model": "Nissan GT-R",
+          "fullTitle": "Nissan GT-R · R35 · 11–23 · R35 3.8",
+          "trim": "R35 · 3.8 V6",
+          "tabLabel": "R35 3.8",
+          "engine": "3.8 V6 битурбо (540–570 л.с.)",
+          "hp": 540,
+          "kpp": "6-DCT GR6",
+          "drive": "Полный ATTESA",
+          "priceText": "8 500 000 – 15 500 000 ₽",
+          "altPriceLabel": "Рестайлинг",
+          "altPriceText": "до 15 500 000 ₽",
+          "priceNum": 8500000,
+          "basePriceNum": 15500000,
+          "discount": 0,
+          "notes": "Легендарный VR38DETT и полный привод ATTESA E-TS. Перед покупкой обязательна диагностика коробки GR6 (вилки, соленоиды), замер компрессии и проверка истории тюнинга Stage.",
+          "date": "25.12.2026",
+          "tier": "4-10",
+          "tags": [
+            "used",
+            "awd",
+            "sport",
+            "parallel"
+          ],
+          "badge": "Спорткар · Импорт",
+          "badgeType": "sport",
+          "images": [
+            "assets/original/nissan-gtr-01.webp"
+          ],
+          "cover": "assets/studio/card/nissan-gtr.webp",
+          "retina": "assets/studio/hd/nissan-gtr.webp",
+          "ownership": {
+            "fuelType": "АИ-100",
+            "fuelPrice": 105.45,
+            "consumption": 15.5,
+            "taxHp": 540,
+            "taxYear": 81000,
+            "osago": 16500,
+            "kaskoPct": 5.5,
+            "serviceYear": 180000,
+            "luxury": false
+          },
+          "guide": [
+            {
+              "model": "Nissan GT-R",
+              "version": "R35 · 3.8 V6",
+              "price": "8 500 000 – 15 500 000 ₽",
+              "rrc": "до 15 500 000 ₽",
+              "date": "25.12.2026",
+              "tag": "Манифест"
+            }
+          ],
+          "videoTag": "Манифест"
+        }
+      ],
+      "allTags": [
+        "used",
+        "awd",
+        "sport",
+        "parallel"
+      ],
+      "allTiers": [
+        "4-10"
+      ],
+      "minPrice": 8500000,
+      "maxPrice": 8500000,
+      "maxDiscount": 0,
+      "latestDate": "25.12.2026"
     }
   ]
 };

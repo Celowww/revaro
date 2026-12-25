@@ -1,5 +1,5 @@
 /* ==========================================================================
-   REVARO · Interactive App v4 (Web + Telegram Mini App)
+   REVARO · Interactive App v4 (Web)
    Generations & Facelifts Architecture, Instant Zero-Flicker Photo/Gen Switch,
    Year-Aware Search, Grouped Glass Picker, Live Battle Gen-Switcher, RF 2026 Calc
    ========================================================================== */
@@ -10,31 +10,7 @@
 
   const cars = data.cars;
   const groups = Array.isArray(data.groups) ? data.groups : [];
-  let tg=window.Telegram?.WebApp;
-  if(!tg && /tgWebApp(Data|Version|Platform)=/.test(location.hash+location.search)){
-    const sdk=document.createElement("script");
-    sdk.src="https://telegram.org/js/telegram-web-app.js";
-    sdk.onload=()=>{tg=window.Telegram?.WebApp;initTelegram()};
-    document.head.append(sdk);
-  }
-  initTelegram();
-  function initTelegram(){
-
-  if (tg) {
-    try {
-      tg.ready();
-      tg.expand();
-      if (tg.setHeaderColor) tg.setHeaderColor("#050608");
-      if (tg.setBackgroundColor) tg.setBackgroundColor("#050608");
-    } catch (_) {}
-  }
-
-  }
-  function haptic(type = "light") {
-    try {
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type);
-    } catch (_) {}
-  }
+  function haptic() {}
 
   const fmtNum = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n));
   const fmtRub = (n) => `${fmtNum(n)} ₽`;
@@ -1020,6 +996,7 @@
             ${saveControl(car)}
             <div class="car-media" data-open-car="${car.id}" data-cursor="СМОТРЕТЬ">
               <img class="photo-loading" src="${photo(car)}" alt="${escapeHtml(fg.name)}"
+                width="800" height="450"
                 loading="${cardIdx >= 6 ? 'lazy' : 'eager'}"
                 decoding="async" fetchpriority="${cardIdx < 3 ? 'auto' : 'low'}" />
               <div class="car-media-grad"></div>
@@ -1682,6 +1659,13 @@
           </button>
         </div>
       </div>
+      <div class="battle-cta-bar">
+        <span>Актуальные разборы, реальные сделки и PDF-гид по выбору без переплат</span>
+        <div class="battle-cta-actions">
+          <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Канал @revarocars</a>
+          <a href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener" class="btn btn-amber btn-sm">PDF-гид: 12 правил</a>
+        </div>
+      </div>
     `;
     showExpenses();
   }
@@ -1991,7 +1975,10 @@
             <span>Скопировать ссылку</span>
           </button>
           <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn btn-ghost">
-            <span>Telegram</span>
+            <span>Разборы и цены в Telegram</span>
+          </a>
+          <a href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener" class="btn btn-ghost">
+            <span>PDF-гид: 12 правил без переплат</span>
           </a>
         </div>
       </div>
@@ -3245,28 +3232,6 @@
   };
   function applyUrlDeepLink() {
     const params = new URLSearchParams(window.location.search);
-    const startParam = (tg?.initDataUnsafe?.start_param || params.get("tgWebAppStartParam") || "").trim();
-    if (startParam.startsWith("battle_")) {
-      const pairStr = startParam.slice("battle_".length);
-      const sep = pairStr.includes("__") ? "__" : (pairStr.includes("|") ? "|" : ":");
-      const [idA, idB] = pairStr.split(sep);
-      const a = cars.find((c) => c.id === idA);
-      const b = cars.find((c) => c.id === idB);
-      if (a && b) {
-        state.compareSlots = [a.id, b.id];
-        renderCompare();
-        syncCompareButtonsInPlace();
-        switchPage("compare", { updateHash: false, scrollTop: true });
-        return;
-      }
-    }
-    if (startParam.startsWith("car_")) {
-      const carId = startParam.slice("car_".length);
-      if (cars.some((c) => c.id === carId)) {
-        setTimeout(() => openCarModal(carId), 250);
-        return;
-      }
-    }
     const calc=cars.find(c=>c.id===params.get("calc"));
     if(calc){
       pickers.calc.setValue(calc.id);applyCarToCalculator(calc);

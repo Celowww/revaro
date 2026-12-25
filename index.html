@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' https://static.sketchfab.com https://telegram.org; frame-src https://sketchfab.com https://*.sketchfab.com https://*.telegram.org; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' https://static.sketchfab.com; frame-src https://sketchfab.com https://*.sketchfab.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; worker-src 'self' blob:">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#050608" />
   <title>REVARO · База цен авто РФ</title>
@@ -16,7 +16,7 @@
     "name": "REVARO — База цен авто РФ",
     "url": "https://celowww.github.io/revaro/",
     "applicationCategory": "FinanceApplication",
-    "operatingSystem": "Web, Telegram Mini App",
+    "operatingSystem": "Web",
     "inLanguage": "ru",
     "description": "Интерактивный каталог реальных цен на автомобили в России, сравнение поколений и калькулятор стоимости владения."
   }
@@ -33,8 +33,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=8" />
   <link rel="shortcut icon" href="assets/favicon-32.png?v=8" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=8" />
+  <link rel="preload" href="assets/night/fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/night/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/night/pavilion.webp">
-  <link rel="stylesheet" href="styles.css?v=astra21" />
+  <link rel="stylesheet" href="styles.css?v=astra22" />
 
   <link rel="stylesheet" href="showroom.css?v=3" />
   <link rel="preload" as="image" href="assets/night/m5-solo.webp">
@@ -78,7 +80,7 @@
           <span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="sfx-label">Звук</span>
         </button>
-        <a id="topPdfBtn" href="assets/REVARO-dec-13.pdf" download class="btn btn-ghost btn-sm top-pdf-link">
+        <a id="topPdfBtn" href="assets/REVARO-2026-12-25.pdf" download class="btn btn-ghost btn-sm top-pdf-link">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
           <span>PDF</span>
         </a>
@@ -113,7 +115,7 @@
         <div class="model-type" id="modelType" aria-hidden="true">AZIMUT</div>
         <div class="vehicle">
           <svg class="wheel-shadow" viewBox="0 0 1672 941" aria-hidden="true"><g id="contactPatches"></g></svg>
-          <img id="stageImg" fetchpriority="high" src="assets/night/m5-solo.webp" alt="BMW M5">
+          <img id="stageImg" fetchpriority="high" decoding="async" width="1672" height="941" src="assets/night/m5-solo.webp" alt="BMW M5">
           <svg class="optics" viewBox="0 0 1672 941" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <defs>
               <filter id="nightPaint" color-interpolation-filters="sRGB">
@@ -175,8 +177,8 @@
           <div class="scroll-hint" aria-hidden="true"><i></i>Листай вниз</div>
           <div class="hero-stats">
             <div class="stat-bento spotlight-card">
-              <div class="stat-value" id="statCount">Моделей · 23</div>
-              <div class="stat-label" id="statSubCount">12 комплектаций</div>
+              <div class="stat-value" id="statCount">Моделей · 28</div>
+              <div class="stat-label" id="statSubCount">83 комплектации</div>
             </div>
             <div class="stat-bento spotlight-card">
               <div class="stat-value" id="statMinPrice">от 1.25 млн ₽</div>
@@ -372,6 +374,17 @@
           <p>Попробуй ослабить фильтры или сбросить поиск — покажем всю актуальную базу РФ.</p>
           <button type="button" class="btn btn-amber" id="emptyResetBtn">Показать все авто</button>
         </div>
+
+        <div class="catalog-tg-banner glass-panel reveal">
+          <div class="catalog-tg-copy">
+            <strong>Свежие срезы цен РФ и разборы новинок без воды</strong>
+            <span>Публикуем реальные сделки, сравнения и бесплатный PDF-гид в Telegram</span>
+          </div>
+          <div class="catalog-tg-actions">
+            <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn btn-glass btn-sm">Канал @revarocars</a>
+            <a href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener" class="btn btn-amber btn-sm">PDF-гид в боте</a>
+          </div>
+        </div>
       </div>
     </section>
     </div>
@@ -450,9 +463,11 @@
             <h2 class="section-title">Сравнение авто</h2>
           </div>
           <div class="preset-duels" id="presetDuels">
-            <button type="button" class="chip chip-preset" data-pair="lada-vesta-ng-sportline|lada-vesta-ng-sport">Vesta Sportline / Sport</button>
+            <button type="button" class="chip chip-preset" data-pair="lada-niva-legend-classic|renault-duster-20-4x4">Niva Legend / Duster</button>
+            <button type="button" class="chip chip-preset" data-pair="toyota-camry-xv55-25|chery-tiggo-7-pro-max-16t">Camry 2.5 / Tiggo 7 Pro Max</button>
             <button type="button" class="chip chip-preset" data-pair="bmw-m5-f90-lci-comp|bmw-m5-g90-sedan">BMW M5 F90 / G90</button>
             <button type="button" class="chip chip-preset" data-pair="volga-k50-komfort|jetour-t2-prestizh-plyus">Volga K50 / Jetour T2</button>
+            <button type="button" class="chip chip-preset" data-pair="lada-vesta-ng-sportline|lada-vesta-ng-sport">Vesta Sportline / Sport</button>
             <button type="button" class="chip chip-preset" data-pair="lada-azimut-drayv-1-6-1-8|skoda-karoq-dorest-14-2wd">Azimut / Karoq</button>
           </div>
         </div>
@@ -611,7 +626,7 @@
             </div>
           </div>
         </div>
-        <div class="calcLinks"><button type="button" class="btn btn-glass" id="shareCalc">Поделиться расчётом</button><a class="guideLink" href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener">Забрать PDF-гид + 12 правил без переплат в Telegram</a></div>
+        <div class="calcLinks"><button type="button" class="btn btn-glass" id="shareCalc">Поделиться расчётом</button><a class="btn btn-glass" href="assets/REVARO-2026-12-25.pdf" download>Скачать PDF-каталог (25.12.2026)</a><a class="guideLink" href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener">Забрать PDF-гид + 12 правил без переплат в Telegram</a></div>
       </div>
     </section>
 
@@ -620,24 +635,24 @@
       <div class="container">
         <div class="pdf-bento glass-panel spotlight-card reveal">
           <div class="pdf-info">
-            <div class="section-eyebrow">REVARO &nbsp; / &nbsp; ВЕРСИЙ · 76</div>
+            <div class="section-eyebrow">REVARO &nbsp; / &nbsp; ВЕРСИЙ · 83</div>
             <h2 class="section-title">Цены и комплектации</h2>
             <p class="pdf-desc">
               Нужно сохранить таблицу на телефон, распечатать или открыть в дилерском центре без интернета? Скачай PDF с ценами и комплектациями.
             </p>
             <div class="pdf-actions">
-              <a id="sectionPdfDownload" href="assets/REVARO-dec-13.pdf" download class="btn btn-amber btn-lg btn-sheen">
+              <a id="sectionPdfDownload" href="assets/REVARO-2026-12-25.pdf" download class="btn btn-amber btn-lg btn-sheen">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
-                <span>Скачать PDF (<span id="pdfDateLabel">15.12.2026</span>)</span>
+                <span>Скачать PDF (<span id="pdfDateLabel">25.12.2026</span>)</span>
               </a>
-              <a id="sectionPdfOpen" href="assets/REVARO-dec-13.pdf" target="_blank" rel="noopener" class="btn btn-glass btn-lg">
+              <a id="sectionPdfOpen" href="assets/REVARO-2026-12-25.pdf" target="_blank" rel="noopener" class="btn btn-glass btn-lg">
                 <span>Открыть в браузере</span>
               </a>
             </div>
             <a class="guideLink" href="https://t.me/revaropub_bot?start=guide_rf2026" target="_blank" rel="noopener">Забрать PDF-гид + 12 правил без переплат в Telegram</a>
           </div>
           <div class="pdf-preview-box">
-            <img src="assets/dec-preview.jpg" alt="Превью PDF-таблицы REVARO" loading="lazy" />
+            <img src="assets/dec-preview.jpg?v=20261225" alt="Превью PDF-таблицы REVARO" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -817,19 +832,19 @@
   <!-- Уведомления-тосты -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-  <script src="data/fast.js?v=20261225"></script>
-  <script src="garage.js?v=studio15"></script>
-  <script src="lights.js?v=studio15"></script>
-  <script src="details.js?v=pass1"></script>
-  <script src="data/history.js?v=20261225"></script>
+  <script defer src="data/fast.js?v=20261225b"></script>
+  <script defer src="garage.js?v=studio15"></script>
+  <script defer src="lights.js?v=studio15"></script>
+  <script defer src="details.js?v=pass1"></script>
+  <script defer src="data/history.js?v=20261225b"></script>
   <!-- 3D временно отключён
   <script src="data/showroom.js?v=fast1"></script>
   <script src="showroom-viewer.js?v=fast1"></script>
   -->
-  <script src="motor.js?v=8"></script>
-  <script src="plus.js?v=motor2"></script>
-  <script src="app.js?v=astra24"></script>
-  <script src="motion.js?v=fast4"></script>
-  <script src="facade.js?v=studio17"></script>
+  <script defer src="motor.js?v=8"></script>
+  <script defer src="plus.js?v=motor2"></script>
+  <script defer src="app.js?v=astra25"></script>
+  <script defer src="motion.js?v=fast4"></script>
+  <script defer src="facade.js?v=studio18"></script>
 </body>
 </html>

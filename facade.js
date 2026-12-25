@@ -18,7 +18,7 @@
     w=innerWidth;h=innerHeight;pixel=Math.min(1.5,devicePixelRatio);
     canvas.width=Math.round(w*pixel);canvas.height=Math.round(h*pixel);
     ctx.setTransform(pixel,0,0,pixel,0,0);
-    const step=w<760?30:36;
+    const step=w<760?40:36;
     dots=[];
     for(let i=(w%step)/2;i<w;i+=step)
       for(let j=(h%step)/2;j<h;j+=step)dots.push({i,j,dx:0,dy:0});
@@ -111,7 +111,13 @@
   document.documentElement.addEventListener("pointerleave",end);
   window.addEventListener("blur",end);
   window.addEventListener("resize",resize);
-  document.addEventListener("visibilitychange",queue);
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      if(frame){cancelAnimationFrame(frame);frame=0;}
+    }else{
+      dirty=true;queue();
+    }
+  });
   still.addEventListener("change",()=>{end();dirty=true;queue()});
   const visibility=new IntersectionObserver(entries=>{
     for(const entry of entries){
