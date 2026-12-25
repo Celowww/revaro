@@ -370,9 +370,10 @@ body .page-section{background:transparent}
 .motorImage[data-scene=night] img{filter:brightness(.8) contrast(1.14) saturate(1.08) hue-rotate(-6deg)}
 .motorImage[data-scene=night] .motorAtmosphere{background:radial-gradient(ellipse at 85% 20%,#5ca8ff36,transparent 58%),linear-gradient(180deg,#08142b55,transparent 65%)}
 .motorImage:after{z-index:1}
-#rvLab .motorKeys{grid-template-columns:1fr 1.25fr 1fr}
-#rvLab #blip3{font-size:13px;background:#1a2230;border-color:#ffffff2e;color:#f5f7fb}
-#rvLab #blip3:hover{border-color:#ffbf55;color:#ffd27d}
+/* Кнопка запуска и газа в симуляторе мотора */
+#rvLab .motorKeys{grid-template-columns:1fr 1.15fr}
+#rvLab .motorImage{width:100%;aspect-ratio:2.8;max-height:none}
+#rvLab .motorImage img{width:100%;height:100%;object-fit:cover;object-position:50% 68%;transform:none}
 @media(max-width:580px){
  #rvLab .motorKeys{grid-template-columns:1fr 1fr}
  #rvLab #blip3{grid-column:1/-1;min-height:42px}
@@ -383,6 +384,7 @@ body .page-section{background:transparent}
 .stage-sound-btn:hover{border-color:#ffbf55;color:#ffd27d}
 .badge-sound{display:inline-flex;align-items:center;gap:4px;cursor:pointer;border:1px solid #ffbf5566;background:#101620e0;color:#ffd27d;pointer-events:auto;transition:.18s ease}
 .badge-sound:hover{background:#ffbf55;color:#141008;border-color:#ffbf55}
+#carsGrid .car-badges{justify-content:flex-start;gap:6px;padding-right:48px}
 /* Компактный, человечный вердикт Баттла */
 .rvWorth{margin:14px 0 18px;padding:18px 20px;border-radius:18px;background:linear-gradient(115deg,#251f17,#121822 72%)}
 .rvWorth-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -407,7 +409,6 @@ body .page-section{background:transparent}
 
 /* Оптимизация: убираем лишние blur, фиксим #evoTabs без слайдера на ПК, убираем дёрганья */
 .glass-panel,.spotlight-card,.compare-hero-card,.studio-info,.compare-slot-clear,#partChoices,#hour,.ticker-wrap,.nav-pills,.btn-tg-header,.view-switch,.studio-modes,#studioTools{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.car-card{contain:layout style}
 .hero .lightwash{opacity:.42}
 @media(min-width:961px){
  #evoTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;overflow:visible;scrollbar-width:none}
