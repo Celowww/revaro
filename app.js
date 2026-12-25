@@ -141,7 +141,6 @@
     view: "cards",
     stageIdx: 0,
     onlySaved: false,
-    photos: "studio",
     evoIdx: 0,
     activeGen: {}, // groupId -> genId
     activeVar: {}, // `${groupId}:${genId}` -> car.id
@@ -174,16 +173,9 @@
     const info=c.source?'<a target="_blank" rel="noopener" href="'+c.source+'">'+escapeHtml(c.sourceLabel)+'</a>':'<span>Ориентир REVARO</span>';
     return '<div class="price-origin">'+info+'<time>'+c.date+'</time></div>';
   }
-  const scenes={studio:"Гараж",sunset:"Закат",night:"Ночь",tunnel:"Тоннель"};
-  function scenePath(src,key){
-    return key==="studio"?src:src.replace(/\.webp$/,"-"+key+".webp");
-  }
-  function photo(c){return scenePath(c.cover,state.photos)}
+  function photo(c){return c.cover}
   function galleryFor(car){
-    const studio=Object.keys(scenes).map(key=>{
-      const src=scenePath(car.retina,key);
-      return {src,thumb:src.replace("/hd/","/detail/"),label:scenes[key]+" · ИИ"};
-    });
+    const studio=[{src:car.retina,thumb:car.retina.replace("/hd/","/detail/"),label:"ИИ-иллюстрация"}];
     const archive=car.images.map((src,i)=>({
       src,thumb:"assets/studio/archive/"+src.split("/").pop()+".webp",label:"Материалы REVARO · "+(i+1)
     }));
@@ -1871,7 +1863,7 @@
 
     const editorial=car.id===car.groupId;
     const shots=galleryFor(car);
-    const start=state.page==="catalog"?Object.keys(scenes).indexOf(state.photos):0;
+    const start=0;
     const first=shots[start];
     const thumbsHtml=`<div class="modal-thumbs" aria-label="Галерея модели">${shots.map(({src,thumb,label},i)=>
       `<button type="button" class="modal-thumb ${i===start?"active":""}" aria-pressed="${i===start}" aria-label="${label}" data-modal-img="${src}" data-label="${label}" data-number="${i+1}">
@@ -2116,11 +2108,6 @@
       state.onlySaved=!state.onlySaved;
       renderCatalog();
     };
-    document.querySelectorAll("[data-photos]").forEach(b=>b.onclick=()=>{
-      state.photos=b.dataset.photos;
-      document.querySelectorAll("[data-photos]").forEach(x=>x.setAttribute("aria-pressed",x===b));
-      renderCatalog();
-    });
     document.addEventListener("click",e=>{
       const btn=e.target.closest("[data-save]");
       if(!btn) return;

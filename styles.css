@@ -4182,8 +4182,6 @@ input[type="range"]::-webkit-slider-thumb {
 /* Премиальные карточки каталога (без «коробочек в коробочках») */
 .car-card {
   position: relative;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 420px;
   background: linear-gradient(180deg, rgba(17, 21, 31, 0.88), rgba(11, 14, 21, 0.94));
   border: 1px solid rgba(255, 255, 255, 0.08);
   transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
