@@ -146,7 +146,7 @@
     activeVar: {}, // `${groupId}:${genId}` -> car.id
     calcMode: "credit",
     currentCalcCar: null,
-    compareSlots: [null, null],
+    compareSlots: ["bmw-m5-f90-lci-comp", "bmw-m5-g90-sedan"],
   };
 
   // =========================================================================
@@ -2038,16 +2038,24 @@
     onScroll();
   }
 
+  let spotlightBound = false;
   function bindSpotlightCards() {
-    document.querySelectorAll(".spotlight-card").forEach((card) => {
-      if (card.dataset.spotBound) return;
-      card.dataset.spotBound = "1";
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    if (spotlightBound || matchMedia("(hover: none)").matches) return;
+    spotlightBound = true;
+    let activeCard = null, mx = 0, my = 0, raf = 0;
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const card = e.target.closest(".spotlight-card");
+      if (!card) { activeCard = null; return; }
+      activeCard = card; mx = e.clientX; my = e.clientY;
+      if (!raf) raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!activeCard) return;
+        const rect = activeCard.getBoundingClientRect();
+        activeCard.style.setProperty("--mx", `${mx - rect.left}px`);
+        activeCard.style.setProperty("--my", `${my - rect.top}px`);
       });
-    });
+    }, { passive: true });
   }
 
   function initScrollReveal() {
@@ -2774,7 +2782,9 @@
       const pair=current(), {before,after,left,right}=pair;
       layout(mode);
       [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
-      tabs.scrollLeft=tabs.children[i].offsetLeft-(tabs.clientWidth-tabs.children[i].offsetWidth)/2;
+      if (tabs.scrollWidth > tabs.clientWidth + 4 && matchMedia("(max-width: 960px)").matches) {
+        tabs.scrollLeft=Math.max(0,tabs.children[i].offsetLeft-(tabs.clientWidth-tabs.children[i].offsetWidth)/2);
+      }
       makeDetails(pair);
       renderFrames(pair);
       theater.setAttribute("aria-label",pair.name+" · "+left+" и "+right);

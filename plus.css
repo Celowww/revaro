@@ -310,6 +310,54 @@ body .page-section{background:transparent}
 #rvLab .motorImage img{transform:scale(1.18);transform-origin:50% 63%}
 #rvLab .motorCars img{transform:scale(1.16);transform-origin:50% 70%;clip-path:inset(10% 0 4%)}
 
+/* Новый 10-машинный стерео-плеер звука мотора */
+#rvLab:has(#motorLab){width:min(820px,96vw);padding:clamp(12px,2vw,18px);max-height:95dvh}
+#rvLab:has(#motorLab) header{padding-bottom:8px}
+#rvLab:has(#motorLab) h2{font-size:clamp(19px,3vw,26px)}
+#rvLab .motorCarsGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:8px}
+#rvLab .motorCarsGrid button{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;padding:0 0 4px;border-radius:9px;font-size:10.5px;min-height:0;background:#111720}
+#rvLab .motorCarsGrid img{display:block;width:100%;aspect-ratio:2.65;object-fit:cover;object-position:50% 70%;margin-bottom:3px;transform:none;clip-path:none}
+#rvLab .motorCarsGrid span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+#rvLab .motorImage{aspect-ratio:3.1;max-height:230px;position:relative;overflow:hidden;border-radius:14px}
+#rvLab .motorImage img{width:100%;height:100%;object-fit:cover;object-position:50% 68%;transform:none}
+.motorImage .motorSpecPill{position:absolute;right:12px;top:12px;inset:12px 12px auto auto;z-index:3;font:600 10.5px ui-monospace,monospace;letter-spacing:.04em;color:#ffd580;background:#080c12df;border:1px solid #ffbf5550;padding:4px 10px;border-radius:999px;pointer-events:none;width:fit-content}
+.motorMeterWrap{margin:8px 0 9px}
+.motorTime{font:600 12px ui-monospace,monospace;color:#b8c4d4}
+.motorTime b{color:#fff;font-size:13px}
+.motorSpectrum{display:flex;align-items:flex-end;gap:3px;height:36px;margin:6px 0 8px;padding:4px 6px;border-radius:10px;background:#0b1018;border:1px solid #ffffff12}
+.motorSpectrum i{flex:1;height:100%;border-radius:2px;background:linear-gradient(180deg,#ffd56a,#f59e0b 65%,#7c4506);transform-origin:bottom;transform:scaleY(.08);transition:transform .07s linear;will-change:transform}
+.motorSpectrum i.hot{background:linear-gradient(180deg,#ff6a4a,#ff9b2e)}
+.motorSeek{position:relative;height:16px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.motorSeek:before{content:"";position:absolute;inset-inline:0;height:6px;border-radius:999px;background:#202836}
+.motorSeekZones{position:absolute;inset-inline:0;height:6px;border-radius:999px;overflow:hidden;pointer-events:none}
+.motorSeekZones i{position:absolute;top:0;bottom:0;opacity:.58}
+.motorSeekZones .z-start{background:#60a5fa}
+.motorSeekZones .z-rev{background:#fbbf24}
+.motorSeekZones .z-peak{background:#ef4444}
+.motorSeekFill{position:absolute;left:0;height:6px;border-radius:999px;background:linear-gradient(90deg,#fbbf24,#f97316);pointer-events:none}
+.motorSeekThumb{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #f59e0b66;transform:translateX(-50%);pointer-events:none}
+#rvLab .motorKeys.motorKeys4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:8px}
+#rvLab .motorKeys.motorKeys4 button{min-height:40px;padding:7px 6px;font-size:12.5px;border-radius:10px;background:#141b26;border:1px solid #ffffff1f;color:#e6ecf4;transform:none}
+#rvLab .motorKeys.motorKeys4 button[aria-pressed=true]{background:linear-gradient(115deg,#ffda78,#f59e0b);color:#171106;border-color:#ffd060;font-weight:700}
+#rvLab .motorKeys.motorKeys4 button[data-mode=start]{border-top:2px solid #60a5fa99}
+#rvLab .motorKeys.motorKeys4 button[data-mode=rev]{border-top:2px solid #fbbf2499}
+#rvLab .motorKeys.motorKeys4 button[data-mode=peak]{border-top:2px solid #ef444499}
+.motorBottomBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#rvLab #motorPlayToggle{min-height:36px;padding:6px 16px;border-radius:10px;background:linear-gradient(110deg,#ffd573,#f59e0b);color:#171106;font-weight:700;font-size:13px;transform:none}
+#rvLab .motorBottomBar .motorScenes{margin:0;gap:5px}
+.motorVol{display:flex;align-items:center;gap:8px;font-size:12px;color:#aebbc9}
+#rvLab .motorVol input[type=range]{width:86px;height:6px;margin:0}
+#rvLab .motorInfo{padding-top:7px;font-size:11px;line-height:1.4}
+@media(max-width:640px){
+ #rvLab .motorCarsGrid{display:flex;overflow-x:auto;scrollbar-width:none;gap:6px;padding-bottom:2px}
+ #rvLab .motorCarsGrid::-webkit-scrollbar{display:none}
+ #rvLab .motorCarsGrid button{flex:0 0 88px}
+ #rvLab .motorKeys.motorKeys4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #rvLab .motorImage{aspect-ratio:1.9;max-height:none}
+ .motorImage .motorSpecPill{display:none}
+ .motorVol{width:100%;justify-content:space-between}
+ #rvLab .motorVol input[type=range]{width:62%}
+}
 /* Мотор: CSS-атмосфера сцен поверх реальных фото */
 .motorImage .motorAtmosphere{position:absolute;inset:0;pointer-events:none;transition:background .35s ease;z-index:1}
 .motorImage .motorBadge{position:absolute;inset:0 0 auto;padding:14px 18px;background:linear-gradient(#05070be8,transparent);pointer-events:none;z-index:2}
@@ -357,6 +405,26 @@ body .page-section{background:transparent}
 #compare .battle-export-copy strong{font-size:15px}
 #compare .battle-export-copy span{font-size:13px;color:#aeb9c8}
 
+/* Оптимизация: убираем лишние blur, фиксим #evoTabs без слайдера на ПК, убираем дёрганья */
+.glass-panel,.spotlight-card,.compare-hero-card,.studio-info,.compare-slot-clear,#partChoices,#hour,.ticker-wrap,.nav-pills,.btn-tg-header,.view-switch,.studio-modes,#studioTools{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.car-card{contain:layout style}
+.hero .lightwash{opacity:.42}
+@media(min-width:961px){
+ #evoTabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;overflow:visible;scrollbar-width:none}
+ #evoTabs button{min-width:0;padding:6px 8px;gap:7px;font-size:12.5px}
+ #evoTabs img{width:48px;height:36px;flex-shrink:0}
+ #evoTabs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:960px){
+ #evoTabs{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ #evoTabs::-webkit-scrollbar{display:none}
+}
+/* Плавное появление карточек без тяжёлого animation-timeline */
+@media(prefers-reduced-motion:no-preference){
+ .app-page.is-active .section-head,.app-page.is-active .studio-head{animation:rvPageFade .38s var(--ease-out,ease-out) both}
+ .app-page.is-active .compare-shell,.app-page.is-active .calc-grid{animation:rvPageFade .44s .04s var(--ease-out,ease-out) both}
+ @keyframes rvPageFade{from{opacity:.02;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+}
 .topbar .brand { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 
 .footer-col .project-link{display:inline-flex;align-items:center;gap:9px;min-height:30px}

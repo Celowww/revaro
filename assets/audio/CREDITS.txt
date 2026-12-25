@@ -20,3 +20,15 @@ Motor Lab v4 uses the same v3 sources with additional trimmed attack, sustain an
 Motor Lab v5 performance-*.js — trimmed, mono 24 kHz, level matched and crossfaded.
 991 and 458: CC BY 3.0 originals credited above. 812 release includes the credited Commons recording.
 Other cuts use local project audio (not covered by the Commons licenses): M5 m5_revs_4k_audio + m5_exhaust_4k_audio, GT3 RS project raw_sound_1, 812_novitec_4k60. Confirm permissions before public distribution.
+
+Added stereo 48 kHz Opus masters (loudness-normalized to -15 LUFS, TP -1.0 dB), CC BY 3.0 Wikimedia Commons:
+e63.ogg — Mercedes-Benz E63 AMG
+https://commons.wikimedia.org/wiki/File:Mercedes-Benz_E63_AMG_-_engine_and_exhaust_sound_(YouTube_xgud4Ao26co).opus
+c63.ogg — Mercedes-Benz C63 AMG Black Series
+https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Black_Series_-_engine_and_exhaust_sound_(YouTube_xvpyuxUe71A).opus
+rs7.ogg — Audi RS7
+https://commons.wikimedia.org/wiki/File:Audi_RS7_-_engine_and_exhaust_sound_(YouTube_yhPxJkpXjcc).opus
+rs4.ogg — Audi RS4 with Milltek exhaust (first 58s)
+https://commons.wikimedia.org/wiki/File:Audi_RS4_with_Milltek_exhaust_-_engine_and_exhaust_sound_(YouTube_ujv2iRp8MYw).opus
+gtr.ogg — Nissan GT-R with Fi Exhaust (first 58s)
+https://commons.wikimedia.org/wiki/File:Nissan_GT-R_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_FC-YlgfD7sc).opus

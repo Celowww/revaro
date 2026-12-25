@@ -107,7 +107,6 @@
     if(p<.10)approachArmed=true;
     if(approachArmed && p>.31) {
       approachArmed=false;
-      if(!exit)RevaroLights.approach();
     }
     if(intro.inert !== (p>.48))intro.inert=p>.48;
     if(focus.inert !== (p<.58))focus.inert=p<.58;
@@ -122,8 +121,8 @@
     if(view==="compare")enterCars();
     if(view==="calculator")all(".calc-grid > *").forEach((el,i)=>rise(el,i*90));
     if(view==="evolution"){
-      rise(q("#evoTabs"),65);rise(q("#studioDetails"),160);
-      play(q(".studio-screen"),[{clipPath:"inset(0 42% round 20px)"},{clipPath:"inset(0 0 round 20px)"}],780);
+      rise(q("#evoTabs"),40);rise(q("#studioDetails"),110);
+      play(q(".studio-screen"),[{opacity:.05,translate:"0 18px",scale:.985},{opacity:1,translate:"0 0",scale:1}],520);
     }
   }
   new MutationObserver(enterPage).observe(document.body,{attributes:true,attributeFilter:["data-view"]});

@@ -74,23 +74,22 @@
   function draw(now){
     frame=0;
     const reduce=still.matches,dt=Math.min(now-last,64);
-    if(!reduce&&dt<28&&!sceneVisible&&!dirty){queue();return}
+    if(!reduce&&dt<30&&!dirty){queue();return}
     last=now;
     const catalog=document.body.dataset.view==="catalog";
-    const live=(!catalog || roadVisible);
     const ease=reduce?1:1-Math.exp(-dt/86);
     x+=((reduce ? .5 : mx)-x)*ease;
     y+=((reduce ? .5 : my)-y)*ease;
-    if(sceneVisible||reduce){
+    if(catalog && (sceneVisible||reduce)){
       wash.style.transform=`translate3d(${(x-.5)*100}%,${(y-.5)*100}%,0)`;
       car.style.setProperty("--pan",((x-.5)*12).toFixed(2)+"px");
       sky.style.setProperty("--sky-x",((.5-x)*36).toFixed(2)+"px");
       sky.style.setProperty("--sky-y",((.5-y)*16).toFixed(2)+"px");
     }
     if(canvas.hidden)canvas.hidden=false;
-    const moving=(live||dirty)&&drawDots(ease);
+    const moving=(active||dirty)&&drawDots(ease);
     dirty=false;
-    if(!reduce&&(moving||(sceneVisible&&Math.abs(mx-x)+Math.abs(my-y)>.001)))queue();
+    if(!reduce&&(moving||(active&&catalog&&sceneVisible&&Math.abs(mx-x)+Math.abs(my-y)>.002)))queue();
   }
   function point(e){
     if(document.querySelector("dialog[open]"))return;

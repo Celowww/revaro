@@ -139,8 +139,8 @@ window.RevaroLights = (() => {
     position(spec);
     paint(spec);
     if(!driving && !still.matches && !first && !same && stage.offsetWidth) {
-      animate(car,[{opacity:.1,translate:"6% 0",scale:.935},{opacity:1,translate:"0 0",scale:1}],640,0,"cubic-bezier(.16,.76,.22,1)");
-      animate(title,[{translate:"0 18%",filter:"blur(6px)"},{translate:"0 0",filter:"blur(0px)"}],570,0,"ease-out");
+      animate(car,[{opacity:.15,translate:"5% 0",scale:.95},{opacity:1,translate:"0 0",scale:1}],520,0,"cubic-bezier(.16,.76,.22,1)");
+      animate(title,[{opacity:0,translate:"0 14%"},{opacity:1,translate:"0 0"}],460,0,"ease-out");
     }
     if(driving && !still.matches) {
       const glint=image.cloneNode(false);

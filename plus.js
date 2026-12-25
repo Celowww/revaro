@@ -7,10 +7,15 @@ window.Plus=(()=>{
  const link=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a>`;
  const sounds=[
  [/^bmw-m5-f90/,'f90','BMW M5 F90','mjrk.39','https://commons.wikimedia.org/wiki/File%3ABMW_M5_F90_-_engine_and_exhaust_sound_%28YouTube_GMtRzIc0tP4%29.opus'],
+ [/^amg-e63/,'e63','Mercedes-AMG E 63 S','Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Mercedes-Benz_E63_AMG_-_engine_and_exhaust_sound_(YouTube_xgud4Ao26co).opus'],
+ [/^amg-c63/,'c63','Mercedes-AMG C 63 S','Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Black_Series_-_engine_and_exhaust_sound_(YouTube_xvpyuxUe71A).opus'],
+ [/^audi-rs7/,'rs7','Audi RS 7','Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Audi_RS7_-_engine_and_exhaust_sound_(YouTube_yhPxJkpXjcc).opus'],
+ [/^audi-rs4/,'rs4','Audi RS 4 · Milltek','Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Audi_RS4_with_Milltek_exhaust_-_engine_and_exhaust_sound_(YouTube_ujv2iRp8MYw).opus'],
  [/^porsche-911-991/,'991','Porsche 911 · 991','ThePetrolHeart','https://commons.wikimedia.org/wiki/File%3APorsche_991_-_engine_and_exhaust_sound_%28YouTube_dIqHpt2gySA%29.opus'],
  [/^porsche-911-(992|gt3-rs)/,'992','Porsche 911 · 992','Mr.Alexandre','https://commons.wikimedia.org/wiki/File%3APorsche_992_-_engine_and_exhaust_sound_%28YouTube_PqvY5ONBjxw%29.opus'],
  [/^ferrari-458$/,'458','Ferrari 458 Italia','FiExhaust','https://commons.wikimedia.org/wiki/File%3AFerrari_458_Italia_with_Fi_Exhaust_-_engine_and_exhaust_sound_%28YouTube_bGvBhSWv1dw%29.opus'],
- [/^ferrari-812$/,'812','Ferrari 812 Superfast','Hungarian Supercar Spotters','https://commons.wikimedia.org/wiki/File%3AFerrari_812_Superfast_-_engine_and_exhaust_sound_%28YouTube_UbQ5e4z5WXc%29.opus']
+ [/^ferrari-812$/,'812','Ferrari 812 Superfast','Hungarian Supercar Spotters','https://commons.wikimedia.org/wiki/File%3AFerrari_812_Superfast_-_engine_and_exhaust_sound_%28YouTube_UbQ5e4z5WXc%29.opus'],
+ [/^nissan-gtr/,'gtr','Nissan GT-R R35','Wikimedia Commons','https://commons.wikimedia.org/wiki/File:Nissan_GT-R_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_FC-YlgfD7sc).opus']
  ];
  const sound=c=>sounds.find(([pattern])=>pattern.test(c.id));
  const vesta='https://static.lada.ru/files/brochures/models_pdf/2025/Vesta-brochures.pdf#page=35';

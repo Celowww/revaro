@@ -204,14 +204,14 @@ body:not(.in-parking) .compare-dock{display:none}
  .night-view:before{animation-duration:1.6s;animation-delay:.45s}
  .hero .hero-copy>*{animation-duration:.94s}
  .headlight{animation:light-on 1.8s .4s both}
- @keyframes light-on{0%,30%{opacity:0}50%{opacity:1;scale:1.6}100%{opacity:.54;scale:1}}
- .hero{border-radius:0 0 calc(var(--exit,0)*90px) calc(var(--exit,0)*90px);scale:calc(1 - var(--exit,0)*.13);transform-origin:center bottom}
- .compare-cards-row .compare-hero-img img {scale:calc(1 + .11*var(--travel,0));transform-origin:50% 70%}
+ @keyframes light-on{0%,30%{opacity:0}50%{opacity:.9;scale:1.25}100%{opacity:.48;scale:1}}
+ .hero{border-radius:0;scale:1}
+ .compare-cards-row .compare-hero-img img {scale:1;transform-origin:50% 70%}
  .compare-cards-row .compare-hero-img,.car-media {overflow:hidden}
  .btn:hover,.filter-row-top button:hover,.stage-thumb:hover,.chip:hover{translate:0 -2px}
- .btn,.filter-row-top button,.chip{transition:translate .24s var(--ease-out),background .25s,border-color .25s}
- .compare-slot-controls .variant-pill.active,.car-card .variant-pill.active{animation:pill-enter .36s var(--ease-out)}
- @keyframes pill-enter{from{scale:.86;opacity:.5}to{scale:1;opacity:1}}
+ .btn,.filter-row-top button,.chip{transition:translate .22s var(--ease-out),background .22s,border-color .22s}
+ .compare-slot-controls .variant-pill.active,.car-card .variant-pill.active{animation:pill-enter .28s var(--ease-out)}
+ @keyframes pill-enter{from{scale:.92;opacity:.65}to{scale:1;opacity:1}}
 }
 #showcase:after {content:"";display:block;height:var(--track)}
 @media(min-width:761px){
