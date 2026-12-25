@@ -177,7 +177,7 @@
   function galleryFor(car){
     const studio=[{src:car.retina,thumb:car.retina.replace("/hd/","/detail/"),label:"ИИ-иллюстрация"}];
     const archive=car.images.map((src,i)=>({
-      src,thumb:"assets/studio/archive/"+src.split("/").pop()+".webp",label:"Материалы REVARO · "+(i+1)
+      src,thumb:src,label:"Материалы REVARO · "+(i+1)
     }));
     return studio.concat(archive);
   }
