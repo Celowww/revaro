@@ -1848,6 +1848,7 @@
   function openCarModal(carId) {
     const car = cars.find((c) => c.id === carId);
     if (!car) return;
+    window.revaroTrack?.("car_view", car.id);
     haptic("light");
     sfx.open();
     applyBrandAtmosphere(car);
@@ -3207,6 +3208,7 @@
     const url=shareUrl("compare");
     url.searchParams.set("battle",idA+"|"+idB);
     url.searchParams.set("period",costMonths);
+    window.revaroTrack?.("battle_open", idA+"|"+idB);
     copyUrl(url);
   }
   document.getElementById("shareCalc").onclick=()=>{
@@ -3215,6 +3217,7 @@
     url.searchParams.set("mode",state.calcMode);
     for(const [key,id] of Object.entries(ranges))url.searchParams.set(key,document.getElementById(id).value);
     url.searchParams.set("tax",Number(document.getElementById("calcTaxFactor").checked));
+    window.revaroTrack?.("calc_share", state.currentCalcCar.id);
     copyUrl(url);
   };
   function applyUrlDeepLink() {
