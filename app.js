@@ -158,6 +158,8 @@
     search: "",
     tier: "all",
     maxBudget: null,
+    budgetMode: "price",
+    maxMonthly: 0,
     tags: new Set(),
     sort: "default",
     view: "cards",
@@ -686,7 +688,11 @@
   function matchesCarFilter(c) {
     if (state.onlySaved && !saved.has(c.id)) return false;
     if (state.tier !== "all" && c.tier !== state.tier) return false;
-    if (state.maxBudget && (c.priceNum || 0) > state.maxBudget) return false;
+    if (state.budgetMode === "monthly") {
+      if (state.maxMonthly > 0 && monthlyOwnershipEstimate(c) > state.maxMonthly) return false;
+    } else if (state.maxBudget && (c.priceNum || 0) > state.maxBudget) {
+      return false;
+    }
     for (const t of state.tags) {
       if (t === "sourced" ? !c.source : !c.tags.includes(t)) return false;
     }
@@ -1980,6 +1986,10 @@
           <button type="button" class="btn btn-glass" data-toggle-compare="${car.id}">
             <span>${isCompared ? "✓ В баттле" : "+ В сравнение"}</span>
           </button>
+          <button type="button" class="btn btn-glass" data-copy-car="${car.id}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Скопировать ссылку</span>
+          </button>
           <a href="https://t.me/revarocars" target="_blank" rel="noopener" class="btn btn-ghost">
             <span>Telegram</span>
           </a>
@@ -1988,6 +1998,11 @@
     `;
 
     modal.hidden = false;
+    try {
+      const address = new URL(location.href);
+      address.searchParams.set("car", car.id);
+      history.replaceState(null, "", address.href);
+    } catch {}
     const gallery=body.querySelector("#modalGallery");
     let startTouch;
     gallery.addEventListener("touchstart",e=>{startTouch=e.touches.length===1?e.touches[0]:null},{passive:true});
@@ -2008,6 +2023,13 @@
   function closeCarModal() {
     document.getElementById("carModal").hidden = true;
     document.body.style.overflow = "";
+    try {
+      const address = new URL(location.href);
+      if (address.searchParams.has("car")) {
+        address.searchParams.delete("car");
+        history.replaceState(null, "", address.href);
+      }
+    } catch {}
   }
 
   // =========================================================================
@@ -2356,6 +2378,13 @@
         if (!document.getElementById("carModal").hidden) {
           openCarModal(toggleBtn.dataset.toggleCompare);
         }
+        return;
+      }
+
+      const copyCarBtn = e.target.closest("[data-copy-car]");
+      if (copyCarBtn) {
+        e.stopPropagation();
+        copyCarLink(copyCarBtn.dataset.copyCar);
         return;
       }
 
@@ -3185,13 +3214,20 @@
     url.searchParams.set("kasko",Number(insurance.checked));
     return url;
   }
-  async function copyUrl(url){
+  async function copyUrl(url, successMsg){
     try{
       await navigator.clipboard.writeText(url.href);
-      showToast(url.protocol==="file:"?"Локальная ссылка скопирована. Работает на этом устройстве.":"Ссылка скопирована");
+      showToast(url.protocol==="file:"?"Локальная ссылка скопирована. Работает на этом устройстве.":(successMsg||"Ссылка скопирована"));
     }catch{
       window.prompt("Скопируй ссылку",url.href);
     }
+  }
+  function copyCarLink(carId){
+    const url=new URL(location.pathname,location.href);
+    url.searchParams.set("car",carId);
+    url.hash="";
+    haptic("light");
+    copyUrl(url,"Ссылка на модель скопирована");
   }
   function copyBattleLink(idA,idB){
     const url=shareUrl("compare");
@@ -3209,6 +3245,28 @@
   };
   function applyUrlDeepLink() {
     const params = new URLSearchParams(window.location.search);
+    const startParam = (tg?.initDataUnsafe?.start_param || params.get("tgWebAppStartParam") || "").trim();
+    if (startParam.startsWith("battle_")) {
+      const pairStr = startParam.slice("battle_".length);
+      const sep = pairStr.includes("__") ? "__" : (pairStr.includes("|") ? "|" : ":");
+      const [idA, idB] = pairStr.split(sep);
+      const a = cars.find((c) => c.id === idA);
+      const b = cars.find((c) => c.id === idB);
+      if (a && b) {
+        state.compareSlots = [a.id, b.id];
+        renderCompare();
+        syncCompareButtonsInPlace();
+        switchPage("compare", { updateHash: false, scrollTop: true });
+        return;
+      }
+    }
+    if (startParam.startsWith("car_")) {
+      const carId = startParam.slice("car_".length);
+      if (cars.some((c) => c.id === carId)) {
+        setTimeout(() => openCarModal(carId), 250);
+        return;
+      }
+    }
     const calc=cars.find(c=>c.id===params.get("calc"));
     if(calc){
       pickers.calc.setValue(calc.id);applyCarToCalculator(calc);
@@ -3226,8 +3284,9 @@
       if(calc){switchPage("calculator",{updateHash:false,scrollTop:true});return}
     }
     const battleParam = params.get("battle");
-    if (battleParam && battleParam.includes("|")) {
-      const [idA, idB] = battleParam.split("|");
+    if (battleParam && (battleParam.includes("|") || battleParam.includes(":"))) {
+      const sep = battleParam.includes("|") ? "|" : ":";
+      const [idA, idB] = battleParam.split(sep);
       const a = cars.find((c) => c.id === idA);
       const b = cars.find((c) => c.id === idB);
       if (a && b) {
@@ -3245,7 +3304,7 @@
   }
 
   // =========================================================================
-  // 9. Пункт 5А: Живой ползунок «На мой бюджет»
+  // 9. Пункт 5А: Живой ползунок «На мой бюджет» и режим «В месяц»
   // =========================================================================
   const BUDGET_STEPS = [
     800000, 900000, 1000000, 1100000, 1200000, 1300000, 1400000, 1500000,
@@ -3255,14 +3314,85 @@
     7000000, 8000000, 10000000, 12000000, 15000000, 18000000, 22000000,
     26000000, 30000000, 35000000, 40000000, null,
   ];
+  const MONTHLY_STEPS = [
+    30000, 35000, 40000, 45000, 50000, 55000, 60000, 65000, 70000, 75000,
+    80000, 85000, 90000, 95000, 100000, 110000, 120000, 130000, 140000, 150000,
+    165000, 180000, 200000, 220000, 250000, 275000, 300000, 325000, 350000, 375000,
+    400000, 420000, 440000, 460000, 480000, 500000, 550000, 600000, 700000, 800000, null,
+  ];
+  const PRICE_QUICK = [
+    [7, "1.5 млн"], [17, "2.5 млн"], [24, "4.0 млн"], [32, "12 млн"], [40, "Все"],
+  ];
+  const MONTHLY_QUICK = [
+    [3, "45 тыс"], [9, "75 тыс"], [16, "120 тыс"], [24, "250 тыс"], [40, "Все"],
+  ];
+
+  function monthlyOwnershipEstimate(car) {
+    const price = Number(car?.priceNum || 0);
+    if (!price) return 0;
+    const rate = Number(data.marketDefaults?.avgCreditRate || 20);
+    const loan = price * 0.8;
+    const months = 60;
+    const mRate = rate / 100 / 12;
+    let credit = loan / months;
+    if (mRate > 0) {
+      const pow = Math.pow(1 + mRate, months);
+      credit = (loan * (mRate * pow)) / (pow - 1);
+    }
+    let upkeep = 0;
+    if (car.ownership && !car.ownership.unavailable) {
+      const parts = yearlyExpenses(car.ownership, 15000, price, false);
+      upkeep = parts.reduce((sum, v) => sum + (Number.isFinite(v) ? v : 0), 0) / 12;
+    }
+    return Math.round(credit + upkeep);
+  }
+
+  function fmtMonthly(val) {
+    return `${Math.round(val).toLocaleString("ru-RU")} ₽/мес`;
+  }
+
+  function renderBudgetQuickPills() {
+    const wrap = document.querySelector(".budget-finder-quick");
+    if (!wrap) return;
+    const defs = state.budgetMode === "monthly" ? MONTHLY_QUICK : PRICE_QUICK;
+    wrap.innerHTML = defs
+      .map(([step, label]) => `<button type="button" class="budget-quick-pill" data-budget-step="${step}">${label}</button>`)
+      .join("");
+    wrap.querySelectorAll("[data-budget-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const range = document.getElementById("budgetRange");
+        const step = Number(btn.dataset.budgetStep);
+        if (range) range.value = String(step);
+        updateBudgetUi(step);
+        sfx.tick();
+        haptic("light");
+        renderCatalog();
+      });
+    });
+  }
 
   function updateBudgetUi(stepIdx) {
-    const val = BUDGET_STEPS[stepIdx] ?? null;
-    state.maxBudget = val;
+    const isMonthly = state.budgetMode === "monthly";
+    const val = isMonthly ? (MONTHLY_STEPS[stepIdx] ?? null) : (BUDGET_STEPS[stepIdx] ?? null);
+    if (isMonthly) {
+      state.maxMonthly = val || 0;
+      state.maxBudget = null;
+    } else {
+      state.maxBudget = val;
+      state.maxMonthly = 0;
+    }
+
+    const prefixEl = document.getElementById("budgetFinderPrefix");
+    if (prefixEl) prefixEl.textContent = isMonthly ? "Платеж до:" : "Мой бюджет до:";
 
     const labelEl = document.getElementById("budgetFinderVal");
     if (labelEl) {
-      labelEl.textContent = val ? fmtShortPrice(val) : "Любой";
+      labelEl.textContent = val ? (isMonthly ? fmtMonthly(val) : fmtShortPrice(val)) : "Любой";
+    }
+
+    const range = document.getElementById("budgetRange");
+    if (range) {
+      range.setAttribute("aria-label", isMonthly ? "Максимальный ежемесячный платёж" : "Максимальный бюджет покупки");
     }
 
     document.querySelectorAll("[data-budget-step]").forEach((btn) => {
@@ -3273,6 +3403,31 @@
     if (!insightEl) return;
     if (!val) {
       insightEl.hidden = true;
+      return;
+    }
+
+    if (isMonthly) {
+      const fit = cars.filter((c) => (c.priceNum || 0) > 0 && monthlyOwnershipEstimate(c) <= val);
+      const fitNew = fit.filter((c) => c.marketStatus === "new" || c.marketStatus === "import");
+      const fitUsed = fit.filter((c) => c.marketStatus === "used");
+      insightEl.hidden = false;
+      if (!fit.length) {
+        insightEl.innerHTML = `<span>До <strong>${fmtMonthly(val)}</strong> в базе пока нет версий — сдвинь ползунок правее (кредит 5 лет, взнос 20% + бензин, ТО, налог).</span>`;
+        return;
+      }
+      const parts = [];
+      if (fitNew.length) {
+        const bestNew = [...fitNew].sort((a, b) => (b.priceNum || 0) - (a.priceNum || 0))[0];
+        parts.push(`<strong>${fitNew.length} новых</strong> (топ: ${escapeHtml(bestNew.groupName)} ${escapeHtml(bestNew.tabLabel)})`);
+      }
+      if (fitUsed.length) {
+        const bestUsed = [...fitUsed].sort((a, b) => (b.hp || 0) - (a.hp || 0))[0];
+        parts.push(`<strong>${fitUsed.length} с пробегом</strong> (до ${escapeHtml(bestUsed.groupName)} ${escapeHtml(bestUsed.genShort)})`);
+      }
+      insightEl.innerHTML = `
+        <span>До <strong>${fmtMonthly(val)}</strong> (кредит 5 лет, 20% взнос + бензин, ТО, налог): ${parts.join(" и ")}.</span>
+        <span class="budget-insight-tag">Найдено: ${fit.length} версий</span>
+      `;
       return;
     }
 
@@ -3319,17 +3474,27 @@
       renderCatalog();
     });
 
-    document.querySelectorAll("[data-budget-step]").forEach((btn) => {
+    document.querySelectorAll("[data-budget-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const step = Number(btn.dataset.budgetStep);
-        range.value = String(step);
-        lastStep = step;
-        updateBudgetUi(step);
+        const mode = btn.dataset.budgetMode === "monthly" ? "monthly" : "price";
+        if (state.budgetMode === mode) return;
+        state.budgetMode = mode;
+        document.querySelectorAll("[data-budget-mode]").forEach((b) => {
+          const active = b.dataset.budgetMode === mode;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        range.value = "40";
+        lastStep = 40;
+        renderBudgetQuickPills();
+        updateBudgetUi(40);
         sfx.tick();
         haptic("light");
         renderCatalog();
       });
     });
+
+    renderBudgetQuickPills();
   }
 
   // =========================================================================

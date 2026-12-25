@@ -1,5 +1,6 @@
+// Автогенерация из data/catalog_extended.json + REVARO-Прайсы-РФ.csv
 window.REVARO_DATA = {
-  "updated": "15.12.2026",
+  "updated": "25.12.2026",
   "count": 76,
   "modelCount": 23,
   "generationCount": 38,
@@ -7,11 +8,11 @@ window.REVARO_DATA = {
     "cbrKeyRate": 14,
     "avgCreditRate": 20,
     "fuelPrices": {
-      "АИ-92": 71.62,
-      "АИ-95": 77.86,
-      "АИ-100": 104.7
+      "АИ-92": 72.55,
+      "АИ-95": 78.93,
+      "АИ-100": 105.45
     },
-    "sourceNote": "Россия, 07.12.2026. Для АИ-100 взята средняя цена бензина АИ-98 и выше. Ставка кредита задаётся пользователем."
+    "sourceNote": "Россия, 21.12.2026 (Росстат). Для АИ-100 взята средняя цена бензина АИ-98 и выше. Ставка ЦБ РФ на 18.12.2026 — 14%. Ставка кредита задаётся пользователем."
   },
   "pdfUrl": "assets/REVARO-dec-13.pdf",
   "tablePreview": "assets/dec-preview.jpg",
@@ -51,8 +52,8 @@ window.REVARO_DATA = {
       "priceNum": 1631000,
       "basePriceNum": 1631000,
       "discount": 0,
-      "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе.",
-      "date": "13.12.2026",
+      "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе. Базовая РРЦ седана стартует от 1 558 000 ₽; с 01.01.2027 АВТОВАЗ объявил плановую индексацию ~1%.",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "gov",
@@ -72,7 +73,7 @@ window.REVARO_DATA = {
         "osago": 8800,
         "kaskoPct": 3.9,
         "serviceYear": 22000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3286
       },
       "retina": "assets/studio/hd/vesta.webp",
@@ -119,7 +120,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1815000,
       "discount": 0,
       "notes": "Цена за универсал с механикой до скидок.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "gov",
@@ -139,7 +140,7 @@ window.REVARO_DATA = {
         "osago": 8800,
         "kaskoPct": 3.9,
         "serviceYear": 22000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3286
       },
       "retina": "assets/studio/hd/sw.webp",
@@ -186,7 +187,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1792000,
       "discount": 0,
       "notes": "Рекомендованная цена седана Cross в исполнении «Практик ʼ25» без учёта акций.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "new"
@@ -205,7 +206,7 @@ window.REVARO_DATA = {
         "osago": 9100,
         "kaskoPct": 3.9,
         "serviceYear": 23000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3782
       },
       "retina": "assets/studio/hd/cross.webp",
@@ -252,7 +253,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1912000,
       "discount": 0,
       "notes": "Рекомендованная цена универсала SW Cross в исполнении «Практик ʼ25» без учёта акций.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "new"
@@ -271,7 +272,7 @@ window.REVARO_DATA = {
         "osago": 9100,
         "kaskoPct": 3.9,
         "serviceYear": 23000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3782
       },
       "retina": "assets/studio/hd/sw-cross.webp",
@@ -318,7 +319,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2325000,
       "discount": 0,
       "notes": "От LADA Sport: заниженная подвеска, усиленные тормоза, обвес, спорткресла, 2 патрубка выхлопа",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new"
@@ -337,7 +338,7 @@ window.REVARO_DATA = {
         "osago": 9400,
         "kaskoPct": 4.1,
         "serviceYear": 26000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 3658
       },
       "retina": "assets/studio/hd/sportline.webp",
@@ -382,7 +383,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2352000,
       "discount": 0,
       "notes": "Седан с мотором 1,8 л и шестиступенчатой механикой. На фото дилера видны чёрные колёса, узкая красная вставка в бампере и спойлер на крышке багажника.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new"
@@ -403,7 +404,7 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 4.2,
         "serviceYear": 28000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 5145
       },
       "retina": "assets/studio/hd/vesta-sport-ng.webp",
@@ -450,7 +451,7 @@ window.REVARO_DATA = {
       "basePriceNum": 950000,
       "discount": 0,
       "notes": "Лучший выбор на вторичке — 1.6 106 л.с. на 5МКП или 1.6 H4M (113 л.с.) на CVT; робота АМТ лучше избегать",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used"
@@ -469,7 +470,7 @@ window.REVARO_DATA = {
         "osago": 8500,
         "kaskoPct": 4.2,
         "serviceYear": 24000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3286
       },
       "retina": "assets/studio/hd/old-vesta.webp",
@@ -514,7 +515,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1120000,
       "discount": 0,
       "notes": "Ликвидный универсал; с 2019 года доступна связка 1.6 Nissan H4M + вариатор Jatco",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used"
@@ -533,7 +534,7 @@ window.REVARO_DATA = {
         "osago": 8500,
         "kaskoPct": 4.2,
         "serviceYear": 24000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3286
       },
       "retina": "assets/studio/hd/old-sw.webp",
@@ -578,7 +579,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1080000,
       "discount": 0,
       "notes": "Редкий высокий седан (203 мм клиренс); дисковые тормоза сзади и 17\" колёса в базе",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used"
@@ -597,7 +598,7 @@ window.REVARO_DATA = {
         "osago": 8800,
         "kaskoPct": 4.2,
         "serviceYear": 25000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3782
       },
       "retina": "assets/studio/hd/old-cross.webp",
@@ -642,7 +643,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1250000,
       "discount": 0,
       "notes": "Хит вторички: 203 мм клиренс, задние дисковые тормоза, практичный багажник; у 1.8 проверять масложор",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used"
@@ -661,7 +662,7 @@ window.REVARO_DATA = {
         "osago": 8900,
         "kaskoPct": 4.2,
         "serviceYear": 25000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3782
       },
       "retina": "assets/studio/hd/old-sw-cross.webp",
@@ -706,7 +707,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1500000,
       "discount": 0,
       "notes": "9.6 с до 100; крепкая МКП Renault JR5, широкие передние крылья, тормоза 300 мм; смотреть историю ДТП и чип",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used"
@@ -725,7 +726,7 @@ window.REVARO_DATA = {
         "osago": 9600,
         "kaskoPct": 4.5,
         "serviceYear": 30000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 5075
       },
       "retina": "assets/studio/hd/evo-cgi-vesta-sport-before.webp",
@@ -770,7 +771,7 @@ window.REVARO_DATA = {
       "basePriceNum": 19990000,
       "discount": 0,
       "notes": "Предложения новых седанов в Москве. Цены под индивидуальный заказ могут отличаться.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -785,9 +786,9 @@ window.REVARO_DATA = {
         "assets/original/bmw-m5-g90-1.webp",
         "assets/original/bmw-m5-g90-2.webp",
         "assets/original/bmw-m5-g90-3.webp",
-        "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
-        "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
-        "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
+        "assets/original/bmw-m5-g90-front-hq.webp",
+        "assets/original/bmw-m5-g90-detail-hq.webp",
+        "assets/original/bmw-m5-g90-rear-hq.webp"
       ],
       "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
       "ownership": {
@@ -798,7 +799,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.5,
         "serviceYear": 220000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 109050
       },
       "retina": "assets/studio/hd/evo-cgi-bmw-m5-after.webp",
@@ -843,9 +844,9 @@ window.REVARO_DATA = {
       "altPriceText": "21 500 000 – 24 500 000 ₽",
       "priceNum": 18500000,
       "basePriceNum": 21500000,
-      "discount": 0,
+      "discount": 3000000,
       "notes": "3.6 с до 100; культовый «сарай» с багажником 500–1630 л; реже седана и стабильно на 1.5–2.5 млн дороже",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -869,7 +870,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.5,
         "serviceYear": 230000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 109050
       },
       "retina": "assets/studio/hd/g99.webp",
@@ -914,7 +915,7 @@ window.REVARO_DATA = {
       "basePriceNum": 12200000,
       "discount": 0,
       "notes": "3.3 с до 100; многими считается эталоном M5: легче G90 на 480 кг, отключаемый передний привод (2WD)",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -936,7 +937,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.8,
         "serviceYear": 250000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 93750
       },
       "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
@@ -981,7 +982,7 @@ window.REVARO_DATA = {
       "basePriceNum": 21000000,
       "discount": 0,
       "notes": "3.0 с до 100; минус 70 кг, жёлтые ДХО, карбоновые ковши спереди и сзади, золотые акценты — растёт в цене",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -1003,7 +1004,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.5,
         "serviceYear": 290000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 95250
       },
       "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
@@ -1048,7 +1049,7 @@ window.REVARO_DATA = {
       "basePriceNum": 7500000,
       "discount": 0,
       "notes": "3.4 с до 100; самый доступный вход в полный привод M xDrive; обязательно делать эндоскопию цилиндров S63",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "used",
@@ -1069,7 +1070,7 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 4.2,
         "serviceYear": 260000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 90000
       },
       "retina": "assets/studio/hd/f90.webp",
@@ -1114,7 +1115,7 @@ window.REVARO_DATA = {
       "basePriceNum": 9200000,
       "discount": 0,
       "notes": "3.3 с до 100; более жёсткие опоры двигателя, занижение 7 мм и спортивный выхлоп M Sport в стандарте",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "used",
@@ -1135,7 +1136,7 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 4.1,
         "serviceYear": 270000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 93750
       },
       "retina": "assets/studio/hd/f90.webp",
@@ -1180,7 +1181,7 @@ window.REVARO_DATA = {
       "basePriceNum": 3150000,
       "discount": 0,
       "notes": "4.3 с до 100; задний привод и лютый момент; обязателен запас 500–800 тыс. ₽ на вкладыши, форсунки и охлаждение",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "used"
@@ -1199,7 +1200,7 @@ window.REVARO_DATA = {
         "osago": 16500,
         "kaskoPct": 4.8,
         "serviceYear": 320000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 84000
       },
       "retina": "assets/studio/hd/f10.webp",
@@ -1244,7 +1245,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4300000,
       "discount": 0,
       "notes": "4.2 с до 100; новый M-руль, доработанный мотор, LED-оптика и пакет Competition (575 л.с. + жёсткое шасси)",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "used"
@@ -1263,7 +1264,7 @@ window.REVARO_DATA = {
         "osago": 16500,
         "kaskoPct": 4.6,
         "serviceYear": 300000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 86250
       },
       "retina": "assets/studio/hd/f10.webp",
@@ -1308,7 +1309,7 @@ window.REVARO_DATA = {
       "basePriceNum": 20790000,
       "discount": 0,
       "notes": "Цена из объявления о новой Carrera 394 л.с. Уточни доступность конкретного автомобиля.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -1329,7 +1330,7 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 3.2,
         "serviceYear": 260000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 59100
       },
       "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -1374,9 +1375,9 @@ window.REVARO_DATA = {
       "altPriceText": "29 000 000 – 32 000 000 ₽",
       "priceNum": 26000000,
       "basePriceNum": 30000000,
-      "discount": 0,
+      "discount": 4000000,
       "notes": "3.0 с до 100; первый гибридный 911 с электротурбиной без турбоямы и подруливающей задней осью в базе",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -1398,7 +1399,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 290000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 81150
       },
       "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -1441,9 +1442,9 @@ window.REVARO_DATA = {
       "altPriceText": "36 000 000 – 40 000 000 ₽",
       "priceNum": 32000000,
       "basePriceNum": 37000000,
-      "discount": 0,
+      "discount": 5000000,
       "notes": "3.4 с до 100; укороченная на 8% главная пара, опциональный пакет Weissach даже для обычного GT3",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -1464,7 +1465,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 340000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 76500
       },
       "retina": "assets/studio/hd/gt3.webp",
@@ -1507,9 +1508,9 @@ window.REVARO_DATA = {
       "altPriceText": "42 000 000 – 46 500 000 ₽",
       "priceNum": 37000000,
       "basePriceNum": 43000000,
-      "discount": 0,
+      "discount": 6000000,
       "notes": "2.5 с до 100; самый быстрый дорожный 911 в истории — двойной электронаддув и динамика гиперкара круглый год",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -1531,7 +1532,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 350000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 106650
       },
       "retina": "assets/studio/hd/turbo.webp",
@@ -1574,9 +1575,9 @@ window.REVARO_DATA = {
       "altPriceText": "42 000 000 – 50 000 000 ₽",
       "priceNum": 39900000,
       "basePriceNum": 42000000,
-      "discount": 0,
+      "discount": 2100000,
       "notes": "3.2 с до 100; прижим 860 кг + DRS; Нюрбургринг 6:49.3; версии с пакетом Weissach до 60 млн ₽",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel",
@@ -1599,7 +1600,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.2,
         "serviceYear": 360000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 78750
       },
       "retina": "assets/studio/hd/rs.webp",
@@ -1644,7 +1645,7 @@ window.REVARO_DATA = {
       "basePriceNum": 15200000,
       "discount": 0,
       "notes": "3.5–4.0 с до 100; идеальный баланс на каждый день — дешевле нового 992.2 почти на 10 млн ₽",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -1665,7 +1666,7 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 3.4,
         "serviceYear": 260000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 67500
       },
       "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -1710,7 +1711,7 @@ window.REVARO_DATA = {
       "basePriceNum": 22500000,
       "discount": 0,
       "notes": "2.7 с до 100 без гибрида; чистая механика и один из самых надёжных суперкаров на каждый день",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -1731,7 +1732,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.3,
         "serviceYear": 310000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 97500
       },
       "retina": "assets/studio/hd/turbo.webp",
@@ -1776,7 +1777,7 @@ window.REVARO_DATA = {
       "basePriceNum": 31000000,
       "discount": 0,
       "notes": "3.4 с до 100; передняя двухрычажная подвеска от гоночного RSR, атмосферный визг до 9000 об/мин",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -1796,7 +1797,7 @@ window.REVARO_DATA = {
         "osago": 18000,
         "kaskoPct": 3.3,
         "serviceYear": 340000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 76500
       },
       "retina": "assets/studio/hd/gt3.webp",
@@ -1841,7 +1842,7 @@ window.REVARO_DATA = {
       "basePriceNum": 9200000,
       "discount": 0,
       "notes": "3.9 с до 100 (Carrera S); отличный вход в мир современных 911 — без налога на роскошь для 2016–2018 гг.",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "used",
@@ -1861,7 +1862,7 @@ window.REVARO_DATA = {
         "osago": 17000,
         "kaskoPct": 3.8,
         "serviceYear": 250000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 63000
       },
       "retina": "assets/studio/hd/studio-porsche-911-before.webp",
@@ -1906,7 +1907,7 @@ window.REVARO_DATA = {
       "basePriceNum": 16800000,
       "discount": 0,
       "notes": "2.9 с до 100; легендарная надёжность мотора 3.8 и пуленепробиваемая PDK; смотреть состояние керамики PCCB",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -1927,7 +1928,7 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 3.6,
         "serviceYear": 290000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 87000
       },
       "retina": "assets/studio/hd/turbo.webp",
@@ -1972,7 +1973,7 @@ window.REVARO_DATA = {
       "basePriceNum": 20500000,
       "discount": 0,
       "notes": "3.4 с до 100; исправленный после 991.1 мотор 4.0 на жёстких толкателях — держит цену годами",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -1992,7 +1993,7 @@ window.REVARO_DATA = {
         "osago": 17500,
         "kaskoPct": 3.5,
         "serviceYear": 320000,
-        "fuelPrice": 104.7,
+        "fuelPrice": 105.45,
         "taxYear": 75000
       },
       "retina": "assets/studio/hd/gt3.webp",
@@ -2037,7 +2038,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4099900,
       "discount": 300000,
       "notes": "Новое поколение IV на 8-АКПП Aisin и впервые с полным приводом 4WD; спеццены по трейд-ин и кредиту",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2058,7 +2059,7 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 44000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 17625
       },
       "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
@@ -2111,9 +2112,9 @@ window.REVARO_DATA = {
       "altPriceText": "без дилерской гарантии",
       "priceNum": 3250000,
       "basePriceNum": 3500000,
-      "discount": 0,
+      "discount": 250000,
       "notes": "Привоз из Китая на 500–700 тыс. дешевле дилерского 2.0T, но без официальной гарантии и нужна русификация",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "parallel",
@@ -2134,7 +2135,7 @@ window.REVARO_DATA = {
         "osago": 11800,
         "kaskoPct": 3.8,
         "serviceYear": 40000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 9600
       },
       "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
@@ -2187,7 +2188,7 @@ window.REVARO_DATA = {
       "basePriceNum": 3525900,
       "discount": 685900,
       "notes": "Цена с максимальной выгодой на прежнюю серию. Уточни год выпуска и условия у дилера.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2207,7 +2208,7 @@ window.REVARO_DATA = {
         "osago": 11500,
         "kaskoPct": 3.6,
         "serviceYear": 38000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 8900
       },
       "retina": "assets/studio/hd/cs75.webp",
@@ -2260,9 +2261,9 @@ window.REVARO_DATA = {
       "altPriceText": "от 3 699 900 ₽",
       "priceNum": 2700000,
       "basePriceNum": 3699900,
-      "discount": 0,
+      "discount": 999900,
       "notes": "Отличная динамика 2.0T + надёжный Aisin, но только передний привод; на вторичке живые от 2.2 млн ₽",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2282,7 +2283,7 @@ window.REVARO_DATA = {
         "osago": 12400,
         "kaskoPct": 3.6,
         "serviceYear": 42000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 16950
       },
       "retina": "assets/studio/hd/cs75.webp",
@@ -2335,7 +2336,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1700000,
       "discount": 0,
       "notes": "Надёжная связка мотора BlueCore и автомата Aisin; проверять антикоррозийку и наличие запчастей по кузову",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used",
@@ -2355,7 +2356,7 @@ window.REVARO_DATA = {
         "osago": 11200,
         "kaskoPct": 4,
         "serviceYear": 38000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 8350
       },
       "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
@@ -2408,7 +2409,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2100000,
       "discount": 0,
       "notes": "Улучшенная шумоизоляция и 8-АКПП вместо 6-ступки; золотая середина вторички до 2.2 млн ₽",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "used",
@@ -2428,7 +2429,7 @@ window.REVARO_DATA = {
         "osago": 11500,
         "kaskoPct": 3.8,
         "serviceYear": 38000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 8900
       },
       "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
@@ -2481,7 +2482,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4449000,
       "discount": 450000,
       "notes": "Классический автомат, клиренс 220 мм и BorgWarner XWD; на 200 тыс. дешевле топа (без панорамы и Sony)",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2504,7 +2505,7 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 48000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 18375
       },
       "retina": "assets/studio/hd/jetour.webp",
@@ -2551,7 +2552,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4649000,
       "discount": 240000,
       "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2573,7 +2574,7 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 48000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 18375
       },
       "retina": "assets/studio/hd/jetour.webp",
@@ -2620,7 +2621,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4159000,
       "discount": 80000,
       "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2640,7 +2641,7 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 46000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 18375
       },
       "retina": "assets/studio/hd/jetour.webp",
@@ -2687,7 +2688,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4449000,
       "discount": 160000,
       "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2707,7 +2708,7 @@ window.REVARO_DATA = {
         "osago": 13000,
         "kaskoPct": 3.7,
         "serviceYear": 46000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 18375
       },
       "retina": "assets/studio/hd/jetour.webp",
@@ -2754,7 +2755,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4500000,
       "discount": 0,
       "notes": "Запас хода >1000 км, питание 220В для кемпинга; налог зависит от расчёта 30-минутной мощности ЭПТС",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "parallel",
@@ -2774,7 +2775,7 @@ window.REVARO_DATA = {
         "osago": 13500,
         "kaskoPct": 3.9,
         "serviceYear": 52000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 16500
       },
       "retina": "assets/studio/hd/shanhai.webp",
@@ -2817,9 +2818,9 @@ window.REVARO_DATA = {
       "altPriceText": "батарея 43.2 кВт·ч",
       "priceNum": 5250000,
       "basePriceNum": 5500000,
-      "discount": 0,
+      "discount": 250000,
       "notes": "Топовый гибридный внедорожник с электроприводом задней оси, 650 Н·м и танковым разворотом; без гарантии РФ",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "parallel",
@@ -2840,7 +2841,7 @@ window.REVARO_DATA = {
         "osago": 14000,
         "kaskoPct": 3.9,
         "serviceYear": 55000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 18675
       },
       "retina": "assets/studio/hd/shanhai.webp",
@@ -2885,7 +2886,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4349000,
       "discount": 350000,
       "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2908,7 +2909,7 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 47000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 17850
       },
       "retina": "assets/studio/hd/k50.webp",
@@ -2955,7 +2956,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4649000,
       "discount": 350000,
       "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -2978,7 +2979,7 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 47000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 17850
       },
       "retina": "assets/studio/hd/k50.webp",
@@ -3025,7 +3026,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4799000,
       "discount": 350000,
       "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -3048,7 +3049,7 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 47000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 17850
       },
       "retina": "assets/studio/hd/k50.webp",
@@ -3095,7 +3096,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1899000,
       "discount": 0,
       "notes": "клиренс 210 мм, LED-оптика, мультимедиа",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "new"
@@ -3116,7 +3117,7 @@ window.REVARO_DATA = {
         "osago": 9500,
         "kaskoPct": 3.8,
         "serviceYear": 26000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3720
       },
       "retina": "assets/studio/hd/azimut.webp",
@@ -3171,7 +3172,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1989000,
       "discount": 0,
       "notes": "Мотор 1,8 л в паре с вариатором. Стоимость указана без скидок дилера.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "new"
@@ -3192,7 +3193,7 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 3.8,
         "serviceYear": 27000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 4620
       },
       "retina": "assets/studio/hd/azimut.webp",
@@ -3247,7 +3248,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2149000,
       "discount": 0,
       "notes": "6 подушек, 2-зонный климат, полный зимний пакет, цифровая приборка и камеры кругового обзора",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new"
@@ -3268,7 +3269,7 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 3.8,
         "serviceYear": 27000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 4620
       },
       "retina": "assets/studio/hd/azimut.webp",
@@ -3323,7 +3324,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2439000,
       "discount": 0,
       "notes": "Панорамная крыша, электропривод двери багажника и ассистенты водителя. Цена без скидок.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new"
@@ -3344,7 +3345,7 @@ window.REVARO_DATA = {
         "osago": 10000,
         "kaskoPct": 3.8,
         "serviceYear": 28000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 4620
       },
       "retina": "assets/studio/hd/azimut.webp",
@@ -3399,7 +3400,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2900000,
       "discount": 550000,
       "notes": "Удлинённая база 2 688 мм (SAIC-VW); привычный VAG, но нет заводской гарантии РФ и нужна русификация",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "parallel",
@@ -3420,7 +3421,7 @@ window.REVARO_DATA = {
         "osago": 11200,
         "kaskoPct": 4,
         "serviceYear": 46000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 5250
       },
       "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
@@ -3467,7 +3468,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2650000,
       "discount": 0,
       "notes": "Европейская сборка, отличная эргономика и матричный свет; машины 2022–23 с пробегом от 1.9–2.1 млн ₽",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "parallel",
@@ -3488,7 +3489,7 @@ window.REVARO_DATA = {
         "osago": 11200,
         "kaskoPct": 4,
         "serviceYear": 48000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 5250
       },
       "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
@@ -3533,7 +3534,7 @@ window.REVARO_DATA = {
       "basePriceNum": 3200000,
       "discount": 0,
       "notes": "7.0 с до 100; чёрный антихром, спорткресла, мокрая DSG DQ381 и полный привод — самый драйвовый Karoq",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "parallel",
@@ -3555,7 +3556,7 @@ window.REVARO_DATA = {
         "osago": 12200,
         "kaskoPct": 4.1,
         "serviceYear": 54000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 9500
       },
       "retina": "assets/studio/hd/karoq.webp",
@@ -3600,7 +3601,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1620000,
       "discount": 0,
       "notes": "Максимальная простота и ресурс, классический 6-АКПП Aisin, но скромная трассовая динамика (11.2 с до 100)",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used",
@@ -3621,7 +3622,7 @@ window.REVARO_DATA = {
         "osago": 9800,
         "kaskoPct": 4.2,
         "serviceYear": 34000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 3410
       },
       "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -3666,7 +3667,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1890000,
       "discount": 0,
       "notes": "8.8 с до 100; золотая связка для РФ — бодрый 1.4 TSI + неубиваемый 8-ступенчатый автомат Aisin",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used",
@@ -3687,7 +3688,7 @@ window.REVARO_DATA = {
         "osago": 11000,
         "kaskoPct": 4.1,
         "serviceYear": 40000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 5250
       },
       "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -3732,7 +3733,7 @@ window.REVARO_DATA = {
       "basePriceNum": 2050000,
       "discount": 0,
       "notes": "Надёжная мокрая 6-DSG DQ250, многорычажка сзади и полный привод Haldex — отличный зимний кроссовер",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "used",
@@ -3753,7 +3754,7 @@ window.REVARO_DATA = {
         "osago": 11200,
         "kaskoPct": 4.1,
         "serviceYear": 44000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 5250
       },
       "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -3798,7 +3799,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1752000,
       "discount": 0,
       "notes": "Новый мотор 1.8 (90 л.с.); клиренс 255 мм; самоблоки; оцинкованные панели и подушка водителя",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "new",
@@ -3820,7 +3821,7 @@ window.REVARO_DATA = {
         "osago": 8200,
         "kaskoPct": 3.8,
         "serviceYear": 24000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 1260
       },
       "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
@@ -3867,7 +3868,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1517000,
       "discount": 0,
       "notes": "Металлические бамперы, усиленная подвеска и самоблоки; проще и дешевле чинить после жёсткого бездорожья",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used",
@@ -3887,7 +3888,7 @@ window.REVARO_DATA = {
         "osago": 8000,
         "kaskoPct": 3.9,
         "serviceYear": 23000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 1162
       },
       "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
@@ -3932,7 +3933,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1575000,
       "discount": 0,
       "notes": "Агрессивная решётка, пластиковые бамперы, защита порогов, расширители арок и противотуманки",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used",
@@ -3952,7 +3953,7 @@ window.REVARO_DATA = {
         "osago": 8000,
         "kaskoPct": 3.9,
         "serviceYear": 24000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 1162
       },
       "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
@@ -3997,7 +3998,7 @@ window.REVARO_DATA = {
       "basePriceNum": 1050000,
       "discount": 0,
       "notes": "Самый доступный заводской Bronto с самоблоками и кондиционером; внимательно смотреть коррозию и мосты",
-      "date": "08.12.2026",
+      "date": "25.12.2026",
       "tier": "under-2",
       "tags": [
         "used",
@@ -4018,7 +4019,7 @@ window.REVARO_DATA = {
         "osago": 7900,
         "kaskoPct": 4.2,
         "serviceYear": 26000,
-        "fuelPrice": 71.62,
+        "fuelPrice": 72.55,
         "taxYear": 1162
       },
       "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
@@ -4063,7 +4064,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4419000,
       "discount": 250000,
       "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -4086,7 +4087,7 @@ window.REVARO_DATA = {
         "osago": 12500,
         "kaskoPct": 3.6,
         "serviceYear": 45000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 10000
       },
       "retina": "assets/studio/hd/k50.webp",
@@ -4133,7 +4134,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4719000,
       "discount": 250000,
       "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -4156,7 +4157,7 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 47000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 17850
       },
       "retina": "assets/studio/hd/k50.webp",
@@ -4203,7 +4204,7 @@ window.REVARO_DATA = {
       "basePriceNum": 4869000,
       "discount": 250000,
       "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-      "date": "13.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "new",
@@ -4226,7 +4227,7 @@ window.REVARO_DATA = {
         "osago": 12800,
         "kaskoPct": 3.6,
         "serviceYear": 47000,
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "taxYear": 17850
       },
       "retina": "assets/studio/hd/k50.webp",
@@ -4280,7 +4281,7 @@ window.REVARO_DATA = {
       ],
       "ownership": {
         "fuelType": "АИ-95",
-        "fuelPrice": 77.86,
+        "fuelPrice": 78.93,
         "consumption": 0,
         "taxHp": null,
         "taxYear": null,
@@ -4289,14 +4290,14 @@ window.REVARO_DATA = {
         "kaskoPct": 0,
         "unavailable": true
       },
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "source": "https://liautoofficial.ru/about/brand/news/v-rossii-otkryt-priem-predzakazov-na-novyi-li-l6/",
       "sourceLabel": "Li Auto · трейд-ин",
       "priceNum": 7990000,
       "basePriceNum": 8290000,
       "priceText": "от 7 990 000 ₽ (трейд-ин)",
       "altPriceText": "8 290 000 ₽",
-      "altPriceLabel": "Без скидки",
+      "altPriceLabel": "РРЦ оф. импорт",
       "discount": 300000,
       "notes": "5.4 с до 100; батарея 51 кВт·ч (до 245 км EV / 1 040 км суммарно); официальная гарантия РФ и Яндекс",
       "cover": "assets/studio/card/li.webp",
@@ -4335,14 +4336,14 @@ window.REVARO_DATA = {
       "hp": null,
       "kpp": "6МКП / 7-DCT",
       "drive": "Передний / 4WD",
-      "priceText": "2 050 000 – 2 550 000 ₽",
-      "priceNum": 2050000,
-      "basePriceNum": 2050000,
+      "priceText": "от 2 099 000 ₽",
+      "priceNum": 2099000,
+      "basePriceNum": 2099000,
       "discount": 0,
-      "altPriceText": "от 1 850 000 ₽",
-      "altPriceLabel": "По акции",
+      "altPriceText": "до 2 949 000 ₽",
+      "altPriceLabel": "Топ Техно+ 4WD",
       "notes": "Ориентир REVARO на 15.12.2026. Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new"
@@ -4357,7 +4358,7 @@ window.REVARO_DATA = {
       "cover": "assets/studio/card/haval-jolion.webp",
       "retina": "assets/studio/hd/haval-jolion.webp",
       "source": "https://haval.ru/models/haval-jolion/",
-      "sourceLabel": "Haval · модель",
+      "sourceLabel": "Haval · РРЦ",
       "ownership": {
         "unavailable": true,
         "consumption": 0,
@@ -4407,10 +4408,10 @@ window.REVARO_DATA = {
       "priceNum": 3490000,
       "basePriceNum": 3490000,
       "discount": 0,
-      "altPriceText": "",
-      "altPriceLabel": "",
+      "altPriceText": "3 049 000 – 4 200 000 ₽",
+      "altPriceLabel": "Линейка 2WD–4WD",
       "notes": "Ориентир REVARO на 15.12.2026. В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -4473,14 +4474,14 @@ window.REVARO_DATA = {
       "hp": 238,
       "kpp": "8-АКПП Aisin",
       "drive": "Полный AWD",
-      "priceText": "4 100 000 – 5 050 000 ₽",
-      "priceNum": 4100000,
-      "basePriceNum": 4100000,
-      "discount": 0,
-      "altPriceText": "",
-      "altPriceLabel": "",
+      "priceText": "от 4 409 990 ₽",
+      "priceNum": 4409990,
+      "basePriceNum": 4599000,
+      "discount": 189010,
+      "altPriceText": "4 599 000 – 4 899 000 ₽",
+      "altPriceLabel": "РРЦ без скидок",
       "notes": "Ориентир REVARO на 15.12.2026. Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -4499,7 +4500,7 @@ window.REVARO_DATA = {
       "cover": "assets/studio/card/geely-monjaro.webp",
       "retina": "assets/studio/hd/geely-monjaro.webp",
       "source": "https://www.geely-motors.com/model/monjaro/",
-      "sourceLabel": "Geely · модель",
+      "sourceLabel": "Geely · спеццена",
       "ownership": {
         "unavailable": true,
         "consumption": 0,
@@ -4545,14 +4546,14 @@ window.REVARO_DATA = {
       "hp": 200,
       "kpp": "7-DCT",
       "drive": "Передний",
-      "priceText": "3 330 000 – 3 430 000 ₽",
-      "priceNum": 3330000,
-      "basePriceNum": 3330000,
-      "discount": 0,
-      "altPriceText": "",
-      "altPriceLabel": "",
+      "priceText": "от 3 079 990 ₽",
+      "priceNum": 3079990,
+      "basePriceNum": 3434990,
+      "discount": 355000,
+      "altPriceText": "до 3 434 990 ₽",
+      "altPriceLabel": "РРЦ Flagship",
       "notes": "Ориентир REVARO на 15.12.2026. Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new"
@@ -4566,7 +4567,7 @@ window.REVARO_DATA = {
       "cover": "assets/studio/card/geely-preface.webp",
       "retina": "assets/studio/hd/geely-preface.webp",
       "source": "https://www.geely-motors.com/model/geely-preface/",
-      "sourceLabel": "Geely · модель",
+      "sourceLabel": "Geely · спеццена",
       "ownership": {
         "unavailable": true,
         "consumption": 0,
@@ -4612,14 +4613,14 @@ window.REVARO_DATA = {
       "hp": 220,
       "kpp": "8-АКПП Aisin",
       "drive": "Рама · Полный 4WD",
-      "priceText": "4 100 000 – 5 250 000 ₽",
-      "priceNum": 4100000,
-      "basePriceNum": 4100000,
+      "priceText": "от 4 399 000 ₽",
+      "priceNum": 4399000,
+      "basePriceNum": 4399000,
       "discount": 0,
-      "altPriceText": "",
-      "altPriceLabel": "",
+      "altPriceText": "до 5 249 000 ₽",
+      "altPriceLabel": "Топ Сити Премиум",
       "notes": "Ориентир REVARO на 15.12.2026. Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "new",
@@ -4634,7 +4635,7 @@ window.REVARO_DATA = {
       "cover": "assets/studio/card/tank-300.webp",
       "retina": "assets/studio/hd/tank-300.webp",
       "source": "https://tank.ru/models/tank-300/trims-versions/",
-      "sourceLabel": "Tank · модель",
+      "sourceLabel": "Tank · РРЦ",
       "ownership": {
         "unavailable": true,
         "consumption": 0,
@@ -4687,7 +4688,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "2-4",
       "tags": [
         "used",
@@ -4754,7 +4755,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "used",
@@ -4821,7 +4822,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "used",
@@ -4889,7 +4890,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "4-10",
       "tags": [
         "used",
@@ -4957,7 +4958,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -5025,7 +5026,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "used",
@@ -5093,7 +5094,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel"
@@ -5157,7 +5158,7 @@ window.REVARO_DATA = {
       "altPriceText": "",
       "altPriceLabel": "",
       "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
-      "date": "15.12.2026",
+      "date": "25.12.2026",
       "tier": "sport",
       "tags": [
         "parallel"
@@ -5240,8 +5241,8 @@ window.REVARO_DATA = {
               "priceNum": 1631000,
               "basePriceNum": 1631000,
               "discount": 0,
-              "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе.",
-              "date": "13.12.2026",
+              "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе. Базовая РРЦ седана стартует от 1 558 000 ₽; с 01.01.2027 АВТОВАЗ объявил плановую индексацию ~1%.",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "gov",
@@ -5261,7 +5262,7 @@ window.REVARO_DATA = {
                 "osago": 8800,
                 "kaskoPct": 3.9,
                 "serviceYear": 22000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3286
               },
               "retina": "assets/studio/hd/vesta.webp",
@@ -5308,7 +5309,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1815000,
               "discount": 0,
               "notes": "Цена за универсал с механикой до скидок.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "gov",
@@ -5328,7 +5329,7 @@ window.REVARO_DATA = {
                 "osago": 8800,
                 "kaskoPct": 3.9,
                 "serviceYear": 22000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3286
               },
               "retina": "assets/studio/hd/sw.webp",
@@ -5375,7 +5376,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1792000,
               "discount": 0,
               "notes": "Рекомендованная цена седана Cross в исполнении «Практик ʼ25» без учёта акций.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "new"
@@ -5394,7 +5395,7 @@ window.REVARO_DATA = {
                 "osago": 9100,
                 "kaskoPct": 3.9,
                 "serviceYear": 23000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3782
               },
               "retina": "assets/studio/hd/cross.webp",
@@ -5441,7 +5442,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1912000,
               "discount": 0,
               "notes": "Рекомендованная цена универсала SW Cross в исполнении «Практик ʼ25» без учёта акций.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "new"
@@ -5460,7 +5461,7 @@ window.REVARO_DATA = {
                 "osago": 9100,
                 "kaskoPct": 3.9,
                 "serviceYear": 23000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3782
               },
               "retina": "assets/studio/hd/sw-cross.webp",
@@ -5507,7 +5508,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2325000,
               "discount": 0,
               "notes": "От LADA Sport: заниженная подвеска, усиленные тормоза, обвес, спорткресла, 2 патрубка выхлопа",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new"
@@ -5526,7 +5527,7 @@ window.REVARO_DATA = {
                 "osago": 9400,
                 "kaskoPct": 4.1,
                 "serviceYear": 26000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 3658
               },
               "retina": "assets/studio/hd/sportline.webp",
@@ -5571,7 +5572,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2352000,
               "discount": 0,
               "notes": "Седан с мотором 1,8 л и шестиступенчатой механикой. На фото дилера видны чёрные колёса, узкая красная вставка в бампере и спойлер на крышке багажника.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new"
@@ -5592,7 +5593,7 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 4.2,
                 "serviceYear": 28000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 5145
               },
               "retina": "assets/studio/hd/vesta-sport-ng.webp",
@@ -5651,7 +5652,7 @@ window.REVARO_DATA = {
               "basePriceNum": 950000,
               "discount": 0,
               "notes": "Лучший выбор на вторичке — 1.6 106 л.с. на 5МКП или 1.6 H4M (113 л.с.) на CVT; робота АМТ лучше избегать",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used"
@@ -5670,7 +5671,7 @@ window.REVARO_DATA = {
                 "osago": 8500,
                 "kaskoPct": 4.2,
                 "serviceYear": 24000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3286
               },
               "retina": "assets/studio/hd/old-vesta.webp",
@@ -5715,7 +5716,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1120000,
               "discount": 0,
               "notes": "Ликвидный универсал; с 2019 года доступна связка 1.6 Nissan H4M + вариатор Jatco",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used"
@@ -5734,7 +5735,7 @@ window.REVARO_DATA = {
                 "osago": 8500,
                 "kaskoPct": 4.2,
                 "serviceYear": 24000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3286
               },
               "retina": "assets/studio/hd/old-sw.webp",
@@ -5779,7 +5780,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1080000,
               "discount": 0,
               "notes": "Редкий высокий седан (203 мм клиренс); дисковые тормоза сзади и 17\" колёса в базе",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used"
@@ -5798,7 +5799,7 @@ window.REVARO_DATA = {
                 "osago": 8800,
                 "kaskoPct": 4.2,
                 "serviceYear": 25000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3782
               },
               "retina": "assets/studio/hd/old-cross.webp",
@@ -5843,7 +5844,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1250000,
               "discount": 0,
               "notes": "Хит вторички: 203 мм клиренс, задние дисковые тормоза, практичный багажник; у 1.8 проверять масложор",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used"
@@ -5862,7 +5863,7 @@ window.REVARO_DATA = {
                 "osago": 8900,
                 "kaskoPct": 4.2,
                 "serviceYear": 25000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3782
               },
               "retina": "assets/studio/hd/old-sw-cross.webp",
@@ -5907,7 +5908,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1500000,
               "discount": 0,
               "notes": "9.6 с до 100; крепкая МКП Renault JR5, широкие передние крылья, тормоза 300 мм; смотреть историю ДТП и чип",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used"
@@ -5926,7 +5927,7 @@ window.REVARO_DATA = {
                 "osago": 9600,
                 "kaskoPct": 4.5,
                 "serviceYear": 30000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 5075
               },
               "retina": "assets/studio/hd/evo-cgi-vesta-sport-before.webp",
@@ -5974,8 +5975,8 @@ window.REVARO_DATA = {
           "priceNum": 1631000,
           "basePriceNum": 1631000,
           "discount": 0,
-          "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе.",
-          "date": "13.12.2026",
+          "notes": "Цена за седан с вариатором до скидок. Другие двигатели и комплектации у дилера стоят иначе. Базовая РРЦ седана стартует от 1 558 000 ₽; с 01.01.2027 АВТОВАЗ объявил плановую индексацию ~1%.",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "gov",
@@ -5995,7 +5996,7 @@ window.REVARO_DATA = {
             "osago": 8800,
             "kaskoPct": 3.9,
             "serviceYear": 22000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3286
           },
           "retina": "assets/studio/hd/vesta.webp",
@@ -6042,7 +6043,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1815000,
           "discount": 0,
           "notes": "Цена за универсал с механикой до скидок.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "gov",
@@ -6062,7 +6063,7 @@ window.REVARO_DATA = {
             "osago": 8800,
             "kaskoPct": 3.9,
             "serviceYear": 22000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3286
           },
           "retina": "assets/studio/hd/sw.webp",
@@ -6109,7 +6110,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1792000,
           "discount": 0,
           "notes": "Рекомендованная цена седана Cross в исполнении «Практик ʼ25» без учёта акций.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "new"
@@ -6128,7 +6129,7 @@ window.REVARO_DATA = {
             "osago": 9100,
             "kaskoPct": 3.9,
             "serviceYear": 23000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3782
           },
           "retina": "assets/studio/hd/cross.webp",
@@ -6175,7 +6176,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1912000,
           "discount": 0,
           "notes": "Рекомендованная цена универсала SW Cross в исполнении «Практик ʼ25» без учёта акций.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "new"
@@ -6194,7 +6195,7 @@ window.REVARO_DATA = {
             "osago": 9100,
             "kaskoPct": 3.9,
             "serviceYear": 23000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3782
           },
           "retina": "assets/studio/hd/sw-cross.webp",
@@ -6241,7 +6242,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2325000,
           "discount": 0,
           "notes": "От LADA Sport: заниженная подвеска, усиленные тормоза, обвес, спорткресла, 2 патрубка выхлопа",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new"
@@ -6260,7 +6261,7 @@ window.REVARO_DATA = {
             "osago": 9400,
             "kaskoPct": 4.1,
             "serviceYear": 26000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 3658
           },
           "retina": "assets/studio/hd/sportline.webp",
@@ -6305,7 +6306,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2352000,
           "discount": 0,
           "notes": "Седан с мотором 1,8 л и шестиступенчатой механикой. На фото дилера видны чёрные колёса, узкая красная вставка в бампере и спойлер на крышке багажника.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new"
@@ -6326,7 +6327,7 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 4.2,
             "serviceYear": 28000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 5145
           },
           "retina": "assets/studio/hd/vesta-sport-ng.webp",
@@ -6373,7 +6374,7 @@ window.REVARO_DATA = {
           "basePriceNum": 950000,
           "discount": 0,
           "notes": "Лучший выбор на вторичке — 1.6 106 л.с. на 5МКП или 1.6 H4M (113 л.с.) на CVT; робота АМТ лучше избегать",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used"
@@ -6392,7 +6393,7 @@ window.REVARO_DATA = {
             "osago": 8500,
             "kaskoPct": 4.2,
             "serviceYear": 24000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3286
           },
           "retina": "assets/studio/hd/old-vesta.webp",
@@ -6437,7 +6438,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1120000,
           "discount": 0,
           "notes": "Ликвидный универсал; с 2019 года доступна связка 1.6 Nissan H4M + вариатор Jatco",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used"
@@ -6456,7 +6457,7 @@ window.REVARO_DATA = {
             "osago": 8500,
             "kaskoPct": 4.2,
             "serviceYear": 24000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3286
           },
           "retina": "assets/studio/hd/old-sw.webp",
@@ -6501,7 +6502,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1080000,
           "discount": 0,
           "notes": "Редкий высокий седан (203 мм клиренс); дисковые тормоза сзади и 17\" колёса в базе",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used"
@@ -6520,7 +6521,7 @@ window.REVARO_DATA = {
             "osago": 8800,
             "kaskoPct": 4.2,
             "serviceYear": 25000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3782
           },
           "retina": "assets/studio/hd/old-cross.webp",
@@ -6565,7 +6566,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1250000,
           "discount": 0,
           "notes": "Хит вторички: 203 мм клиренс, задние дисковые тормоза, практичный багажник; у 1.8 проверять масложор",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used"
@@ -6584,7 +6585,7 @@ window.REVARO_DATA = {
             "osago": 8900,
             "kaskoPct": 4.2,
             "serviceYear": 25000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3782
           },
           "retina": "assets/studio/hd/old-sw-cross.webp",
@@ -6629,7 +6630,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1500000,
           "discount": 0,
           "notes": "9.6 с до 100; крепкая МКП Renault JR5, широкие передние крылья, тормоза 300 мм; смотреть историю ДТП и чип",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used"
@@ -6648,7 +6649,7 @@ window.REVARO_DATA = {
             "osago": 9600,
             "kaskoPct": 4.5,
             "serviceYear": 30000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 5075
           },
           "retina": "assets/studio/hd/evo-cgi-vesta-sport-before.webp",
@@ -6677,7 +6678,7 @@ window.REVARO_DATA = {
       "minPrice": 950000,
       "maxPrice": 2352000,
       "maxDiscount": 0,
-      "latestDate": "13.12.2026"
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "bmw-m5",
@@ -6686,9 +6687,9 @@ window.REVARO_DATA = {
         "assets/original/bmw-m5-g90-1.webp",
         "assets/original/bmw-m5-g90-2.webp",
         "assets/original/bmw-m5-g90-3.webp",
-        "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
-        "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
-        "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
+        "assets/original/bmw-m5-g90-front-hq.webp",
+        "assets/original/bmw-m5-g90-detail-hq.webp",
+        "assets/original/bmw-m5-g90-rear-hq.webp"
       ],
       "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
       "generations": [
@@ -6731,7 +6732,7 @@ window.REVARO_DATA = {
               "basePriceNum": 19990000,
               "discount": 0,
               "notes": "Предложения новых седанов в Москве. Цены под индивидуальный заказ могут отличаться.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -6746,9 +6747,9 @@ window.REVARO_DATA = {
                 "assets/original/bmw-m5-g90-1.webp",
                 "assets/original/bmw-m5-g90-2.webp",
                 "assets/original/bmw-m5-g90-3.webp",
-                "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
-                "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
-                "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
+                "assets/original/bmw-m5-g90-front-hq.webp",
+                "assets/original/bmw-m5-g90-detail-hq.webp",
+                "assets/original/bmw-m5-g90-rear-hq.webp"
               ],
               "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
               "ownership": {
@@ -6759,7 +6760,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.5,
                 "serviceYear": 220000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 109050
               },
               "retina": "assets/studio/hd/evo-cgi-bmw-m5-after.webp",
@@ -6804,9 +6805,9 @@ window.REVARO_DATA = {
               "altPriceText": "21 500 000 – 24 500 000 ₽",
               "priceNum": 18500000,
               "basePriceNum": 21500000,
-              "discount": 0,
+              "discount": 3000000,
               "notes": "3.6 с до 100; культовый «сарай» с багажником 500–1630 л; реже седана и стабильно на 1.5–2.5 млн дороже",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -6830,7 +6831,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.5,
                 "serviceYear": 230000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 109050
               },
               "retina": "assets/studio/hd/g99.webp",
@@ -6887,7 +6888,7 @@ window.REVARO_DATA = {
               "basePriceNum": 12200000,
               "discount": 0,
               "notes": "3.3 с до 100; многими считается эталоном M5: легче G90 на 480 кг, отключаемый передний привод (2WD)",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -6909,7 +6910,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.8,
                 "serviceYear": 250000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 93750
               },
               "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
@@ -6954,7 +6955,7 @@ window.REVARO_DATA = {
               "basePriceNum": 21000000,
               "discount": 0,
               "notes": "3.0 с до 100; минус 70 кг, жёлтые ДХО, карбоновые ковши спереди и сзади, золотые акценты — растёт в цене",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -6976,7 +6977,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.5,
                 "serviceYear": 290000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 95250
               },
               "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
@@ -7033,7 +7034,7 @@ window.REVARO_DATA = {
               "basePriceNum": 7500000,
               "discount": 0,
               "notes": "3.4 с до 100; самый доступный вход в полный привод M xDrive; обязательно делать эндоскопию цилиндров S63",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "used",
@@ -7054,7 +7055,7 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 4.2,
                 "serviceYear": 260000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 90000
               },
               "retina": "assets/studio/hd/f90.webp",
@@ -7099,7 +7100,7 @@ window.REVARO_DATA = {
               "basePriceNum": 9200000,
               "discount": 0,
               "notes": "3.3 с до 100; более жёсткие опоры двигателя, занижение 7 мм и спортивный выхлоп M Sport в стандарте",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "used",
@@ -7120,7 +7121,7 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 4.1,
                 "serviceYear": 270000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 93750
               },
               "retina": "assets/studio/hd/f90.webp",
@@ -7177,7 +7178,7 @@ window.REVARO_DATA = {
               "basePriceNum": 3150000,
               "discount": 0,
               "notes": "4.3 с до 100; задний привод и лютый момент; обязателен запас 500–800 тыс. ₽ на вкладыши, форсунки и охлаждение",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "used"
@@ -7196,7 +7197,7 @@ window.REVARO_DATA = {
                 "osago": 16500,
                 "kaskoPct": 4.8,
                 "serviceYear": 320000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 84000
               },
               "retina": "assets/studio/hd/f10.webp",
@@ -7241,7 +7242,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4300000,
               "discount": 0,
               "notes": "4.2 с до 100; новый M-руль, доработанный мотор, LED-оптика и пакет Competition (575 л.с. + жёсткое шасси)",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "used"
@@ -7260,7 +7261,7 @@ window.REVARO_DATA = {
                 "osago": 16500,
                 "kaskoPct": 4.6,
                 "serviceYear": 300000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 86250
               },
               "retina": "assets/studio/hd/f10.webp",
@@ -7309,7 +7310,7 @@ window.REVARO_DATA = {
           "basePriceNum": 19990000,
           "discount": 0,
           "notes": "Предложения новых седанов в Москве. Цены под индивидуальный заказ могут отличаться.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -7324,9 +7325,9 @@ window.REVARO_DATA = {
             "assets/original/bmw-m5-g90-1.webp",
             "assets/original/bmw-m5-g90-2.webp",
             "assets/original/bmw-m5-g90-3.webp",
-            "assets/original/REVARO-BMW-01-M5-G90-Front-4K.jpg",
-            "assets/original/REVARO-BMW-02-M5-G90-Detail-4K.jpg",
-            "assets/original/REVARO-BMW-03-M5-G90-Rear-4K.jpg"
+            "assets/original/bmw-m5-g90-front-hq.webp",
+            "assets/original/bmw-m5-g90-detail-hq.webp",
+            "assets/original/bmw-m5-g90-rear-hq.webp"
           ],
           "cover": "assets/studio/card/evo-cgi-bmw-m5-after.webp",
           "ownership": {
@@ -7337,7 +7338,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.5,
             "serviceYear": 220000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 109050
           },
           "retina": "assets/studio/hd/evo-cgi-bmw-m5-after.webp",
@@ -7382,9 +7383,9 @@ window.REVARO_DATA = {
           "altPriceText": "21 500 000 – 24 500 000 ₽",
           "priceNum": 18500000,
           "basePriceNum": 21500000,
-          "discount": 0,
+          "discount": 3000000,
           "notes": "3.6 с до 100; культовый «сарай» с багажником 500–1630 л; реже седана и стабильно на 1.5–2.5 млн дороже",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -7408,7 +7409,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.5,
             "serviceYear": 230000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 109050
           },
           "retina": "assets/studio/hd/g99.webp",
@@ -7453,7 +7454,7 @@ window.REVARO_DATA = {
           "basePriceNum": 12200000,
           "discount": 0,
           "notes": "3.3 с до 100; многими считается эталоном M5: легче G90 на 480 кг, отключаемый передний привод (2WD)",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -7475,7 +7476,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.8,
             "serviceYear": 250000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 93750
           },
           "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
@@ -7520,7 +7521,7 @@ window.REVARO_DATA = {
           "basePriceNum": 21000000,
           "discount": 0,
           "notes": "3.0 с до 100; минус 70 кг, жёлтые ДХО, карбоновые ковши спереди и сзади, золотые акценты — растёт в цене",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -7542,7 +7543,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.5,
             "serviceYear": 290000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 95250
           },
           "retina": "assets/studio/hd/evo-cgi-bmw-m5-before.webp",
@@ -7587,7 +7588,7 @@ window.REVARO_DATA = {
           "basePriceNum": 7500000,
           "discount": 0,
           "notes": "3.4 с до 100; самый доступный вход в полный привод M xDrive; обязательно делать эндоскопию цилиндров S63",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "used",
@@ -7608,7 +7609,7 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 4.2,
             "serviceYear": 260000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 90000
           },
           "retina": "assets/studio/hd/f90.webp",
@@ -7653,7 +7654,7 @@ window.REVARO_DATA = {
           "basePriceNum": 9200000,
           "discount": 0,
           "notes": "3.3 с до 100; более жёсткие опоры двигателя, занижение 7 мм и спортивный выхлоп M Sport в стандарте",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "used",
@@ -7674,7 +7675,7 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 4.1,
             "serviceYear": 270000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 93750
           },
           "retina": "assets/studio/hd/f90.webp",
@@ -7719,7 +7720,7 @@ window.REVARO_DATA = {
           "basePriceNum": 3150000,
           "discount": 0,
           "notes": "4.3 с до 100; задний привод и лютый момент; обязателен запас 500–800 тыс. ₽ на вкладыши, форсунки и охлаждение",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "used"
@@ -7738,7 +7739,7 @@ window.REVARO_DATA = {
             "osago": 16500,
             "kaskoPct": 4.8,
             "serviceYear": 320000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 84000
           },
           "retina": "assets/studio/hd/f10.webp",
@@ -7783,7 +7784,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4300000,
           "discount": 0,
           "notes": "4.2 с до 100; новый M-руль, доработанный мотор, LED-оптика и пакет Competition (575 л.с. + жёсткое шасси)",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "used"
@@ -7802,7 +7803,7 @@ window.REVARO_DATA = {
             "osago": 16500,
             "kaskoPct": 4.6,
             "serviceYear": 300000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 86250
           },
           "retina": "assets/studio/hd/f10.webp",
@@ -7834,8 +7835,8 @@ window.REVARO_DATA = {
       ],
       "minPrice": 3150000,
       "maxPrice": 21000000,
-      "maxDiscount": 0,
-      "latestDate": "13.12.2026"
+      "maxDiscount": 3000000,
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "porsche-911",
@@ -7884,7 +7885,7 @@ window.REVARO_DATA = {
               "basePriceNum": 20790000,
               "discount": 0,
               "notes": "Цена из объявления о новой Carrera 394 л.с. Уточни доступность конкретного автомобиля.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -7905,7 +7906,7 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 3.2,
                 "serviceYear": 260000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 59100
               },
               "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -7950,9 +7951,9 @@ window.REVARO_DATA = {
               "altPriceText": "29 000 000 – 32 000 000 ₽",
               "priceNum": 26000000,
               "basePriceNum": 30000000,
-              "discount": 0,
+              "discount": 4000000,
               "notes": "3.0 с до 100; первый гибридный 911 с электротурбиной без турбоямы и подруливающей задней осью в базе",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -7974,7 +7975,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 290000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 81150
               },
               "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -8017,9 +8018,9 @@ window.REVARO_DATA = {
               "altPriceText": "36 000 000 – 40 000 000 ₽",
               "priceNum": 32000000,
               "basePriceNum": 37000000,
-              "discount": 0,
+              "discount": 5000000,
               "notes": "3.4 с до 100; укороченная на 8% главная пара, опциональный пакет Weissach даже для обычного GT3",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -8040,7 +8041,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 340000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 76500
               },
               "retina": "assets/studio/hd/gt3.webp",
@@ -8083,9 +8084,9 @@ window.REVARO_DATA = {
               "altPriceText": "42 000 000 – 46 500 000 ₽",
               "priceNum": 37000000,
               "basePriceNum": 43000000,
-              "discount": 0,
+              "discount": 6000000,
               "notes": "2.5 с до 100; самый быстрый дорожный 911 в истории — двойной электронаддув и динамика гиперкара круглый год",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -8107,7 +8108,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 350000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 106650
               },
               "retina": "assets/studio/hd/turbo.webp",
@@ -8162,9 +8163,9 @@ window.REVARO_DATA = {
               "altPriceText": "42 000 000 – 50 000 000 ₽",
               "priceNum": 39900000,
               "basePriceNum": 42000000,
-              "discount": 0,
+              "discount": 2100000,
               "notes": "3.2 с до 100; прижим 860 кг + DRS; Нюрбургринг 6:49.3; версии с пакетом Weissach до 60 млн ₽",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel",
@@ -8187,7 +8188,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.2,
                 "serviceYear": 360000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 78750
               },
               "retina": "assets/studio/hd/rs.webp",
@@ -8232,7 +8233,7 @@ window.REVARO_DATA = {
               "basePriceNum": 15200000,
               "discount": 0,
               "notes": "3.5–4.0 с до 100; идеальный баланс на каждый день — дешевле нового 992.2 почти на 10 млн ₽",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -8253,7 +8254,7 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 3.4,
                 "serviceYear": 260000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 67500
               },
               "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -8298,7 +8299,7 @@ window.REVARO_DATA = {
               "basePriceNum": 22500000,
               "discount": 0,
               "notes": "2.7 с до 100 без гибрида; чистая механика и один из самых надёжных суперкаров на каждый день",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -8319,7 +8320,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.3,
                 "serviceYear": 310000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 97500
               },
               "retina": "assets/studio/hd/turbo.webp",
@@ -8364,7 +8365,7 @@ window.REVARO_DATA = {
               "basePriceNum": 31000000,
               "discount": 0,
               "notes": "3.4 с до 100; передняя двухрычажная подвеска от гоночного RSR, атмосферный визг до 9000 об/мин",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -8384,7 +8385,7 @@ window.REVARO_DATA = {
                 "osago": 18000,
                 "kaskoPct": 3.3,
                 "serviceYear": 340000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 76500
               },
               "retina": "assets/studio/hd/gt3.webp",
@@ -8441,7 +8442,7 @@ window.REVARO_DATA = {
               "basePriceNum": 9200000,
               "discount": 0,
               "notes": "3.9 с до 100 (Carrera S); отличный вход в мир современных 911 — без налога на роскошь для 2016–2018 гг.",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "used",
@@ -8461,7 +8462,7 @@ window.REVARO_DATA = {
                 "osago": 17000,
                 "kaskoPct": 3.8,
                 "serviceYear": 250000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 63000
               },
               "retina": "assets/studio/hd/studio-porsche-911-before.webp",
@@ -8506,7 +8507,7 @@ window.REVARO_DATA = {
               "basePriceNum": 16800000,
               "discount": 0,
               "notes": "2.9 с до 100; легендарная надёжность мотора 3.8 и пуленепробиваемая PDK; смотреть состояние керамики PCCB",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -8527,7 +8528,7 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 3.6,
                 "serviceYear": 290000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 87000
               },
               "retina": "assets/studio/hd/turbo.webp",
@@ -8572,7 +8573,7 @@ window.REVARO_DATA = {
               "basePriceNum": 20500000,
               "discount": 0,
               "notes": "3.4 с до 100; исправленный после 991.1 мотор 4.0 на жёстких толкателях — держит цену годами",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -8592,7 +8593,7 @@ window.REVARO_DATA = {
                 "osago": 17500,
                 "kaskoPct": 3.5,
                 "serviceYear": 320000,
-                "fuelPrice": 104.7,
+                "fuelPrice": 105.45,
                 "taxYear": 75000
               },
               "retina": "assets/studio/hd/gt3.webp",
@@ -8641,7 +8642,7 @@ window.REVARO_DATA = {
           "basePriceNum": 20790000,
           "discount": 0,
           "notes": "Цена из объявления о новой Carrera 394 л.с. Уточни доступность конкретного автомобиля.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -8662,7 +8663,7 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 3.2,
             "serviceYear": 260000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 59100
           },
           "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -8707,9 +8708,9 @@ window.REVARO_DATA = {
           "altPriceText": "29 000 000 – 32 000 000 ₽",
           "priceNum": 26000000,
           "basePriceNum": 30000000,
-          "discount": 0,
+          "discount": 4000000,
           "notes": "3.0 с до 100; первый гибридный 911 с электротурбиной без турбоямы и подруливающей задней осью в базе",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -8731,7 +8732,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 290000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 81150
           },
           "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -8774,9 +8775,9 @@ window.REVARO_DATA = {
           "altPriceText": "36 000 000 – 40 000 000 ₽",
           "priceNum": 32000000,
           "basePriceNum": 37000000,
-          "discount": 0,
+          "discount": 5000000,
           "notes": "3.4 с до 100; укороченная на 8% главная пара, опциональный пакет Weissach даже для обычного GT3",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -8797,7 +8798,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 340000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 76500
           },
           "retina": "assets/studio/hd/gt3.webp",
@@ -8840,9 +8841,9 @@ window.REVARO_DATA = {
           "altPriceText": "42 000 000 – 46 500 000 ₽",
           "priceNum": 37000000,
           "basePriceNum": 43000000,
-          "discount": 0,
+          "discount": 6000000,
           "notes": "2.5 с до 100; самый быстрый дорожный 911 в истории — двойной электронаддув и динамика гиперкара круглый год",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -8864,7 +8865,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 350000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 106650
           },
           "retina": "assets/studio/hd/turbo.webp",
@@ -8907,9 +8908,9 @@ window.REVARO_DATA = {
           "altPriceText": "42 000 000 – 50 000 000 ₽",
           "priceNum": 39900000,
           "basePriceNum": 42000000,
-          "discount": 0,
+          "discount": 2100000,
           "notes": "3.2 с до 100; прижим 860 кг + DRS; Нюрбургринг 6:49.3; версии с пакетом Weissach до 60 млн ₽",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel",
@@ -8932,7 +8933,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.2,
             "serviceYear": 360000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 78750
           },
           "retina": "assets/studio/hd/rs.webp",
@@ -8977,7 +8978,7 @@ window.REVARO_DATA = {
           "basePriceNum": 15200000,
           "discount": 0,
           "notes": "3.5–4.0 с до 100; идеальный баланс на каждый день — дешевле нового 992.2 почти на 10 млн ₽",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -8998,7 +8999,7 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 3.4,
             "serviceYear": 260000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 67500
           },
           "retina": "assets/studio/hd/studio-porsche-911-after.webp",
@@ -9043,7 +9044,7 @@ window.REVARO_DATA = {
           "basePriceNum": 22500000,
           "discount": 0,
           "notes": "2.7 с до 100 без гибрида; чистая механика и один из самых надёжных суперкаров на каждый день",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -9064,7 +9065,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.3,
             "serviceYear": 310000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 97500
           },
           "retina": "assets/studio/hd/turbo.webp",
@@ -9109,7 +9110,7 @@ window.REVARO_DATA = {
           "basePriceNum": 31000000,
           "discount": 0,
           "notes": "3.4 с до 100; передняя двухрычажная подвеска от гоночного RSR, атмосферный визг до 9000 об/мин",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -9129,7 +9130,7 @@ window.REVARO_DATA = {
             "osago": 18000,
             "kaskoPct": 3.3,
             "serviceYear": 340000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 76500
           },
           "retina": "assets/studio/hd/gt3.webp",
@@ -9174,7 +9175,7 @@ window.REVARO_DATA = {
           "basePriceNum": 9200000,
           "discount": 0,
           "notes": "3.9 с до 100 (Carrera S); отличный вход в мир современных 911 — без налога на роскошь для 2016–2018 гг.",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "used",
@@ -9194,7 +9195,7 @@ window.REVARO_DATA = {
             "osago": 17000,
             "kaskoPct": 3.8,
             "serviceYear": 250000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 63000
           },
           "retina": "assets/studio/hd/studio-porsche-911-before.webp",
@@ -9239,7 +9240,7 @@ window.REVARO_DATA = {
           "basePriceNum": 16800000,
           "discount": 0,
           "notes": "2.9 с до 100; легендарная надёжность мотора 3.8 и пуленепробиваемая PDK; смотреть состояние керамики PCCB",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -9260,7 +9261,7 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 3.6,
             "serviceYear": 290000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 87000
           },
           "retina": "assets/studio/hd/turbo.webp",
@@ -9305,7 +9306,7 @@ window.REVARO_DATA = {
           "basePriceNum": 20500000,
           "discount": 0,
           "notes": "3.4 с до 100; исправленный после 991.1 мотор 4.0 на жёстких толкателях — держит цену годами",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -9325,7 +9326,7 @@ window.REVARO_DATA = {
             "osago": 17500,
             "kaskoPct": 3.5,
             "serviceYear": 320000,
-            "fuelPrice": 104.7,
+            "fuelPrice": 105.45,
             "taxYear": 75000
           },
           "retina": "assets/studio/hd/gt3.webp",
@@ -9355,8 +9356,8 @@ window.REVARO_DATA = {
       ],
       "minPrice": 9200000,
       "maxPrice": 39900000,
-      "maxDiscount": 0,
-      "latestDate": "13.12.2026"
+      "maxDiscount": 6000000,
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "changan-cs75-plus",
@@ -9405,7 +9406,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4099900,
               "discount": 300000,
               "notes": "Новое поколение IV на 8-АКПП Aisin и впервые с полным приводом 4WD; спеццены по трейд-ин и кредиту",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -9426,7 +9427,7 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 44000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 17625
               },
               "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
@@ -9479,9 +9480,9 @@ window.REVARO_DATA = {
               "altPriceText": "без дилерской гарантии",
               "priceNum": 3250000,
               "basePriceNum": 3500000,
-              "discount": 0,
+              "discount": 250000,
               "notes": "Привоз из Китая на 500–700 тыс. дешевле дилерского 2.0T, но без официальной гарантии и нужна русификация",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "parallel",
@@ -9502,7 +9503,7 @@ window.REVARO_DATA = {
                 "osago": 11800,
                 "kaskoPct": 3.8,
                 "serviceYear": 40000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 9600
               },
               "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
@@ -9567,7 +9568,7 @@ window.REVARO_DATA = {
               "basePriceNum": 3525900,
               "discount": 685900,
               "notes": "Цена с максимальной выгодой на прежнюю серию. Уточни год выпуска и условия у дилера.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -9587,7 +9588,7 @@ window.REVARO_DATA = {
                 "osago": 11500,
                 "kaskoPct": 3.6,
                 "serviceYear": 38000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 8900
               },
               "retina": "assets/studio/hd/cs75.webp",
@@ -9640,9 +9641,9 @@ window.REVARO_DATA = {
               "altPriceText": "от 3 699 900 ₽",
               "priceNum": 2700000,
               "basePriceNum": 3699900,
-              "discount": 0,
+              "discount": 999900,
               "notes": "Отличная динамика 2.0T + надёжный Aisin, но только передний привод; на вторичке живые от 2.2 млн ₽",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -9662,7 +9663,7 @@ window.REVARO_DATA = {
                 "osago": 12400,
                 "kaskoPct": 3.6,
                 "serviceYear": 42000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 16950
               },
               "retina": "assets/studio/hd/cs75.webp",
@@ -9727,7 +9728,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1700000,
               "discount": 0,
               "notes": "Надёжная связка мотора BlueCore и автомата Aisin; проверять антикоррозийку и наличие запчастей по кузову",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used",
@@ -9747,7 +9748,7 @@ window.REVARO_DATA = {
                 "osago": 11200,
                 "kaskoPct": 4,
                 "serviceYear": 38000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 8350
               },
               "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
@@ -9800,7 +9801,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2100000,
               "discount": 0,
               "notes": "Улучшенная шумоизоляция и 8-АКПП вместо 6-ступки; золотая середина вторички до 2.2 млн ₽",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "used",
@@ -9820,7 +9821,7 @@ window.REVARO_DATA = {
                 "osago": 11500,
                 "kaskoPct": 3.8,
                 "serviceYear": 38000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 8900
               },
               "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
@@ -9877,7 +9878,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4099900,
           "discount": 300000,
           "notes": "Новое поколение IV на 8-АКПП Aisin и впервые с полным приводом 4WD; спеццены по трейд-ин и кредиту",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -9898,7 +9899,7 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 44000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 17625
           },
           "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
@@ -9951,9 +9952,9 @@ window.REVARO_DATA = {
           "altPriceText": "без дилерской гарантии",
           "priceNum": 3250000,
           "basePriceNum": 3500000,
-          "discount": 0,
+          "discount": 250000,
           "notes": "Привоз из Китая на 500–700 тыс. дешевле дилерского 2.0T, но без официальной гарантии и нужна русификация",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "parallel",
@@ -9974,7 +9975,7 @@ window.REVARO_DATA = {
             "osago": 11800,
             "kaskoPct": 3.8,
             "serviceYear": 40000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 9600
           },
           "retina": "assets/studio/hd/studio-changan-cs75-after.webp",
@@ -10027,7 +10028,7 @@ window.REVARO_DATA = {
           "basePriceNum": 3525900,
           "discount": 685900,
           "notes": "Цена с максимальной выгодой на прежнюю серию. Уточни год выпуска и условия у дилера.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -10047,7 +10048,7 @@ window.REVARO_DATA = {
             "osago": 11500,
             "kaskoPct": 3.6,
             "serviceYear": 38000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 8900
           },
           "retina": "assets/studio/hd/cs75.webp",
@@ -10100,9 +10101,9 @@ window.REVARO_DATA = {
           "altPriceText": "от 3 699 900 ₽",
           "priceNum": 2700000,
           "basePriceNum": 3699900,
-          "discount": 0,
+          "discount": 999900,
           "notes": "Отличная динамика 2.0T + надёжный Aisin, но только передний привод; на вторичке живые от 2.2 млн ₽",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -10122,7 +10123,7 @@ window.REVARO_DATA = {
             "osago": 12400,
             "kaskoPct": 3.6,
             "serviceYear": 42000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 16950
           },
           "retina": "assets/studio/hd/cs75.webp",
@@ -10175,7 +10176,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1700000,
           "discount": 0,
           "notes": "Надёжная связка мотора BlueCore и автомата Aisin; проверять антикоррозийку и наличие запчастей по кузову",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used",
@@ -10195,7 +10196,7 @@ window.REVARO_DATA = {
             "osago": 11200,
             "kaskoPct": 4,
             "serviceYear": 38000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 8350
           },
           "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
@@ -10248,7 +10249,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2100000,
           "discount": 0,
           "notes": "Улучшенная шумоизоляция и 8-АКПП вместо 6-ступки; золотая середина вторички до 2.2 млн ₽",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "used",
@@ -10268,7 +10269,7 @@ window.REVARO_DATA = {
             "osago": 11500,
             "kaskoPct": 3.8,
             "serviceYear": 38000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 8900
           },
           "retina": "assets/studio/hd/studio-changan-cs75-before.webp",
@@ -10306,8 +10307,8 @@ window.REVARO_DATA = {
       ],
       "minPrice": 1700000,
       "maxPrice": 3799900,
-      "maxDiscount": 685900,
-      "latestDate": "15.12.2026"
+      "maxDiscount": 999900,
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "jetour-t2",
@@ -10358,7 +10359,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4449000,
               "discount": 450000,
               "notes": "Классический автомат, клиренс 220 мм и BorgWarner XWD; на 200 тыс. дешевле топа (без панорамы и Sony)",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -10381,7 +10382,7 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 48000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 18375
               },
               "retina": "assets/studio/hd/jetour.webp",
@@ -10428,7 +10429,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4649000,
               "discount": 240000,
               "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -10450,7 +10451,7 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 48000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 18375
               },
               "retina": "assets/studio/hd/jetour.webp",
@@ -10509,7 +10510,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4159000,
               "discount": 80000,
               "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -10529,7 +10530,7 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 46000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 18375
               },
               "retina": "assets/studio/hd/jetour.webp",
@@ -10576,7 +10577,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4449000,
               "discount": 160000,
               "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -10596,7 +10597,7 @@ window.REVARO_DATA = {
                 "osago": 13000,
                 "kaskoPct": 3.7,
                 "serviceYear": 46000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 18375
               },
               "retina": "assets/studio/hd/jetour.webp",
@@ -10655,7 +10656,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4500000,
               "discount": 0,
               "notes": "Запас хода >1000 км, питание 220В для кемпинга; налог зависит от расчёта 30-минутной мощности ЭПТС",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "parallel",
@@ -10675,7 +10676,7 @@ window.REVARO_DATA = {
                 "osago": 13500,
                 "kaskoPct": 3.9,
                 "serviceYear": 52000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 16500
               },
               "retina": "assets/studio/hd/shanhai.webp",
@@ -10718,9 +10719,9 @@ window.REVARO_DATA = {
               "altPriceText": "батарея 43.2 кВт·ч",
               "priceNum": 5250000,
               "basePriceNum": 5500000,
-              "discount": 0,
+              "discount": 250000,
               "notes": "Топовый гибридный внедорожник с электроприводом задней оси, 650 Н·м и танковым разворотом; без гарантии РФ",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "parallel",
@@ -10741,7 +10742,7 @@ window.REVARO_DATA = {
                 "osago": 14000,
                 "kaskoPct": 3.9,
                 "serviceYear": 55000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 18675
               },
               "retina": "assets/studio/hd/shanhai.webp",
@@ -10790,7 +10791,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4449000,
           "discount": 450000,
           "notes": "Классический автомат, клиренс 220 мм и BorgWarner XWD; на 200 тыс. дешевле топа (без панорамы и Sony)",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -10813,7 +10814,7 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 48000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 18375
           },
           "retina": "assets/studio/hd/jetour.webp",
@@ -10860,7 +10861,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4649000,
           "discount": 240000,
           "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -10882,7 +10883,7 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 48000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 18375
           },
           "retina": "assets/studio/hd/jetour.webp",
@@ -10929,7 +10930,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4159000,
           "discount": 80000,
           "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -10949,7 +10950,7 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 46000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 18375
           },
           "retina": "assets/studio/hd/jetour.webp",
@@ -10996,7 +10997,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4449000,
           "discount": 160000,
           "notes": "Для машин 2026 года при сдаче автомобиля в трейд-ин. Специальные предложения дилеров могут отличаться.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -11016,7 +11017,7 @@ window.REVARO_DATA = {
             "osago": 13000,
             "kaskoPct": 3.7,
             "serviceYear": 46000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 18375
           },
           "retina": "assets/studio/hd/jetour.webp",
@@ -11063,7 +11064,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4500000,
           "discount": 0,
           "notes": "Запас хода >1000 км, питание 220В для кемпинга; налог зависит от расчёта 30-минутной мощности ЭПТС",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "parallel",
@@ -11083,7 +11084,7 @@ window.REVARO_DATA = {
             "osago": 13500,
             "kaskoPct": 3.9,
             "serviceYear": 52000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 16500
           },
           "retina": "assets/studio/hd/shanhai.webp",
@@ -11126,9 +11127,9 @@ window.REVARO_DATA = {
           "altPriceText": "батарея 43.2 кВт·ч",
           "priceNum": 5250000,
           "basePriceNum": 5500000,
-          "discount": 0,
+          "discount": 250000,
           "notes": "Топовый гибридный внедорожник с электроприводом задней оси, 650 Н·м и танковым разворотом; без гарантии РФ",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "parallel",
@@ -11149,7 +11150,7 @@ window.REVARO_DATA = {
             "osago": 14000,
             "kaskoPct": 3.9,
             "serviceYear": 55000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 18675
           },
           "retina": "assets/studio/hd/shanhai.webp",
@@ -11179,7 +11180,7 @@ window.REVARO_DATA = {
       "minPrice": 3999000,
       "maxPrice": 5250000,
       "maxDiscount": 450000,
-      "latestDate": "15.12.2026"
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "volga-k50",
@@ -11230,7 +11231,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4419000,
               "discount": 250000,
               "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -11253,7 +11254,7 @@ window.REVARO_DATA = {
                 "osago": 12500,
                 "kaskoPct": 3.6,
                 "serviceYear": 45000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 10000
               },
               "retina": "assets/studio/hd/k50.webp",
@@ -11300,7 +11301,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4719000,
               "discount": 250000,
               "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -11323,7 +11324,7 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 47000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 17850
               },
               "retina": "assets/studio/hd/k50.webp",
@@ -11370,7 +11371,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4869000,
               "discount": 250000,
               "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "new",
@@ -11393,7 +11394,7 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 47000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 17850
               },
               "retina": "assets/studio/hd/k50.webp",
@@ -11452,7 +11453,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4349000,
               "discount": 350000,
               "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -11475,7 +11476,7 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 47000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 17850
               },
               "retina": "assets/studio/hd/k50.webp",
@@ -11522,7 +11523,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4649000,
               "discount": 350000,
               "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -11545,7 +11546,7 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 47000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 17850
               },
               "retina": "assets/studio/hd/k50.webp",
@@ -11592,7 +11593,7 @@ window.REVARO_DATA = {
               "basePriceNum": 4799000,
               "discount": 350000,
               "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -11615,7 +11616,7 @@ window.REVARO_DATA = {
                 "osago": 12800,
                 "kaskoPct": 3.6,
                 "serviceYear": 47000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 17850
               },
               "retina": "assets/studio/hd/k50.webp",
@@ -11666,7 +11667,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4419000,
           "discount": 250000,
           "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -11689,7 +11690,7 @@ window.REVARO_DATA = {
             "osago": 12500,
             "kaskoPct": 3.6,
             "serviceYear": 45000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 10000
           },
           "retina": "assets/studio/hd/k50.webp",
@@ -11736,7 +11737,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4719000,
           "discount": 250000,
           "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -11759,7 +11760,7 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 47000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 17850
           },
           "retina": "assets/studio/hd/k50.webp",
@@ -11806,7 +11807,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4869000,
           "discount": 250000,
           "notes": "Цена с учётом трейд-ин до 31 декабря. Без сдачи автомобиля в зачёт стоимость выше на 250 000 ₽.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "new",
@@ -11829,7 +11830,7 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 47000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 17850
           },
           "retina": "assets/studio/hd/k50.webp",
@@ -11876,7 +11877,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4349000,
           "discount": 350000,
           "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -11899,7 +11900,7 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 47000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 17850
           },
           "retina": "assets/studio/hd/k50.webp",
@@ -11946,7 +11947,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4649000,
           "discount": 350000,
           "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -11969,7 +11970,7 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 47000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 17850
           },
           "retina": "assets/studio/hd/k50.webp",
@@ -12016,7 +12017,7 @@ window.REVARO_DATA = {
           "basePriceNum": 4799000,
           "discount": 350000,
           "notes": "Спеццена первой серии учитывает трейд-ин и выгоду дистрибьютора. Уточни наличие у дилера.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -12039,7 +12040,7 @@ window.REVARO_DATA = {
             "osago": 12800,
             "kaskoPct": 3.6,
             "serviceYear": 47000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 17850
           },
           "retina": "assets/studio/hd/k50.webp",
@@ -12070,7 +12071,7 @@ window.REVARO_DATA = {
       "minPrice": 3999000,
       "maxPrice": 4619000,
       "maxDiscount": 350000,
-      "latestDate": "13.12.2026"
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "lada-azimut",
@@ -12121,7 +12122,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1899000,
               "discount": 0,
               "notes": "клиренс 210 мм, LED-оптика, мультимедиа",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "new"
@@ -12142,7 +12143,7 @@ window.REVARO_DATA = {
                 "osago": 9500,
                 "kaskoPct": 3.8,
                 "serviceYear": 26000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3720
               },
               "retina": "assets/studio/hd/azimut.webp",
@@ -12197,7 +12198,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1989000,
               "discount": 0,
               "notes": "Мотор 1,8 л в паре с вариатором. Стоимость указана без скидок дилера.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "new"
@@ -12218,7 +12219,7 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 3.8,
                 "serviceYear": 27000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 4620
               },
               "retina": "assets/studio/hd/azimut.webp",
@@ -12273,7 +12274,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2149000,
               "discount": 0,
               "notes": "6 подушек, 2-зонный климат, полный зимний пакет, цифровая приборка и камеры кругового обзора",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new"
@@ -12294,7 +12295,7 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 3.8,
                 "serviceYear": 27000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 4620
               },
               "retina": "assets/studio/hd/azimut.webp",
@@ -12349,7 +12350,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2439000,
               "discount": 0,
               "notes": "Панорамная крыша, электропривод двери багажника и ассистенты водителя. Цена без скидок.",
-              "date": "13.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new"
@@ -12370,7 +12371,7 @@ window.REVARO_DATA = {
                 "osago": 10000,
                 "kaskoPct": 3.8,
                 "serviceYear": 28000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 4620
               },
               "retina": "assets/studio/hd/azimut.webp",
@@ -12429,7 +12430,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1899000,
           "discount": 0,
           "notes": "клиренс 210 мм, LED-оптика, мультимедиа",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "new"
@@ -12450,7 +12451,7 @@ window.REVARO_DATA = {
             "osago": 9500,
             "kaskoPct": 3.8,
             "serviceYear": 26000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3720
           },
           "retina": "assets/studio/hd/azimut.webp",
@@ -12505,7 +12506,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1989000,
           "discount": 0,
           "notes": "Мотор 1,8 л в паре с вариатором. Стоимость указана без скидок дилера.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "new"
@@ -12526,7 +12527,7 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 3.8,
             "serviceYear": 27000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 4620
           },
           "retina": "assets/studio/hd/azimut.webp",
@@ -12581,7 +12582,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2149000,
           "discount": 0,
           "notes": "6 подушек, 2-зонный климат, полный зимний пакет, цифровая приборка и камеры кругового обзора",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new"
@@ -12602,7 +12603,7 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 3.8,
             "serviceYear": 27000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 4620
           },
           "retina": "assets/studio/hd/azimut.webp",
@@ -12657,7 +12658,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2439000,
           "discount": 0,
           "notes": "Панорамная крыша, электропривод двери багажника и ассистенты водителя. Цена без скидок.",
-          "date": "13.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new"
@@ -12678,7 +12679,7 @@ window.REVARO_DATA = {
             "osago": 10000,
             "kaskoPct": 3.8,
             "serviceYear": 28000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 4620
           },
           "retina": "assets/studio/hd/azimut.webp",
@@ -12715,7 +12716,7 @@ window.REVARO_DATA = {
       "minPrice": 1899000,
       "maxPrice": 2439000,
       "maxDiscount": 0,
-      "latestDate": "13.12.2026"
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "skoda-karoq",
@@ -12765,7 +12766,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2900000,
               "discount": 550000,
               "notes": "Удлинённая база 2 688 мм (SAIC-VW); привычный VAG, но нет заводской гарантии РФ и нужна русификация",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "parallel",
@@ -12786,7 +12787,7 @@ window.REVARO_DATA = {
                 "osago": 11200,
                 "kaskoPct": 4,
                 "serviceYear": 46000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 5250
               },
               "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
@@ -12845,7 +12846,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2650000,
               "discount": 0,
               "notes": "Европейская сборка, отличная эргономика и матричный свет; машины 2022–23 с пробегом от 1.9–2.1 млн ₽",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "parallel",
@@ -12866,7 +12867,7 @@ window.REVARO_DATA = {
                 "osago": 11200,
                 "kaskoPct": 4,
                 "serviceYear": 48000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 5250
               },
               "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
@@ -12911,7 +12912,7 @@ window.REVARO_DATA = {
               "basePriceNum": 3200000,
               "discount": 0,
               "notes": "7.0 с до 100; чёрный антихром, спорткресла, мокрая DSG DQ381 и полный привод — самый драйвовый Karoq",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "parallel",
@@ -12933,7 +12934,7 @@ window.REVARO_DATA = {
                 "osago": 12200,
                 "kaskoPct": 4.1,
                 "serviceYear": 54000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 9500
               },
               "retina": "assets/studio/hd/karoq.webp",
@@ -12990,7 +12991,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1620000,
               "discount": 0,
               "notes": "Максимальная простота и ресурс, классический 6-АКПП Aisin, но скромная трассовая динамика (11.2 с до 100)",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used",
@@ -13011,7 +13012,7 @@ window.REVARO_DATA = {
                 "osago": 9800,
                 "kaskoPct": 4.2,
                 "serviceYear": 34000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 3410
               },
               "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -13056,7 +13057,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1890000,
               "discount": 0,
               "notes": "8.8 с до 100; золотая связка для РФ — бодрый 1.4 TSI + неубиваемый 8-ступенчатый автомат Aisin",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used",
@@ -13077,7 +13078,7 @@ window.REVARO_DATA = {
                 "osago": 11000,
                 "kaskoPct": 4.1,
                 "serviceYear": 40000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 5250
               },
               "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -13122,7 +13123,7 @@ window.REVARO_DATA = {
               "basePriceNum": 2050000,
               "discount": 0,
               "notes": "Надёжная мокрая 6-DSG DQ250, многорычажка сзади и полный привод Haldex — отличный зимний кроссовер",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "used",
@@ -13143,7 +13144,7 @@ window.REVARO_DATA = {
                 "osago": 11200,
                 "kaskoPct": 4.1,
                 "serviceYear": 44000,
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "taxYear": 5250
               },
               "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -13192,7 +13193,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2900000,
           "discount": 550000,
           "notes": "Удлинённая база 2 688 мм (SAIC-VW); привычный VAG, но нет заводской гарантии РФ и нужна русификация",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "parallel",
@@ -13213,7 +13214,7 @@ window.REVARO_DATA = {
             "osago": 11200,
             "kaskoPct": 4,
             "serviceYear": 46000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 5250
           },
           "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
@@ -13260,7 +13261,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2650000,
           "discount": 0,
           "notes": "Европейская сборка, отличная эргономика и матричный свет; машины 2022–23 с пробегом от 1.9–2.1 млн ₽",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "parallel",
@@ -13281,7 +13282,7 @@ window.REVARO_DATA = {
             "osago": 11200,
             "kaskoPct": 4,
             "serviceYear": 48000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 5250
           },
           "retina": "assets/studio/hd/studio-skoda-karoq-after.webp",
@@ -13326,7 +13327,7 @@ window.REVARO_DATA = {
           "basePriceNum": 3200000,
           "discount": 0,
           "notes": "7.0 с до 100; чёрный антихром, спорткресла, мокрая DSG DQ381 и полный привод — самый драйвовый Karoq",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "parallel",
@@ -13348,7 +13349,7 @@ window.REVARO_DATA = {
             "osago": 12200,
             "kaskoPct": 4.1,
             "serviceYear": 54000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 9500
           },
           "retina": "assets/studio/hd/karoq.webp",
@@ -13393,7 +13394,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1620000,
           "discount": 0,
           "notes": "Максимальная простота и ресурс, классический 6-АКПП Aisin, но скромная трассовая динамика (11.2 с до 100)",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used",
@@ -13414,7 +13415,7 @@ window.REVARO_DATA = {
             "osago": 9800,
             "kaskoPct": 4.2,
             "serviceYear": 34000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 3410
           },
           "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -13459,7 +13460,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1890000,
           "discount": 0,
           "notes": "8.8 с до 100; золотая связка для РФ — бодрый 1.4 TSI + неубиваемый 8-ступенчатый автомат Aisin",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used",
@@ -13480,7 +13481,7 @@ window.REVARO_DATA = {
             "osago": 11000,
             "kaskoPct": 4.1,
             "serviceYear": 40000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 5250
           },
           "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -13525,7 +13526,7 @@ window.REVARO_DATA = {
           "basePriceNum": 2050000,
           "discount": 0,
           "notes": "Надёжная мокрая 6-DSG DQ250, многорычажка сзади и полный привод Haldex — отличный зимний кроссовер",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "used",
@@ -13546,7 +13547,7 @@ window.REVARO_DATA = {
             "osago": 11200,
             "kaskoPct": 4.1,
             "serviceYear": 44000,
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "taxYear": 5250
           },
           "retina": "assets/studio/hd/studio-skoda-karoq-before.webp",
@@ -13577,7 +13578,7 @@ window.REVARO_DATA = {
       "minPrice": 1620000,
       "maxPrice": 3200000,
       "maxDiscount": 550000,
-      "latestDate": "15.12.2026"
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "lada-niva-bronto",
@@ -13628,7 +13629,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1752000,
               "discount": 0,
               "notes": "Новый мотор 1.8 (90 л.с.); клиренс 255 мм; самоблоки; оцинкованные панели и подушка водителя",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "new",
@@ -13650,7 +13651,7 @@ window.REVARO_DATA = {
                 "osago": 8200,
                 "kaskoPct": 3.8,
                 "serviceYear": 24000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 1260
               },
               "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
@@ -13709,7 +13710,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1517000,
               "discount": 0,
               "notes": "Металлические бамперы, усиленная подвеска и самоблоки; проще и дешевле чинить после жёсткого бездорожья",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used",
@@ -13729,7 +13730,7 @@ window.REVARO_DATA = {
                 "osago": 8000,
                 "kaskoPct": 3.9,
                 "serviceYear": 23000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 1162
               },
               "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
@@ -13774,7 +13775,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1575000,
               "discount": 0,
               "notes": "Агрессивная решётка, пластиковые бамперы, защита порогов, расширители арок и противотуманки",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used",
@@ -13794,7 +13795,7 @@ window.REVARO_DATA = {
                 "osago": 8000,
                 "kaskoPct": 3.9,
                 "serviceYear": 24000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 1162
               },
               "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
@@ -13851,7 +13852,7 @@ window.REVARO_DATA = {
               "basePriceNum": 1050000,
               "discount": 0,
               "notes": "Самый доступный заводской Bronto с самоблоками и кондиционером; внимательно смотреть коррозию и мосты",
-              "date": "08.12.2026",
+              "date": "25.12.2026",
               "tier": "under-2",
               "tags": [
                 "used",
@@ -13872,7 +13873,7 @@ window.REVARO_DATA = {
                 "osago": 7900,
                 "kaskoPct": 4.2,
                 "serviceYear": 26000,
-                "fuelPrice": 71.62,
+                "fuelPrice": 72.55,
                 "taxYear": 1162
               },
               "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
@@ -13921,7 +13922,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1752000,
           "discount": 0,
           "notes": "Новый мотор 1.8 (90 л.с.); клиренс 255 мм; самоблоки; оцинкованные панели и подушка водителя",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "new",
@@ -13943,7 +13944,7 @@ window.REVARO_DATA = {
             "osago": 8200,
             "kaskoPct": 3.8,
             "serviceYear": 24000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 1260
           },
           "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
@@ -13990,7 +13991,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1517000,
           "discount": 0,
           "notes": "Металлические бамперы, усиленная подвеска и самоблоки; проще и дешевле чинить после жёсткого бездорожья",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used",
@@ -14010,7 +14011,7 @@ window.REVARO_DATA = {
             "osago": 8000,
             "kaskoPct": 3.9,
             "serviceYear": 23000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 1162
           },
           "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
@@ -14055,7 +14056,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1575000,
           "discount": 0,
           "notes": "Агрессивная решётка, пластиковые бамперы, защита порогов, расширители арок и противотуманки",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used",
@@ -14075,7 +14076,7 @@ window.REVARO_DATA = {
             "osago": 8000,
             "kaskoPct": 3.9,
             "serviceYear": 24000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 1162
           },
           "retina": "assets/studio/hd/studio-niva-bronto-after.webp",
@@ -14120,7 +14121,7 @@ window.REVARO_DATA = {
           "basePriceNum": 1050000,
           "discount": 0,
           "notes": "Самый доступный заводской Bronto с самоблоками и кондиционером; внимательно смотреть коррозию и мосты",
-          "date": "08.12.2026",
+          "date": "25.12.2026",
           "tier": "under-2",
           "tags": [
             "used",
@@ -14141,7 +14142,7 @@ window.REVARO_DATA = {
             "osago": 7900,
             "kaskoPct": 4.2,
             "serviceYear": 26000,
-            "fuelPrice": 71.62,
+            "fuelPrice": 72.55,
             "taxYear": 1162
           },
           "retina": "assets/studio/hd/studio-niva-bronto-before.webp",
@@ -14169,7 +14170,7 @@ window.REVARO_DATA = {
       "minPrice": 1050000,
       "maxPrice": 1752000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026"
+      "latestDate": "25.12.2026"
     },
     {
       "name": "Li Auto L6",
@@ -14220,7 +14221,7 @@ window.REVARO_DATA = {
               ],
               "ownership": {
                 "fuelType": "АИ-95",
-                "fuelPrice": 77.86,
+                "fuelPrice": 78.93,
                 "consumption": 0,
                 "taxHp": null,
                 "taxYear": null,
@@ -14229,14 +14230,14 @@ window.REVARO_DATA = {
                 "kaskoPct": 0,
                 "unavailable": true
               },
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "source": "https://liautoofficial.ru/about/brand/news/v-rossii-otkryt-priem-predzakazov-na-novyi-li-l6/",
               "sourceLabel": "Li Auto · трейд-ин",
               "priceNum": 7990000,
               "basePriceNum": 8290000,
               "priceText": "от 7 990 000 ₽ (трейд-ин)",
               "altPriceText": "8 290 000 ₽",
-              "altPriceLabel": "Без скидки",
+              "altPriceLabel": "РРЦ оф. импорт",
               "discount": 300000,
               "notes": "5.4 с до 100; батарея 51 кВт·ч (до 245 км EV / 1 040 км суммарно); официальная гарантия РФ и Яндекс",
               "cover": "assets/studio/card/li.webp",
@@ -14294,7 +14295,7 @@ window.REVARO_DATA = {
           ],
           "ownership": {
             "fuelType": "АИ-95",
-            "fuelPrice": 77.86,
+            "fuelPrice": 78.93,
             "consumption": 0,
             "taxHp": null,
             "taxYear": null,
@@ -14303,14 +14304,14 @@ window.REVARO_DATA = {
             "kaskoPct": 0,
             "unavailable": true
           },
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "source": "https://liautoofficial.ru/about/brand/news/v-rossii-otkryt-priem-predzakazov-na-novyi-li-l6/",
           "sourceLabel": "Li Auto · трейд-ин",
           "priceNum": 7990000,
           "basePriceNum": 8290000,
           "priceText": "от 7 990 000 ₽ (трейд-ин)",
           "altPriceText": "8 290 000 ₽",
-          "altPriceLabel": "Без скидки",
+          "altPriceLabel": "РРЦ оф. импорт",
           "discount": 300000,
           "notes": "5.4 с до 100; батарея 51 кВт·ч (до 245 км EV / 1 040 км суммарно); официальная гарантия РФ и Яндекс",
           "cover": "assets/studio/card/li.webp",
@@ -14344,7 +14345,7 @@ window.REVARO_DATA = {
       "minPrice": 7990000,
       "maxPrice": 7990000,
       "maxDiscount": 300000,
-      "latestDate": "15.12.2026"
+      "latestDate": "25.12.2026"
     },
     {
       "groupId": "haval-jolion",
@@ -14388,14 +14389,14 @@ window.REVARO_DATA = {
               "hp": null,
               "kpp": "6МКП / 7-DCT",
               "drive": "Передний / 4WD",
-              "priceText": "2 050 000 – 2 550 000 ₽",
-              "priceNum": 2050000,
-              "basePriceNum": 2050000,
+              "priceText": "от 2 099 000 ₽",
+              "priceNum": 2099000,
+              "basePriceNum": 2099000,
               "discount": 0,
-              "altPriceText": "от 1 850 000 ₽",
-              "altPriceLabel": "По акции",
+              "altPriceText": "до 2 949 000 ₽",
+              "altPriceLabel": "Топ Техно+ 4WD",
               "notes": "Ориентир REVARO на 15.12.2026. Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new"
@@ -14410,7 +14411,7 @@ window.REVARO_DATA = {
               "cover": "assets/studio/card/haval-jolion.webp",
               "retina": "assets/studio/hd/haval-jolion.webp",
               "source": "https://haval.ru/models/haval-jolion/",
-              "sourceLabel": "Haval · модель",
+              "sourceLabel": "Haval · РРЦ",
               "ownership": {
                 "unavailable": true,
                 "consumption": 0,
@@ -14460,14 +14461,14 @@ window.REVARO_DATA = {
           "hp": null,
           "kpp": "6МКП / 7-DCT",
           "drive": "Передний / 4WD",
-          "priceText": "2 050 000 – 2 550 000 ₽",
-          "priceNum": 2050000,
-          "basePriceNum": 2050000,
+          "priceText": "от 2 099 000 ₽",
+          "priceNum": 2099000,
+          "basePriceNum": 2099000,
           "discount": 0,
-          "altPriceText": "от 1 850 000 ₽",
-          "altPriceLabel": "По акции",
+          "altPriceText": "до 2 949 000 ₽",
+          "altPriceLabel": "Топ Техно+ 4WD",
           "notes": "Ориентир REVARO на 15.12.2026. Топ-3 ликвидности EP01: сборка в Туле, запчасти везде; на вторичке избегать машин из такси и каршеринга • Вторичный рынок: 1,40–1,75 млн ₽",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new"
@@ -14482,7 +14483,7 @@ window.REVARO_DATA = {
           "cover": "assets/studio/card/haval-jolion.webp",
           "retina": "assets/studio/hd/haval-jolion.webp",
           "source": "https://haval.ru/models/haval-jolion/",
-          "sourceLabel": "Haval · модель",
+          "sourceLabel": "Haval · РРЦ",
           "ownership": {
             "unavailable": true,
             "consumption": 0,
@@ -14507,10 +14508,10 @@ window.REVARO_DATA = {
           "videoTag": "EP01"
         }
       ],
-      "minPrice": 2050000,
-      "maxPrice": 2050000,
+      "minPrice": 2099000,
+      "maxPrice": 2099000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "new"
       ],
@@ -14565,10 +14566,10 @@ window.REVARO_DATA = {
               "priceNum": 3490000,
               "basePriceNum": 3490000,
               "discount": 0,
-              "altPriceText": "",
-              "altPriceLabel": "",
+              "altPriceText": "3 049 000 – 4 200 000 ₽",
+              "altPriceLabel": "Линейка 2WD–4WD",
               "notes": "Ориентир REVARO на 15.12.2026. В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -14639,10 +14640,10 @@ window.REVARO_DATA = {
           "priceNum": 3490000,
           "basePriceNum": 3490000,
           "discount": 0,
-          "altPriceText": "",
-          "altPriceLabel": "",
+          "altPriceText": "3 049 000 – 4 200 000 ₽",
+          "altPriceLabel": "Линейка 2WD–4WD",
           "notes": "Ориентир REVARO на 15.12.2026. В 2026 все Dargo в РФ только с полным приводом: 8 режимов 4WD, клиренс 200 мм и полный зимний пакет",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -14687,7 +14688,7 @@ window.REVARO_DATA = {
       "minPrice": 3490000,
       "maxPrice": 3490000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "new",
         "awd"
@@ -14740,14 +14741,14 @@ window.REVARO_DATA = {
               "hp": 238,
               "kpp": "8-АКПП Aisin",
               "drive": "Полный AWD",
-              "priceText": "4 100 000 – 5 050 000 ₽",
-              "priceNum": 4100000,
-              "basePriceNum": 4100000,
-              "discount": 0,
-              "altPriceText": "",
-              "altPriceLabel": "",
+              "priceText": "от 4 409 990 ₽",
+              "priceNum": 4409990,
+              "basePriceNum": 4599000,
+              "discount": 189010,
+              "altPriceText": "4 599 000 – 4 899 000 ₽",
+              "altPriceLabel": "РРЦ без скидок",
               "notes": "Ориентир REVARO на 15.12.2026. Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -14766,7 +14767,7 @@ window.REVARO_DATA = {
               "cover": "assets/studio/card/geely-monjaro.webp",
               "retina": "assets/studio/hd/geely-monjaro.webp",
               "source": "https://www.geely-motors.com/model/monjaro/",
-              "sourceLabel": "Geely · модель",
+              "sourceLabel": "Geely · спеццена",
               "ownership": {
                 "unavailable": true,
                 "consumption": 0,
@@ -14816,14 +14817,14 @@ window.REVARO_DATA = {
           "hp": 238,
           "kpp": "8-АКПП Aisin",
           "drive": "Полный AWD",
-          "priceText": "4 100 000 – 5 050 000 ₽",
-          "priceNum": 4100000,
-          "basePriceNum": 4100000,
-          "discount": 0,
-          "altPriceText": "",
-          "altPriceLabel": "",
+          "priceText": "от 4 409 990 ₽",
+          "priceNum": 4409990,
+          "basePriceNum": 4599000,
+          "discount": 189010,
+          "altPriceText": "4 599 000 – 4 899 000 ₽",
+          "altPriceLabel": "РРЦ без скидок",
           "notes": "Ориентир REVARO на 15.12.2026. Топ-2 EP01: ресурсная связка 2.0T + 8-АКПП Aisin, платформа CMA, крепкая оцинковка и высокий спрос на вторичке • Вторичный рынок: 2,80–3,30 млн ₽",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -14842,7 +14843,7 @@ window.REVARO_DATA = {
           "cover": "assets/studio/card/geely-monjaro.webp",
           "retina": "assets/studio/hd/geely-monjaro.webp",
           "source": "https://www.geely-motors.com/model/monjaro/",
-          "sourceLabel": "Geely · модель",
+          "sourceLabel": "Geely · спеццена",
           "ownership": {
             "unavailable": true,
             "consumption": 0,
@@ -14867,10 +14868,10 @@ window.REVARO_DATA = {
           "videoTag": "EP01"
         }
       ],
-      "minPrice": 4100000,
-      "maxPrice": 4100000,
-      "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "minPrice": 4409990,
+      "maxPrice": 4409990,
+      "maxDiscount": 189010,
+      "latestDate": "25.12.2026",
       "allTags": [
         "new",
         "awd",
@@ -14921,14 +14922,14 @@ window.REVARO_DATA = {
               "hp": 200,
               "kpp": "7-DCT",
               "drive": "Передний",
-              "priceText": "3 330 000 – 3 430 000 ₽",
-              "priceNum": 3330000,
-              "basePriceNum": 3330000,
-              "discount": 0,
-              "altPriceText": "",
-              "altPriceLabel": "",
+              "priceText": "от 3 079 990 ₽",
+              "priceNum": 3079990,
+              "basePriceNum": 3434990,
+              "discount": 355000,
+              "altPriceText": "до 3 434 990 ₽",
+              "altPriceLabel": "РРЦ Flagship",
               "notes": "Ориентир REVARO на 15.12.2026. Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new"
@@ -14942,7 +14943,7 @@ window.REVARO_DATA = {
               "cover": "assets/studio/card/geely-preface.webp",
               "retina": "assets/studio/hd/geely-preface.webp",
               "source": "https://www.geely-motors.com/model/geely-preface/",
-              "sourceLabel": "Geely · модель",
+              "sourceLabel": "Geely · спеццена",
               "ownership": {
                 "unavailable": true,
                 "consumption": 0,
@@ -14992,14 +14993,14 @@ window.REVARO_DATA = {
           "hp": 200,
           "kpp": "7-DCT",
           "drive": "Передний",
-          "priceText": "3 330 000 – 3 430 000 ₽",
-          "priceNum": 3330000,
-          "basePriceNum": 3330000,
-          "discount": 0,
-          "altPriceText": "",
-          "altPriceLabel": "",
+          "priceText": "от 3 079 990 ₽",
+          "priceNum": 3079990,
+          "basePriceNum": 3434990,
+          "discount": 355000,
+          "altPriceText": "до 3 434 990 ₽",
+          "altPriceLabel": "РРЦ Flagship",
           "notes": "Ориентир REVARO на 15.12.2026. Просторный бизнес-седан на платформе CMA (Volvo), 7.1 с до 100; альтернатива кроссоверам в бюджете до 3,5 млн",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new"
@@ -15013,7 +15014,7 @@ window.REVARO_DATA = {
           "cover": "assets/studio/card/geely-preface.webp",
           "retina": "assets/studio/hd/geely-preface.webp",
           "source": "https://www.geely-motors.com/model/geely-preface/",
-          "sourceLabel": "Geely · модель",
+          "sourceLabel": "Geely · спеццена",
           "ownership": {
             "unavailable": true,
             "consumption": 0,
@@ -15038,10 +15039,10 @@ window.REVARO_DATA = {
           "videoTag": "Карусель"
         }
       ],
-      "minPrice": 3330000,
-      "maxPrice": 3330000,
-      "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "minPrice": 3079990,
+      "maxPrice": 3079990,
+      "maxDiscount": 355000,
+      "latestDate": "25.12.2026",
       "allTags": [
         "new"
       ],
@@ -15089,14 +15090,14 @@ window.REVARO_DATA = {
               "hp": 220,
               "kpp": "8-АКПП Aisin",
               "drive": "Рама · Полный 4WD",
-              "priceText": "4 100 000 – 5 250 000 ₽",
-              "priceNum": 4100000,
-              "basePriceNum": 4100000,
+              "priceText": "от 4 399 000 ₽",
+              "priceNum": 4399000,
+              "basePriceNum": 4399000,
               "discount": 0,
-              "altPriceText": "",
-              "altPriceLabel": "",
+              "altPriceText": "до 5 249 000 ₽",
+              "altPriceLabel": "Топ Сити Премиум",
               "notes": "Ориентир REVARO на 15.12.2026. Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "new",
@@ -15111,7 +15112,7 @@ window.REVARO_DATA = {
               "cover": "assets/studio/card/tank-300.webp",
               "retina": "assets/studio/hd/tank-300.webp",
               "source": "https://tank.ru/models/tank-300/trims-versions/",
-              "sourceLabel": "Tank · модель",
+              "sourceLabel": "Tank · РРЦ",
               "ownership": {
                 "unavailable": true,
                 "consumption": 0,
@@ -15161,14 +15162,14 @@ window.REVARO_DATA = {
           "hp": 220,
           "kpp": "8-АКПП Aisin",
           "drive": "Рама · Полный 4WD",
-          "priceText": "4 100 000 – 5 250 000 ₽",
-          "priceNum": 4100000,
-          "basePriceNum": 4100000,
+          "priceText": "от 4 399 000 ₽",
+          "priceNum": 4399000,
+          "basePriceNum": 4399000,
           "discount": 0,
-          "altPriceText": "",
-          "altPriceLabel": "",
+          "altPriceText": "до 5 249 000 ₽",
+          "altPriceLabel": "Топ Сити Премиум",
           "notes": "Ориентир REVARO на 15.12.2026. Топ-1 для зимы EP01: честная рама, блокировки, Aisin и минимальная просадка цены; сразу клеить бронеплёнку на арки • Вторичный рынок: 2,60–3,25 млн ₽",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "new",
@@ -15183,7 +15184,7 @@ window.REVARO_DATA = {
           "cover": "assets/studio/card/tank-300.webp",
           "retina": "assets/studio/hd/tank-300.webp",
           "source": "https://tank.ru/models/tank-300/trims-versions/",
-          "sourceLabel": "Tank · модель",
+          "sourceLabel": "Tank · РРЦ",
           "ownership": {
             "unavailable": true,
             "consumption": 0,
@@ -15208,10 +15209,10 @@ window.REVARO_DATA = {
           "videoTag": "EP01"
         }
       ],
-      "minPrice": 4100000,
-      "maxPrice": 4100000,
+      "minPrice": 4399000,
+      "maxPrice": 4399000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "new",
         "awd",
@@ -15268,7 +15269,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "2-4",
               "tags": [
                 "used",
@@ -15339,7 +15340,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Главная альтернатива новым китайцам за 3,3 млн; обязательно читать пробег в блоках и закладывать запас на ТО • Вторичный рынок: 3,00–3,50 млн ₽",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "2-4",
           "tags": [
             "used",
@@ -15381,7 +15382,7 @@ window.REVARO_DATA = {
       "minPrice": 3000000,
       "maxPrice": 3000000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "used",
         "akpp"
@@ -15437,7 +15438,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "used",
@@ -15508,7 +15509,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "used",
@@ -15550,7 +15551,7 @@ window.REVARO_DATA = {
       "minPrice": 6500000,
       "maxPrice": 6500000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "used",
         "akpp"
@@ -15606,7 +15607,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "used",
@@ -15678,7 +15679,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Общий диапазон C 63 S и E 63 S. Последние честные V8 ручной сборки (One Man, One Engine); проверять эндоскопом, лог перегревов и состояние MCT",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "used",
@@ -15721,7 +15722,7 @@ window.REVARO_DATA = {
       "minPrice": 6500000,
       "maxPrice": 6500000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "used",
         "awd",
@@ -15778,7 +15779,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "4-10",
               "tags": [
                 "used",
@@ -15850,7 +15851,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "4-10",
           "tags": [
             "used",
@@ -15893,7 +15894,7 @@ window.REVARO_DATA = {
       "minPrice": 7500000,
       "maxPrice": 7500000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "used",
         "awd",
@@ -15950,7 +15951,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -16022,7 +16023,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -16065,7 +16066,7 @@ window.REVARO_DATA = {
       "minPrice": 12500000,
       "maxPrice": 12500000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "used",
         "awd",
@@ -16122,7 +16123,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "used",
@@ -16194,7 +16195,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Универсалы и фастбэки на каждый день круглый год; при покупке б/у проверять керамику, пневму/DRC и историю тюнинга",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "used",
@@ -16237,7 +16238,7 @@ window.REVARO_DATA = {
       "minPrice": 12500000,
       "maxPrice": 12500000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "used",
         "awd",
@@ -16292,7 +16293,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel"
@@ -16360,7 +16361,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel"
@@ -16399,7 +16400,7 @@ window.REVARO_DATA = {
       "minPrice": 24000000,
       "maxPrice": 24000000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "parallel"
       ],
@@ -16452,7 +16453,7 @@ window.REVARO_DATA = {
               "altPriceText": "",
               "altPriceLabel": "",
               "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
-              "date": "15.12.2026",
+              "date": "25.12.2026",
               "tier": "sport",
               "tags": [
                 "parallel"
@@ -16520,7 +16521,7 @@ window.REVARO_DATA = {
           "altPriceText": "",
           "altPriceLabel": "",
           "notes": "Ориентир REVARO на 15.12.2026. Атмосферные V8/V12 уже растут в цене как инвестиция; проверять износ карбон-керамики и официальный сервис",
-          "date": "15.12.2026",
+          "date": "25.12.2026",
           "tier": "sport",
           "tags": [
             "parallel"
@@ -16559,7 +16560,7 @@ window.REVARO_DATA = {
       "minPrice": 38000000,
       "maxPrice": 38000000,
       "maxDiscount": 0,
-      "latestDate": "15.12.2026",
+      "latestDate": "25.12.2026",
       "allTags": [
         "parallel"
       ],
