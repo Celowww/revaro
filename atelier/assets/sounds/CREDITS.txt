@@ -1,0 +1,15 @@
+REVARO Atelier · Звуковая реконструкция
+
+BMW M5 — использован фрагмент записи BMW M5 F90, mjrk.39
+https://commons.wikimedia.org/wiki/File%3ABMW_M5_F90_-_engine_and_exhaust_sound_%28YouTube_GMtRzIc0tP4%29.opus
+Porsche — использован фрагмент записи Porsche 991, ThePetrolHeart
+https://commons.wikimedia.org/wiki/File%3APorsche_991_-_engine_and_exhaust_sound_%28YouTube_dIqHpt2gySA%29.opus
+Обе записи распространяются на условиях Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+Обработка REVARO — выделение запуска и холостого хода, эквализация,
+подбор фазы петли, сведение с синтезированными звуками, изменение
+позиции слушателя и имитация остановки двигателя средствами Web Audio.
+Эти звуки передают характер моторов. Они не являются документальными
+записями показанных G90 и GT3 992.1. Дополнительные слои и эффекты
+механизмов созданы с OpenAI Sound.
