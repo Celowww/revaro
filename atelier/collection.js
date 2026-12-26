@@ -41,7 +41,7 @@ class Collection {
       'load',
       (e) => {
         const img = e.target;
-        if (img.tagName === 'IMG') this.smoothThumbnail(img);
+        if (img.matches('.photo > img, .cover > img')) this.smoothThumbnail(img);
       },
       true,
     );

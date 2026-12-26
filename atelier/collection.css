@@ -802,9 +802,12 @@ select option {
   width: min(94vw, 600px);
   --g: clamp(20px, 4vw, 36px);
   max-height: 92dvh;
-  height: auto;
+  height: fit-content;
   margin: auto;
   border-radius: 22px;
+}
+#panel.invitation .sheet {
+  min-height: 0;
 }
 .invitation .sheetHead {
   min-height: 80px;
@@ -818,6 +821,10 @@ select option {
 }
 .ticket img {
   width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 36dvh;
+  object-fit: cover;
+  object-position: center 62%;
   border-radius: 14px;
   display: block;
 }
@@ -836,4 +843,40 @@ select option {
 }
 .ticket .buttons > * {
   flex: 1;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+@media (max-height: 650px) {
+  #panel.invitation .sheet {
+    padding-bottom: 20px;
+  }
+  .invitation .sheetHead {
+    min-height: 56px;
+    padding: 8px 0;
+  }
+  .ticket h3 {
+    margin: 14px 0 8px;
+  }
+  .ticket p {
+    font-size: 13px;
+  }
+  .ticket .buttons {
+    margin-top: 14px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .ticket {
+    display: grid;
+    grid-template-columns: 39% 1fr;
+    column-gap: 18px;
+  }
+  .ticket img {
+    grid-row: span 3;
+    max-height: none;
+    align-self: center;
+  }
+  .ticket h3 {
+    margin-top: 0;
+    font-size: 17px;
+  }
 }

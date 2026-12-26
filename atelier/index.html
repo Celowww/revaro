@@ -32,14 +32,23 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="atelier.css?v=20261226.1" />
-    <link rel="stylesheet" href="collection.css?v=20261226.1" />
-    <script defer src="icons.js?v=20261226.1"></script>
-    <script defer src="power.js?v=20261226.1"></script>
-    <script defer src="panorama.js?v=20261226.1"></script>
-    <script defer src="studio.js?v=20261226.1"></script>
-    <script defer src="collection.js?v=20261226.1"></script>
-    <script defer src="atelier.js?v=20261226.1"></script>
+    <link
+      rel="stylesheet"
+      href="atelier.css?v=20261226.1"
+      onerror="
+        this.onerror = null;
+        this.href += '&amp;retry=1';
+      "
+    />
+    <link
+      rel="stylesheet"
+      href="collection.css?v=20261226.2"
+      onerror="
+        this.onerror = null;
+        this.href += '&amp;retry=1';
+      "
+    />
+    <link rel="preload" href="atelier.js?v=20261226.1" as="script" />
   </head>
   <body>
     <main id="stage" aria-label="Интерактивный гараж">
@@ -87,5 +96,41 @@
     <noscript
       >Для интерактивного гаража нужен JavaScript. <a href="../index.html">Каталог REVARO</a></noscript
     >
+    <script>
+      (async () => {
+        const loading = document.getElementById('loading');
+        const timer = setTimeout(() => loading.classList.add('wait'), 170);
+        function script(src, retry = false) {
+          return new Promise((resolve, reject) => {
+            const tag = document.createElement('script');
+            tag.src = src + (retry ? '&retry=1' : '');
+            tag.onload = resolve;
+            tag.onerror = () => {
+              if (retry) reject(new Error(src));
+              else setTimeout(() => resolve(script(src, true)), 250);
+            };
+            document.head.append(tag);
+          });
+        }
+        try {
+          await Promise.all([
+            script('icons.js?v=20261226.1'),
+            script('power.js?v=20261226.1'),
+            script('panorama.js?v=20261226.1'),
+            script('studio.js?v=20261226.1'),
+            script('collection.js?v=20261226.2'),
+          ]);
+          await script('atelier.js?v=20261226.1');
+        } catch {
+          const failure = document.getElementById('failure');
+          failure.querySelector('h1').textContent = 'Не удалось загрузить гараж';
+          failure.querySelector('button').onclick = () => location.reload();
+          failure.hidden = false;
+        } finally {
+          clearTimeout(timer);
+          loading.classList.remove('wait');
+        }
+      })();
+    </script>
   </body>
 </html>
