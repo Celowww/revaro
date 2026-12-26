@@ -1,54 +1,7 @@
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const garage = {
-    m5: {
-      name: 'BMW M5',
-      series: 'G90',
-      type: '4.4 V8 Hybrid',
-      hp: 727,
-      sprint: '3,5',
-      torque: 1000,
-      version: 'bmw-m5-g90-sedan',
-    },
-    gt3: {
-      name: 'Porsche 911 GT3',
-      series: '992.1',
-      type: '4.0 Flat-6',
-      hp: 510,
-      sprint: '3,4',
-      torque: 470,
-      version: 'porsche-911-992-1-gt3',
-    },
-  };
-  const views = ['front', 'open', 'light', 'rear', 'cabin', 'panorama'];
-  const shortcuts = {
-    m5: {
-      front: [
-        [664, 270, 'open', 'Открыть дверь'],
-        [289, 272, 'hood', 'Поднять капот'],
-      ],
-      open: [
-        [303, 259, 'cabin', 'В салон'],
-        [157, 278, 'front', 'Закрыть дверь'],
-      ],
-      hood: [[386, 147, 'front', 'Закрыть капот']],
-      rear: [[337, 297, 'trunk', 'Открыть багажник']],
-      trunk: [[382, 147, 'rear', 'Закрыть багажник']],
-    },
-    gt3: {
-      front: [
-        [703, 269, 'open', 'Открыть дверь'],
-        [413, 262, 'light', 'Рассмотреть фару'],
-      ],
-      open: [
-        [632, 273, 'cabin', 'В салон'],
-        [776, 281, 'front', 'Закрыть дверь'],
-      ],
-      rear: [[644, 296, 'engine', 'Моторный отсек']],
-      engine: [[540, 254, 'rear', 'Закрыть крышку']],
-    },
-  };
+  const { garage, bays, views, shortcuts, has: valid } = Fleet;
   const state = { car: null, view: 'hall', lights: true, night: false, clean: false };
   const studio = new Studio();
   const hud = $('#hud'),
@@ -79,20 +32,20 @@
   const dot = (cmd, label, x, y) =>
     `<button class="point" data-do="${cmd}" aria-label="${label}" style="left:${x / 9.6}%;top:${y / 5.4}%"><i></i><span>${label}</span></button>`;
   const close = () => {
+    library?.insights?.stopClip();
+    library?.clearPreview?.();
+    if (library) library.mode = '';
     if (panel.open) panel.close();
     body.classList.remove('overlay');
+    library?.insights?.compact?.disconnect();
+    studio.power(studio.engines);
+    power.meter();
   };
-  function valid(car, v) {
-    return (
-      Object.hasOwn(garage, car) &&
-      (views.includes(v) || (car === 'm5' ? ['hood', 'trunk'] : ['engine']).includes(v))
-    );
-  }
   function keysFor(car, v, lit) {
     const off = lit ? '' : '-off';
     if (!car) {
       if (studio.portrait.matches)
-        return ['m5', 'gt3'].map(
+        return bays.map(
           (id) =>
             id + '-' + (v === 'hall-open' ? 'open' : v === 'hall-closer' ? 'light' + off : 'front' + off),
         );
@@ -135,9 +88,10 @@
     const mini = $('#nowPlaying');
     if (mini) {
       mini.hidden = !running || running.id === state.car;
-      if (running) mini.innerHTML = icon('power') + 'Заглушить ' + (running.id === 'gt3' ? 'GT3' : 'M5');
+      if (running) mini.innerHTML = icon('power') + 'Заглушить ' + garage[running.id].short;
     }
     const label = $('#motorState');
+    power.meter();
     if (label) {
       clearTimeout(updatePower.timer);
       const age = performance.now() - (running?.time || performance.now());
@@ -172,7 +126,8 @@
             [71, 45],
           ];
     const plates = studio.active.querySelectorAll('.plate');
-    Object.entries(garage).forEach(([id, c], i) => {
+    bays.forEach((id, i) => {
+      const c = garage[id];
       const [x, y] = position[i];
       const btn = document.createElement('button');
       btn.className = 'vehicle ' + id;
@@ -215,13 +170,16 @@
       hood: item('view:front', 'hood', 'Закрыть', true),
       engine: item('view:rear', 'hood', 'Закрыть', true),
       trunk: item('view:rear', 'trunk', 'Закрыть', true),
-      rear: id === 'm5' ? item('view:trunk', 'trunk', 'Багажник') : item('view:engine', 'hood', 'Мотор'),
+      rear:
+        c.rearAction === 'trunk'
+          ? item('view:trunk', 'trunk', 'Багажник')
+          : item('view:engine', 'hood', 'Мотор'),
       cabin: item('view:panorama', 'rotate', '360°'),
       panorama: item('center', 'reset', 'По центру'),
     };
     hud.innerHTML = `
       <div class="side topLeft"><button class="return" data-do="home">${icon('garage')}В гараж</button>
-        <button class="swap" data-do="swap">${id === 'm5' ? '911 GT3' : 'BMW M5'}</button>
+        <button class="swap" data-do="swap">${garage[alternative(id)].switchLabel}</button>
       </div>
       <div class="side topRight">${tool('favorite', 'heart', 'В избранное')}${tool('photo', 'photo', 'Скрыть интерфейс')}${v === 'panorama' ? '' : tool('zoom', 'zoom', 'Увеличить')}</div>
       <button class="heroName" data-do="spec" aria-label="Характеристики и цены">
@@ -244,7 +202,7 @@
           ${extra[v]}
           ${item('view:cabin', 'cabin', v === 'panorama' ? 'К рулю' : 'Салон', isCabin)}
         </div>
-        <button class="engine" data-motor="${id}" data-do="motor:${id}"><div><small id="motorState"></small><span>Запуск</span></div><i>${icon('power')}</i></button>
+        <button class="engine" data-motor="${id}" data-do="motor:${id}"><div><small id="motorState"></small><span>Запуск</span></div><i>${icon('power')}<svg class="pulse" viewBox="0 0 100 100" aria-hidden="true"><circle class="signal" pathLength="100" cx="50" cy="50" r="46"/></svg></i></button>
       </div>`;
     if (v === 'panorama')
       targets.innerHTML = '<span class="hint">' + icon('rotate') + 'Ведите по экрану для обзора</span>';
@@ -263,8 +221,47 @@
     document.title = (state.car ? garage[state.car].name : 'Гараж') + ' · REVARO Cars';
   }
   function address(path) {
-    if (location.hash !== '#' + path) history.replaceState(null, '', '#' + path);
+    const url = new URL(location.href);
+    if (path === link() && !state.lights && ['front', 'light', 'hall', 'hall-closer'].includes(state.view))
+      url.searchParams.set('lamps', 'off');
+    else url.searchParams.delete('lamps');
+    if (!path.endsWith('/panorama')) url.searchParams.delete('view');
+    if (url.searchParams.has('car') || url.searchParams.has('battle') || url.searchParams.has('calc')) {
+      for (const field of [
+        'car',
+        'calc',
+        'battle',
+        'period',
+        'mode',
+        'km',
+        'kasko',
+        'tax',
+        'down',
+        'rate',
+        'price',
+        'years',
+      ])
+        url.searchParams.delete(field);
+    }
+    url.hash = path;
+    clearTimeout(address.pending);
+    address.flush = null;
+    if (url.href === location.href) return;
+    const update = () => {
+      clearTimeout(address.pending);
+      address.flush = null;
+      history.replaceState(null, '', url);
+    };
+    if (
+      /^(calculator|compare)\//.test(path) &&
+      location.hash.split('?')[0] === '#' + path.split('?')[0] &&
+      panel.querySelector('input[type=range]:focus')
+    ) {
+      address.flush = update;
+      address.pending = setTimeout(update, 95);
+    } else update();
   }
+  panel.addEventListener('change', () => address.flush?.());
   const link = () => (state.car ? state.car + '/' + state.view : state.view);
   async function show(car = null, v = 'hall', mode = 'move', lit = state.lights) {
     const id = ++ticket;
@@ -292,6 +289,12 @@
       power.position(!car ? 'hall' : v === 'panorama' ? 'cabin' : v);
       if (!trip) {
         renderHud();
+        clearTimeout(power.warmTimer);
+        if (car && ['rear', 'trunk'].includes(v) && !Frames.lowData() && !power.muted) {
+          power.warmTimer = setTimeout(() => {
+            if (!panel.open && !trip && id === ticket) power.prepare(car);
+          }, 420);
+        }
         if (!body.classList.contains('ready') && !car && v === 'hall') studio.welcome();
         if (!panel.open) address(link());
       }
@@ -326,15 +329,17 @@
         hood: 'lock',
         cabin: prev === 'panorama' ? null : 'close',
       }[v] || (['open', 'trunk', 'hood', 'engine'].includes(prev) ? 'close' : null);
-    if (sound) power.fx(sound, id === 'gt3' ? 1.09 : 0.94);
+    if (sound) power.fx(sound, garage[id].clickRate || 1);
     show(id, v, prev === 'trunk' || v === 'trunk' ? 'light' : 'move');
   }
-  function visit(id, v = 'front') {
+  function alternative(id) {
+    const ids = Object.keys(garage);
+    return ids[(ids.indexOf(id) + 1) % ids.length];
+  }
+  async function visit(id, v = 'front') {
     if (!valid(id, v)) return;
     close();
-    power.fx('switch', 0.97, 0.2);
-    show(id, v);
-    if (power.ctx) power.load(id);
+    if (await show(id, v)) window.revaroTrack?.('car_open', garage[id].version);
   }
   function lens(value) {
     const btn = $('#hud [data-do="zoom"]');
@@ -394,6 +399,36 @@
         { duration: 380, easing: 'cubic-bezier(.2,.72,.26,1)' },
       );
   }
+  // Only warm views a visitor actually points at. Touch screens keep
+  // their bandwidth for the current image. No full-car download on landing.
+  let intent;
+  function anticipate(target) {
+    if (!target || trip || Frames.lowData()) return;
+    const [op, key] = target.dataset.do.split(':');
+    if (op === 'motor') {
+      power.prepare(key);
+      return;
+    }
+    const car = op === 'visit' ? key : state.car;
+    let v = op === 'visit' ? (state.view === 'hall-open' ? 'open' : 'front') : op === 'view' ? key : null;
+    if (op === 'swap' && car) {
+      const next = alternative(car);
+      v = views.includes(state.view) ? state.view : 'front';
+      Frames.warm(keysFor(next, v, state.lights));
+      return;
+    }
+    if (car && v && valid(car, v) && v !== 'panorama' && !(car === state.car && v === state.view)) {
+      Frames.warm(keysFor(car, v, state.lights));
+    }
+  }
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || panel.open) return;
+    const button = e.target.closest('[data-do]');
+    if (button?.contains(e.relatedTarget)) return;
+    clearTimeout(intent);
+    if (button) intent = setTimeout(() => anticipate(button), 95);
+  });
+  document.addEventListener('pointerdown', () => clearTimeout(intent), { passive: true });
   const stage = $('#stage');
   let swipe;
   stage.addEventListener('pointerdown', (e) => {
@@ -439,10 +474,27 @@
     state.clean = on;
     body.classList.toggle('clean', on);
     $('#leavePhoto').hidden = !on;
+    $('#savePhoto').hidden = !on;
+    if (on) power.sleepMeter();
+    else power.meter();
     if (!on && studio.zoom > 1) lens(1);
   }
   function share() {
-    const url = location.href;
+    address.flush?.();
+    const snapshot = new URL(location.href);
+    if (
+      snapshot.hash === '#' + link() &&
+      !state.lights &&
+      ['front', 'light', 'hall', 'hall-closer'].includes(state.view)
+    )
+      snapshot.searchParams.set('lamps', 'off');
+    if (state.view === 'panorama' && panorama.active && snapshot.hash.endsWith('/panorama')) {
+      snapshot.searchParams.set(
+        'view',
+        [panorama.yaw % 360, panorama.pitch, panorama.fov].map((v) => Math.round(v)).join(','),
+      );
+    }
+    const url = snapshot.href;
     if (navigator.clipboard)
       navigator.clipboard
         .writeText(url)
@@ -479,14 +531,9 @@
     const position = steps.slice(0, t.index).reduce((sum, step) => sum + shotTime(step), 0);
     if (v === 'cabin') power.load(car);
     const upcoming = steps[t.index + 1];
-    if (upcoming && !navigator.connection?.saveData) {
+    if (upcoming && !Frames.lowData()) {
       const files = keysFor(upcoming[0], upcoming[1], true);
-      t.next = [files].flat().map((k) => {
-        const img = new Image();
-        img.fetchPriority = 'low';
-        img.src = 'assets/frames/' + k + '.jpg';
-        return img;
-      });
+      for (const key of [files].flat()) Frames.warm(key);
     }
     const ok = await show(car, v, 'tour', true);
     if (t !== trip) return;
@@ -600,6 +647,7 @@
     switch (op) {
       case 'home':
         close();
+        if (state.clean) clean(false);
         show();
         break;
       case 'visit':
@@ -613,7 +661,7 @@
         );
         break;
       case 'swap':
-        visit(state.car === 'gt3' ? 'm5' : 'gt3', views.includes(state.view) ? state.view : 'front');
+        visit(alternative(state.car), views.includes(state.view) ? state.view : 'front');
         break;
       case 'view':
         change(key);
@@ -673,6 +721,9 @@
       case 'center':
         panorama.reset();
         break;
+      case 'savePhoto':
+        library.poster('scene');
+        break;
       case 'photo':
         close();
         clean(!state.clean);
@@ -720,19 +771,36 @@
       const car = studio.portrait.matches
         ? win.firstChild.dataset.key.split('-')[0]
         : e.clientX < innerWidth * 0.5
-          ? 'm5'
-          : 'gt3';
+          ? bays[0]
+          : bays[1];
       action('visit:' + car);
     }
   });
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey || e.target.matches('input,select,textarea')) return;
+    if ((e.metaKey || e.ctrlKey) && e.code === 'KeyK' && !trip) {
+      e.preventDefault();
+      library.route('catalog').then(() => panel.querySelector('#search')?.focus());
+      return;
+    }
+    if (
+      e.ctrlKey ||
+      e.altKey ||
+      e.metaKey ||
+      (e.key !== 'Escape' && e.target.matches('input,select,textarea'))
+    )
+      return;
     if (e.key === 'Escape') {
       e.preventDefault();
       escape();
       return;
     }
-    if (panel.open) return;
+    if (panel.open) {
+      if (library.mode === 'gallery' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        library.insights.slide(library.insights.frame + (e.key === 'ArrowRight' ? 1 : -1));
+      }
+      return;
+    }
     if (trip) {
       if (e.code === 'Space') {
         e.preventDefault();
@@ -777,7 +845,7 @@
     if (!k) return;
     e.preventDefault();
     if (!state.car) {
-      if (k === 'a' || k === 'd') action('visit:' + (k === 'a' ? 'm5' : 'gt3'));
+      if (k === 'a' || k === 'd') action('visit:' + bays[k === 'a' ? 0 : 1]);
       else show(null, k === 'w' ? 'hall-closer' : 'hall');
     } else {
       const order = ['front', 'light', 'rear', 'open', 'cabin'],
@@ -798,6 +866,7 @@
     library.leave();
   });
   $('#leavePhoto').innerHTML = icon('exit');
+  $('#savePhoto').innerHTML = icon('save');
   $('[data-do="menu"]').innerHTML = icon('menu');
   setNight(new URLSearchParams(location.search).get('light') === 'night');
   setVolume(0.78, false);
@@ -813,29 +882,49 @@
     link,
     setVolume,
     tool,
+    studio,
+    panorama,
+    clean,
   });
   function route() {
-    const [a, b, c] = location.hash.slice(1).split('/');
+    const [page, fields] = location.hash.slice(1).split('?');
+    let [a, b, c] = page.split('/');
+    const q = fields ? new URLSearchParams(fields) : new URLSearchParams(location.search);
+    if (q.has('calc')) [a, b] = ['calculator', q.get('calc')];
+    else if (q.has('battle')) [a, b, c] = ['compare', ...q.get('battle').split(/[|:]/)];
+    else if (q.has('car')) [a, b] = ['details', q.get('car')];
+    if (a === 'table-pdf') a = 'catalog';
     if (valid(a, b || 'front')) {
-      show(a, b || 'front');
+      const pose = q.get('view')?.split(',').map(Number);
+      show(a, b || 'front', 'move', q.get('lamps') !== 'off').then((ok) => {
+        if (ok && b === 'panorama' && pose?.length === 3 && pose.every(Number.isFinite) && panorama.active) {
+          panorama.yaw = pose[0] % 360;
+          panorama.pitch = pose[1];
+          panorama.fov = pose[2];
+          panorama.draw();
+        }
+      });
       return;
     }
-    show(null, ['hall-open', 'hall-closer'].includes(a) ? a : 'hall');
+    show(null, ['hall-open', 'hall-closer'].includes(a) ? a : 'hall', 'move', q.get('lamps') !== 'off');
     if (a === 'tour') {
       library.show(
         'invitation',
         'Автотур',
         `<div class="ticket">
-        <img src="assets/frames/hall.jpg" alt="BMW M5 и Porsche 911 GT3">
+        <img src="${Frames.url('hall', 540)}" alt="BMW M5 и Porsche 911 GT3">
         <h3>BMW M5 и Porsche 911 GT3</h3>
         <p>42 секунды в гараже REVARO. Два холодных старта, вид из салона и детали кузова.</p>
         <div class="buttons"><button class="primary" data-do="audible">${icon('play', true)}Со звуком</button><button class="secondary" data-do="silent">Без звука</button></div>
       </div>`,
       );
     }
-    if (['catalog', 'compare', 'favorites', 'details'].includes(a)) library.route(a, b, c);
+    if (['catalog', 'compare', 'favorites', 'details', 'calculator', 'evolution', 'gallery'].includes(a))
+      library.route(a, b, c, q);
   }
   window.addEventListener('hashchange', () => {
+    clearTimeout(address.pending);
+    address.flush = null;
     if (trip) endTour();
     close();
     route();

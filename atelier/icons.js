@@ -1,6 +1,11 @@
 // One set of instrument symbols, all drawn on a 24-unit grid.
 const icon = (() => {
   const paths = {
+    save: 'M4 3h13l4 4v14H3V3h1ZM7 3v6h9V3M7 21v-8h10v8',
+    calculator: 'M5 2h14v20H5zM8 6h8v3H8zM9 13h.1m3 0h.1m3 0h.1M9 17h.1m3 0h.1m3 0h.1',
+    paper: 'M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6',
+    layers: 'm2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+    history: 'M3 9a9 9 0 1 1 0 6M3 4v5h5m4-2v5l3 2',
     menu: 'M2 8h20M2 16h20',
     close: 'M5 5l14 14M19 5 5 19',
     plus: 'M5 12h14M12 5v14',

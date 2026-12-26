@@ -1,97 +1,10 @@
 /* Framing data in 960 × 540 photographic coordinates. Effects, controls
    and lights travel with the shot, including while zooming and panning. */
 const Studio = (() => {
-  const lamps = {
-    hall: [
-      [156, 324, 20],
-      [307, 325, 31],
-      [657, 325, 33],
-      [798, 321, 24],
-    ],
-    'hall-closer': [
-      [215, 333, 34],
-      [417, 326, 23],
-      [554, 326, 26],
-      [740, 336, 39],
-    ],
-    'hall-open': [
-      [165, 341, 26],
-      [332, 344, 30],
-      [630, 343, 34],
-      [797, 341, 29],
-    ],
-    'm5-front': [
-      [186, 305, 16],
-      [399, 311, 42],
-    ],
-    'gt3-front': [
-      [221, 273, 32],
-      [456, 281, 55],
-    ],
-    'm5-light': [
-      [177, 263, 83],
-      [361, 275, 79],
-    ],
-    'gt3-light': [[246, 198, 116]],
-    'm5-hood': [
-      [199, 314, 16],
-      [432, 334, 47],
-    ],
-  };
-  const tails = {
-    'm5-rear': [
-      [256, 277, 55],
-      [442, 275, 116],
-    ],
-    'm5-trunk': [
-      [237, 277, 18],
-      [471, 275, 62],
-    ],
-    'm5-open': [
-      [654, 273, 146],
-      [835, 267, 40],
-    ],
-    'gt3-open': [[274, 287, 245]],
-    'gt3-rear': [[656, 319, 222]],
-  };
-  const m5pipes = [
-    [239, 383],
-    [252, 385],
-    [407, 393],
-    [430, 393],
-  ];
-  const pipes = {
-    'm5-rear': m5pipes,
-    'm5-trunk': m5pipes,
-    'gt3-rear': [
-      [715, 421],
-      [732, 419],
-    ],
-    'm5-open': [
-      [676, 416],
-      [701, 414],
-      [841, 393],
-      [851, 390],
-    ],
-    'gt3-open': [
-      [187, 404],
-      [207, 406],
-    ],
-  };
   const limitedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = (val, min, max) => Math.max(min, Math.min(val, max));
   const pct = (x, y) => 'left:' + x / 9.6 + '%;top:' + y / 5.4 + '%';
   const baseKey = (k) => k.replace(/-off$/, '');
-  const getImage = async (key) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.alt = '';
-    img.draggable = false;
-    img.src = 'assets/frames/' + key + '.jpg';
-    await img.decode();
-    return img;
-  };
-
   // Each pair of pipes has a small jet which entrains air, expands and
   // drifts upward. A puff lives a little longer than a stopped motor.
   // A noise atlas shared by all outlets. Four octaves break up the
@@ -142,8 +55,8 @@ const Studio = (() => {
   class Exhaust {
     constructor(plate, k) {
       this.key = k;
-      this.side = (k.startsWith('m5') ? -1 : 1) * (k.endsWith('open') ? -1 : 1);
-      this.tips = pipes[k];
+      this.side = (Fleet.garage[k.split('-')[0]]?.side || 1) * (k.endsWith('open') ? -1 : 1);
+      this.tips = Fleet.pipes[k];
       const min = Math.min(...this.tips.map((p) => p[0])),
         max = Math.max(...this.tips.map((p) => p[0]));
       this.x = Math.max(0, min - (this.side < 0 ? 245 : 70));
@@ -162,7 +75,7 @@ const Studio = (() => {
     }
     run(started) {
       this.start = started;
-      if (!this.frame && started) this.draw(performance.now());
+      if (!this.frame && (started || this.smoke.length)) this.draw(performance.now());
     }
     stop() {
       cancelAnimationFrame(this.frame);
@@ -230,7 +143,7 @@ const Studio = (() => {
   class Studio {
     root = document.querySelector('#shots');
     sequence = 0;
-    portrait = matchMedia('(max-aspect-ratio: 11/10)');
+    portrait = Frames.portrait;
     engines = {};
     zoom = 1;
     dx = 0;
@@ -238,7 +151,11 @@ const Studio = (() => {
     constructor() {
       this.observer = new ResizeObserver(() => this.resize());
       this.observer.observe(this.root);
-      addEventListener('resize', () => this.resize());
+      addEventListener('resize', () => {
+        this.resize();
+        clearTimeout(this.sharpTimer);
+        this.sharpTimer = setTimeout(() => this.sharpen(), 220);
+      });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) this.exhaust?.stop();
         else this.power(this.engines);
@@ -284,23 +201,12 @@ const Studio = (() => {
         if (!w || !h) continue;
         // Limit the crop using the actual bounding box of each car.
         const hall = k.startsWith('hall');
-        const max =
-          k === 'hall-closer'
-            ? 1.035
-            : hall
-              ? 1.27
-              : k.endsWith('-open')
-                ? 1.14
-                : k.endsWith('-rear') || k.endsWith('trunk')
-                  ? 1.47
-                  : k.endsWith('light')
-                    ? 2
-                    : 1.36;
-        const base = Math.min(w * max, Math.max(w, (h * 16) / 9));
-        this.limit = clamp(plate.querySelector('img').naturalWidth / (base * devicePixelRatio), 1, 1.8);
+        const base = Frames.width(k, w, h);
+        this.limit = clamp(3840 / (base * devicePixelRatio), 1, 1.8);
         this.zoom = Math.min(this.zoom, this.limit);
         const width = base * (s ? 1 : this.zoom);
         const height = (width * 9) / 16;
+        if (!s && this.zoom !== 1) Frames.sharpen(plate, width);
         const y =
           k === 'gt3-rear' ? 0.65 : k === 'm5-rear' ? 0.57 : k.endsWith('-open') ? 0.55 : hall ? 0.602 : 0.54;
         let x = k.endsWith('light') ? 0.32 : 0.5;
@@ -324,9 +230,16 @@ const Studio = (() => {
         plate.classList.toggle('letterbox', height < h - 1 || top < h - height - 1 || top > 1);
       }
     }
+    sharpen() {
+      for (const plate of this.active?.querySelectorAll('.plate') || [])
+        Frames.sharpen(plate, parseFloat(plate.style.width));
+    }
     power(engines) {
       this.engines = engines;
-      if (document.hidden) return;
+      if (document.hidden || document.body.classList.contains('overlay')) {
+        this.exhaust?.stop();
+        return;
+      }
       this.active?.classList.toggle(
         'ignition',
         !!engines[this.active?.querySelector('.plate')?.dataset.key.split('-')[0]],
@@ -338,7 +251,7 @@ const Studio = (() => {
       const list = Array.isArray(keys) ? keys : [keys];
       const take = document.createElement('div');
       take.className = 'take' + (list.length === 2 ? ' pair' : '');
-      const images = await Promise.all(list.map(getImage));
+      const images = await Promise.all(list.map((key) => Frames.get(key)));
       if (id !== this.sequence) return false;
       this.exhaust?.stop();
       this.exhaust = null;
@@ -348,6 +261,7 @@ const Studio = (() => {
           plate = document.createElement('div');
         plate.className = 'plate';
         plate.dataset.key = k;
+        plate.dataset.file = list[i];
         win.className = 'window';
         plate.append(img);
         if (k.startsWith('hall')) {
@@ -355,8 +269,8 @@ const Studio = (() => {
           shadow.className = 'focusShade';
           plate.append(shadow);
         }
-        const lit = lamps[k] && !list[i].endsWith('-off');
-        const points = lit ? lamps[k] : tails[k] || [];
+        const lit = Fleet.lamps[k] && !list[i].endsWith('-off');
+        const points = lit ? Fleet.lamps[k] : Fleet.tails[k] || [];
         for (const [x, y, r] of points) {
           const spot = document.createElement('i');
           spot.className = 'halo ' + (lit ? 'white' : 'red');
@@ -371,7 +285,7 @@ const Studio = (() => {
             plate.append(pool);
           }
         }
-        if (pipes[k] && list.length === 1) this.exhaust = new Exhaust(plate, k);
+        if (Fleet.pipes[k] && list.length === 1) this.exhaust = new Exhaust(plate, k);
         win.append(plate);
         take.append(win);
       });
@@ -409,7 +323,7 @@ const Studio = (() => {
       if (old) {
         const fromHall = old.querySelector('.plate').dataset.key.startsWith('hall');
         const push = fromHall && !list[0].startsWith('hall');
-        if (push) old.style.transformOrigin = list[0].startsWith('m5') ? '25% 60%' : '75% 60%';
+        if (push) old.style.transformOrigin = list[0].startsWith(Fleet.bays[0] + '-') ? '25% 60%' : '75% 60%';
         if (mode === 'move')
           old.animate([{ transform: 'scale(1)' }, { transform: push ? 'scale(1.26)' : 'scale(1.05)' }], {
             duration,

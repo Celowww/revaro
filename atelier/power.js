@@ -1,7 +1,7 @@
 // The ignition and idle are in one phase-aligned recording per car.
 // Only the tail loops. No onended callbacks or timers can restart a stopped car.
 class Power {
-  loops = { m5: [3.8, 7.88604167], gt3: [4.35, 5.32939583] };
+  loops = Object.fromEntries(Object.entries(Fleet.garage).map(([id, c]) => [id, c.loops]));
   clips = new Map();
   muted = false;
   level = 0.78;
@@ -9,9 +9,15 @@ class Power {
   constructor(update, notify) {
     this.update = update;
     this.notify = notify;
+    this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) this.ctx?.suspend().catch(() => {});
-      else this.wake();
+      if (document.hidden) {
+        this.ctx?.suspend().catch(() => {});
+        this.sleepMeter();
+      } else if (this.ctx) {
+        this.wake();
+        this.meter();
+      }
     });
     addEventListener('pagehide', () => this.stop(true));
   }
@@ -31,14 +37,30 @@ class Power {
     this.muted = muted;
     if (this.ctx) this.out.gain.setTargetAtTime(muted ? 0 : level, this.ctx.currentTime, 0.018);
   }
+  prepare(key) {
+    if (!Object.hasOwn(this.loops, key) || this.clips.has(key) || this.prepared?.key === key) return;
+    const pending = fetch(Frames.folder + 'sounds/' + key + '.wav', { priority: 'low' })
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .catch(() => null);
+    this.prepared = { key, pending };
+    pending.then((data) => {
+      if (!data && this.prepared?.pending === pending) this.prepared = null;
+    });
+  }
   load(key) {
     if (!this.ctx || !key) return;
     if (!this.clips.has(key)) {
-      const buffer = fetch('assets/sounds/' + key + (this.loops[key] ? '.wav' : '.mp3'))
-        .then((r) => {
+      const prepared = this.prepared?.key === key ? this.prepared.pending : null;
+      if (prepared) this.prepared = null;
+      const bytes =
+        prepared ||
+        fetch(Frames.folder + 'sounds/' + key + (this.loops[key] ? '.wav' : '.mp3'), {
+          priority: this.loops[key] ? 'auto' : 'low',
+        }).then((r) => {
           if (!r.ok) throw Error(key);
           return r.arrayBuffer();
-        })
+        });
+      const buffer = bytes
         .then((b) => this.ctx.decodeAudioData(b))
         .catch(() => {
           this.clips.delete(key);
@@ -90,7 +112,17 @@ class Power {
     player.loop = true;
     player.loopStart = this.loops[id][0];
     player.loopEnd = Math.min(buffer.duration, this.loops[id][1]);
-    player.connect(filter).connect(gain).connect(this.out);
+    player.connect(filter).connect(gain);
+    if (ctx.createStereoPanner) {
+      engine.pan = ctx.createStereoPanner();
+      gain.connect(engine.pan).connect(this.out);
+    } else gain.connect(this.out);
+    if (ctx.createAnalyser && !this.reduced.matches) {
+      const meter = (engine.analyser = ctx.createAnalyser());
+      meter.fftSize = 512;
+      engine.samples = new Float32Array(meter.fftSize);
+      filter.connect(meter);
+    }
     engine.time = performance.now() + 90;
     this.position(this.place);
     player.start(ctx.currentTime + 0.09);
@@ -103,6 +135,8 @@ class Power {
     const inside = place === 'cabin',
       behind = ['rear', 'trunk', 'open'].includes(place);
     const now = this.ctx.currentTime;
+    const sign = Fleet.bays.indexOf(engine.id) === 0 ? -1 : 1;
+    engine.pan?.pan.setTargetAtTime(place === 'hall' ? sign * 0.52 : 0, now, 0.12);
     engine.filter.frequency.setTargetAtTime(inside ? 850 : behind ? 17000 : 5200, now, 0.095);
     engine.gain.gain.setTargetAtTime(
       inside ? 0.52 : behind ? 0.89 : place === 'hall' ? 0.48 : 0.73,
@@ -110,7 +144,35 @@ class Power {
       0.1,
     );
   }
+  sleepMeter() {
+    cancelAnimationFrame(this.tick);
+    this.tick = 0;
+  }
+  meter() {
+    this.sleepMeter();
+    const motor = this.current;
+    const target = document.querySelector('body:not(.clean,.overlay,.touring) .engine.running .signal');
+    if (!motor?.analyser || !target || document.hidden || this.reduced.matches) return;
+    let level = 0,
+      last = 0;
+    const sample = (time) => {
+      if (!target.isConnected || this.current !== motor) return;
+      if (time - last >= 48) {
+        last = time;
+        motor.analyser.getFloatTimeDomainData(motor.samples);
+        let energy = 0;
+        for (const v of motor.samples) energy += v * v;
+        const rms = Math.sqrt(energy / motor.samples.length);
+        const value = Math.min(0.99, Math.pow(rms * 3.2, 0.65));
+        level += (value - level) * (value > level ? 0.8 : 0.26);
+        target.style.strokeDashoffset = String(100 - level * 100);
+      }
+      this.tick = requestAnimationFrame(sample);
+    };
+    this.tick = requestAnimationFrame(sample);
+  }
   stop(quick = false) {
+    this.sleepMeter();
     const engine = this.current;
     this.current = null;
     this.update();

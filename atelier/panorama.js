@@ -116,7 +116,7 @@ class Panorama {
       if (!this.gl) this.setup();
       if (this.car !== car) {
         const img = new Image();
-        img.src = 'assets/frames/' + car + '-360-eq.jpg';
+        img.src = Frames.original(car + '-360-eq');
         await img.decode();
         if (req !== this.request) return;
         const gl = this.gl;
@@ -144,7 +144,7 @@ class Panorama {
     this.canvas.classList.remove('visible');
   }
   reset() {
-    this.yaw = this.car === 'gt3' ? -23 : -16;
+    this.yaw = Fleet.garage[this.car]?.yaw || 0;
     this.pitch = -14;
     this.fov = innerWidth < innerHeight ? 90 : 74;
     this.draw();
