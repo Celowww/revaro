@@ -209,7 +209,7 @@
       // Footer
       ctx.fillStyle = '#9aa3b2';
       ctx.font = '600 26px ui-monospace, monospace';
-      ctx.fillText('celowww.github.io/revaro', pad, H - 86);
+      ctx.fillText('cars.revaromedia.ru', pad, H - 86);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#f59e0b';
       ctx.fillText('@revarocars', W - pad, H - 86);
@@ -292,7 +292,7 @@
 
       ctx.fillStyle = '#9aa3b2';
       ctx.font = '600 18px ui-monospace, monospace';
-      ctx.fillText('celowww.github.io/revaro', pad, H - 36);
+      ctx.fillText('cars.revaromedia.ru', pad, H - 36);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#f59e0b';
       ctx.fillText('@revarocars', W - pad, H - 36);

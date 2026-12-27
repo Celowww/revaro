@@ -162,12 +162,12 @@ def build_html(data: dict, tmp_dir: Path) -> str:
           <div class="links-card">
             <h2>Интерактивные инструменты и каналы REVARO</h2>
             <ul>
-              <li><strong>Онлайн-каталог и калькулятор:</strong> <a href="https://celowww.github.io/revaro/">celowww.github.io/revaro</a></li>
+              <li><strong>Онлайн-каталог и калькулятор:</strong> <a href="https://cars.revaromedia.ru/">cars.revaromedia.ru</a></li>
               <li><strong>Главный канал с разборами:</strong> <a href="https://t.me/revarocars">t.me/revarocars</a></li>
               <li><strong>PDF-гид: 12 правил без переплат:</strong> <a href="https://t.me/revaropub_bot?start=guide_rf2026">t.me/revaropub_bot</a></li>
               <li><strong>YouTube Shorts 60 FPS:</strong> <a href="https://www.youtube.com/@revarocars/shorts">youtube.com/@revarocars</a></li>
               <li><strong>Instagram Reels и карусели:</strong> <a href="https://www.instagram.com/revaro.cars/">instagram.com/revaro.cars</a></li>
-              <li><strong>REVARO AI:</strong> <a href="https://celowww.github.io/revaro-ai/">celowww.github.io/revaro-ai</a></li>
+              <li><strong>REVARO AI:</strong> <a href="https://ai.revaromedia.ru/">ai.revaromedia.ru</a></li>
             </ul>
           </div>
 

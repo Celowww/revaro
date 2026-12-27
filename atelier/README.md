@@ -1,14 +1,14 @@
 # REVARO Cars · Гараж
 
-[Главная](https://celowww.github.io/revaro/) открывает гараж. Маршрут `/revaro/atelier/` сохраняет старые закладки, включая параметры освещения и выбранный ракурс. HTML находится в корневом `index.html`. В этой папке лежат модули, оформление и медиаматериалы.
+[Главная](https://cars.revaromedia.ru/) открывает гараж. Маршрут `/revaro/atelier/` сохраняет старые закладки, включая параметры освещения и выбранный ракурс. HTML находится в корневом `index.html`. В этой папке лежат модули, оформление и медиаматериалы.
 
 ## Посмотреть сайт
 
-- [Автотур с выбором звука](https://celowww.github.io/revaro/#tour) длится 42 секунды.
-- [BMW M5](https://celowww.github.io/revaro/#m5/rear) и [ночной Porsche 911 GT3](https://celowww.github.io/revaro/?light=night#gt3/rear) запускаются по нажатию. Повторное нажатие глушит двигатель.
-- [Панорама салона](https://celowww.github.io/revaro/#m5/panorama) поворачивается мышью или пальцем. Двойное нажатие возвращает камеру к рулю.
-- [Каталог](https://celowww.github.io/revaro/#catalog), [сравнение](https://celowww.github.io/revaro/#compare), [эволюция](https://celowww.github.io/revaro/#evolution/bmw-m5) и [расчёт владения](https://celowww.github.io/revaro/#calculator/bmw-m5-g90-sedan) открываются внутри сайта.
-- [Сравнение звука GT-R и Ferrari 458](https://celowww.github.io/revaro/#compare/nissan-gtr-r35/ferrari-458) воспроизводит пуск и холостой ход записей с выпуском Fi Exhaust. Можно запустить один мотор, затем другой. Одновременно играет один. Обе дорожки загружаются только по запросу.
+- [Автотур с выбором звука](https://cars.revaromedia.ru/#tour) длится 42 секунды.
+- [BMW M5](https://cars.revaromedia.ru/#m5/rear) и [ночной Porsche 911 GT3](https://cars.revaromedia.ru/?light=night#gt3/rear) запускаются по нажатию. Повторное нажатие глушит двигатель.
+- [Панорама салона](https://cars.revaromedia.ru/#m5/panorama) поворачивается мышью или пальцем. Двойное нажатие возвращает камеру к рулю.
+- [Каталог](https://cars.revaromedia.ru/#catalog), [сравнение](https://cars.revaromedia.ru/#compare), [эволюция](https://cars.revaromedia.ru/#evolution/bmw-m5) и [расчёт владения](https://cars.revaromedia.ru/#calculator/bmw-m5-g90-sedan) открываются внутри сайта.
+- [Сравнение звука GT-R и Ferrari 458](https://cars.revaromedia.ru/#compare/nissan-gtr-r35/ferrari-458) воспроизводит пуск и холостой ход записей с выпуском Fi Exhaust. Можно запустить один мотор, затем другой. Одновременно играет один. Обе дорожки загружаются только по запросу.
 - Фоторежим скрывает элементы управления. Значок сохранения открывает предпросмотр исходного ракурса или постера 9:16. У панорамы сохраняется текущий поворот камеры в разрешении её холста.
 
 Клавиши A и D меняют ракурс, W открывает салон, S возвращает в гараж. E запускает и останавливает двигатель, N меняет освещение, L переключает фары, F включает фоторежим, Ctrl + K или ⌘ + K открывают поиск.

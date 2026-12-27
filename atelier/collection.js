@@ -274,8 +274,8 @@ class Collection {
       <a href="https://www.instagram.com/revaro.cars/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.tiktok.com/@revaro.cars" target="_blank" rel="noopener">TikTok</a>
       <a href="https://www.threads.com/@revaro.cars" target="_blank" rel="noopener">Threads</a>
-      <a href="https://celowww.github.io/revaro-ai/" target="_blank" rel="noopener">REVARO AI</a>
-      <a href="https://celowww.github.io/portfolio/" target="_blank" rel="noopener">Портфолио</a></div></details>`,
+      <a href="https://ai.revaromedia.ru/" target="_blank" rel="noopener">REVARO AI</a>
+      <a href="https://revaromedia.ru/" target="_blank" rel="noopener">Портфолио</a></div></details>`,
     );
   }
   async load() {

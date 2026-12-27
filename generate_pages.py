@@ -12,7 +12,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
 OUT_DIR = SITE / "cars"
-BASE_URL = "https://celowww.github.io/revaro"
+BASE_URL = "https://cars.revaromedia.ru"
 
 
 def load_data() -> dict:
@@ -278,7 +278,7 @@ def render_model_page(g: dict, updated: str, all_groups: list[dict]) -> str:
   <footer>
     <div class="wrap foot">
       <span>© 2026 REVARO · База цен авто РФ</span>
-      <span><a href="../">Каталог</a> · <a href="https://celowww.github.io/revaro-ai/">REVARO AI</a> · <a href="https://celowww.github.io/portfolio/">Портфолио</a></span>
+      <span><a href="../">Каталог</a> · <a href="https://ai.revaromedia.ru/">REVARO AI</a> · <a href="https://revaromedia.ru/">Портфолио</a></span>
     </div>
   </footer>
 </body>
