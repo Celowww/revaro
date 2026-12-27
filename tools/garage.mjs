@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
-import { createHash } from 'node:crypto';
+import { release } from './pack.mjs';
 import { cost } from '../atelier/insights.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -20,12 +20,7 @@ const full = readData('data/cars.js');
 const prepare = process.argv.includes('--prepare');
 const selected = process.argv.find((arg) => arg.startsWith('--model='))?.split('=')[1];
 if (selected) assert(Object.hasOwn(fleet.garage, selected), 'Unknown --model');
-const index = source('index.html');
-const entry = index.match(/<script>([\s\S]*?)<\/script>/)[1];
-assert(
-  index.includes('sha256-' + createHash('sha256').update(entry).digest('base64')),
-  'The inline bootstrap differs from its CSP hash',
-);
+const index = release(process.argv.includes('--build'));
 for (const [, url] of index.matchAll(/(?:src|href)="([^"]+\.(?:css|js)\?v=[^"]+)"/g))
   assert(existsSync(file(url.split('?')[0])), url);
 assert.equal(data.updated, full.updated);

@@ -42,17 +42,7 @@
     power.meter();
   };
   function keysFor(car, v, lit) {
-    const off = lit ? '' : '-off';
-    if (!car) {
-      if (studio.portrait.matches)
-        return bays.map(
-          (id) =>
-            id + '-' + (v === 'hall-open' ? 'open' : v === 'hall-closer' ? 'light' + off : 'front' + off),
-        );
-      return v + (v === 'hall-open' ? '' : off);
-    }
-    const key = ['cabin', 'panorama'].includes(v) ? 'int' : v;
-    return car + '-' + key + (['front', 'light'].includes(v) ? off : '');
+    return Frames.keysFor(car, v, lit, bays);
   }
   function setNight(on) {
     state.night = on;

@@ -85,15 +85,54 @@ const Frames = (() => {
         if (plate.dataset.pending === src) delete plate.dataset.pending;
       });
   }
-  // Start the high-priority photo while the remaining scripts are in flight.
-  const hash = location.hash.slice(1).split('?')[0];
-  if (!hash || ['top', 'hall', 'tour', 'hall-open', 'hall-closer'].includes(hash)) {
-    const pose = hash === 'hall-open' ? 'open' : hash === 'hall-closer' ? 'light' : 'front';
-    const off = pose !== 'open' && new URLSearchParams(location.search).get('lamps') === 'off' ? '-off' : '';
-    const keys = portrait.matches
-      ? ['m5-' + pose + off, 'gt3-' + pose + off]
-      : [(hash.startsWith('hall-') ? hash : 'hall') + off];
-    keys.forEach((key) => warm(key, 'high'));
+  function keysFor(car, v, lit, bays) {
+    const off = lit ? '' : '-off';
+    if (!car) {
+      if (portrait.matches)
+        return bays.map(
+          (id) =>
+            id + '-' + (v === 'hall-open' ? 'open' : v === 'hall-closer' ? 'light' + off : 'front' + off),
+        );
+      return v + (v === 'hall-open' ? '' : off);
+    }
+    const key = ['cabin', 'panorama'].includes(v) ? 'int' : v;
+    return car + '-' + key + (['front', 'light'].includes(v) ? off : '');
   }
-  return { get, warm, sharpen, url, width, original, portrait, lowData, folder };
+  // The hero request must not wait for CSS, the catalogue or a script waterfall.
+  const [page, fields] = location.hash.slice(1).split('?');
+  const [section, view = 'front'] = page.split('/');
+  const query = new URLSearchParams(fields || location.search);
+  const lit = query.get('lamps') !== 'off';
+  const bays = ['m5', 'gt3'];
+  const classic = ['calc', 'battle', 'car'].some((key) => query.has(key));
+  const hall = ['hall', 'hall-open', 'hall-closer'].includes(section) ? section : 'hall';
+  const direct =
+    !classic &&
+    bays.includes(section) &&
+    (['front', 'open', 'light', 'rear', 'cabin', 'panorama'].includes(view) ||
+      (section === 'm5' && ['hood', 'trunk'].includes(view)) ||
+      (section === 'gt3' && view === 'engine'));
+  const keys = direct
+    ? keysFor(section, view, lit, bays)
+    : classic ||
+        !section ||
+        [
+          'top',
+          'tour',
+          'hall',
+          'hall-open',
+          'hall-closer',
+          'catalog',
+          'table-pdf',
+          'details',
+          'gallery',
+          'favorites',
+          'calculator',
+          'evolution',
+          'compare',
+        ].includes(section)
+      ? keysFor(null, classic ? 'hall' : hall, lit, bays)
+      : [];
+  for (const key of [keys].flat()) warm(key, 'high');
+  return { get, warm, sharpen, url, width, keysFor, original, portrait, lowData, folder };
 })();

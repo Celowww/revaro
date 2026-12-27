@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-photos="c97ac229480b62b6">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-1vTUefkKZECqWmiuaQlu2HX01V2o/1mTH0KESCTRsFQ='; connect-src 'self' https://yzmmgttnmxmwmgezhmwl.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-nmONtNj8OUEwDRQTC0FtmrlKAq82KZGHe1U3QR2oqhY=' 'sha256-UXm4FnjH/xO02wQNnEvx5f5hZdan33m4nC7D26cx+mE='; connect-src 'self' https://yzmmgttnmxmwmgezhmwl.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; frame-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0b0c" />
@@ -20,19 +20,12 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/favicon-64.png?v=8" sizes="64x64" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=8" />
+    <script id="photos">const Frames=(()=>{const m=matchMedia("(max-aspect-ratio: 11/10)"),h="atelier/assets/",v=[1280,1600,1920,2560,3200],o=new Map,w=()=>navigator.connection?.saveData||/^(slow-)?2g$/.test(navigator.connection?.effectiveType||""),r=e=>h+"frames/"+e+".jpg";function y(e,n=innerWidth,t=innerHeight){const a=e.replace(/-off$/,""),i=a==="hall-closer"?1.035:a.startsWith("hall")?1.27:a.endsWith("-open")?1.14:a.endsWith("-rear")||a.endsWith("trunk")?1.47:a.endsWith("light")?2:1.36;return Math.min(n*i,Math.max(n,t*16/9))}function l(e,n=y(e),t=1){const a=n*(devicePixelRatio||1)*t,i=v.find(s=>s+1>=a);return i?h+"screen/"+i+"/"+e+".webp":r(e)}async function f(e,n){const t=new Image;return t.decoding="async",t.alt="",t.draggable=!1,t.fetchPriority=n,t.src=e,await t.decode(),t}async function W(e,n={}){const t=n.src||l(e,n.display,n.zoom),a=n.priority||"high";if(o.has(t)){const i=o.get(t);o.delete(t);const s=await i;if(s&&!s.isConnected)return s}try{return await f(t,a)}catch(i){if(t===r(e))throw i;return f(r(e),a)}}function b(e,n="low",t=l(e)){if(n==="low"&&w()||o.has(t))return;o.size>=3&&o.delete(o.keys().next().value);const a=f(t,n).catch(()=>(o.get(t)===a&&o.delete(t),null));o.set(t,a),setTimeout(()=>{o.get(t)===a&&o.delete(t)},1e4)}function z(e,n){const t=e.querySelector("img"),a=e.dataset.file;if(!t||t.naturalWidth>=3840||!a)return;const i=l(a,n);n*devicePixelRatio<=t.naturalWidth+1||e.dataset.pending===i||(e.dataset.pending=i,W(a,{src:i}).then(s=>{!e.isConnected||e.dataset.pending!==i||s.naturalWidth<=t.naturalWidth||t.replaceWith(s)}).catch(()=>{}).finally(()=>{e.dataset.pending===i&&delete e.dataset.pending}))}function u(e,n,t,a){const i=t?"":"-off";if(!e)return m.matches?a.map(C=>C+"-"+(n==="hall-open"?"open":n==="hall-closer"?"light"+i:"front"+i)):n+(n==="hall-open"?"":i);const s=["cabin","panorama"].includes(n)?"int":n;return e+"-"+s+(["front","light"].includes(n)?i:"")}const[M,P]=location.hash.slice(1).split("?"),[c,d="front"]=M.split("/"),x=new URLSearchParams(P||location.search),k=x.get("lamps")!=="off",g=["m5","gt3"],p=["calc","battle","car"].some(e=>x.has(e)),R=["hall","hall-open","hall-closer"].includes(c)?c:"hall",q=!p&&g.includes(c)&&(["front","open","light","rear","cabin","panorama"].includes(d)||c==="m5"&&["hood","trunk"].includes(d)||c==="gt3"&&d==="engine")?u(c,d,k,g):p||!c||["top","tour","hall","hall-open","hall-closer","catalog","table-pdf","details","gallery","favorites","calculator","evolution","compare"].includes(c)?u(null,p?"hall":R,k,g):[];for(const e of[q].flat())b(e,"high");return{get:W,warm:b,sharpen:z,url:l,width:y,keysFor:u,original:r,portrait:m,lowData:w,folder:h}})();
+</script>
     <link rel="preload" href="atelier/assets/fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="atelier/assets/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="atelier/atelier.css?v=20261226.3" />
-    <link rel="stylesheet" href="atelier/collection.css?v=20261226.3" />
-    <link rel="stylesheet" href="atelier/extras.css?v=20261226.3" />
-    <link rel="preload" href="atelier/frames.js?v=20261226.3" as="script" />
-    <link rel="preload" href="atelier/models.js?v=20261226.3" as="script" />
-    <link rel="preload" href="atelier/icons.js?v=20261226.3" as="script" />
-    <link rel="preload" href="atelier/power.js?v=20261226.3" as="script" />
-    <link rel="preload" href="atelier/panorama.js?v=20261226.3" as="script" />
-    <link rel="preload" href="atelier/studio.js?v=20261226.3" as="script" />
-    <link rel="preload" href="atelier/collection.js?v=20261226.3" as="script" />
-    <link rel="preload" href="atelier/atelier.js?v=20261226.3" as="script" />
+    <link id="skin" rel="stylesheet" href="atelier/live.css?v=a893c488b9f1af3e" data-files="atelier collection extras" />
+    <link id="core" rel="preload" href="atelier/live.js?v=5af4461e15f133eb" as="script" data-files="models icons power panorama studio collection atelier" />
 
     <script defer src="track.js?v=1" data-site="revaro"></script>
     <script type="application/ld+json">
@@ -96,28 +89,40 @@
     <script>(async () => {
         const loading = document.getElementById('loading');
         const timer = setTimeout(() => loading.classList.add('wait'), 160);
-        const load = (url, retry = false) => new Promise((resolve, reject) => {
+        const sources = (tag, ext) => {
+          const version = new URL(tag.href).search;
+          return tag.dataset.files.split(' ').map(id => 'atelier/' + id + ext + version);
+        };
+        const load = (url) => new Promise((resolve, reject) => {
           const tag = document.createElement('script');
-          tag.src = url + (retry ? '&retry=1' : '');
+          tag.src = url;
           tag.onload = resolve;
-          tag.onerror = () => {
-            if (retry) reject(new Error(url));
-            else setTimeout(() => resolve(load(url, true)), 230);
-          };
+          tag.onerror = () => reject(new Error(url));
           document.head.append(tag);
         });
         try {
-          for (const style of document.querySelectorAll('link[rel="stylesheet"]')) {
-            // A failed stylesheet in Chrome can still have an inaccessible CSSStyleSheet.
-            try {
-              if (style.sheet?.cssRules.length) continue;
-            } catch {}
-            style.href += '&retry=1';
+          const style = document.getElementById('skin');
+          // A blocked stylesheet can expose a sheet object that throws on cssRules.
+          let styled = false;
+          try { styled = !!style.sheet?.cssRules.length; } catch {}
+          if (!styled) {
+            for (const url of sources(style, '.css')) {
+              const link = document.createElement('link');
+              link.rel = 'stylesheet';
+              link.href = url;
+              document.head.append(link);
+            }
           }
-          const scripts = [...document.querySelectorAll('link[as="script"]')];
-          const main = scripts.pop();
-          await Promise.all(scripts.map(item => load(item.href)));
-          await load(main.href);
+          const core = document.getElementById('core');
+          try {
+            await load(core.href);
+          } catch {
+            // Recover from a partial CDN rollout with the original modules.
+            const list = sources(core, '.js');
+            const main = list.pop();
+            await Promise.all(list.map(load));
+            await load(main);
+          }
         } catch {
           const failure = document.getElementById('failure');
           failure.querySelector('h1').textContent = 'Не удалось загрузить гараж';
