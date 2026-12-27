@@ -217,7 +217,7 @@ def render_model_page(g: dict, updated: str, all_groups: list[dict]) -> str:
     }}
     @media(max-width:520px){{.rel-grid{{grid-template-columns:1fr}}}}
   </style>
-  <script defer src="../track.js?v=1" data-site="revaro"></script>
+  <script defer src="../track.js?v=2" data-site="revaro"></script>
 </head>
 <body>
   <header>
