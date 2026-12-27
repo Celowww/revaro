@@ -188,7 +188,7 @@ class Collection {
     )
       this.power.stop(true);
     p.scrollTop = 0;
-    document.title = title + ' · REVARO Cars';
+    document.title = 'REVARO CARS · ' + title;
     document.body.classList.add('overlay');
     this.power.position(this.power.place);
     this.power.meter();
@@ -229,7 +229,7 @@ class Collection {
     this.insights?.stopClip();
     this.clearPreview?.();
     this.returnId = '';
-    document.title = (this.garage[this.state.car]?.name || 'Гараж') + ' · REVARO Cars';
+    document.title = 'REVARO CARS · ' + (this.garage[this.state.car]?.name || 'Гараж');
     this.backTo = '';
     this.mode = '';
     this.close();

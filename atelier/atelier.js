@@ -216,7 +216,7 @@
     body.classList.toggle('inCar', !!state.car);
     body.classList.toggle('split', studio.portrait.matches && !state.car);
     studio.resize();
-    document.title = (state.car ? garage[state.car].name : 'Гараж') + ' · REVARO Cars';
+    document.title = 'REVARO CARS · ' + (state.car ? garage[state.car].name : 'Гараж');
   }
   function address(path) {
     const url = new URL(location.href);

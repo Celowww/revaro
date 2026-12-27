@@ -155,7 +155,7 @@ def render_model_page(g: dict, updated: str, all_groups: list[dict]) -> str:
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://yzmmgttnmxmwmgezhmwl.supabase.co; img-src 'self' data:" />
   <meta name="theme-color" content="#050608" />
-  <title>{name} — цены в РФ ({updated}), поколения и расходы · REVARO</title>
+  <title>REVARO CARS · {name} — цены и поколения</title>
   <meta name="description" content="{html.escape(desc)}" />
   <link rel="canonical" href="{canonical}" />
   <meta property="og:type" content="website" />
@@ -164,7 +164,7 @@ def render_model_page(g: dict, updated: str, all_groups: list[dict]) -> str:
   <meta property="og:description" content="{html.escape(desc)}" />
   <meta property="og:image" content="{html.escape(og_img)}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=8" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/tab.png" />
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <style>
     :root{{color-scheme:dark;--bg:#050608;--panel:#0e1017;--line:#ffffff18;--text:#f5f7fb;--muted:#9aa3b2;--accent:#f59e0b}}

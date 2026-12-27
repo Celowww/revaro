@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <radialGradient id="light" cx=".23" cy="0" r=".98">
+    <stop stop-color="#561f23"/><stop offset="1" stop-color="#07080a"/>
+  </radialGradient>
+  <rect width="64" height="64" rx="15" fill="url(#light)"/>
+  <path fill="white" d="M12 17h36q13 0 11 9-2 10-15 10l11 12H41L28 34l5-5h12q4 0 4-2.7Q49 24 45 24H19Z"/>
+  <path fill="#ff4134" d="M5 48 20 28h12L11 48Z"/>
+</svg>
