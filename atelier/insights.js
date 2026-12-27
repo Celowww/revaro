@@ -17,7 +17,7 @@ const channels = [
   [/^bmw-m5-f90/, 'f90', 'BMW M5 F90'],
   [/^porsche-911-991/, '991', 'Porsche 911 серии 991'],
   [/^porsche-911-(992|gt3-rs)/, '992', 'Porsche 911 серии 992'],
-  [/^ferrari-458$/, '458', 'Ferrari 458 Italia'],
+  [/^ferrari-458$/, '458', 'Ferrari 458 Italia · Fi Exhaust'],
   [/^ferrari-812$/, '812', 'Ferrari 812 Superfast'],
   [/^amg-e63$/, 'e63', 'Mercedes-Benz E63 AMG'],
   [/^amg-c63$/, 'c63', 'Mercedes-Benz C63 AMG Black Series'],
@@ -386,6 +386,7 @@ export class Insights {
     ${
       clip
         ? `<details class="record"><summary>Звук двигателя</summary><p>Архивная запись · ${clip[2]}. Исполнение автомобиля может отличаться.</p>
+    ${l.samples.has(c.id) && [...l.samples.keys()].every((id) => l.car(id)) ? '<button data-do="samplePair">' + icon('compare') + 'Сравнить звук GT-R и Ferrari 458</button>' : ''}
     <audio controls preload="none" src="assets/audio/${clip[1]}.ogg"></audio>
     <a class="source" href="assets/audio/CREDITS.txt" target="_blank" rel="noopener">Авторы и лицензии</a></details>`
         : ''

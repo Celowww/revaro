@@ -1,7 +1,9 @@
 // The ignition and idle are in one phase-aligned recording per car.
 // Only the tail loops. No onended callbacks or timers can restart a stopped car.
 class Power {
-  loops = Object.fromEntries(Object.entries(Fleet.garage).map(([id, c]) => [id, c.loops]));
+  loops = Object.fromEntries(
+    Object.entries({ ...Fleet.samples, ...Fleet.garage }).map(([id, c]) => [id, c.loops]),
+  );
   clips = new Map();
   muted = false;
   level = 0.78;
@@ -91,9 +93,9 @@ class Power {
       return;
     }
     if (this.current) this.stop(true);
-    const engine = (this.current = { id, time: 0 });
+    const engine = (this.current = { id, time: 0, preview: !Object.hasOwn(Fleet.garage, id) });
     this.update();
-    this.fx('start', 1, 0.23);
+    if (!engine.preview) this.fx('start', 1, 0.23);
     const buffer = await this.load(id);
     if (engine !== this.current) return;
     if (!buffer) {
@@ -132,6 +134,8 @@ class Power {
     this.place = place;
     const engine = this.current;
     if (!engine?.player) return;
+    // Compare at the same listening position regardless of the scene underneath.
+    if (document.querySelector('#panel.compare[open]')) place = 'rear';
     const inside = place === 'cabin',
       behind = ['rear', 'trunk', 'open'].includes(place);
     const now = this.ctx.currentTime;
@@ -151,8 +155,12 @@ class Power {
   meter() {
     this.sleepMeter();
     const motor = this.current;
-    const target = document.querySelector('body:not(.clean,.overlay,.touring) .engine.running .signal');
+    const wave = document.querySelector('#panel.compare[open] .listen.running [data-wave]');
+    const target =
+      wave || document.querySelector('body:not(.clean,.overlay,.touring) .engine.running .signal');
     if (!motor?.analyser || !target || document.hidden || this.reduced.matches) return;
+    const bars = wave && new Float32Array(6);
+    const heights = wave && [4, 7, 9, 6, 8, 4];
     let level = 0,
       last = 0;
     const sample = (time) => {
@@ -160,6 +168,20 @@ class Power {
       if (time - last >= 48) {
         last = time;
         motor.analyser.getFloatTimeDomainData(motor.samples);
+        if (wave) {
+          let path = '';
+          const step = Math.floor(motor.samples.length / bars.length);
+          for (let k = 0; k < bars.length; k++) {
+            let peak = 0;
+            for (let i = k * step; i < (k + 1) * step; i++) peak = Math.max(peak, Math.abs(motor.samples[i]));
+            bars[k] += (Math.min(1, peak * 2) - bars[k]) * 0.62;
+            const size = 1 + Math.round(bars[k] * heights[k]);
+            path += 'M' + (2 + k * 4) + ' ' + (12 - size) + 'v' + size * 2;
+          }
+          wave.setAttribute('d', path);
+          this.tick = requestAnimationFrame(sample);
+          return;
+        }
         let energy = 0;
         for (const v of motor.samples) energy += v * v;
         const rms = Math.sqrt(energy / motor.samples.length);

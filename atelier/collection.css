@@ -880,3 +880,27 @@ select option {
     font-size: 17px;
   }
 }
+
+.listen .listenWave,
+.listen.running svg:first-child {
+  display: none;
+}
+.listen.running .listenWave {
+  display: inline-block;
+}
+.audioNote {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin: 8px 0 0;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.audioNote a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--gold);
+}
+.audioNote + .numbers {
+  margin-top: 16px;
+}

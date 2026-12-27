@@ -115,6 +115,18 @@ for (const [id, car] of Object.entries(fleet.garage)) {
   frame(id + '-360-eq', true);
   assert(fleet.pipes[id + '-rear']?.length, 'Missing tailpipe positions');
   for (const key of ['front', 'light']) assert(fleet.lamps[id + '-' + key]?.length, car.name + ' headlamps');
+  checkSound(id, car);
+}
+for (const [id, sample] of Object.entries(fleet.samples)) {
+  assert(/^[a-z0-9]+$/.test(id), 'Invalid sample key');
+  assert(
+    data.cars.some((c) => c.id === sample.version),
+    'Unknown audio version ' + sample.version,
+  );
+  if (fleet.garage[id]) assert.equal(fleet.garage[id].version, sample.version);
+  checkSound(id, sample);
+}
+function checkSound(id, car) {
   const wav = readFileSync(file('atelier/assets/sounds/' + id + '.wav'));
   assert.equal(wav.toString('ascii', 8, 12), 'WAVE');
   const offset = wav.indexOf('data', 12);

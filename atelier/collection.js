@@ -15,6 +15,7 @@ class Collection {
   scroll = 0;
   constructor(context) {
     Object.assign(this, context);
+    this.samples = new Map(Object.entries(Fleet.samples).map(([id, c]) => [c.version, id]));
     this.pair = Fleet.bays.map((id) => this.garage[id].version);
     try {
       const read = (key) => {
@@ -174,9 +175,16 @@ class Collection {
       <h2 id="panelTitle">${title}</h2><div class="sheetTools">${extra}${this.tool('dismiss', 'close', 'Закрыть')}</div>
       </div>${html}</article><div id="feedback" role="status"></div>`;
     if (!p.open) p.showModal();
+    if (
+      this.power.current?.preview &&
+      (mode !== 'compare' || !p.querySelector('[data-motor="' + this.power.current.id + '"]'))
+    )
+      this.power.stop(true);
     p.scrollTop = 0;
     document.title = title + ' · REVARO Cars';
     document.body.classList.add('overlay');
+    this.power.position(this.power.place);
+    this.power.meter();
     p.querySelector('[data-do="dismiss"]').focus({ preventScroll: true });
   }
   toast(text) {
@@ -277,7 +285,7 @@ class Collection {
         });
       this.loading = Promise.all([
         fetchList('fast').then((result) => result || fetchList('cars')),
-        import('./insights.js?v=20261226.3' + (this.failedOnce ? '&retry=' + request : '')),
+        import('./insights.js?v=20261227.1' + (this.failedOnce ? '&retry=' + request : '')),
       ]).catch(() => []);
     }
     this.show('pending', 'Каталог', '<div class="empty">Загружаем автомобили…</div>');
@@ -554,6 +562,14 @@ class Collection {
     this.insights.compareAddress();
     this.returnId = '';
     const both = pair.every((c) => this.exhibit(c.id));
+    const showSounds =
+      this.pair.every((id) => Fleet.bays.some((key) => this.garage[key].version === id)) &&
+      [...this.samples.keys()].every((id) => this.car(id));
+    const custom = pair
+      .filter((c) => this.samples.has(c.id))
+      .map((c) => Fleet.samples[this.samples.get(c.id)].name);
+    const signal =
+      '<svg aria-hidden="true" viewBox="0 0 24 24" class="listenWave" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-wave d="M2 9v6M6 4v16M10 7v10M14 2v20M18 5v14M22 9v6"/></svg>';
     const metrics = [
       ['Мощность', (c) => this.hp(c), pair.every((c) => c.hp) ? (c) => c.hp : null],
       ...(both
@@ -588,14 +604,14 @@ class Collection {
       `
       <div class="duo">${pair
         .map((c, i) => {
-          const id = this.exhibit(c.id),
+          const id = this.exhibit(c.id) || this.samples.get(c.id),
             running = this.power.current?.id === id;
           return `<div class="choice">
           <button data-do="details:${c.id}" class="carLink">${this.photo(c)}<h3>${this.esc(this.name(c))}</h3></button>
           <select aria-label="Автомобиль ${i + 1}" data-slot="${i}">${this.options(c, true, pair[1 - i].id)}</select>
           ${
             id
-              ? `<button class="listen${running ? ' running' : ''}" data-label="Послушать" data-do="motor:${id}" data-motor="${id}" aria-pressed="${running}">${icon('power')}<span>${running ? 'Заглушить' : 'Послушать'}</span></button>`
+              ? `<button class="listen${running ? ' running' : ''}" data-label="Послушать" data-do="motor:${id}" data-motor="${id}" aria-pressed="${running}" title="Запуск и холостой ход">${icon('power')}${signal}<span>${running ? 'Заглушить' : 'Послушать'}</span></button>`
               : '<button class="listen" data-do="details:' +
                 c.id +
                 '">' +
@@ -605,6 +621,7 @@ class Collection {
         </div>`;
         })
         .join('')}</div>
+      ${custom.length ? '<p class="audioNote">' + custom.join(' и ') + ' · выхлоп Fi Exhaust · <a target="_blank" rel="noopener" href="atelier/assets/sounds/CREDITS.txt">Записи</a></p>' : ''}
       <div class="numbers">${metrics
         .map(([label, read, metric]) => {
           const cells = pair.map(
@@ -620,7 +637,7 @@ class Collection {
         })
         .join('')}</div>
       ${this.insights.compareCosts(pair)}
-      <div class="compareFoot"><span>Цены на ${this.updated}</span><button class="secondary" data-do="restore">BMW M5 и 911 GT3</button></div>`,
+      <div class="compareFoot"><span>Цены на ${this.updated}</span><button class="secondary" data-do="${showSounds ? 'samplePair' : 'restore'}">${showSounds ? 'GT-R и Ferrari 458' : 'BMW M5 и 911 GT3'}</button></div>`,
       this.tool('printPair', 'photo', 'Сохранить сравнение') +
         this.tool('share', 'share', 'Скопировать ссылку на сравнение'),
     );
@@ -675,8 +692,11 @@ class Collection {
         this.backTo = '';
         this.compare();
         break;
+      case 'samplePair':
       case 'restore':
-        this.pair = Fleet.bays.map((id) => this.garage[id].version);
+        if (this.power.current) this.power.stop(true);
+        this.pair =
+          op === 'samplePair' ? [...this.samples.keys()] : Fleet.bays.map((id) => this.garage[id].version);
         this.compare();
         break;
       case 'showcar':

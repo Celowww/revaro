@@ -37,6 +37,12 @@ const Fleet = (() => {
       version: 'porsche-911-992-1-gt3',
     },
   };
+  // The comparison accepts a sound before the full photographic set exists.
+  // A garage entry with the same key takes precedence when the photos are ready.
+  const samples = {
+    r35: { version: 'nissan-gtr-r35', name: 'Nissan GT-R', short: 'GT-R', loops: [3.186, 5.61625] },
+    f458: { version: 'ferrari-458', name: 'Ferrari 458', short: '458 Italia', loops: [4.940875, 7.98297917] },
+  };
   const views = ['front', 'open', 'light', 'rear', 'cabin', 'panorama'];
   const shortcuts = {
     m5: {
@@ -146,5 +152,5 @@ const Fleet = (() => {
   function has(id, v) {
     return Object.hasOwn(garage, id) && (views.includes(v) || Object.hasOwn(shortcuts[id], v));
   }
-  return { garage, bays, views, shortcuts, lamps, tails, pipes, has };
+  return { garage, samples, bays, views, shortcuts, lamps, tails, pipes, has };
 })();

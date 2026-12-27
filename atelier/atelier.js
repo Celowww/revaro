@@ -21,7 +21,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => box.classList.remove('visible'), 2600);
   }
-  const power = new Power(updatePower, notice);
+  const power = new Power(updatePower, (message) => (library ? library.toast(message) : notice(message)));
   const panorama = new Panorama(() => {
     notice('Панорама недоступна. Показываем вид с места водителя.');
   });
@@ -36,6 +36,8 @@
     library?.clearPreview?.();
     if (library) library.mode = '';
     if (panel.open) panel.close();
+    if (power.current?.preview) power.stop(true);
+    power.position(power.place);
     body.classList.remove('overlay');
     library?.insights?.compact?.disconnect();
     studio.power(studio.engines);
@@ -73,12 +75,18 @@
       el.setAttribute('aria-pressed', String(active));
       const text = el.querySelector('span');
       text.textContent = active ? 'Заглушить' : el.dataset.label || 'Запуск';
-      el.title = active ? 'Заглушить двигатель' : 'Холодный старт';
+      el.title = active
+        ? 'Заглушить двигатель'
+        : el.dataset.label
+          ? 'Запуск и холостой ход'
+          : 'Холодный старт';
     });
     const mini = $('#nowPlaying');
     if (mini) {
       mini.hidden = !running || running.id === state.car;
-      if (running) mini.innerHTML = icon('power') + 'Заглушить ' + garage[running.id].short;
+      if (running)
+        mini.innerHTML =
+          icon('power') + 'Заглушить ' + (garage[running.id] || Fleet.samples[running.id]).short;
     }
     const label = $('#motorState');
     power.meter();
@@ -493,8 +501,12 @@
     else prompt('Ссылка', url);
   }
   function toggleMotor(car) {
-    if (!garage[car]) return;
-    if (power.muted && power.current?.id !== car) library.toast('Звук выключен. Нажмите на индикатор звука.');
+    const listen = panel.open && library.mode === 'compare';
+    if (!Object.hasOwn(garage, car) && !(listen && Object.hasOwn(Fleet.samples, car))) return;
+    if (power.muted && power.current?.id !== car) {
+      if (listen) setVolume(power.level || 0.78, false);
+      else library.toast('Звук выключен. Нажмите на индикатор звука.');
+    }
     power.toggle(car);
   }
   // The exhaust shots linger long enough to hear the idle after ignition.

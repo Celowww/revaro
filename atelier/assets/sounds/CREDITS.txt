@@ -13,3 +13,18 @@ https://creativecommons.org/licenses/by/3.0/
 Эти звуки передают характер моторов. Они не являются документальными
 записями показанных G90 и GT3 992.1. Дополнительные слои и эффекты
 механизмов созданы с OpenAI Sound.
+
+REVARO Cars · Прослушивание в сравнении
+
+Nissan GT-R R35 с выхлопом Fi Exhaust — запись FiExhaust
+https://commons.wikimedia.org/wiki/File:Nissan_GT-R_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_FC-YlgfD7sc).opus
+Ferrari 458 Italia с выхлопом Fi Exhaust — запись FiExhaust
+https://commons.wikimedia.org/wiki/File%3AFerrari_458_Italia_with_Fi_Exhaust_-_engine_and_exhaust_sound_%28YouTube_bGvBhSWv1dw%29.opus
+Условия для обеих исходных записей — Creative Commons Attribution 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+Из исходных файлов gtr.ogg и 458.ogg в архиве REVARO выделены запуск
+и устойчивые обороты. Обработка REVARO включает сведение в моно,
+фильтрацию, выравнивание громкости, плавный стык холостого хода
+и остановку средствами Web Audio. Звучание серийного выпуска может
+отличаться. Температура двигателей во время записи не подтверждена.
