@@ -344,7 +344,8 @@ select option {
   width: 40px;
   height: 40px;
 }
-.openGarage {
+.openGarage,
+.openSound {
   position: absolute;
   left: 13px;
   top: 13px;
@@ -358,11 +359,13 @@ select option {
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
-.openGarage:hover {
+.openGarage:hover,
+.openSound:hover {
   background: #17181c;
   color: var(--gold);
 }
-.openGarage svg {
+.openGarage svg,
+.openSound svg {
   width: 16px;
 }
 .empty {
@@ -715,9 +718,10 @@ select option {
   .search svg {
     display: none;
   }
-  #order {
+  #panel #order {
     max-width: 35vw;
-    font-size: 12px;
+    font-size: 14px;
+    padding: 0 3px 0 10px;
   }
   .results {
     margin: 20px 0 14px;

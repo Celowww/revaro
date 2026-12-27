@@ -162,6 +162,13 @@ class Collection {
   hp(c) {
     return c.hp ? c.hp + ' л.с.' : c.engine?.match(/(\d+[–-]\d+) л\.с\./)?.[0] || '—';
   }
+  years(c) {
+    // Some historical records carry the market status in place of a date.
+    return /(?:19|20)\d{2}/.test(c.years) ? c.years : '';
+  }
+  tag(c) {
+    return [c.marketLabel, this.years(c)].filter(Boolean).map((s) => this.esc(s)).join(' <em></em> ');
+  }
   show(mode, title, html, extra = '') {
     this.insights?.stopClip();
     this.power.sleepMeter();
@@ -412,7 +419,7 @@ class Collection {
               `<button data-do="filter:${key}" aria-pressed="${this.filter === key}">${title}</button>`,
           )
           .join('')}</div>
-        <select id="order" aria-label="Сортировка"><option value="showroom">По умолчанию</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option><option value="hp">По мощности</option></select>
+        <select id="order" aria-label="Сортировка"><option value="showroom">Витрина</option><option value="low">Дешевле</option><option value="high">Дороже</option><option value="hp">Мощнее</option></select>
       </div>
       ${saved ? '' : this.insights.budgetTools()}
       <div class="results"><span id="matches" aria-live="polite"></span><span>Цены на ${this.updated}</span></div>
@@ -431,6 +438,13 @@ class Collection {
       ? '(max-width:760px) 90vw, 600px'
       : '(max-width:600px) 90vw, (max-width:1020px) 44vw, 420px';
     return `<div class="photo"><img alt="${this.esc(this.name(c))}" loading="lazy" decoding="async" src="${small}" srcset="${small} 800w, ${src} 1600w" sizes="${sizes}" data-fallback="${small}"></div>`;
+  }
+  quickAction(c) {
+    const key = this.exhibit(c.id);
+    if (key) return '<button class="openGarage" data-do="showcar:' + key + '">' + icon('garage') + 'Осмотреть</button>';
+    return this.samples.has(c.id) && [...this.samples.keys()].every((id) => this.car(id))
+      ? '<button class="openSound" data-do="samplePair">' + icon('sound') + 'Сравнить звук</button>'
+      : '';
   }
   grid() {
     const saved = this.mode === 'favorites';
@@ -454,8 +468,11 @@ class Collection {
       const k = saved ? c.id : c.groupId;
       if (!groups.has(k)) groups.set(k, c);
     });
+    this.plurals ??= new Intl.PluralRules('ru');
+    const count = (n, one, few, many) => n + ' ' + ({ one, few }[this.plurals.select(n)] || many);
     this.panel.querySelector('#matches').textContent =
-      'Моделей · ' + new Set(all.map((c) => c.groupId)).size + '     Версий · ' + all.length;
+      count(new Set(all.map((c) => c.groupId)).size, 'модель', 'модели', 'моделей') + ' · ' +
+      count(all.length, 'версия', 'версии', 'версий');
     this.panel.querySelector('#grid').innerHTML = groups.size
       ? [...groups.values()]
           .map(
@@ -463,13 +480,13 @@ class Collection {
               `<div class="card">
         <button class="model" data-do="details:${c.id}">${this.photo(c)}
           <div class="cardText">
-            <div class="tag">${this.esc(c.marketLabel)} <em></em> ${this.esc(c.years)}</div>
+            <div class="tag">${this.tag(c)}</div>
             <h3>${this.esc(this.name(c))}</h3>
             <p>${this.esc(c.trim)} · ${this.hp(c)}</p>
             <strong>${this.perMonth && this.budget ? this.insights.monthlyLabel(c) : this.esc(c.priceText)}</strong>
           </div>
         </button>${this.favoriteButton(c.id)}
-        ${this.exhibit(c.id) ? '<button class="openGarage" data-do="showcar:' + this.exhibit(c.id) + '">' + icon('garage') + 'Осмотреть</button>' : ''}
+        ${this.quickAction(c)}
       </div>`,
           )
           .join('')
@@ -478,13 +495,21 @@ class Collection {
     this.syncHearts();
   }
   options(c, all = false, except = '') {
-    const rows = (all ? this.cars : this.groupById.get(c.groupId)).filter((r) => r.id !== except);
-    return rows
-      .map(
-        (r) =>
-          `<option value="${r.id}" ${c.id === r.id ? 'selected' : ''}>${this.esc((all ? r.groupName + ' · ' : '') + r.trim + ' · ' + this.hp(r))}</option>`,
-      )
-      .join('');
+    const groups = all ? this.groupById.values() : [this.groupById.get(c.groupId)];
+    let html = '';
+    for (const group of groups) {
+      const rows = group.filter((r) => r.id !== except);
+      if (!rows.length) continue;
+      if (except) html += '<optgroup label="' + this.esc(rows[0].groupName) + '">';
+      for (const r of rows) {
+        const name = all && !except ? r.groupName + ' · ' : '';
+        const needsPower = !except || group.some((v) => v !== r && v.trim === r.trim);
+        const label = name + r.trim + (needsPower ? ' · ' + this.hp(r) : '');
+        html += `<option value="${r.id}" ${c.id === r.id ? 'selected' : ''}>${this.esc(label)}</option>`;
+      }
+      if (except) html += '</optgroup>';
+    }
+    return html;
   }
   async details(id) {
     const from = this.panel.open ? this.mode : '';
@@ -525,7 +550,7 @@ class Collection {
           ${hero ? '<button class="primary" data-do="showcar:' + key + '">' + icon('garage') + 'Осмотреть в гараже</button>' : '<button class="primary" data-do="album:' + c.id + '">' + icon('photo') + 'Фотографии</button>'}
         </div>
         <div class="spec">
-          <div class="tag">${this.esc(c.marketLabel)} <em></em> ${this.esc(c.years)}</div>
+          <div class="tag">${this.tag(c)}</div>
           <select id="version" aria-label="Модификация">${this.options(c)}</select>
           <strong class="price">${this.esc(c.priceText)}</strong>
           <p>Ориентир на ${this.esc(c.date || this.updated)}</p>
@@ -593,7 +618,7 @@ class Collection {
       ['Двигатель', (c) => c.engine],
       ['Привод', (c) => c.drive],
       ['Коробка', (c) => c.kpp],
-      ['Годы', (c) => c.years],
+      ...(pair.some((c) => this.years(c)) ? [['Годы', (c) => this.years(c) || '—']] : []),
       ['Рынок', (c) => c.marketLabel],
       ['Цена', (c) => c.priceText],
       ...this.insights.dimensions(pair),
