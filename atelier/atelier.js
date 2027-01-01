@@ -61,7 +61,7 @@
     vault.querySelector('button').onclick = leaveVault;
     vault.showModal();
     try {
-      const { createVault } = await import('./vault.js?v=1');
+      const { createVault } = await import('./vault.js?v=2');
       if (!vault.open) return;
       floorGame ??= createVault({
         vault, garage, power, setVolume, icon, tuningUrl, leave: leaveVault,
