@@ -528,6 +528,7 @@ export class Insights {
       </section>
       <section class="calcFields">
         <select id="calcVersion" aria-label="Автомобиль и модификация">${l.options(c, true)}</select>
+        ${l.garage[hero]?.year?'<p class="audioNote">'+l.esc(l.variantNote(c))+'</p>':''}
         <div class="filters plans"><button data-do="finance:credit">В кредит</button><button data-do="finance:cash">За наличные</button></div>
         <label class="priceInput">Цена покупки <input type="text" inputmode="numeric" id="purchase" maxlength="12" value="${ru.format(s.price)}"> ₽</label>
         <div id="loanFields">
@@ -631,7 +632,7 @@ export class Insights {
     }
     const hero = l.exhibit(id);
     const photos = hero
-      ? ['front', 'rear', 'int', 'open', 'light', this.lib.garage[hero].rearAction].map((x) =>
+      ? ['front', 'rear', 'int', 'open', 'light', this.lib.garage[hero].rearAction, 'door',...(Fleet.has(hero,'hood')?['hood']:[])].map((x) =>
           Frames.url(hero + '-' + x, Math.min(innerWidth, 1380)),
         )
       : [c.retina || c.cover];

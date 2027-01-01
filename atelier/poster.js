@@ -144,7 +144,7 @@ async function photograph(lib) {
   }
   const key = lib.state.car
     ? lib.studio.active.querySelector('.plate').dataset.file
-    : lib.state.view + (lib.state.lights || lib.state.view === 'hall-open' ? '' : '-off');
+    : Frames.hallFile(lib.state.view,lib.state.floor,lib.state.lights);
   const img = await load(Frames.original(key));
   const g = make(img.naturalWidth, img.naturalHeight);
   frame(g, img, 0, 0, g.canvas.width, g.canvas.height, key, lib.state.night, lib.studio.exhaust);
@@ -199,10 +199,10 @@ async function portrait(lib, kind, id) {
   );
   if (fromStage && !car) {
     const pose =
-      lib.state.view === 'hall-open' ? 'open' : lib.state.view === 'hall-closer' ? 'light' : 'front';
-    for (const [i, key] of Fleet.bays.entries()) {
+      lib.state.view === 'hall-open' ? 'door' : lib.state.view === 'hall-closer' ? 'light' : 'front';
+    for (const [i, key] of Fleet.levels[lib.state.floor].bays.entries()) {
       const spec = lib.garage[key];
-      const f = key + '-' + pose + (lib.state.lights || pose === 'open' ? '' : '-off');
+      const f = key + '-' + pose + (lib.state.lights || pose === 'door' ? '' : '-off');
       const im = await load(Frames.url(f, 1780 / devicePixelRatio));
       const y = 250 + i * 735;
       frame(g, im, 0, y, 1080, 720, f, lib.state.night);
@@ -210,7 +210,7 @@ async function portrait(lib, kind, id) {
       text(g, spec.name, 64, y + 30, 936, 55, paper, 540, 'Unbounded');
       text(g, join(spec.series, spec.hp + ' л.с.'), 64, y + 82, 936, 28, gold);
     }
-    footer(g, 'Паркинг  −02');
+    footer(g, 'Паркинг  '+ Fleet.levels[lib.state.floor].label);
     return g.canvas;
   }
   const img = fromStage ? await photograph(lib) : await carPicture(lib, c);
@@ -226,7 +226,7 @@ async function portrait(lib, kind, id) {
     g.drawImage(img, 0, y, 1080, h);
     vignette(g, 0, y, 1080, h);
   } else {
-    const whole = lib.state.view === 'open' && !lib.panorama.active;
+    const whole = ['open','door'].includes(lib.state.view) && !lib.panorama.active;
     if (whole) {
       g.drawImage(img, 0, 570, 1080, 607.5);
       vignette(g, 0, 570, 1080, 608);
@@ -276,7 +276,8 @@ async function portrait(lib, kind, id) {
     );
     const shot = {
       front: 'Вид спереди',
-      open: 'Открытая дверь',
+      door: 'Открытая дверь',
+      open: 'У входа в салон',
       rear: 'Вид сзади',
       light: 'Оптика',
       engine: 'Моторный отсек',
@@ -292,7 +293,7 @@ async function portrait(lib, kind, id) {
     text(g, join(c.drive, c.kpp), 64, 1455, 952, 36, dim);
     text(g, c.priceText, 64, 1630, 952, 56, gold, 520, 'Unbounded');
   }
-  footer(g, fromStage ? (lib.state.night ? 'Ночной свет' : 'Паркинг  −02') : 'Ориентир на ' + lib.updated);
+  footer(g, fromStage ? (lib.state.night ? 'Ночной свет' : 'Паркинг  '+ Fleet.levels[lib.state.floor].label) : 'Ориентир на ' + lib.updated);
   return g.canvas;
 }
 async function comparison(lib) {
@@ -307,7 +308,7 @@ async function comparison(lib) {
     g.drawImage(im, 0, y + 280 - h / 2, 1080, h);
     vignette(g, 0, y + 280 - h / 2, 1080, h);
     text(g, lib.name(c), 64, y + 37, 936, 57, paper, 510, 'Unbounded');
-    text(g, join(c.trim, lib.hp(c)), 64, y + 98, 936, 30, gold, 550);
+    text(g, join(lib.garage[lib.exhibit(c.id)]?.year ? lib.garage[lib.exhibit(c.id)].series : c.trim, lib.powerOf(c)?lib.powerOf(c)+' л.с.':lib.hp(c)), 64, y + 98, 936, 30, gold, 550);
     text(g, c.priceText, 64, y + 590, 952, 38, paper, 500, 'Unbounded');
     text(g, join(c.drive, c.kpp), 64, y + 650, 952, 28, dim);
   }

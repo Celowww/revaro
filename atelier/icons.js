@@ -1,6 +1,11 @@
 // One set of instrument symbols, all drawn on a 24-unit grid.
 const icon = (() => {
   const paths = {
+    locked: 'M6 10h12q2 0 2 2v8q0 1-2 1H6q-2 0-2-1v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 14v3',
+    unlocked: 'M6 10h12q2 0 2 2v8q0 1-2 1H6q-2 0-2-1v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0M12 14v3',
+    tune: 'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z',
+    check: 'M4 12l5 5 11-11',
+    stop: 'M6 6h12v12H6z',
     save: 'M4 3h13l4 4v14H3V3h1ZM7 3v6h9V3M7 21v-8h10v8',
     calculator: 'M5 2h14v20H5zM8 6h8v3H8zM9 13h.1m3 0h.1m3 0h.1M9 17h.1m3 0h.1m3 0h.1',
     paper: 'M5 2h9l5 5v15H5zM14 2v6h5M8 13h8m-8 4h6',

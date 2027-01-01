@@ -4,12 +4,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { plan } from './images.mjs';
 
 const url = (file) => new URL('../' + file, import.meta.url);
 const read = (file) => readFileSync(url(file), 'utf8');
 const digest = (body, format = 'hex') => createHash('sha256').update(body).digest(format);
 const tags = {
-  css: ['atelier', 'collection', 'extras'],
+  css: ['atelier', 'collection', 'extras', 'vault'],
   js: ['models', 'icons', 'power', 'panorama', 'studio', 'collection', 'atelier'],
 };
 const source = (kind) =>
@@ -42,7 +44,8 @@ export function release(build = false) {
           target: ['safari16', 'chrome110', 'firefox115'],
         }).code
       : raw;
-  const photos = read('atelier/frames.js');
+  const fleet = vm.runInNewContext(read('atelier/models.js') + '\nFleet');
+  const photos = 'const GaragePlan = ' + JSON.stringify(plan(fleet)) + ';\n' + read('atelier/frames.js');
   const js = source('js'),
     css = source('css');
   const compiled = {};

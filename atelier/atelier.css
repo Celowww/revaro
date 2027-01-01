@@ -1,12 +1,12 @@
 @font-face {
   font-family: Inter;
-  src: url(assets/fonts/Inter.woff2) format('woff2');
+  src: url(assets/fonts/Inter-ru.woff2) format('woff2');
   font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
   font-family: Unbounded;
-  src: url(assets/fonts/Unbounded.woff2) format('woff2');
+  src: url(assets/fonts/Unbounded-ru.woff2) format('woff2');
   font-weight: 200 900;
   font-display: swap;
 }
@@ -1579,10 +1579,10 @@ noscript {
   .welcome .vehicle {
     animation: emerge 0.78s 0.39s var(--ease) backwards;
   }
-  .welcome .vehicle.gt3 {
+  .welcome .vehicle:is(.gt3, .f458) {
     animation-delay: 0.51s;
   }
-  .ready .foot {
+  .ready .carfoot, .ready .hallfoot > :is(.dock,.tourBtn,.levels) {
     animation: emerge 0.45s var(--ease);
   }
   .heroName {
@@ -1821,4 +1821,107 @@ body {
     max-width: 130px;
     font-size: 10px;
   }
+}
+
+/* Keep the label visible above the bonnet in the closer shot. */
+body[data-level='hall2'][data-view='hall-closer'] .vehicle:not(.compact) .stem {height:clamp(10px,2.4vh,24px)}
+body[data-level='hall2'][data-view='hall-closer'] .vehicle:not(.compact) .caption {padding-block:5px}
+@media(min-aspect-ratio: 17/9) {
+  body[data-level='hall2'][data-view='hall-closer'] .vehicle:not(.compact) .stem {height:6px}
+}
+/* Parking levels remain available in the shared view, even on a narrow phone. */
+.visuallyHidden {
+  position:absolute;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+  overflow:hidden;
+  white-space:nowrap;
+}
+.levels {
+  display:flex;
+  align-items:center;
+  justify-self:start;
+  gap:clamp(12px,1.35vw,25px);
+}
+.levels button {
+  position:relative;
+  flex-direction:column;
+  align-items:flex-start;
+  min-height:50px;
+  gap:6px;
+  color:#b9bbc2;
+  white-space:nowrap;
+  font:500 clamp(11px, .95vw, 16px)/1.4 var(--title);
+  letter-spacing:-.025em;
+}
+.levels .overline {
+  color:inherit;
+  font-family:Inter,sans-serif;
+  letter-spacing:.09em;
+  gap:8px;
+}
+.levels button + button {
+  padding-left:clamp(12px,1.35vw,25px);
+  border-left:1px solid var(--line);
+}
+.levels [aria-pressed='true'],.levels button:hover {
+  color:white;
+}
+.levels [aria-pressed='true'] .overline,.levels button:hover .overline {
+  color:var(--gold);
+}
+.levels [aria-pressed='true'] .icon {fill:#ffda922b}
+@media (min-aspect-ratio:11/10) and (max-width:900px) {
+  .levels button {font:600 clamp(10px,1.5vw,13px)/1.25 Inter,sans-serif;}
+  .levels {gap:8px}
+  .levels button + button{padding-left:8px}
+}
+@media (min-aspect-ratio:11/10) and (max-width:575px) {
+  .levels button {align-items:center;min-width:42px}
+  .levels .brands {display:none}
+}
+@media (max-aspect-ratio:11/10){
+  :root {--floor-bar:clamp(44px,6.1dvh,64px)}
+  .pair {top:calc(var(--bar) + var(--top) + var(--floor-bar))}
+  .levels {
+    position:fixed;
+    justify-self:stretch;
+    left:var(--edge);
+    right:var(--edge);
+    top:calc(var(--bar) + var(--top));
+    height:var(--floor-bar);
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0;
+    border-bottom:1px solid var(--line);
+  }
+  .levels button,.levels .overline {
+    align-items:center;
+    font:600 clamp(11px,3.05vw,16px)/1.25 Inter,sans-serif;
+    letter-spacing:-.01em;
+  }
+  .levels button {
+    flex-direction:row;
+    height:100%;
+    min-height:0;
+    gap:8px;
+  }
+  .levels button+button {padding:0;border-left:none}
+  .levels .icon {display:none}
+  .levels [aria-pressed='true'] {color:var(--gold);background:linear-gradient(transparent,#ffda9210)}
+  .levels [aria-pressed='true']:after {
+    content:'';
+    position:absolute;
+    inset:auto 0 -1px;
+    height:2px;
+    background:var(--gold);
+  }
+  .split #nowPlaying {
+    top:calc(var(--bar) + var(--top) + var(--floor-bar) + 10px);
+  }
+  .split:has(#nowPlaying:not([hidden])) .window:first-child .pin {display:none}
+  .split:has(#nowPlaying:not([hidden])) .window:first-child .caption strong {font-size:clamp(16px,4.35vw,30px)}
+  .split .compact .caption strong {font-size:clamp(17px,4.75vw,34px)}
+  .pair .window .compact {padding-top:clamp(10px,1.84dvh,24px)}
 }

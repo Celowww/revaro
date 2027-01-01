@@ -1,5 +1,5 @@
 /* Adapted from the REVARO 13 equirectangular viewer. Render on input only.
-   The 4K driver photograph remains behind the canvas until the first draw. */
+   The driver view remains behind the canvas until the first draw. */
 class Panorama {
   canvas = document.createElement('canvas');
   request = 0;
@@ -53,7 +53,7 @@ class Panorama {
       alpha: false,
       preserveDrawingBuffer: true,
     }));
-    if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096) throw Error('WebGL');
+    if (!gl) throw Error('WebGL');
     const program = (this.program = gl.createProgram());
     const compile = (type, source) => {
       const shader = gl.createShader(type);
@@ -79,6 +79,7 @@ class Panorama {
       uniform sampler2D photo;
       uniform vec2 angle;
       uniform vec2 scale;
+      uniform vec2 texel;
       const float pi=3.14159265359;
       void main(){
         vec3 ray=normalize(vec3(uv*scale,-1.));
@@ -86,11 +87,17 @@ class Panorama {
         ray.yz=mat2(c.y,s.y,-s.y,c.y)*ray.yz;
         ray.xz=mat2(c.x,s.x,-s.x,c.x)*ray.xz;
         vec2 pos=.5+vec2(atan(ray.x,-ray.z)*.5,-asin(clamp(ray.y,-1.,1.)))/pi;
-        vec2 d=vec2(1./4096.,1./2048.);
+        vec2 d=texel;
         vec3 center=texture2D(photo,pos).rgb;
         vec3 surround=texture2D(photo,pos+d).rgb+texture2D(photo,pos-d).rgb+
           texture2D(photo,pos+vec2(d.x,-d.y)).rgb+texture2D(photo,pos+vec2(-d.x,d.y)).rgb;
-        gl_FragColor=vec4(center+.17*(4.*center-surround),1.);
+        vec3 rgb=center+.14*(4.*center-surround);
+        float edge=min(pos.x,1.-pos.x);
+        if(edge<.006){
+          float blend=.5*(1.-smoothstep(0.,.006,edge));
+          rgb=mix(rgb,texture2D(photo,vec2(1.-pos.x,pos.y)).rgb,blend);
+        }
+        gl_FragColor=vec4(rgb,1.);
       }
     `,
     );
@@ -104,8 +111,10 @@ class Panorama {
     gl.vertexAttribPointer(point, 2, gl.FLOAT, false, 0, 0);
     this.angle = gl.getUniformLocation(program, 'angle');
     this.scale = gl.getUniformLocation(program, 'scale');
+    this.texel = gl.getUniformLocation(program, 'texel');
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    // Non-power-of-two equirectangular textures require clamp in WebGL 1.
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -120,6 +129,8 @@ class Panorama {
         await img.decode();
         if (req !== this.request) return;
         const gl = this.gl;
+        if (img.naturalWidth > gl.getParameter(gl.MAX_TEXTURE_SIZE)) throw Error('Texture size');
+        gl.uniform2f(this.texel, 1 / img.naturalWidth, 1 / img.naturalHeight);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
         if (gl.getError() !== gl.NO_ERROR) throw Error('Texture');
         this.car = car;
@@ -130,7 +141,7 @@ class Panorama {
       return true;
     } catch {
       if (this.request === req) {
-        this.gl = null;
+        if (!this.texel || this.gl?.isContextLost()) this.gl = null;
         this.car = null;
         this.hide();
         this.fallback();

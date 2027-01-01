@@ -77,7 +77,7 @@ class Power {
     this.wake();
     const t = performance.now(),
       clip = await this.load(name);
-    if (!clip || performance.now() - t > 850) return;
+    if (this.muted || !clip || performance.now() - t > 850) return;
     const source = this.ctx.createBufferSource(),
       gain = this.ctx.createGain();
     source.buffer = clip;
@@ -86,14 +86,14 @@ class Power {
     source.connect(gain).connect(this.out);
     source.start();
   }
-  async toggle(id) {
+  async toggle(id, preview = false) {
     this.wake();
     if (this.current?.id === id) {
       this.stop();
       return;
     }
     if (this.current) this.stop(true);
-    const engine = (this.current = { id, time: 0, preview: !Object.hasOwn(Fleet.garage, id) });
+    const engine = (this.current = { id, time: 0, preview: preview || !Object.hasOwn(Fleet.garage, id) });
     this.update();
     if (!engine.preview) this.fx('start', 1, 0.23);
     const buffer = await this.load(id);
@@ -137,9 +137,9 @@ class Power {
     // Compare at the same listening position regardless of the scene underneath.
     if (document.querySelector('#panel.compare[open]')) place = 'rear';
     const inside = place === 'cabin',
-      behind = ['rear', 'trunk', 'open'].includes(place);
+      behind = ['rear', 'trunk', 'engine', 'open'].includes(place);
     const now = this.ctx.currentTime;
-    const sign = Fleet.bays.indexOf(engine.id) === 0 ? -1 : 1;
+    const sign = Fleet.levels[Fleet.levelOf(engine.id)].bays.indexOf(engine.id) === 0 ? -1 : 1;
     engine.pan?.pan.setTargetAtTime(place === 'hall' ? sign * 0.52 : 0, now, 0.12);
     engine.filter.frequency.setTargetAtTime(inside ? 850 : behind ? 17000 : 5200, now, 0.095);
     engine.gain.gain.setTargetAtTime(

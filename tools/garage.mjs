@@ -1,7 +1,7 @@
 // Run from any directory. No browser, canvas or remote data source required.
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { readFileSync, existsSync } from 'node:fs';
+import { screen, sizeOf, variants } from './images.mjs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
@@ -13,14 +13,26 @@ const file = (path) => resolve(root, path);
 const source = (path) => readFileSync(file(path), 'utf8');
 const readData = (path) => vm.runInNewContext(source(path) + '\nwindow.REVARO_DATA', { window: {} });
 const fleet = vm.runInNewContext(source('atelier/models.js') + '\nFleet');
-const mediaSrc = source('atelier/frames.js');
-const sizes = JSON.parse(mediaSrc.match(/const sizes\s*=\s*(\[[0-9,\s]+\])/)[1]);
 const data = readData('data/fast.js');
 const full = readData('data/cars.js');
 const prepare = process.argv.includes('--prepare');
 const selected = process.argv.find((arg) => arg.startsWith('--model='))?.split('=')[1];
 if (selected) assert(Object.hasOwn(fleet.garage, selected), 'Unknown --model');
 const index = release(process.argv.includes('--build'));
+// The secret floor is loaded on demand, so the document's own src/href
+// checks cannot catch a missing scene, portrait, wallpaper or motor clip.
+assert(index.includes('id="vault"'), 'Missing secret floor dialog');
+assert(existsSync(file('atelier/vault.js')));
+assert(existsSync(file('atelier/assets/sounds/v12.mp3')));
+assert(existsSync(file('atelier/assets/vault/wallpaper.jpg')));
+for (const pose of ['veil', 'front', 'rear', 'doors', 'cockpit', 'engine']) {
+  const suffixes = ['.webp', '-phone.webp'];
+  if (pose !== 'veil') suffixes.push('.jpg');
+  for (const suffix of suffixes) {
+    const frame = 'atelier/assets/vault/' + pose + suffix;
+    assert(existsSync(file(frame)), frame);
+  }
+}
 for (const [, url] of index.matchAll(/(?:src|href)="([^"]+\.(?:css|js)\?v=[^"]+)"/g))
   assert(existsSync(file(url.split('?')[0])), url);
 assert.equal(data.updated, full.updated);
@@ -30,68 +42,27 @@ assert.equal(
   'Rebuild data/fast.js for the current catalogue',
 );
 assert.equal(new Set(data.cars.map((c) => c.id)).size, data.cars.length);
-assert.equal(fleet.bays.length, 2);
-assert.notEqual(fleet.bays[0], fleet.bays[1]);
-for (const id of fleet.bays) assert(fleet.garage[id], id);
+const assigned = new Set();
+const levels = new Set();
+for (const {id,bays} of fleet.levels) {
+  assert(/^hall\d*$/.test(id) && !levels.has(id), 'Duplicate or invalid floor ' + id);
+  levels.add(id);
+  assert.equal(bays.length, 2, id);
+  for(const key of bays) {
+    assert(Object.hasOwn(fleet.garage,key) && !assigned.has(key), 'Invalid parking position '+key);
+    assigned.add(key);
+  }
+}
+assert.equal(assigned.size, Object.keys(fleet.garage).length, 'Each vehicle needs one parking position');
 const versions = new Set();
 let images = 0,
   renditions = 0,
   known = 0;
-function jpegSize(buf) {
-  assert.equal(buf.readUInt16BE(0), 0xffd8);
-  let i = 2;
-  while (i < buf.length - 8) {
-    const type = buf[i + 1];
-    if ([0xc0, 0xc1, 0xc2, 0xc3].includes(type)) return [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)];
-    if (type === 0xda || type === 0xd9) break;
-    i += 2 + buf.readUInt16BE(i + 2);
-  }
-  throw Error('Invalid JPEG size');
-}
-function webpSize(buf) {
-  assert.equal(buf.toString('ascii', 8, 12), 'WEBP');
-  switch (buf.toString('ascii', 12, 16)) {
-    case 'VP8 ':
-      return [buf.readUInt16LE(26) & 16383, buf.readUInt16LE(28) & 16383];
-    case 'VP8X':
-      return [buf.readUIntLE(24, 3) + 1, buf.readUIntLE(27, 3) + 1];
-    default:
-      throw Error('Use cwebp to create screen images');
-  }
-}
-function frame(key, panorama = false) {
-  const filename = file('atelier/assets/frames/' + key + '.jpg');
-  const bytes = readFileSync(filename);
-  assert.deepEqual(jpegSize(bytes), panorama ? [4096, 2048] : [3840, 2160], filename);
+for (const key of variants(fleet)) {
+  if(selected && !key.startsWith(selected+'-'))continue;
+  renditions += await screen(key,prepare);
   images++;
-  if (panorama) return;
-  for (const size of sizes) {
-    const dir = file('atelier/assets/screen/' + size);
-    const target = resolve(dir, key + '.webp');
-    if (prepare && !existsSync(target)) {
-      mkdirSync(dir, { recursive: true });
-      execFileSync('cwebp', [
-        '-quiet',
-        '-resize',
-        String(size),
-        '0',
-        '-sharp_yuv',
-        '-q',
-        '92',
-        '-m',
-        '5',
-        filename,
-        '-o',
-        target,
-      ]);
-    }
-    assert.deepEqual(webpSize(readFileSync(target)), [size, (size * 9) / 16], target);
-    assert(statSync(target).size < bytes.length, target + ' is larger than its master');
-    renditions++;
-  }
 }
-if (!selected)
-  for (const key of ['hall', 'hall-off', 'hall-open', 'hall-closer', 'hall-closer-off']) frame(key);
 for (const [id, car] of Object.entries(fleet.garage)) {
   if (selected && id !== selected) continue;
   assert(/^[a-z0-9]+$/.test(id), 'Use a short key without hyphens');
@@ -99,20 +70,24 @@ for (const [id, car] of Object.entries(fleet.garage)) {
   versions.add(car.version);
   const c = data.cars.find((c) => c.id === car.version);
   assert(c, 'Catalogue entry ' + car.version + ' is missing');
-  if (c.hp) assert.equal(c.hp, car.hp, car.name + ' power');
+  if (car.year) {
+    const range = c.engine.match(/(\d+)–(\d+) л\.с\./);
+    assert(range && +range[1]===c.hp && +range[2]===car.hp, car.name+' engine range');
+    assert(car.series.includes(String(car.year)), 'Identify the displayed year');
+  } else if (c.hp) assert.equal(c.hp, car.hp, car.name + ' power');
   assert(['engine', 'trunk'].includes(car.rearAction), car.name + ' rear action');
-  const frames = new Set(['front', 'front-off', 'light', 'light-off', 'rear', 'open', 'int', car.rearAction]);
   const points = fleet.shortcuts[id];
   assert(points, car.name + ' points');
   for (const [pose, actions] of Object.entries(points)) {
-    if (!['panorama', 'cabin'].includes(pose)) frames.add(pose);
+    assert(fleet.has(id,pose), 'Invalid pose '+pose);
     for (const [x, y, target, label] of actions) {
       assert(x > 0 && x < 960 && y > 0 && y < 540 && label, car.name + ' hotspot bounds');
       assert(fleet.has(id, target), car.name + ' missing target ' + target);
     }
   }
-  for (const pose of frames) frame(id + '-' + pose);
-  frame(id + '-360-eq', true);
+  const [width,height]=sizeOf(id+'-360-eq');
+  assert(width>=1600 && width===height*2, car.name+' equirectangular panorama');
+  images++;
   assert(fleet.pipes[id + '-rear']?.length, 'Missing tailpipe positions');
   for (const key of ['front', 'light']) assert(fleet.lamps[id + '-' + key]?.length, car.name + ' headlamps');
   checkSound(id, car);
@@ -167,7 +142,7 @@ for (const car of data.cars) {
   }
 }
 console.log(
-  'Verified ' + versions.size + ' interactive cars, ' + images + ' masters, ' + renditions + ' WebP images.',
+  'Verified ' + versions.size + ' interactive cars, ' + images + ' masters, ' + renditions + ' AVIF/WebP images.',
 );
 console.log(
   data.modelCount +

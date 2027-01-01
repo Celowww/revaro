@@ -55,7 +55,8 @@ const Studio = (() => {
   class Exhaust {
     constructor(plate, k) {
       this.key = k;
-      this.side = (Fleet.garage[k.split('-')[0]]?.side || 1) * (k.endsWith('open') ? -1 : 1);
+      const car = Fleet.garage[k.split('-')[0]];
+      this.side = k.endsWith('open') ? car.openSide ?? -car.side : car.side;
       this.tips = Fleet.pipes[k];
       const min = Math.min(...this.tips.map((p) => p[0])),
         max = Math.max(...this.tips.map((p) => p[0]));
@@ -71,10 +72,11 @@ const Studio = (() => {
       this.ctx.scale(2, 2);
       plate.append(this.canvas);
       this.smoke = [];
-      this.vapour = mistAtlas();
+      this.vapour = null;
     }
     run(started) {
       this.start = started;
+      if (started) this.vapour ??= mistAtlas();
       if (!this.frame && (started || this.smoke.length)) this.draw(performance.now());
     }
     stop() {
@@ -207,20 +209,30 @@ const Studio = (() => {
         const width = base * (s ? 1 : this.zoom);
         const height = (width * 9) / 16;
         if (!s && this.zoom !== 1) Frames.sharpen(plate, width);
-        const y =
-          k === 'gt3-rear' ? 0.65 : k === 'm5-rear' ? 0.57 : k.endsWith('-open') ? 0.55 : hall ? 0.602 : 0.54;
+        const matched = /^(r35|f458)-(rear|open|trunk|engine)$/.test(k);
+        const y = hall ? 0.602 : k === 'gt3-rear' ? 0.65 : k === 'm5-rear' ? 0.57 : matched || k.endsWith('-open') ? 0.55 : 0.54;
         let x = k.endsWith('light') ? 0.32 : 0.5;
         let left = clamp(w * 0.5 - x * width, w - width, 0);
-        const mid = s ? 0.55 : hall ? 0.56 : k.endsWith('rear') ? 0.53 : 0.52;
+        const mid = s ? 0.55 : hall ? 0.56 : !matched && k.endsWith('rear') ? 0.53 : 0.52;
         let top = h * mid - height * y;
         if (height > h) top = clamp(top, h - height, 0);
         if (k === 'hall-closer' && height >= h * 0.94) top = h * 0.54 - height * 0.615;
+        if (k === 'hall2-closer') top = h * 0.529 - height * 0.54;
         if (!s && this.zoom !== 1) {
           this.dx = clamp(this.dx, -(width - w) / 2, (width - w) / 2);
           const range = Math.max(0, (height - h) / 2);
           this.dy = clamp(this.dy, -range, range);
           left = (w - width) / 2 + this.dx;
           top = (h - height) / 2 + this.dy;
+        }
+        // The lower edge of the pin follows the photograph. On a very wide
+        // display, keep the full caption clear of the header as well.
+        if (hall && !s) {
+          const bar = document.getElementById('bar');
+          const start = bar.offsetTop + bar.offsetHeight + 8;
+          const labels = [...plate.querySelectorAll('.vehicle[data-anchor]')];
+          const bounds = labels.map(button=>Math.max(height * Number(button.dataset.anchor)/100, start+button.offsetHeight-top));
+          labels.forEach((button,index)=>{button.style.top = bounds[index]+'px';});
         }
         plate.style.width = width + 'px';
         plate.style.height = height + 'px';
@@ -311,6 +323,17 @@ const Studio = (() => {
       }
       this.setZoom(1);
       this.power(this.engines);
+      // A camera change at the door must not mix two different silhouettes.
+      // Keep the previous frame until the replacement has been decoded.
+      const prev = old?.querySelector('.plate').dataset.key;
+      const isDoor = (k) => k?.endsWith('-open') || k?.endsWith('-door') || k === 'hall-doors';
+      const cut = !!old && (mode === 'cut' || isDoor(prev) || isDoor(list[0]));
+      if (cut) {
+        for (const other of [...this.root.children]) if (other !== take) other.remove();
+        if (!limitedMotion.matches)
+          take.animate([{ opacity: 0.88 }, { opacity: 1 }], { duration: 140, easing:'ease-out' });
+        return true;
+      }
       const duration = limitedMotion.matches
         ? 0
         : mode === 'light'
@@ -323,7 +346,11 @@ const Studio = (() => {
       if (old) {
         const fromHall = old.querySelector('.plate').dataset.key.startsWith('hall');
         const push = fromHall && !list[0].startsWith('hall');
-        if (push) old.style.transformOrigin = list[0].startsWith(Fleet.bays[0] + '-') ? '25% 60%' : '75% 60%';
+        if (push) {
+          const key=list[0].split('-')[0];
+          old.style.transformOrigin = Fleet.levels[Fleet.levelOf(key)].bays[0]===key ? '25% 60%' : '75% 60%';
+        }
+        old.inert = true;
         if (mode === 'move')
           old.animate([{ transform: 'scale(1)' }, { transform: push ? 'scale(1.26)' : 'scale(1.05)' }], {
             duration,
@@ -333,7 +360,7 @@ const Studio = (() => {
       }
       take.animate(
         [
-          { opacity: 0, transform: mode === 'move' ? 'scale(1.036)' : 'none' },
+          { opacity: old ? 0 : 1, transform: old && mode === 'move' ? 'scale(1.036)' : 'none' },
           { opacity: 1, transform: 'none' },
         ],
         { duration, easing: 'cubic-bezier(.27,.58,.23,1)' },

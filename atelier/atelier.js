@@ -1,11 +1,12 @@
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const { garage, bays, views, shortcuts, has: valid } = Fleet;
-  const state = { car: null, view: 'hall', lights: true, night: false, clean: false };
+  const { garage, levels, views, shortcuts, has: valid } = Fleet;
+  const state = { car: null, floor: 0, view: 'hall', lights: true, night: false, clean: false };
   const studio = new Studio();
   const hud = $('#hud'),
     panel = $('#panel'),
+    vault = $('#vault'),
     targets = $('#targets'),
     body = document.body;
   let ticket = 0,
@@ -22,6 +23,68 @@
     toastTimer = setTimeout(() => box.classList.remove('visible'), 2600);
   }
   const power = new Power(updatePower, (message) => (library ? library.toast(message) : notice(message)));
+  const vaultKey = 'revaro.cars.floor04';
+  let hasKey = false, floorGame;
+  try { hasKey = localStorage.getItem(vaultKey) === 'open'; } catch {}
+  function badge() {
+    return `<span class="overline">${icon(hasKey ? 'unlocked' : 'locked')}−04</span>
+        <span class="brands">${hasKey ? 'Открыт' : 'Секрет'}</span>`;
+  }
+  function tuningUrl(car) {
+    const url = new URL('https://ai.revaromedia.ru/tuning/');
+    url.searchParams.set('car', car);
+    if (car === state.car && state.view !== 'front') url.searchParams.set('view', state.view);
+    if (state.night) url.searchParams.set('light', 'night');
+    if (!state.lights) url.searchParams.set('lamps', 'off');
+    return url.href;
+  }
+  function leaveVault() {
+    floorGame?.stop();
+    if (vault.open) vault.close();
+    vault.replaceChildren();
+    document.title = 'REVARO CARS · ' + (garage[state.car]?.name || 'Гараж');
+    if (history.state?.floor04) history.back();
+    else address(link());
+  }
+  async function enterVault(direct = false) {
+    if (vault.open) return;
+    close();
+    if (state.clean) clean(false);
+    if (power.current) power.stop(true);
+    if (!direct) {
+      const url = new URL(location.href);
+      url.hash = 'secret';
+      history.pushState({floor04:true}, '', url);
+    }
+    document.title = 'REVARO CARS · Секретный этаж −04';
+    vault.innerHTML = `<div class="vaultWait"><p role="status">Этаж −04</p><button class="secondary">В гараж</button></div>`;
+    vault.querySelector('button').onclick = leaveVault;
+    vault.showModal();
+    try {
+      const { createVault } = await import('./vault.js?v=1');
+      if (!vault.open) return;
+      floorGame ??= createVault({
+        vault, garage, power, setVolume, icon, tuningUrl, leave: leaveVault,
+        unlock() {
+          hasKey = true;
+          const button = hud.querySelector('[data-do="secret"]');
+          if (button) button.innerHTML = badge();
+          try { localStorage.setItem(vaultKey, 'open'); return true; } catch { return false; }
+        },
+      });
+      floorGame.start(hasKey);
+    } catch (error) {
+      if (!vault.open) return;
+      console.warn('REVARO: этаж недоступен', error.name);
+      vault.innerHTML = '<div class="vaultWait"><p role="alert">Этаж не загрузился</p><button class="primary">Повторить</button><button class="secondary">В гараж</button></div>';
+      vault.querySelector('.primary').onclick = () => location.reload();
+      vault.querySelector('.secondary').onclick = leaveVault;
+    }
+  }
+  vault.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    leaveVault();
+  });
   const panorama = new Panorama(() => {
     notice('Панорама недоступна. Показываем вид с места водителя.');
   });
@@ -43,8 +106,8 @@
     studio.power(studio.engines);
     power.meter();
   };
-  function keysFor(car, v, lit) {
-    return Frames.keysFor(car, v, lit, bays);
+  function keysFor(car, v, lit, floor = state.floor) {
+    return Frames.keysFor(car, v, lit, floor);
   }
   function setNight(on) {
     state.night = on;
@@ -77,7 +140,7 @@
       text.textContent = active ? 'Заглушить' : el.dataset.label || 'Запуск';
       el.title = active
         ? 'Заглушить двигатель'
-        : el.dataset.label
+        : el.dataset.label || garage[el.dataset.motor]?.exhaust
           ? 'Запуск и холостой ход'
           : 'Холодный старт';
     });
@@ -94,35 +157,27 @@
       clearTimeout(updatePower.timer);
       const age = performance.now() - (running?.time || performance.now());
       const active = running?.id === state.car;
+      const engine = garage[state.car];
+      const ignition = engine.loops[0]*1000;
       label.innerText = !active
         ? 'Двигатель'
         : !running.time
           ? 'Загрузка'
-          : age < 3000
-            ? 'Холодный старт'
+          : age < ignition
+            ? engine.exhaust ? 'Запуск мотора' : 'Холодный старт'
             : 'Холостой ход';
-      if (active && running.time && age < 3000) updatePower.timer = setTimeout(updatePower, 3050 - age);
+      if (active && running.time && age < ignition) updatePower.timer = setTimeout(updatePower, ignition + 50 - age);
     }
   }
   function garageHud() {
-    const { view: v, lights } = state;
+    const { view: v, lights, floor } = state;
+    const { bays } = levels[floor];
     const open = v === 'hall-open',
       near = v === 'hall-closer',
       pair = studio.active.classList.contains('pair');
-    const position = open
-      ? [
-          [27, 46],
-          [73, 46],
-        ]
-      : near
-        ? [
-            [22, 41],
-            [78, 41],
-          ]
-        : [
-            [29, 45],
-            [71, 45],
-          ];
+    const position = near
+      ? floor===1 ? [[26,31],[74,31]] : [[22,41],[78,41]]
+      : [[29,45],[71,45]];
     const plates = studio.active.querySelectorAll('.plate');
     bays.forEach((id, i) => {
       const c = garage[id];
@@ -137,13 +192,22 @@
         plates[i].parentNode.append(btn);
       } else {
         btn.style.left = x + '%';
+        btn.dataset.anchor = y;
         btn.style.top = y + '%';
         plates[0].append(btn);
       }
     });
+    const levelsHtml = levels.map(({label,bays},i)=>{
+      const names = bays.map(id=>garage[id].name.split(' ')[0]).join(' · ');
+      const titles = bays.map(id=>garage[id].name).join(' и ');
+      return `<button data-do="level:${i}" aria-pressed="${floor===i}" aria-label="Паркинг ${label}, ${titles}" title="${titles}">
+        <span class="overline">${icon('floor')}${label}</span>
+        <span class="brands">${names}</span></button>`;
+    }).join('');
     hud.innerHTML = `<div class="foot hallfoot">
-        <div class="intro"><div class="overline">${icon('floor')}Паркинг <b>−02</b></div>
-          <h1>Выберите автомобиль</h1>
+        <h1 class="visuallyHidden">Выберите автомобиль в гараже REVARO</h1>
+        <div class="levels" role="group" aria-label="Уровни паркинга">${levelsHtml}
+          <button data-do="secret" aria-label="Секретный этаж −04" aria-haspopup="dialog">${badge()}</button>
         </div>
         <div class="dock" aria-label="Управление гаражом">
           ${item('lights', 'light', 'Фары', lights)}
@@ -162,8 +226,9 @@
     for (const [x, y, action, label] of points)
       plate.insertAdjacentHTML('beforeend', dot('view:' + action, label, x, y));
     const extra = {
-      front: item('view:open', 'door', 'Дверь'),
-      open: item('view:front', 'door', 'Закрыть', true),
+      front: item('view:door', 'door', 'Дверь'),
+      door: item('view:front', 'door', 'Закрыть', true),
+      open: item('view:' + (c.openSide ? 'rear' : 'front'), 'door', 'Закрыть', true),
       light: item('lights', 'toggle', lights ? 'Выключить' : 'Включить', lights),
       hood: item('view:front', 'hood', 'Закрыть', true),
       engine: item('view:rear', 'hood', 'Закрыть', true),
@@ -177,9 +242,9 @@
     };
     hud.innerHTML = `
       <div class="side topLeft"><button class="return" data-do="home">${icon('garage')}В гараж</button>
-        <button class="swap" data-do="swap">${garage[alternative(id)].switchLabel}</button>
+        <button class="swap" data-do="swap" title="Следующий автомобиль · ${garage[alternative(id)].name}">${icon('layers')}<span>${garage[alternative(id)].switchLabel}</span></button>
       </div>
-      <div class="side topRight">${tool('favorite', 'heart', 'В избранное')}${tool('photo', 'photo', 'Скрыть интерфейс')}${v === 'panorama' ? '' : tool('zoom', 'zoom', 'Увеличить')}</div>
+      <div class="side topRight"><a class="tuneLink" href="${tuningUrl(id)}" aria-label="Тюнинг ${c.name} в REVARO AI">${icon('tune')}Тюнинг</a>${tool('favorite', 'heart', 'В избранное')}${tool('photo', 'photo', 'Скрыть интерфейс')}${v === 'panorama' ? '' : tool('zoom', 'zoom', 'Увеличить')}</div>
       <button class="heroName" data-do="spec" aria-label="Характеристики и цены">
         <small>${c.series}  <em></em>  ${c.type}</small><strong>${c.name}</strong>
       </button>
@@ -211,12 +276,13 @@
     if (!state.car) garageHud();
     else carHud();
     body.dataset.view = state.view;
+    body.dataset.level = levels[state.floor].id;
     hud.insertAdjacentHTML('beforeend', '<button id="nowPlaying" data-do="stop" hidden></button>');
     updatePower();
     body.classList.toggle('inCar', !!state.car);
     body.classList.toggle('split', studio.portrait.matches && !state.car);
     studio.resize();
-    document.title = 'REVARO CARS · ' + (state.car ? garage[state.car].name : 'Гараж');
+    if(!panel.open && !vault.open) document.title = 'REVARO CARS · ' + (state.car ? garage[state.car].name : 'Гараж');
   }
   function address(path) {
     const url = new URL(location.href);
@@ -260,41 +326,38 @@
     } else update();
   }
   panel.addEventListener('change', () => address.flush?.());
-  const link = () => (state.car ? state.car + '/' + state.view : state.view);
-  async function show(car = null, v = 'hall', mode = 'move', lit = state.lights) {
+  const link = () => (state.car ? state.car + '/' + state.view : Frames.hallKey(state.view,state.floor));
+  async function show(car = null, v = 'hall', mode = 'move', lit = state.lights, floor = car ? Fleet.levelOf(car) : state.floor) {
     const id = ++ticket;
+    show.pending = true;
     if (v !== 'panorama' && !panorama.active) panorama.hide();
-    retry = () => show(car, v, mode, lit);
+    retry = () => show(car, v, mode, lit, floor);
     clearTimeout(loadTimer);
     loadTimer = setTimeout(() => $('#loading').classList.add('wait'), 170);
     $('#failure').hidden = true;
     const hadPano = panorama.active;
-    if (v === 'hall-open' || v === 'hood') lit = true;
+    if (v === 'hall-open' || v === 'door' || v === 'hood') lit = true;
     try {
-      const k = keysFor(car, v, lit);
+      const k = keysFor(car, v, lit, floor);
       if (v !== 'panorama' || state.view !== 'cabin' || state.car !== car) {
         if (!(await studio.show(k, mode)) || id !== ticket) return;
-      } else studio.setZoom(1);
+      } else {studio.sequence++; studio.setZoom(1);}
       if (v === 'panorama') {
         const ok = await panorama.show(car);
         if (id !== ticket) return;
         if (!ok) v = 'cabin';
       } else if (hadPano || panorama.gl) panorama.hide();
       if (id !== ticket) return;
+      if (floor !== state.floor && power.current && !power.current.preview) power.stop(true);
+      state.floor = floor;
       state.car = car;
       state.view = v;
       state.lights = lit;
       power.position(!car ? 'hall' : v === 'panorama' ? 'cabin' : v);
       if (!trip) {
         renderHud();
-        clearTimeout(power.warmTimer);
-        if (car && ['rear', 'trunk'].includes(v) && !Frames.lowData() && !power.muted) {
-          power.warmTimer = setTimeout(() => {
-            if (!panel.open && !trip && id === ticket) power.prepare(car);
-          }, 420);
-        }
         if (!body.classList.contains('ready') && !car && v === 'hall') studio.welcome();
-        if (!panel.open) address(link());
+        if (!panel.open && !vault.open) address(link());
       }
       body.classList.add('ready');
       return true;
@@ -306,6 +369,7 @@
       return false;
     } finally {
       if (id === ticket) {
+        show.pending = false;
         clearTimeout(loadTimer);
         $('#loading').classList.remove('wait');
       }
@@ -315,20 +379,32 @@
     const prev = state.view,
       id = state.car;
     if (!valid(id, v)) return;
-    if (prev === v) {
+    if (prev === v && !show.pending) {
       if (studio.zoom !== 1) toggleZoom();
       return;
     }
     const sound =
       {
-        open: 'open',
+        door: 'open',
+        open: prev === 'door' ? null : 'open',
         trunk: 'hinge',
         engine: 'lock',
         hood: 'lock',
         cabin: prev === 'panorama' ? null : 'close',
-      }[v] || (['open', 'trunk', 'hood', 'engine'].includes(prev) ? 'close' : null);
+      }[v] || (['door','open','trunk','hood','engine'].includes(prev) && !(prev==='door'&&v==='open') ? 'close' : null);
     if (sound) power.fx(sound, garage[id].clickRate || 1);
-    show(id, v, prev === 'trunk' || v === 'trunk' ? 'light' : 'move');
+    const part = ['trunk','engine','hood'];
+    show(id, v, part.includes(prev) || part.includes(v) ? 'light' : 'move');
+  }
+  function changeLevel(floor) {
+    if (!levels[floor] || state.car || trip || state.clean) return;
+    if (floor === state.floor && !show.pending) return;
+    show(null, state.view, 'cut', state.lights, floor).then(ok=>{
+      if (ok && document.activeElement===body && innerWidth>760) {
+        const button = hud.querySelector('[data-do="level:'+floor+'"]');
+        button?.focus({preventScroll:true});
+      }
+    });
   }
   function alternative(id) {
     const ids = Object.keys(garage);
@@ -404,11 +480,11 @@
     if (!target || trip || Frames.lowData()) return;
     const [op, key] = target.dataset.do.split(':');
     if (op === 'motor') {
-      power.prepare(key);
+      if (!power.muted) power.prepare(key);
       return;
     }
     const car = op === 'visit' ? key : state.car;
-    let v = op === 'visit' ? (state.view === 'hall-open' ? 'open' : 'front') : op === 'view' ? key : null;
+    let v = op === 'visit' ? (state.view === 'hall-open' ? 'open' : studio.portrait.matches && state.view==='hall-closer' ? 'light' : 'front') : op === 'view' ? key : null;
     if (op === 'swap' && car) {
       const next = alternative(car);
       v = views.includes(state.view) ? state.view : 'front';
@@ -428,17 +504,16 @@
   });
   document.addEventListener('pointerdown', () => clearTimeout(intent), { passive: true });
   const stage = $('#stage');
-  let swipe;
+  let swipe, preventTap = 0;
   stage.addEventListener('pointerdown', (e) => {
     if (
-      !state.car ||
       !e.isPrimary ||
       e.pointerType !== 'touch' ||
       trip ||
       state.clean ||
       panorama.active ||
       studio.zoom > 1 ||
-      e.target.closest('button')
+      e.target.closest('button:not(.vehicle)')
     ) {
       swipe = null;
       return;
@@ -455,6 +530,11 @@
       dt = performance.now() - swipe.start;
     swipe = null;
     if (dt > 800 || Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+    if(!state.car){
+      preventTap=performance.now()+360;
+      changeLevel((state.floor+(dx<0?1:-1)+levels.length)%levels.length);
+      return;
+    }
     const order = ['front', 'light', 'rear', 'open', 'cabin'];
     const index = Math.max(0, order.indexOf(state.view));
     change(order[(index + (dx < 0 ? 1 : -1) + order.length) % order.length]);
@@ -507,10 +587,10 @@
       if (listen) setVolume(power.level || 0.78, false);
       else library.toast('Звук выключен. Нажмите на индикатор звука.');
     }
-    power.toggle(car);
+    power.toggle(car, listen);
   }
   // The exhaust shots linger long enough to hear the idle after ignition.
-  const steps = [
+  const tours = [[
     [null, 'hall', 'Паркинг −02', 'Две машины. Два характера.'],
     ['m5', 'front', 'BMW M5', '727 л.с.', 'Мощность гибридной системы'],
     ['m5', 'light', 'Оптика BMW', 'G90', 'Двойные световые элементы'],
@@ -523,27 +603,40 @@
     ['gt3', 'cabin', 'За рулём', '3,4 с', 'До 100 км/ч с коробкой PDK'],
     ['gt3', 'rear', 'Холодный старт GT3', '9 000', 'Предельные обороты в минуту'],
     [null, 'hall-open', 'REVARO Cars', 'Выбор за вами'],
-  ];
+  ],[
+    [null, 'hall', 'Паркинг −03', 'Два мотора по 570 л.с.'],
+    ['r35','front','Nissan GT-R','570 л.с.','R35 · 2017 модельный год'],
+    ['r35','light','Оптика GT-R','R35','Светодиодные фары'],
+    ['r35','hood','Под капотом','3,8 л','V6 с двумя турбинами'],
+    ['r35','cabin','За рулём GT-R','2,8 с','Разгон до 100 км/ч'],
+    ['r35','rear','GT-R · Fi Exhaust','637 Н·м','Максимальный крутящий момент'],
+    ['f458','front','Ferrari 458 Italia','570 л.с.','Атмосферный V8 за спинками кресел'],
+    ['f458','light','Оптика Ferrari','458','4,5 литра и восемь цилиндров'],
+    ['f458','open','Дверь 458 Italia','540 Н·м','Максимальный крутящий момент'],
+    ['f458','cabin','За рулём Ferrari','9 000','Оборотов в минуту на пике мощности'],
+    ['f458','rear','458 · Fi Exhaust','V8','Три патрубка в центре бампера'],
+    [null,'hall-open','REVARO Cars','Выбор за вами'],
+  ]];
   const shotTime = (step) => (step[1] === 'rear' ? 6000 : 3000);
-  const totalTime = steps.reduce((s, step) => s + shotTime(step), 0);
   async function tourStep(t) {
     if (t !== trip) return;
+    const {steps, totalTime, floor} = t;
     const [car, v, caption, detail, sub] = steps[t.index];
     const duration = shotTime(steps[t.index]);
     const position = steps.slice(0, t.index).reduce((sum, step) => sum + shotTime(step), 0);
-    if (v === 'cabin') power.load(car);
+    if (v === 'cabin' && !power.muted && !Frames.lowData()) power.load(car);
     const upcoming = steps[t.index + 1];
     if (upcoming && !Frames.lowData()) {
-      const files = keysFor(upcoming[0], upcoming[1], true);
+      const files = keysFor(upcoming[0], upcoming[1], true, floor);
       for (const key of [files].flat()) Frames.warm(key);
     }
-    const ok = await show(car, v, 'tour', true);
+    const ok = await show(car, v, 'tour', true, floor);
     if (t !== trip) return;
     if (!ok) {
       endTour();
       return;
     }
-    if (v === 'rear' && !t.paused) power.toggle(car);
+    if (v === 'rear' && !t.paused && !power.muted) power.toggle(car);
     else if (power.current) power.stop();
     if (!t.paused && ['hood', 'open', 'light', 'hall-open', 'cabin'].includes(v)) {
       power.fx(
@@ -581,12 +674,14 @@
       t.anim.pause();
     }
   }
-  function beginTour() {
+  function beginTour(floor=state.floor) {
+    if (trip || !tours[floor]) return;
     close();
-    power.wake();
-    address('tour');
+    if(!power.muted) power.wake();
+    address(levels[floor].id.replace('hall','tour'));
     if (power.current) power.stop(true);
-    trip = { index: 0, restore: { ...state } };
+    const steps=tours[floor];
+    trip = { index: 0, floor, steps, totalTime:steps.reduce((s,step)=>s+shotTime(step),0), restore: floor===state.floor ? { ...state } : {car:null, floor, view:'hall', lights:true} };
     body.classList.add('touring');
     $('#tour').hidden = false;
     $('#tour').innerHTML = `<div class="reelTop"><div class="brand">${$('.brand').innerHTML}</div>
@@ -599,7 +694,7 @@
     if (!trip) return;
     trip.paused = !trip.paused;
     if (trip.paused && power.current) power.stop(true);
-    else if (!trip.paused && state.view === 'rear') power.toggle(state.car);
+    else if (!trip.paused && !power.muted && state.view === 'rear') power.toggle(state.car);
     for (const a of [trip.anim, trip.progress]) a?.[trip.paused ? 'pause' : 'play']();
     const btn = $('[data-do="pause"]');
     btn.innerHTML = icon(trip.paused ? 'play' : 'pause');
@@ -615,7 +710,7 @@
     power.stop(true);
     body.classList.remove('touring');
     $('#tour').hidden = true;
-    show(r.car, r.view, 'move', r.lights);
+    show(r.car, r.view, 'move', r.lights, r.floor);
   }
   function escape() {
     if (trip) {
@@ -652,6 +747,15 @@
         if (state.clean) clean(false);
         show();
         break;
+      case 'level':
+        changeLevel(Number(key));
+        break;
+      case 'secret':
+        enterVault();
+        break;
+      case 'tuning':
+        location.assign(tuningUrl(state.car || levels[state.floor].bays[0]));
+        break;
       case 'visit':
         visit(
           key,
@@ -674,7 +778,7 @@
       case 'doors': {
         const open = state.view === 'hall-open';
         power.fx(open ? 'close' : 'open');
-        show(null, open ? 'hall' : 'hall-open');
+        show(null, open ? 'hall' : 'hall-open','cut');
         break;
       }
       case 'lights': {
@@ -691,6 +795,8 @@
       case 'night': {
         power.fx('switch');
         setNight(!state.night);
+        const tune = hud.querySelector('.tuneLink');
+        if (tune) tune.href = tuningUrl(state.car);
         const url = new URL(location.href);
         if (state.night) url.searchParams.set('light', 'night');
         else url.searchParams.delete('light');
@@ -735,14 +841,19 @@
         break;
       case 'audible':
         setVolume(power.level || 0.78, false);
-        beginTour();
+        beginTour(Frames.parseHall(location.hash.slice(1).split('?')[0]).floor);
         break;
       case 'silent':
         setVolume(power.level, true);
-        beginTour();
+        beginTour(Frames.parseHall(location.hash.slice(1).split('?')[0]).floor);
         break;
       case 'reelAudio':
         setVolume(power.level || 0.78, !power.muted);
+        if(power.muted && power.current) power.stop(true);
+        if(!power.muted && trip && !trip.paused) {
+          power.wake();
+          if(state.view==='rear' && !power.current) power.toggle(state.car);
+        }
         $('[data-do="reelAudio"]').innerHTML = icon(power.muted ? 'mute' : 'sound');
         break;
       case 'pause':
@@ -762,6 +873,11 @@
     }
   }
   document.addEventListener('click', (e) => {
+    if (preventTap>performance.now() && stage.contains(e.target) && e.detail) {
+      preventTap=0;
+      e.preventDefault();
+      return;
+    }
     const button = e.target.closest('[data-do]');
     if (button) {
       action(button.dataset.do);
@@ -770,6 +886,7 @@
     if (panel.open || trip) return;
     const win = e.target.closest('.window');
     if (!state.car && win && !state.clean) {
+      const {bays} = levels[state.floor];
       const car = studio.portrait.matches
         ? win.firstChild.dataset.key.split('-')[0]
         : e.clientX < innerWidth * 0.5
@@ -779,6 +896,7 @@
     }
   });
   document.addEventListener('keydown', (e) => {
+    if (vault.open) return;
     if ((e.metaKey || e.ctrlKey) && e.code === 'KeyK' && !trip) {
       e.preventDefault();
       library.route('catalog').then(() => panel.querySelector('#search')?.focus());
@@ -832,6 +950,14 @@
       return;
     }
     if (e.repeat || state.clean) return;
+    if (e.code === 'Digit3') {
+      enterVault();
+      return;
+    }
+    if (!state.car && /^Digit[12]$/.test(e.code)) {
+      changeLevel(+e.code.slice(-1) - 1);
+      return;
+    }
     if (e.code === 'KeyE') {
       action(state.car ? 'motor:' + state.car : 'doors');
       return;
@@ -847,7 +973,7 @@
     if (!k) return;
     e.preventDefault();
     if (!state.car) {
-      if (k === 'a' || k === 'd') action('visit:' + bays[k === 'a' ? 0 : 1]);
+      if (k === 'a' || k === 'd') action('visit:' + levels[state.floor].bays[k === 'a' ? 0 : 1]);
       else show(null, k === 'w' ? 'hall-closer' : 'hall');
     } else {
       const order = ['front', 'light', 'rear', 'open', 'cabin'],
@@ -908,15 +1034,18 @@
       });
       return;
     }
-    show(null, ['hall-open', 'hall-closer'].includes(a) ? a : 'hall', 'move', q.get('lamps') !== 'off');
-    if (a === 'tour') {
+    const {floor,view} = Frames.parseHall(a);
+    show(null,view,'move',q.get('lamps') !== 'off',floor);
+    if (a === 'secret') enterVault(true);
+    if (a === 'tour' || a==='tour2') {
+      const pair = levels[floor].bays.map(id=>garage[id].name).join(' и ');
       library.show(
         'invitation',
         'Автотур',
         `<div class="ticket">
-        <img src="${Frames.url('hall', 540)}" alt="BMW M5 и Porsche 911 GT3">
-        <h3>BMW M5 и Porsche 911 GT3</h3>
-        <p>42 секунды в гараже REVARO. Два холодных старта, вид из салона и детали кузова.</p>
+        <picture><source type="image/avif" srcset="${Frames.source(levels[floor].id, studio.portrait.matches ? 500 : undefined)}"><img src="${Frames.url(levels[floor].id, 540)}" alt=""></picture>
+        <h3>${pair}</h3>
+        <p>42 секунды в гараже REVARO. ${floor ? 'Два мотора с выхлопом Fi Exhaust' : 'Два холодных старта'}, вид из салона и детали кузова.</p>
         <div class="buttons"><button class="primary" data-do="audible">${icon('play', true)}Со звуком</button><button class="secondary" data-do="silent">Без звука</button></div>
       </div>`,
       );
@@ -925,6 +1054,11 @@
       library.route(a, b, c, q);
   }
   window.addEventListener('hashchange', () => {
+    if (vault.open) {
+      floorGame?.stop();
+      vault.close();
+      vault.replaceChildren();
+    }
     clearTimeout(address.pending);
     address.flush = null;
     if (trip) endTour();

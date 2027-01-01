@@ -14,7 +14,7 @@ https://creativecommons.org/licenses/by/3.0/
 записями показанных G90 и GT3 992.1. Дополнительные слои и эффекты
 механизмов созданы с OpenAI Sound.
 
-REVARO Cars · Прослушивание в сравнении
+REVARO Cars · Уровень −03 и прослушивание в сравнении
 
 Nissan GT-R R35 с выхлопом Fi Exhaust — запись FiExhaust
 https://commons.wikimedia.org/wiki/File:Nissan_GT-R_with_Fi_Exhaust_-_engine_and_exhaust_sound_(YouTube_FC-YlgfD7sc).opus
@@ -28,3 +28,9 @@ https://creativecommons.org/licenses/by/3.0/
 фильтрацию, выравнивание громкости, плавный стык холостого хода
 и остановку средствами Web Audio. Звучание серийного выпуска может
 отличаться. Температура двигателей во время записи не подтверждена.
+
+Этаж −04
+
+В испытании звучат те же четыре дорожки из гаража.
+Запуск V12 на секретном этаже (v12.mp3) создан с помощью OpenAI Sound.
+Это художественная имитация звука двигателя.

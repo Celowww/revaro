@@ -874,7 +874,7 @@ select option {
     grid-template-columns: 39% 1fr;
     column-gap: 18px;
   }
-  .ticket img {
+  .ticket picture {
     grid-row: span 3;
     max-height: none;
     align-self: center;

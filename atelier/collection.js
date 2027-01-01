@@ -16,7 +16,7 @@ class Collection {
   constructor(context) {
     Object.assign(this, context);
     this.samples = new Map(Object.entries(Fleet.samples).map(([id, c]) => [c.version, id]));
-    this.pair = Fleet.bays.map((id) => this.garage[id].version);
+    this.pair = this.levelPair();
     try {
       const read = (key) => {
         try {
@@ -53,6 +53,7 @@ class Collection {
       if (el.id === 'version') this.details(el.value);
       if (el.dataset.slot !== undefined) {
         if (this.power.current) this.power.stop();
+        this.customPair = true;
         this.pair[+el.dataset.slot] = el.value;
         this.compare();
         this.panel.querySelector('[data-slot="' + el.dataset.slot + '"]').focus({ preventScroll: true });
@@ -159,8 +160,22 @@ class Collection {
   name(c) {
     return this.garage[this.exhibit(c.id)]?.name || c.groupName;
   }
+  levelPair(floor = this.state.floor) {
+    return Fleet.levels[floor].bays.map(id => this.garage[id].version);
+  }
+  powerOf(c) {
+    return this.garage[this.exhibit(c.id)]?.hp || c.hp;
+  }
+  engineOf(c) {
+    const hero = this.garage[this.exhibit(c.id)];
+    return hero?.year ? c.engine.split(' (')[0] + ' · ' + hero.year : c.engine;
+  }
+  variantNote(c) {
+    const hero = this.garage[this.exhibit(c.id)];
+    return hero?.year ? 'В гараже и сравнении показан '+hero.name+' '+hero.year+' года, '+hero.hp+' л.с. Цены указаны для всего поколения, расходы рассчитаны для версии '+c.ownership.taxHp+' л.с.' : '';
+  }
   hp(c) {
-    return c.hp ? c.hp + ' л.с.' : c.engine?.match(/(\d+[–-]\d+) л\.с\./)?.[0] || '—';
+    return c.engine?.match(/(\d+[–-]\d+) л\.с\./)?.[0] || (c.hp ? c.hp + ' л.с.' : '—');
   }
   years(c) {
     // Some historical records carry the market status in place of a date.
@@ -239,6 +254,8 @@ class Collection {
     const full = document.fullscreenElement;
     const commands = [
       ['home', 'garage', 'Гараж'],
+      ['secret', 'locked', 'Секретный этаж −04'],
+      ['tuning', 'tune', 'Тюнинг в REVARO AI'],
       ['catalog', 'grid', 'Каталог'],
       ['compare', 'compare', 'Сравнение'],
       ['calculator', 'calculator', 'Стоимость владения'],
@@ -262,11 +279,12 @@ class Collection {
         .join('')}</div>
       <label class="volume">${icon('sound')} Громкость<input type="range" min="0" max="100" value="${this.power.muted ? 0 : this.power.level * 100}" data-volume></label>
       <details class="guide"><summary>Управление и звук</summary>
-      <p>Выберите машину в гараже. Точки на кузове открывают двери и отсеки. Нажмите на название автомобиля, чтобы посмотреть характеристики.</p>
-      <p>На клавиатуре A и D меняют ракурс, W открывает салон, S возвращает в гараж. E запускает и останавливает двигатель, N меняет освещение, L переключает фары, F скрывает интерфейс.</p>
+      <p>Уровень −02 занимает пара BMW и Porsche, на −03 стоят Nissan и Ferrari. На телефоне их можно менять свайпом в гараже. Точки на кузове открывают двери и отсеки. Нажмите на название автомобиля, чтобы посмотреть характеристики.</p>
+      <p>Клавиши 1 и 2 переключают уровни, 3 открывает испытание на −04. A и D меняют ракурс, W открывает салон, S возвращает в гараж. E запускает и останавливает двигатель, N меняет освещение, L переключает фары, F скрывает интерфейс.</p>
+      <p>В «Тюнинге» можно сравнить пять образов автомобиля, скачать обои или скопировать промпт из студии REVARO AI.</p>
       <p>В режиме 360° поворачивайте камеру мышью или пальцем. Двойное нажатие возвращает вид к рулю.</p>
       <p>Откройте фоторежим, затем нажмите на значок сохранения. Для поворота камеры в панораме ведите по экрану. Быстрый поиск открывается сочетанием Ctrl + K или ⌘ + K.</p>
-      <p>Визуализация и звук художественные. Для запуска использованы фрагменты BMW M5 F90 и Porsche 991 с дополнительными звуковыми эффектами.</p>
+      <p>Автомобили и салоны в гараже созданы с помощью ИИ. Детали могут отличаться от оригинала. Звук BMW и Porsche реконструирован из записей M5 F90 и 911 серии 991. У GT-R и 458 Italia вы услышите выхлоп Fi Exhaust.</p>
       <a target="_blank" rel="noopener" href="atelier/assets/sounds/CREDITS.txt">Авторы записей и лицензии</a></details>
       <div class="other"><a href="assets/REVARO-2026-12-25.pdf" download>Каталог в PDF</a><a href="https://t.me/revarocars" rel="noopener" target="_blank">Telegram</a></div>
       <details class="guide"><summary>Соцсети и проекты</summary><div class="projectLinks">
@@ -292,7 +310,7 @@ class Collection {
         });
       this.loading = Promise.all([
         fetchList('fast').then((result) => result || fetchList('cars')),
-        import('./insights.js?v=20261227.1' + (this.failedOnce ? '&retry=' + request : '')),
+        import('./insights.js?v=20261228.2' + (this.failedOnce ? '&retry=' + request : '')),
       ]).catch(() => []);
     }
     this.show('pending', 'Каталог', '<div class="empty">Загружаем автомобили…</div>');
@@ -357,7 +375,10 @@ class Collection {
     }
     if (mode === 'compare') {
       this.insights.readCompare(params);
-      if (this.car(a) && this.car(b) && a !== b) this.pair = [a, b];
+      if (this.car(a) && this.car(b) && a !== b) {
+        this.pair = [a, b];
+        this.customPair = true;
+      } else if(!this.customPair) this.pair=this.levelPair();
       this.compare();
     } else if (mode === 'details' && this.car(a)) this.details(a);
     else this.catalog(mode === 'favorites' ? mode : 'catalog');
@@ -528,14 +549,14 @@ class Collection {
     const key = this.exhibit(c.id),
       hero = this.garage[key];
     const spec = [
-      ['Мощность', this.hp(c)],
+      ['Мощность', hero ? hero.hp+' л.с.' : this.hp(c)],
       ...(hero
         ? [
             ['Крутящий момент', hero.torque + ' Н·м'],
             ['0–100 км/ч' + (hero.gearbox ? ' · ' + hero.gearbox : ''), hero.sprint + ' с'],
           ]
         : []),
-      ['Двигатель', c.engine],
+      ['Двигатель', this.engineOf(c)],
       ['Привод', c.drive],
       ['Коробка передач', c.kpp],
       ['Кузов', c.bodyType],
@@ -554,6 +575,7 @@ class Collection {
           <select id="version" aria-label="Модификация">${this.options(c)}</select>
           <strong class="price">${this.esc(c.priceText)}</strong>
           <p>Ориентир на ${this.esc(c.date || this.updated)}</p>
+          ${hero?.year?'<p>'+this.esc(this.variantNote(c))+'</p>':''}
           <dl>${spec.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + this.esc(v) + '</dd></div>').join('')}</dl>
           <div class="buttons"><button data-do="match:${c.id}" class="primary">${icon('compare')}Сравнить</button>
             <button class="secondary" data-do="cost:${c.id}">Стоимость владения</button></div>
@@ -596,7 +618,7 @@ class Collection {
     const signal =
       '<svg aria-hidden="true" viewBox="0 0 24 24" class="listenWave" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path data-wave d="M2 9v6M6 4v16M10 7v10M14 2v20M18 5v14M22 9v6"/></svg>';
     const metrics = [
-      ['Мощность', (c) => this.hp(c), pair.every((c) => c.hp) ? (c) => c.hp : null],
+      ['Мощность', (c) => this.powerOf(c)?this.powerOf(c)+' л.с.':this.hp(c), pair.every((c) => this.powerOf(c)) ? (c) => this.powerOf(c) : null],
       ...(both
         ? [
             [
@@ -615,7 +637,7 @@ class Collection {
             ],
           ]
         : []),
-      ['Двигатель', (c) => c.engine],
+      ['Двигатель', (c) => this.engineOf(c)],
       ['Привод', (c) => c.drive],
       ['Коробка', (c) => c.kpp],
       ...(pair.some((c) => this.years(c)) ? [['Годы', (c) => this.years(c) || '—']] : []),
@@ -647,6 +669,7 @@ class Collection {
         })
         .join('')}</div>
       ${custom.length ? '<p class="audioNote">' + custom.join(' и ') + ' · выхлоп Fi Exhaust · <a target="_blank" rel="noopener" href="atelier/assets/sounds/CREDITS.txt">Записи</a></p>' : ''}
+      ${pair.map(c=>this.variantNote(c)).filter(Boolean).map(note=>'<p class="audioNote">'+this.esc(note)+'</p>').join('')}
       <div class="numbers">${metrics
         .map(([label, read, metric]) => {
           const cells = pair.map(
@@ -672,7 +695,7 @@ class Collection {
     this.creating = true;
     const mode = this.mode;
     try {
-      const m = await import('./poster.js?v=20261226.3');
+      const m = await import('./poster.js?v=20261228.1');
       if (this.mode === mode) m.preview(this, kind, id);
     } catch {
       this.toast('Не удалось открыть сохранение. Попробуйте ещё раз.');
@@ -713,15 +736,17 @@ class Collection {
         this.catalog(this.mode);
         break;
       case 'match':
-        this.pair = [key, this.pair.find((id) => id !== key) || this.cars.find((c) => c.id !== key).id];
+        if(!this.customPair && this.exhibit(key))this.pair=this.levelPair(Fleet.levelOf(this.exhibit(key)));
+        this.pair = [key, this.pair.find((id) => id !== key && this.car(id)) || this.cars.find((c) => c.id !== key)?.id];
+        this.customPair = true;
         this.backTo = '';
         this.compare();
         break;
       case 'samplePair':
       case 'restore':
         if (this.power.current) this.power.stop(true);
-        this.pair =
-          op === 'samplePair' ? [...this.samples.keys()] : Fleet.bays.map((id) => this.garage[id].version);
+        this.customPair = true;
+        this.pair = op === 'samplePair' ? [...this.samples.keys()] : this.levelPair(0);
         this.compare();
         break;
       case 'showcar':

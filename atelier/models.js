@@ -1,7 +1,12 @@
-// The two bays are photographed together. Further cars can be opened
-// independently from the catalogue. Coordinates use a 960 × 540 plane.
+// Each level has a landscape photograph and two individual portrait views.
+// Positions for the light, exhaust and hit targets use a 960 × 540 plane.
 const Fleet = (() => {
-  const bays = ['m5', 'gt3'];
+  const levels = [
+    { id: 'hall', label: '−02', bays: ['m5', 'gt3'], opened: 'hall-doors' },
+    { id: 'hall2', label: '−03', bays: ['r35', 'f458'] },
+  ];
+  const bays = levels[0].bays;
+  const levelOf = (id) => Math.max(0,levels.findIndex(level => level.bays.includes(id)));
   const garage = {
     m5: {
       name: 'BMW M5',
@@ -36,20 +41,54 @@ const Fleet = (() => {
       torque: 470,
       version: 'porsche-911-992-1-gt3',
     },
+    r35: {
+      name: 'Nissan GT-R',
+      short: 'GT-R',
+      switchLabel: 'GT-R',
+      series: 'R35 · 2017',
+      rearAction: 'trunk',
+      year: 2017,
+      yaw: -22,
+      side: 1,
+      openSide: 1,
+      clickRate: 1.03,
+      loops: [3.186, 5.61625],
+      type: '3.8 V6 Biturbo',
+      hp: 570,
+      sprint: '2,8',
+      torque: 637,
+      version: 'nissan-gtr-r35',
+      exhaust: 'Fi Exhaust',
+    },
+    f458: {
+      name: 'Ferrari 458 Italia',
+      short: '458',
+      switchLabel: '458 Italia',
+      series: 'F142',
+      rearAction: 'engine',
+      yaw: -17,
+      side: 1,
+      openSide: 1,
+      clickRate: 1.08,
+      loops: [4.940875, 7.98297917],
+      type: '4.5 V8',
+      hp: 570,
+      sprint: '<3,4',
+      torque: 540,
+      version: 'ferrari-458',
+      exhaust: 'Fi Exhaust',
+    },
   };
-  // The comparison accepts a sound before the full photographic set exists.
-  // A garage entry with the same key takes precedence when the photos are ready.
-  const samples = {
-    r35: { version: 'nissan-gtr-r35', name: 'Nissan GT-R', short: 'GT-R', loops: [3.186, 5.61625] },
-    f458: { version: 'ferrari-458', name: 'Ferrari 458', short: '458 Italia', loops: [4.940875, 7.98297917] },
-  };
-  const views = ['front', 'open', 'light', 'rear', 'cabin', 'panorama'];
+  // Keep the Fi Exhaust comparison available from details and comparison.
+  const samples = { r35: garage.r35, f458: garage.f458 };
+  const views = ['front', 'door', 'open', 'light', 'rear', 'cabin', 'panorama'];
   const shortcuts = {
     m5: {
       front: [
-        [664, 270, 'open', 'Открыть дверь'],
+        [664, 270, 'door', 'Открыть дверь'],
         [289, 272, 'hood', 'Поднять капот'],
       ],
+      door: [[690,284,'open','К двери']],
       open: [
         [303, 259, 'cabin', 'В салон'],
         [157, 278, 'front', 'Закрыть дверь'],
@@ -60,9 +99,10 @@ const Fleet = (() => {
     },
     gt3: {
       front: [
-        [703, 269, 'open', 'Открыть дверь'],
+        [703, 269, 'door', 'Открыть дверь'],
         [413, 262, 'light', 'Рассмотреть фару'],
       ],
+      door: [[746,270,'open','К двери']],
       open: [
         [632, 273, 'cabin', 'В салон'],
         [776, 281, 'front', 'Закрыть дверь'],
@@ -70,8 +110,32 @@ const Fleet = (() => {
       rear: [[644, 296, 'engine', 'Моторный отсек']],
       engine: [[540, 254, 'rear', 'Закрыть крышку']],
     },
+    r35: {
+      front: [[687,276,'door', 'Открыть дверь'],[334,277,'hood','Поднять капот']],
+      door: [[728,279,'open','К двери']],
+      open: [[354,278,'cabin','В салон'],[190,286,'rear','Закрыть дверь']],
+      hood: [[357,175,'front','Закрыть капот']],
+      rear: [[674,277,'trunk','Открыть багажник'],[390,267,'open', 'Открыть дверь']],
+      trunk: [[667,156,'rear','Закрыть багажник']],
+    },
+    f458: {
+      front: [[691,278,'door', 'Открыть дверь'],[412,314,'light','Рассмотреть фару']],
+      door: [[721,279,'open','К двери']],
+      open: [[342,276,'cabin','В салон'],[183,286,'rear','Закрыть дверь']],
+      rear: [[647,246,'engine','Моторный отсек'],[366,278,'open', 'Открыть дверь']],
+      engine: [[493,151,'rear','Закрыть крышку']],
+    },
   };
   const lamps = {
+    'hall-doors': [[157,325,20],[307,326,31],[657,325,33],[798,321,24]],
+    hall2: [[163,328,19],[313,331,30],[663,337,29],[804,333,17]],
+    'hall2-open': [[163,328,19],[313,331,30],[663,337,29],[804,333,17]],
+    'hall2-closer': [[103,276,40],[403,276,41],[577,288,34],[861,286,34]],
+    'r35-front': [[201,312,17],[411,319,35],[181,358,10],[411,366,14]],
+    'r35-hood': [[201,312,17],[411,319,35],[181,358,10],[411,366,14]],
+    'r35-light': [[349,332,105]],
+    'f458-front': [[197,312,18],[409,322,35]],
+    'f458-light': [[345,319,111]],
     hall: [
       [156, 324, 20],
       [307, 325, 31],
@@ -108,7 +172,16 @@ const Fleet = (() => {
       [432, 334, 47],
     ],
   };
+  const gtrTails = [[589,268,40],[629,271,31],[747,271,20],[763,266,16]];
+  const ferrariTails = [[561,268,45],[769,262,34]];
+  for (const id of Object.keys(garage)) lamps[id+'-door'] = lamps[id+'-front'];
   const tails = {
+    'r35-rear': gtrTails,
+    'r35-open': gtrTails,
+    'r35-trunk': [[585,268,39],[620,272,28],[749,271,19],[763,266,16]],
+    'f458-rear': ferrariTails,
+    'f458-open': ferrariTails,
+    'f458-engine': [[115,469,92],[913,424,79]],
     'm5-rear': [
       [256, 277, 55],
       [442, 275, 116],
@@ -130,7 +203,14 @@ const Fleet = (() => {
     [407, 393],
     [430, 393],
   ];
+  const r35pipes = [[597,382],[623,381],[767,371],[780,369]];
+  const italiaPipes = [[681,364],[695,363],[709,362]];
   const pipes = {
+    'r35-rear': r35pipes,
+    'r35-trunk': r35pipes,
+    'r35-open': r35pipes,
+    'f458-rear': italiaPipes,
+    'f458-open': italiaPipes,
     'm5-rear': m5pipes,
     'm5-trunk': m5pipes,
     'gt3-rear': [
@@ -152,5 +232,5 @@ const Fleet = (() => {
   function has(id, v) {
     return Object.hasOwn(garage, id) && (views.includes(v) || Object.hasOwn(shortcuts[id], v));
   }
-  return { garage, samples, bays, views, shortcuts, lamps, tails, pipes, has };
+  return { garage, samples, levels, levelOf, bays, views, shortcuts, lamps, tails, pipes, has };
 })();

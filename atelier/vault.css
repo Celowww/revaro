@@ -1,0 +1,1237 @@
+/* Third stop in the lift. The two parking bays retain their full hit area. */
+.levels [data-do='secret'] .overline {
+  color: var(--gold);
+}
+.levels [data-do='secret']:hover .brands {
+  color: var(--gold);
+}
+.tuneLink {
+  min-height: 44px;
+  padding: 0 17px;
+  border-radius: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold);
+  border: 1px solid #ffda9275;
+  background: #161411c9;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.tuneLink .icon {
+  width: 18px;
+}
+.side .swap .icon {
+  display: none;
+}
+.tuneLink:hover {
+  background: #30271c;
+}
+@media (min-aspect-ratio: 11/10) and (max-width: 1180px) {
+  .levels,
+  .levels .overline {
+    gap: 8px;
+  }
+  .levels button + button {
+    padding-left: 8px;
+  }
+  .levels .brands {
+    font:
+      600 clamp(10px, 1.14vw, 13px)/1.3 Inter,
+      sans-serif;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-width: 930px) {
+  .levels button {
+    align-items: center;
+    min-width: 42px;
+  }
+  .levels .brands {
+    display: none;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  .levels {
+    grid-template-columns: 1fr 1fr minmax(63px, 0.55fr);
+  }
+  .levels button,
+  .levels .overline {
+    gap: 5px;
+    font-size: clamp(10px, 2.77vw, 15px);
+  }
+  .levels [data-do='secret'] .icon {
+    display: block;
+    width: 14px;
+    height: 16px;
+  }
+  .levels [data-do='secret'] .brands {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .tuneLink {
+    height: 40px;
+    min-height: 40px;
+    gap: 6px;
+    font-size: 12px;
+    padding: 0 12px;
+  }
+  .tuneLink .icon {
+    width: 16px;
+  }
+}
+@media (max-width: 496px) {
+  #hud .side {
+    gap: 5px;
+  }
+  .side .swap {
+    display: flex;
+    width: 38px;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+  }
+  .side .swap .icon {
+    display: block;
+    width: 17px;
+  }
+  .side .swap span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .topRight .tool {
+    width: 38px;
+    height: 40px;
+  }
+}
+@media (max-width: 413px) {
+  .return {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 40px;
+  }
+  .tuneLink {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 344px) {
+  .side .swap {
+    width: 35px;
+  }
+  .tuneLink {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .topRight .tool {
+    width: 35px;
+  }
+}
+#vault {
+  --vpad: max(var(--edge), 18px);
+  margin: 0;
+  padding: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  color: white;
+  background: #0a0b0d;
+  isolation: isolate;
+  overscroll-behavior: contain;
+}
+#vault::backdrop {
+  background: #0a0b0d;
+}
+.vShareStatus {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--top) + clamp(14px, 3.8vh, 44px) + 52px);
+  right: var(--vpad);
+  max-width: calc(100% - var(--vpad) * 2);
+  border: 1px solid #ffda924a;
+  border-radius: 20px;
+  padding: 12px 16px;
+  background: #161411;
+  color: var(--gold);
+  font:
+    500 13px/1.35 Inter,
+    sans-serif;
+}
+.vShareStatus:empty {
+  display: none;
+}
+.vShareStatus input {
+  font:
+    400 16px Inter,
+    sans-serif;
+  color: white;
+  background: transparent;
+  border: 0;
+  width: min(78vw, 320px);
+}
+#vault h2 {
+  font: 500 clamp(26px, 3vw, 56px)/1.12 var(--title);
+  letter-spacing: -0.05em;
+  outline: none;
+}
+#vault header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  position: relative;
+  align-self: start;
+  width: 100%;
+  z-index: 3;
+  min-height: 44px;
+}
+#vault .primary,
+#vault .secondary,
+.vTune,
+.vPlayer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 24px;
+  min-height: 50px;
+  border-radius: 32px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#vault .primary {
+  background: var(--gold);
+  color: #17130a;
+  border: 0;
+}
+#vault .primary:hover {
+  background: #ffe5b5;
+}
+#vault .secondary,
+.vTune,
+.vPlayer,
+.vRetry {
+  background: #111215be;
+  border: 1px solid #ffffff3b;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+#vault .secondary:hover,
+.vTune:hover,
+.vPlayer:hover,
+.vRetry:hover {
+  background: #262628;
+}
+#vault small {
+  color: #b4b5bc;
+  font:
+    450 13px/1.5 Inter,
+    sans-serif;
+}
+.vaultWait {
+  min-height: 100%;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.vRoom,
+.vTrial,
+.vWall {
+  min-height: 100%;
+  position: relative;
+  display: grid;
+  padding: calc(var(--top) + clamp(14px, 3.8vh, 44px)) var(--vpad)
+    calc(var(--safe) + clamp(20px, 4.6vh, 60px));
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+}
+.vaultTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-size: clamp(11px, 1vw, 15px);
+  font-weight: 620;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.vaultTag .icon {
+  width: 18px;
+}
+.vBackdrop,
+.vShowcase,
+.vRoom:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  object-fit: cover;
+  pointer-events: none;
+}
+.vRoom:after {
+  content: '';
+  background: linear-gradient(
+    180deg,
+    #070709c7,
+    #0606065c 20%,
+    transparent 42%,
+    transparent 61%,
+    #08080abc 80%,
+    #08090af5
+  );
+}
+.vBackdrop,
+.vShowcase {
+  z-index: -2;
+}
+.vExhibit {
+  touch-action: pan-y pinch-zoom;
+}
+.vShowcase img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vShowcase[aria-busy='true']:after {
+  content: '';
+  position: absolute;
+  inset: 49% auto auto 50%;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #ffda9259;
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: vSpin 1s linear infinite;
+}
+@keyframes vSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vLine {
+  text-align: center;
+  align-self: start;
+  padding: clamp(14px, 4vh, 58px) 0;
+  color: #fff;
+  text-shadow: 0 2px 28px #000b;
+}
+.vGate .vLine p {
+  font:
+    460 clamp(14px, 1.3vw, 19px)/1.45 Inter,
+    sans-serif;
+  margin: 12px auto 0;
+  color: #f2eee9;
+}
+.vPass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+.vParts,
+.vParts span,
+.vExtras,
+.vActions,
+.vPoses,
+.vRetry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vParts {
+  gap: 28px;
+  color: #f7f5f2;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.vParts span {
+  gap: 9px;
+}
+.vParts svg,
+.vParts .done,
+.vPlayer .icon,
+.vTune .icon,
+.vRetry .icon {
+  color: var(--gold);
+}
+.vPass .primary {
+  min-width: 260px;
+}
+.vRetry {
+  border-radius: 28px;
+  font-size: 13px;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 17px;
+}
+.vRetry svg {
+  width: 18px;
+}
+.vActions,
+.vExtras {
+  gap: 12px;
+}
+.vExhibit .vLine p {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+#vault .vExhibit h2 {
+  font-size: clamp(21px, 2.5vw, 44px);
+}
+.vConsole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+}
+.vPoses {
+  border-radius: 50px;
+  border: 1px solid #ffffff40;
+  background: #101114b0;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  padding: 4px;
+}
+.vPoses button {
+  min-width: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  min-height: 64px;
+  border-radius: 36px;
+  font-weight: 540;
+}
+.vPoses button[aria-pressed='true'] {
+  color: var(--gold);
+  background: #ffda9214;
+}
+.vPoses button:hover {
+  color: var(--gold);
+}
+.vConsole p,
+.vSheet #vStatus {
+  color: #b5b4b1;
+  font-size: 12px;
+}
+.vPlayer .icon,
+.vTune .icon,
+.vExtras .icon {
+  width: 18px;
+}
+.vPlayer.listening {
+  color: var(--gold);
+}
+.vPlayer:disabled {
+  opacity: 0.65;
+}
+.vTrial {
+  background: radial-gradient(ellipse at 30% 45%, #221e17a1, transparent 58%), #0a0b0d;
+}
+.vSteps {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+}
+.vSteps i {
+  width: clamp(30px, 5vw, 82px);
+  height: 3px;
+  border-radius: 3px;
+  background: #ffffff30;
+}
+.vSteps i.past {
+  background: var(--gold);
+}
+.vSteps i.present {
+  background: linear-gradient(90deg, var(--gold) 40%, #ffda9244 40%);
+}
+.vRound {
+  width: min(100%, 1520px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr);
+  align-items: center;
+  gap: clamp(38px, 6vw, 120px);
+  align-self: center;
+  padding: 30px 0;
+}
+.vMedia {
+  display: grid;
+  align-items: center;
+}
+.vDetail {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2/1;
+  border-radius: 20px;
+  background: #17171b;
+}
+.vDetail img {
+  max-width: none;
+  position: absolute;
+  pointer-events: none;
+}
+.vDetail p {
+  padding: 30px;
+}
+#vault .vRound h2 {
+  font-size: clamp(22px, 2.55vw, 45px);
+  line-height: 1.15;
+  margin: 15px 0 clamp(20px, 4vh, 50px);
+}
+.vOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.vOptions button {
+  font-size: clamp(12px, 1.07vw, 18px);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #ffffff07;
+  text-align: left;
+  justify-content: start;
+  min-height: clamp(60px, 8vh, 94px);
+  padding: 10px clamp(10px, 1.4vw, 27px);
+  gap: 10px;
+}
+.vMark {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border: 1px solid #ffffff25;
+  font-size: 12px;
+  font-weight: 520;
+  color: #c7c7cb;
+}
+.vMark svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+@media (hover: hover) {
+  .vOptions button:enabled:hover {
+    border-color: var(--gold);
+    background: #ffda9210;
+  }
+}
+.vOptions button:disabled {
+  color: #98989d;
+  cursor: default;
+}
+.vOptions .correct:disabled {
+  background: #ffda9212;
+  color: var(--gold);
+  border-color: #ffda92a0;
+}
+.vOptions .correct .vMark {
+  background: var(--gold);
+  color: black;
+}
+.vOptions .miss .vMark {
+  color: #ff988a;
+  border-color: #ff988a80;
+}
+.vAnswer {
+  min-height: 108px;
+  padding-top: 20px;
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.vHelp {
+  display: flex;
+  align-items: center;
+  color: #dbd9d4;
+  font-size: 14px;
+  min-height: 44px;
+  gap: 8px;
+}
+.vHelp svg {
+  width: 18px;
+  color: var(--gold);
+}
+.vAnswer p {
+  font-size: 15px;
+  font-weight: 460;
+  color: #ebdfcc;
+}
+.vAnswer p:empty {
+  display: none;
+}
+.vListen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.vWave {
+  height: clamp(74px, 16vh, 200px);
+  width: 100%;
+  display: flex;
+  gap: clamp(1.7px, 0.32vw, 5px);
+  align-items: center;
+}
+.vWave i {
+  flex: 1;
+  border-radius: 8px;
+  background: #d7c6a9a8;
+}
+.vListen:has(.listening) .vWave i {
+  animation: vFill 0.08s var(--offset, 0s) linear forwards;
+}
+@keyframes vFill {
+  to {
+    background: var(--gold);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vListen:has(.listening) .vWave i {
+    background: var(--gold);
+    animation: none;
+  }
+}
+.vWall {
+  grid-template-rows: auto 1fr;
+}
+.vSheet {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(30px, 6vw, 120px);
+  padding: 18px 0;
+}
+.vSheet img {
+  display: block;
+  max-height: 72vh;
+  width: auto;
+  max-width: 43vw;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.vSheet > div {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+#vault .vSheet h2 {
+  margin-top: 7px;
+}
+.vSheet p {
+  color: #c1bdb9;
+}
+.vSheet .primary {
+  margin-top: 16px;
+}
+.vSheet a {
+  min-width: 230px;
+}
+.vSheet small {
+  margin-top: 5px;
+  max-width: 220px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #vault[open] {
+    animation: vFade 0.35s var(--ease);
+  }
+  .vRound,
+  .vShowcase img {
+    animation: vFade 0.3s var(--ease);
+  }
+  .vShowcase.unveiled img {
+    animation: vReveal 1.15s var(--ease);
+  }
+  .vShowcase.unveiled:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url(assets/vault/veil.webp) center / cover no-repeat;
+    animation: vCover 0.9s var(--ease) both;
+  }
+}
+@keyframes vFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vCover {
+  to {
+    opacity: 0;
+    transform: translateY(-5%);
+  }
+}
+@keyframes vReveal {
+  from {
+    opacity: 0;
+    filter: brightness(0.18);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+@media (min-aspect-ratio: 16/9) {
+  .vShowcase img,
+  .vBackdrop {
+    object-fit: contain;
+  }
+  .vShowcase.unveiled:before {
+    background-size: contain;
+  }
+}
+@media (max-aspect-ratio: 1.5) {
+  .vShowcase img,
+  .vBackdrop {
+    object-fit: contain;
+  }
+  .vShowcase.unveiled:before {
+    background-size: contain;
+  }
+  .vRoom:after {
+    background: linear-gradient(#08090bbb, transparent 35%, transparent 66%, #08090bde 85%);
+  }
+}
+@media (max-width: 850px) and (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .vRound {
+    width: min(100%, 580px);
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .vMedia {
+    order: 0;
+  }
+  .vChoice {
+    order: 1;
+  }
+  .vDetail {
+    border-radius: 12px;
+  }
+  #vault .vRound h2 {
+    font-size: clamp(23px, 6vw, 36px);
+    margin: 7px 0 20px;
+  }
+  .vOptions button {
+    min-height: 58px;
+    font-size: 14px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .vAnswer {
+    min-height: 95px;
+    padding-top: 14px;
+  }
+  .vShowcase img,
+  .vBackdrop {
+    mask-image: linear-gradient(transparent, #000 5%, #000 85%, transparent);
+  }
+  .vShowcase img {
+    height: auto;
+  }
+  .vShowcase,
+  .vBackdrop {
+    top: 48%;
+    bottom: auto;
+    height: auto;
+    transform: translateY(-50%);
+  }
+  .vExhibit .vLine {
+    padding-top: clamp(18px, 7vh, 88px);
+  }
+  .vLine {
+    padding: clamp(22px, 8vh, 90px) 0 0;
+  }
+  .vGate .vLine p {
+    max-width: 310px;
+    line-height: 1.5;
+  }
+  #vault .vGate h2 {
+    font-size: clamp(26px, 6vw, 44px);
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .vBackdrop,
+  .vShowcase {
+    top: 50%;
+  }
+  .vShowcase.unveiled:before {
+    background-image: url(assets/vault/veil-phone.webp);
+    background-size: cover;
+  }
+  .vRoom:after {
+    background: linear-gradient(#08090bbb, transparent 34%, transparent 66%, #08090bdc 90%);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-height: 701px) {
+  .vRoom {
+    grid-template-rows: 1fr auto;
+  }
+  .vLine {
+    position: absolute;
+    top: 24.5%;
+    transform: translateY(-50%);
+    padding: 0;
+  }
+  .vExhibit .vLine {
+    top: 24.4%;
+  }
+  #vault .vGate h2 {
+    font-size: clamp(33px, 4.2vh, 58px);
+  }
+  .vGate .vLine p {
+    margin-top: 7px;
+  }
+  .vConsole {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 16px 3vw;
+  }
+  .vConsole p {
+    grid-column: 1/-1;
+    text-align: center;
+  }
+  .vPoses button {
+    min-width: clamp(69px, 6vw, 105px);
+  }
+  .vActions,
+  .vExtras {
+    gap: 9px;
+  }
+  #vault .vExtras > * {
+    padding-inline: clamp(12px, 1.3vw, 24px);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 970px) and (min-height: 701px) {
+  .vPoses button {
+    min-width: 61px;
+  }
+  #vault .vExtras > * {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .vConsole {
+    gap: 12px;
+  }
+}
+@media (max-width: 610px) {
+  .vRoom,
+  .vWall,
+  .vTrial {
+    padding-bottom: calc(var(--safe) + 18px);
+    padding-top: calc(var(--top) + 14px);
+  }
+  #vault header {
+    gap: 10px;
+  }
+  .vSteps {
+    position: static;
+    transform: none;
+    margin-left: auto;
+  }
+  .vSteps i {
+    width: 23px;
+  }
+  .vClose {
+    width: 42px;
+    height: 42px;
+  }
+  .vActions,
+  .vExtras {
+    gap: 7px;
+  }
+  .vPoses {
+    width: 100%;
+  }
+  .vPoses button {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    gap: 4px;
+    min-height: 58px;
+  }
+  .vConsole {
+    width: min(420px, 100%);
+    gap: 12px;
+  }
+  .vExtras {
+    width: 100%;
+  }
+  #vault .vExtras > * {
+    flex: auto;
+    padding-inline: 9px;
+    font-size: 13px;
+    gap: 6px;
+    min-height: 45px;
+  }
+  .vExtras .icon {
+    width: 16px;
+  }
+  .vConsole p {
+    font-size: 11px;
+  }
+  .vSheet {
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+  }
+  .vSheet img {
+    max-width: 100%;
+    max-height: 43dvh;
+  }
+  .vSheet > div {
+    align-items: center;
+    gap: 8px;
+  }
+  .vSheet .primary {
+    margin-top: 6px;
+  }
+  .vSheet small {
+    text-align: center;
+    max-width: 320px;
+  }
+  .vTrial .vHelp {
+    min-height: 42px;
+  }
+  .vListen {
+    gap: 12px;
+  }
+  .vRetry {
+    gap: 6px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+@media (max-width: 375px) {
+  .vExtras .icon {
+    display: none;
+  }
+  .vOptions button {
+    font-size: 12px;
+    gap: 5px;
+    padding: 7px;
+    min-height: 48px;
+  }
+  .vParts {
+    gap: 15px;
+  }
+  .vRetry {
+    font-size: 11px;
+  }
+  .vRound {
+    gap: 18px;
+    padding: 18px 0;
+  }
+  #vault small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 415px) {
+  .vRetry span {
+    display: none;
+  }
+  .vRetry {
+    width: 42px;
+    padding: 0;
+  }
+}
+@media (max-height: 700px) and (orientation: portrait) {
+  .vLine,
+  .vExhibit .vLine {
+    padding-top: 12px;
+  }
+  .vPass {
+    gap: 7px;
+  }
+  .vShowcase {
+    top: 45%;
+  }
+  .vConsole {
+    gap: 7px;
+  }
+  .vParts {
+    margin-bottom: 2px;
+  }
+  .vRound {
+    gap: 14px;
+    padding: 12px 0;
+  }
+  .vAnswer {
+    min-height: 83px;
+  }
+  .vGate .vLine p {
+    margin-top: 6px;
+  }
+  .vTrial .vWave {
+    height: 58px;
+  }
+  .vTrial .vListen {
+    gap: 8px;
+  }
+  .vAnswer p {
+    font-size: 13px;
+  }
+  #vault .vAnswer .primary {
+    min-height: 43px;
+  }
+  #vault .vRound h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 700px) {
+  .vLine {
+    padding: 0;
+  }
+  .vRoom,
+  .vTrial,
+  .vWall {
+    padding-top: calc(var(--top) + 12px);
+    padding-bottom: calc(var(--safe) + 12px);
+  }
+  #vault .vLine h2 {
+    font-size: clamp(19px, 3.8vh, 26px);
+  }
+  .vLine p {
+    margin-block: 4px;
+  }
+  .vRound {
+    gap: 20px;
+    grid-template-columns: 1.1fr 1fr;
+    padding-block: 12px;
+  }
+  .vOptions {
+    gap: 7px;
+  }
+  .vOptions button {
+    padding-inline: 7px;
+    min-height: 46px;
+    font-size: 12px;
+  }
+  .vAnswer {
+    min-height: 68px;
+    padding-top: 10px;
+    gap: 6px;
+  }
+  .vAnswer p {
+    font-size: 13px;
+  }
+  #vault .vRound h2 {
+    font-size: 22px;
+    margin: 6px 0 14px;
+  }
+  .vPass {
+    flex-flow: row;
+    gap: 18px;
+  }
+  .vParts {
+    margin: 0;
+    gap: 14px;
+  }
+  .vPass small,
+  .vConsole p:empty {
+    display: none;
+  }
+  .vConsole {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 6px 16px;
+  }
+  .vPoses button {
+    min-width: 62px;
+    min-height: 46px;
+    font-size: 10px;
+    gap: 2px;
+  }
+  .vPoses button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .vExtras {
+    gap: 6px;
+  }
+  #vault .vExtras > * {
+    padding: 0 11px;
+    font-size: 12px;
+    min-height: 44px;
+    gap: 6px;
+  }
+  .vConsole p {
+    grid-column: 1/-1;
+    text-align: center;
+    font-size: 10px;
+  }
+  .vShowcase img {
+    object-fit: contain;
+  }
+  .vRoom:after {
+    background: linear-gradient(#090909aa, transparent 37%, transparent 68%, #08090bd9 90%);
+  }
+}
+/* The lamp and roof move together when the entire scene fits by width.
+   Centre the title in the gap between them instead of over the lamp. */
+@media (min-aspect-ratio: 1/1) and (min-height: 481px) and (max-height: 700px) {
+  .vRoom {
+    grid-template-rows: 1fr auto;
+  }
+  .vLine {
+    position: absolute;
+    top: max(24.5%, calc(50% - 14vw));
+    transform: translateY(-50%);
+  }
+  .vExhibit .vLine p {
+    margin-bottom: 4px;
+  }
+  .vGate .vLine p {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  .vBackdrop {
+    object-fit: contain;
+  }
+  .vShowcase.unveiled:before {
+    background-size: contain;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (min-height: 701px) {
+  .vRoom .vLine {
+    top: calc(50% - 14vw);
+  }
+  #vault .vGate h2 {
+    font-size: clamp(24px, 2.9vw, 42px);
+  }
+  .vGate .vLine p {
+    margin-top: 4px;
+  }
+  .vExhibit .vLine p {
+    margin-bottom: 5px;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .vLine {
+    position: absolute;
+    top: calc(var(--top) + 19px);
+    pointer-events: none;
+  }
+  .vRoom {
+    grid-template-rows: auto 1fr;
+  }
+  .vPass,
+  .vConsole {
+    align-self: end;
+  }
+  .vGate .vLine p,
+  .vExhibit .vLine p,
+  .vRetry span {
+    display: none;
+  }
+  .vRetry {
+    width: 44px;
+    padding: 0;
+  }
+  .vActions {
+    gap: 6px;
+  }
+  .vActions .tool {
+    width: 40px;
+    height: 40px;
+  }
+  #vault .vExtras .icon {
+    display: none;
+  }
+  .vPlayer,
+  .vTune {
+    min-height: 44px;
+  }
+  .vAnswer .primary {
+    min-height: 40px;
+  }
+  .vSheet {
+    flex-direction: row;
+    width: auto;
+    gap: 6vw;
+    padding: 4px 0;
+  }
+  .vSheet img {
+    max-width: 30vw;
+    max-height: calc(100dvh - 90px);
+  }
+  .vSheet > div {
+    align-items: start;
+    gap: 6px;
+    max-width: 54vw;
+  }
+  #vault .vSheet h2 {
+    margin-top: 0;
+    font-size: 23px;
+  }
+  .vSheet .primary {
+    margin-top: 4px;
+  }
+  #vault .vSheet a {
+    min-height: 42px;
+  }
+  #vault .vSheet small {
+    margin-top: 2px;
+    max-width: 260px;
+    text-align: left;
+    font-size: 11px;
+  }
+  .vSheet #vStatus:empty {
+    display: none;
+  }
+}
+@media (max-width: 750px) and (orientation: landscape) {
+  .vPoses button {
+    min-width: 46px;
+  }
+  .vPoses button svg {
+    height: 20px;
+  }
+  .vPoses button {
+    font-size: 0;
+    gap: 0;
+  }
+  .vExtras .icon,
+  .vOptions .vMark {
+    display: none;
+  }
+  #vault .vLine h2 {
+    font-size: 16px;
+  }
+  .vParts {
+    font-size: 12px;
+  }
+  .vConsole {
+    width: auto;
+    gap: 4px 8px;
+  }
+  .vExtras {
+    gap: 4px;
+  }
+}
